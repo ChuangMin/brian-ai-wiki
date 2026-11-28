@@ -838,5 +838,15 @@
     "duration": 5.1,
     "size_bytes": 122116,
     "what_it_shows": "約 8.9–14.0 秒，從「你叫 AI 做畫面」走到「能跑 ≠ 做完／開源成 Cook」；只有講解字卡與標了「示意」的線稿，沒有 Athenaion 或 Shanshui 畫面。無底部追蹤橫幅，未裁切"
+  },
+  {
+    "file": "v101-multi-agent-research-parts.gif",
+    "video_number": "影片 112",
+    "entry_name": "0xwhrrari：Anthropic 多代理研究系統六要點（講解卡，附作者自己的 Claude Code 提示）",
+    "reel_url": "https://x.com/0xwhrrari/status/2125973796079218926",
+    "segment_start": 7.0,
+    "duration": 6.5,
+    "size_bytes": 124909,
+    "what_it_shows": "約 7.0–13.5 秒，講解卡上六塊圖依序被框起；已裁掉下方 20 行提示，避免整段重製作者提示。無追蹤橫幅"
   }
 ]

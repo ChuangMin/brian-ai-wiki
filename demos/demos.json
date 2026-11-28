@@ -288,5 +288,15 @@
     "source": "影片 111",
     "sourceUrl": "https://www.facebook.com/reel/1877078416807783",
     "added": "2026-11-25"
+  },
+  {
+    "id": "multi-agent-research-parts",
+    "title": "多代理研究的六個要點（影片 112 重製）",
+    "desc": "依 0xwhrrari 的講解卡重製：可逐步走完 Anthropic 多代理研究文的六個要點。這不是官方海報翻製，也不是實際跑研究系統。「研究時間最多少 90%」與「內部評測高出 90.2%」是原文兩個不同數字。片中 20 行提示是作者濃縮版，本頁不整段抄寫。",
+    "category": "Agent 系統與編排",
+    "path": "multi-agent-research-parts/",
+    "source": "影片 112",
+    "sourceUrl": "https://x.com/0xwhrrari/status/2125973796079218926",
+    "added": "2026-11-27"
   }
 ]
