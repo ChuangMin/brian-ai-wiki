@@ -414,3 +414,23 @@ Iron Giant（@irongiantXBT）上傳的約 24 秒直式 X 影片（1800×2400；2
 這則貼文沒有附上該 PDF 的下載連結，另引 @AnnatarXBT 的 Fable 5.2 文章，不是同一份文件。網路上另有一份 2026 年 9 月、12 頁的獨立整理稿，封面寫明未獲 TypeSafe 背書，不要把它當成這一頁的原件。可對照 SEQ 0134、0137；SEQ 0120 的「JEV Engineering」是另一個儀表板，不要併在一起。SkillSpector 不適用。
 
 互動重現：[jev-coding-loop](https://wiki.singularityengine.dev/demos/jev-coding-loop/)（可逐步走完五個型別決策與一次寫碼；Table I 標成筆記原文。不是原頁翻製，不會連網）。本則沒有做 GIF（來源是帶作者名與論文式版面的工作筆記頁）。
+
+### 0156　0xwhrrari：Anthropic 多代理研究系統六要點（講解卡，附作者自己的 Claude Code 提示）
+
+把 2025-06-13 Anthropic〈How we built our multi-agent research system〉整理成六塊。官方寫 token 用量解釋 80% 表現變異，3–5 個子代理並行可把複雜查詢研究時間最多縮短約 90%；另有一項內部評測是比單一 Opus 4 高出 90.2%，不要混為一談。片中 20 行提示是作者寫給 Claude Code、並標了 Fable 5.2 的濃縮版，不是官方 Cookbook 原文。來源：影片 112。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 概念動畫 | — | [影片 112](https://x.com/0xwhrrari/status/2125973796079218926) |
+
+0xwhrrari（顯示名稱 rari🈀，Harness Notes）約 24.0 秒直式影片（1800×2600；2026-11-26 23:23 Asia/Taipei）。Brian 於 2026-11-27 15:33:00 Asia/Taipei 經 LINE 傳來 https://x.com/0xwhrrari/status/2125973796079218926/video/1?a=_rMIyX-oM5mfcykGDt8&s=19 ，對應 https://x.com/0xwhrrari/status/2125973796079218926 ，沒有備註。畫面是一張「Harness Notes / November 2026」講解卡，標題 One Lead Agent, Parallel Subagents: Research Time Cut by Up to 90%，六塊圖與一段 20 行提示會依序被框起來，不是現場跑研究系統，也不是演講。片中沒有留言換檔，20 行提示已寫在畫面裡，不標引流。有持續配樂，曲名未標；未另做逐字聽寫。貼文也寫 independent notes, not affiliated with Anthropic。
+
+貼文長文把這六塊寫成：tokens are the score、fan out in parallel、scale effort to the question、start wide then narrow、files not telephone、pay 15x only when it pays，並說已收成一段可丟進 Claude Code 的提示。文末 Then read the article below 引用的是作者 2026-11-05 的另一則帖 [status/2118327478250840140](https://x.com/0xwhrrari/status/2118327478250840140)（講 harness、loop 與 graph，連到 [X Article](https://x.com/i/article/2118252167026864128)），不是 Anthropic 原文。畫面頁腳來源寫 anthropic.com/engineering/multi-agent-research-system，2026-11-27 查證會 308 轉到現行頁 [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)（2025-06-13，作者 Jeremy Hadfield、Barry Zhang、Kenneth Lien、Florian Scholz、Jeremy Fox、Daniel Ford）。
+
+查證（2026-11-27 台北時間）與原文相符的部分：BrowseComp 裡 token 用量單獨解釋 80% 的表現變異，加上工具呼叫次數與模型選擇共解釋 95%；主代理一次派出 3–5 個子代理、每個再並行呼叫 3 個以上工具，原文寫可把複雜查詢的研究時間最多縮短約 90%，並在數分鐘而不是數小時內做完更多工作；力度為簡單事實 1 個代理、3–10 次呼叫，比較題 2–4 個子代理、各 10–15 次，複雜研究 10 個以上，早期曾出現簡單題派出 50 個子代理；先短而廣再縮小範圍；子代理把產出存檔、只交回輕量參照；一般 agent 約 4 倍對話 token，多代理約 15 倍，多數寫程式任務能真正並行的部分比研究少。另外還有一個不同的數字：Opus 4 主代理加 Sonnet 4 子代理，在內部研究評測上比單一 Opus 4 高出 90.2%。標題強調的是研究時間，不要和這項評測分數混為一談。
+
+片中 20 行提示標 for Fable 5.2 in Claude Code，並有畫面示意指令 `claude -p 「research [QUESTION]」`。這是作者濃縮版，不是官方 Cookbook 原文；官方文末寫範例見 [claude-cookbooks](https://github.com/anthropics/claude-cookbooks)。Fable 5.2 是作者標示，不是本則已核到的官方模型名稱；可對照 SEQ 0150、0133，不要合併。也可對照 SEQ 0069（官方 Agent Teams）與 SEQ 0137（另一則 subagent 概念動畫），不要合併。SkillSpector 不適用：沒有找到作者公開的 skill 倉庫。
+
+互動重現：[multi-agent-research-parts](https://wiki.singularityengine.dev/demos/multi-agent-research-parts/)（可逐步走完六點，並標出兩個 90% 的差別；不整段抄寫提示，不會代為啟動研究代理）。GIF：約 7.0–13.5 秒，六塊圖依序被框起，已裁掉下方 20 行提示（[v101-multi-agent-research-parts.gif](https://wiki.singularityengine.dev/assets/gifs/v101-multi-agent-research-parts.gif)）。
+
+![講解卡上六塊圖依序被框起，已裁掉下方提示全文](../assets/gifs/v101-multi-agent-research-parts.gif)

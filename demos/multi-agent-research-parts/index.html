@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多代理研究的六個要點（影片 112 重製）</title>
+<style>
+  :root {
+    --bg: #f3f1ea; --card: #fffcf6; --line: #d8d3c6; --text: #22201b;
+    --muted: #6f6a60; --bright: #111; --accent: #2c2b25; --done: #1f6b4a;
+    --ink: #1b3a7a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: #163f8a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; color: var(--bright); }
+  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .banner, .quote {
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 12px 0 16px;
+  }
+  .banner { background: #efe8d8; border: 1px solid #d3c7a8; }
+  .quote { background: #eceae3; border: 1px solid var(--line); color: var(--muted); }
+  button {
+    font: inherit; background: #fff; color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step.done { border-color: var(--done); }
+  .step .k { font-size: 11px; color: var(--muted); }
+  .step .t { font-weight: 600; }
+  .explain { min-height: 5em; font-size: 14px; margin: 0 0 12px; }
+  .viz { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; background: #fff; font-size: 13px; }
+  .bars { display: grid; gap: 6px; margin: 8px 0 0; }
+  .bar-row { display: grid; grid-template-columns: 88px 1fr 64px; gap: 8px; align-items: center; }
+  .track { height: 10px; background: #eceae3; border-radius: 99px; overflow: hidden; }
+  .fill { height: 100%; background: var(--accent); width: 0; }
+  .fill.alt { background: var(--ink); }
+  .fill.ok { background: var(--done); }
+  .tag { display: inline-block; font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; }
+  .muted { color: var(--muted); }
+  .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+  <h1>多代理研究的六個要點<small>依影片 112 的六塊整理重製，不是官方海報翻製，也不是實際跑研究系統</small></h1>
+  <div class="banner">本頁用官方 2025-06-13 文章〈<a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a>〉核過的數字來走這六步。標題常說的「研究時間最多少 90%」，原文指的是把主代理一次派出 3–5 個子代理、每個子代理再並行呼叫 3 個以上工具之後，複雜查詢的研究時間；另外還有一個不同的數字：Opus 4 主代理加 Sonnet 4 子代理，在內部研究評測上比單一 Opus 4 高出 90.2%。片中那 20 行提示是作者自己寫給 Claude Code 的濃縮版（還標了 Fable 5.2），不是官方 Cookbook 原文，本頁不會整段抄寫。本頁不連網，也不會替你啟動研究代理。</div>
+  <div class="quote">官方也寫：一般 agent 大約用掉對話的 4 倍 token，多代理系統大約 15 倍；多數寫程式任務能真正並行的部分比研究少。頁尾的 engineering 網址會轉到目前的 research 路徑。</div>
+  <div class="row">
+    <button class="primary" id="play" type="button">播放一輪</button>
+    <button id="step" type="button">下一步</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>六個要點（示意）</h2>
+      <div class="steps" id="steps"></div>
+    </div>
+    <div class="card">
+      <h2>這一點</h2>
+      <p class="explain" id="explain"></p>
+      <div class="viz" id="viz"></div>
+    </div>
+  </div>
+  <p class="foot">來源：影片 112。官方原文：<a href="https://www.anthropic.com/research/multi-agent-research-system">anthropic.com/research/multi-agent-research-system</a>（2025-06-13）。官方另指出範例提示在 <a href="https://github.com/anthropics/claude-cookbooks">claude-cookbooks</a>。作者原帖：<a href="https://x.com/0xwhrrari/status/2125973796079218926">x.com/0xwhrrari/status/2125973796079218926</a>。</p>
+</div>
+<script>
+const steps = [
+  {k:"1 · Token 就是分數", t:"用量本身解釋了 80% 的表現差異", expl:"官方在 BrowseComp 評測裡寫：token 用量單獨解釋 80% 的表現變異；再加上工具呼叫次數與模型選擇，三個因素一共解釋 95%。他們的結論是，多代理架構主要是靠分開的上下文窗口把 token 用量撐上去。", viz:"tokens"},
+  {k:"2 · 並行展開", t:"一次派出 3–5 個子代理，複雜題最多少 90% 時間", expl:"早期代理是一個接一個搜。官方後來改成兩種並行：主代理一次派出 3–5 個子代理，每個子代理再並行呼叫 3 個以上工具。原文寫這些改動把複雜查詢的研究時間最多縮短約 90%，讓研究能在數分鐘而不是數小時內做完。這和下面的 90.2% 評測分數不是同一個數字。", viz:"fan"},
+  {k:"3 · 按題目調力度", t:"簡單題 1 個代理，複雜題 10 個以上", expl:"官方把力度寫進提示：查一個簡單事實用 1 個代理、3–10 次工具呼叫；比較題用 2–4 個子代理、各 10–15 次呼叫；複雜研究可用 10 個以上、職責要分清楚。早期版本還出現過簡單題就派出 50 個子代理的失誤。", viz:"scale"},
+  {k:"4 · 先廣後窄", t:"先短、廣的查詢，再往下鑽", expl:"官方第 6 條原則：搜尋策略要像熟練的研究者，先看全貌再進細節。代理常一開始就丟又長又窄的查詢，結果很少。他們改成先短而廣、看過現有材料，再逐步縮小範圍。", viz:"wide"},
+  {k:"5 · 用檔案，不要傳話", t:"子代理把成品寫進檔案，只把路徑交回", expl:"附錄寫要減少 telephone（以訛傳訛）：子代理把產出存到檔案或外部系統，只把輕量的參照交回主代理，避免大段內容在對話裡被抄來抄去。", viz:"files"},
+  {k:"6 · 15 倍成本只在划算時付", t:"多代理大約是對話的 15 倍 token", expl:"官方數據：一般 agent 大約用掉對話的 4 倍 token，多代理系統大約 15 倍。適合高價值、能大量並行、超過單一上下文、或要接很多複雜工具的工作。多數寫程式任務能真正並行的部分比研究少。另外，內部評測裡 Opus 4 主代理加 Sonnet 4 子代理，比單一 Opus 4 高出 90.2%；不要和「時間少 90%」混為一談。", viz:"cost"}
+];
+function bar(label, cls, pct, shown) {
+  return `<div class="bar-row"><span>${label}</span><div class="track"><div class="fill ${cls}" style="width:${pct}%"></div></div><span>${shown}</span></div>`;
+}
+function renderViz(kind) {
+  if (kind==="tokens") return `<span class="tag">官方 BrowseComp</span><div class="bars">${bar("token 用量","",80,"80%")}${bar("+工具與模型","alt",95,"95%")}</div>`;
+  if (kind==="fan") return `<span class="tag">官方：複雜查詢的時間</span><div class="bars">${bar("串行搜尋","",100,"基準")}${bar("並行後","ok",10,"最多 −90%")}</div><p class="muted" style="margin:8px 0 0">這是研究時間，不是 90.2% 那項內部評測分數。</p>`;
+  if (kind==="scale") return `<span class="tag">官方提示裡的力度</span><div class="bars">${bar("簡單事實","ok",20,"1 代理")}${bar("比較","alt",40,"2–4")}${bar("複雜","",80,"10+")}${bar("早期失誤","",100,"50")}</div>`;
+  if (kind==="wide") return `<span class="tag">官方第 6 條</span> 先短而廣 → 看現有材料 → 再縮小。不要一開始就丟又長又窄、結果很少的查詢。`;
+  if (kind==="files") return `<span class="tag">官方附錄</span> 子代理寫入 research/&lt;angle&gt; 這類檔案（示意路徑），主代理只拿到路徑，而不是整份內容。`;
+  return `<span class="tag">官方成本數字</span><div class="bars">${bar("對話","ok",7,"1×")}${bar("單一代理","alt",27,"約 4×")}${bar("多代理","",100,"約 15×")}</div>`;
+}
+let i=0, timer=null;
+const stepsEl=document.getElementById("steps");
+const explain=document.getElementById("explain");
+const viz=document.getElementById("viz");
+function show(n){
+  i=n;
+  [...stepsEl.children].forEach((el,idx)=>{el.classList.toggle("on",idx===i);el.classList.toggle("done",idx<i);});
+  explain.textContent=steps[i].expl;
+  viz.innerHTML=renderViz(steps[i].viz);
+}
+function mount(){
+  stepsEl.innerHTML="";
+  steps.forEach((s,idx)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="step";
+    b.innerHTML=`<div class="k">${s.k}</div><div class="t">${s.t}</div>`;
+    b.addEventListener("click",()=>{stop();show(idx);});
+    stepsEl.appendChild(b);
+  });
+  show(0);
+}
+function stop(){ if(timer){clearInterval(timer);timer=null;} }
+function next(){ show((i+1)%steps.length); }
+document.getElementById("step").onclick=()=>{stop();next();};
+document.getElementById("reset").onclick=()=>{stop();show(0);};
+document.getElementById("play").onclick=()=>{
+  stop(); show(0);
+  timer=setInterval(()=>{ if(i>=steps.length-1){stop();return;} next(); },1600);
+};
+mount();
+</script>
+</body>
+</html>
