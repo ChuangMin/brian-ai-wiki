@@ -380,3 +380,45 @@ SkillSpector 靜態掃描（2026-11-25 台北時間，skillspector 2.12.0，`--n
 互動重現：[cook-loop](https://wiki.singularityengine.dev/demos/cook-loop/)（可逐步走完迴圈與校正例子；分數與 Athenaion 數字為示意或作者自報，不會代為安裝，也不重繪那兩件作品的畫面）。GIF：約 8.9–14.0 秒，從「你叫 AI 做畫面」走到「能跑 ≠ 做完／開源成 Cook」，只有講解字卡與標了「示意」的線稿，沒有 Athenaion 或 Shanshui 畫面（[v100-leon-cook-loop.gif](https://wiki.singularityengine.dev/assets/gifs/v100-leon-cook-loop.gif)）。
 
 ![翻頁講解卡從「你叫 AI 做畫面」走到「能跑 ≠ 做完／開源成 Cook」](../assets/gifs/v100-leon-cook-loop.gif)
+
+### 0158　Altair AI：九個官方／實驗室 agent skill 倉庫概念儀表板（說明文是另一則 Obsidian 六 repo 清單）
+
+暗色概念儀表板依序點名九個官方或實驗室 agent skill／plugin 倉庫，片尾寫 9 repos → 1,200+ skills、300k+ stars、100+ plugins on top。這是 Altair 概念 HUD，不是操作錄屏；Facebook 說明文卻是另一則 Obsidian 六 repo 清單，與畫面不符，不要和 0095／0097 合併。anthropics/skills 畫面 281.9K 星與當日 API 不符；NVIDIA 與 awslabs 卡片星數也曾閃過偏高數字。來源：影片 114。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 概念動畫・可信度中（說明文與畫面不符） | — | [影片 114](https://www.facebook.com/reel/2358156251641958) |
+
+Altair AI 上傳的約 20.3 秒直式 Facebook Reel（1436×1952、30 fps；info.json 的 timestamp 為 1796037546，即 2026-11-30 11:19:06 UTC、2026-11-30 19:19:06 Asia/Taipei；upload_date 欄為 20261130）。Brian 於 2026-12-01 18:59 Asia/Taipei 經 LINE 傳來 https://www.facebook.com/share/r/1RYHR384md/ ，沒有備註；對應 https://www.facebook.com/reel/2358156251641958 。本則依畫面書寫，不依說明文敘事。畫面是風格化暗色 CLAUDE CODE · agent skills 概念儀表板，標題寫 9 GitHub repos · no prompts by hand，不是真實產品或終端錄屏。底部 Follow Altair AI for more AI tips and tricks 是普通追蹤呼籲，沒有要留言關鍵字換檔，故不標引流。片中只有配樂、沒有旁白（loudness range 約 0.7 LU），曲名未標。左上 PROMPTS NOT WRITTEN 旁的數字會從 55、230、426 累加到片尾約 1,200，並標 repos 1/9 到 9/9；這是 HUD 的 skills loaded 計數，不是 GitHub 倉庫數。下方 pipeline、session log、files、plugins、orchestrator、shipped 等面板都是示意。
+
+Facebook 說明文與畫面不符：說明文稱 Obsidian CEO 與團隊把 second brain 工具放到 GitHub，列出 kepano/obsidian-skills、kepano/defuddle、obsidianmd/obsidian-clipper、obsidianmd/jsoncanvas、obsidianmd/obsidian-sample-plugin、kepano/obsidian-minimal。這份清單接近 SEQ 0097 與 SEQ 0095，但本支畫面完全沒有 Obsidian 倉庫，故只加交叉、不合併。
+
+查證（2026-12-01 晚上 Asia/Taipei，GitHub API 與 default branch HEAD）：
+
+① [anthropics/skills](https://github.com/anthropics/skills)：卡片 281.9K，文案 how Claude makes Word, PDF, PowerPoint, Excel。API 203,005 星、23,760 個 fork，HEAD e4bb5d96。API 未列出倉庫級 SPDX；README 寫許多 skill（含 docx／pdf／pptx／xlsx）為 Apache 2.0，方向與畫面相符。281.9K 與當日星數差距很大，視為畫面錯誤。樹上 20 個 SKILL.md。
+
+② [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)：卡片 37.3K，文案 turns Claude into a sales, legal, finance specialist。API 37,450 星、4,171 個 fork，Apache-2.0，HEAD 0f946530，與 37.3K 接近。頂層確有 sales、legal、finance 等資料夾。法務細節見 SEQ 0131。樹上 252 個 SKILL.md。
+
+③ [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)：卡片約 35K（長條 35.6K），文案 faster React, web design reviews like a senior。API 35,272 星、3,078 個 fork，接近 35K；35.6K 略高。API 未列出 SPDX（SEQ 0141 已註），HEAD 5a37a632。確有 web-design-guidelines 與 react-best-practices（共 9 個 SKILL.md）。另見 SEQ 0031。
+
+④ [huggingface/skills](https://github.com/huggingface/skills)：卡片 11.4K，文案 train and ship AI models、fine-tune · push to Hub。API 11,440 星、809 個 fork，Apache-2.0，HEAD aafb3adf，與畫面相符。README 有 hf-cli、vision trainer、TRL 等。樹上 20 個 SKILL.md。
+
+⑤ [openai/plugins](https://github.com/openai/plugins)：卡片 8.4K，文案 62 ready Codex plugins, from Figma to Notion。API 8,488 星、1,130 個 fork，與 8.4K 相符。API 未列出 SPDX，HEAD 981b02c0。這不是 [openai/skills](https://github.com/openai/skills)，也不是已封存的 plugins-quickstart。plugins/ 底下有 62 個外掛資料夾，README 點名含 figma 與 notion。樹上另有 541 個 SKILL.md（外掛內的 skill 檔，不是 62 這個外掛數）。
+
+⑥ [NVIDIA/skills](https://github.com/NVIDIA/skills)：卡片一度寫 6.2K、文案 500+ skills from NVIDIA own product repos；結尾長條改為 4.2K。API 4,250 星、577 個 fork，與 4.2K 相符，6.2K 視為畫面錯誤。Apache-2.0（README 另標 + CC-BY-4.0），HEAD b3d4dff4。當日樹上 649 個 SKILL.md，故 500+ 以檔案數可成立；不要把 500+ 理解成 plugin 數。
+
+⑦ [cloudflare/skills](https://github.com/cloudflare/skills)：卡片 3.5K，文案 builds and ships on Workers，並示意 wrangler deploy。API 3,554 星、374 個 fork，Apache-2.0，HEAD ff191de7，與 3.5K 接近。這不是 SEQ 0094 的 cloudflare/security-audit-skill。README 確有 wrangler 與 workers-* skill，共 24 個 SKILL.md。
+
+⑧ [microsoft/skills](https://github.com/microsoft/skills)：卡片 3.3K，文案 175 skills + AGENTS.md templates for Azure。API 3,286 星、378 個 fork，MIT，HEAD 47eb3888，與 3.3K 接近。README 確寫 175 skills 與 AGENTS.md 範本；當日樹上有 215 個 SKILL.md，本則把 175 視為官方自述。
+
+⑨ [awslabs/cli-agent-orchestrator](https://github.com/awslabs/cli-agent-orchestrator)：卡片一度寫 3.7K，稍後改成 1.7K；結尾長條為 1.7K／1.8K。文案 one boss agent runs Claude Code, Codex, Kiro。API 1,792 星、358 個 fork，Apache-2.0，HEAD 26b4ae61，與 1.7K／1.8K 相符；3.7K 視為畫面錯誤。官方說明是本機 supervisor 協調這些 CLI。樹上 66 個 SKILL.md。
+
+片尾 9 repos → 1,200+ skills，並寫 300k+ stars、100+ plugins on top。九庫當日 API 星數合計 308,537（約 308.5k），故 300k+ 以當日總和可以成立。1,200+：九個 HEAD 樹上 SKILL.md 合計 1,796，作為檔案數下限可以成立；片中 GRAPH 的 1,208 SKILLS 與累加計數都是 HUD 示意，不是官方總數。100+ plugins 與 no prompts by hand／0 prompts 是概念動畫宣稱；本則只獨立數到 openai/plugins 的 62 個外掛資料夾，沒有把九庫官方 plugin 總數數成 100+。
+
+同一上傳者另見 SEQ 0094（另一組五個 skill 倉庫看板，不要和本則混為同一支）、0154、0141、0133（說明文與畫面不符的先例）。說明文的 Obsidian 清單見 0095、0097。
+
+SkillSpector 靜態掃描（2026-12-01 晚上 Asia/Taipei，skillspector 2.12.0，`scan --no-llm --recursive`）只掃四個較小倉庫，而且掃描器警告 `--recursive specified but no sub-skills detected`，是把整個倉庫當單一 skill 掃，命中包含 CI 與 README 安裝例句，分數會被灌高。huggingface/skills（aafb3adf）：issues 137（HIGH 21、MEDIUM 94、LOW 22），risk 100、CRITICAL、DO_NOT_INSTALL；覆蓋率 89.9%（狀態 partial）。cloudflare/skills（ff191de7）：issues 134（HIGH 8、MEDIUM 126），同樣是 risk 100／CRITICAL／DO_NOT_INSTALL；覆蓋率 97.7%（狀態 partial）。vercel-labs/agent-skills（5a37a632）：issues 56（HIGH 30、MEDIUM 23、LOW 3），risk 100、CRITICAL、DO_NOT_INSTALL；覆蓋率 85.5%（454／531 完全檢視，77 部分檢視，狀態 partial）。anthropics/skills（e4bb5d96）：掃描器在 `--recursive` 下只偵測到 template/ 裡的 template-skill，issues 0、risk score 0、severity LOW；沒有把 skills/ 底下的文件與範例 skill 當成子技能掃進去，故這次結果不能當成整個倉庫的安全結論。另外五個較大倉庫未掃（openai/plugins 7,845 個檔、NVIDIA/skills 13,072、microsoft/skills 3,880、knowledge-work-plugins 1,861、awslabs/cli-agent-orchestrator 3,877），比照 SEQ 0141，不自動重試。這是規則與模式掃描，不是已確認的產品漏洞；DO_NOT_INSTALL 不能當成已證實的惡意程式。
+
+互動重現：[nine-official-skill-repos](https://wiki.singularityengine.dev/demos/nine-official-skill-repos/)（九張可點查核卡；星數與授權是 2026-12-01 快照，不會連網，也不會代為安裝）。GIF：約 14.5–19.9 秒四張關鍵畫面，從 Microsoft 175 skills 卡走到 AWS CLI Agent Orchestrator，再停在片尾 9 repos → 1,200+ skills；已裁掉底部 Follow 橫幅（[v103-nine-official-skill-repos.gif](https://wiki.singularityengine.dev/assets/gifs/v103-nine-official-skill-repos.gif)）。
+
+![概念儀表板從 Microsoft skills 卡走到片尾 9 repos → 1,200+ skills](../assets/gifs/v103-nine-official-skill-repos.gif)

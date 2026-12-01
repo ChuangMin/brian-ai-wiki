@@ -298,5 +298,25 @@
     "source": "影片 112",
     "sourceUrl": "https://x.com/0xwhrrari/status/2125973796079218926",
     "added": "2026-11-27"
+  },
+  {
+    "id": "concat-editor-facts",
+    "title": "Concat 開源剪輯查核卡（影片 113 重製）",
+    "desc": "依 AI郵報的講解卡重製：可逐步核對 Concat 的平台、三個沒有、本機功能、內建 MCP、iOS 安裝檔與 AGPL。這不是軟體本身。官方最新版 v0.2.13 已不再提供 iOS／iPadOS 安裝檔；沒有浮水印、不用帳號、最高 4K 是官方 README 的寫法，本頁未重測。",
+    "category": "生產力與開源工具",
+    "path": "concat-editor-facts/",
+    "source": "影片 113",
+    "sourceUrl": "https://www.facebook.com/reel/1696357232275399",
+    "added": "2026-11-30"
+  },
+  {
+    "id": "nine-official-skill-repos",
+    "title": "九個官方／實驗室 skill 倉庫查核卡（影片 114 重製）",
+    "desc": "依 Altair AI 的概念儀表板重製：九張可點的官方或實驗室 agent skill／plugin 倉庫卡，對照畫面星數與 2026-12-01 的 API 快照與授權。這不是真實工作台，也不會代為安裝。Facebook 說明文是另一則 Obsidian 六 repo 清單，與畫面不符。",
+    "category": "Skills／MCP／工具",
+    "path": "nine-official-skill-repos/",
+    "source": "影片 114",
+    "sourceUrl": "https://www.facebook.com/reel/2358156251641958",
+    "added": "2026-12-01"
   }
 ]
