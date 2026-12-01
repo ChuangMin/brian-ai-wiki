@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九個官方／實驗室 skill 倉庫查核卡（示範）</title>
+<style>
+  :root {
+    --bg:#07090e; --panel:#12161f; --ink:#e8eef6; --muted:#8b9bb0;
+    --line:#243046; --amber:#f0a24a; --teal:#5ee0c8; --rose:#ef6f7c;
+    --ok:#7dce7a; --chip:#1a2533; --warn:#f3d7a4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; color:var(--ink);
+    font: 15px/1.55 ui-sans-serif, system-ui, "Noto Sans TC", sans-serif;
+    background:
+      radial-gradient(1200px 500px at 80% -10%, #1a2233 0%, transparent 60%),
+      radial-gradient(800px 400px at 0% 100%, #16101c 0%, transparent 55%),
+      var(--bg);
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 56px; }
+  .banner, .warn {
+    border:1px solid #3a2c16; background:#1a150c; color:var(--warn);
+    padding:10px 14px; border-radius:10px; font-size:13px; margin-bottom:14px;
+  }
+  .warn { border-color:#4a2430; background:#1a1014; color:#f3c4c8; }
+  h1 { font-size: 26px; letter-spacing:.02em; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .counters { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin:0 0 20px; }
+  .counter {
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+  }
+  .counter b { display:block; font-size:24px; font-variant-numeric:tabular-nums; color:var(--amber); }
+  .counter span { color:var(--muted); font-size:13px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
+  .card {
+    text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:14px 16px; color:inherit; cursor:pointer; font:inherit; width:100%;
+  }
+  .card[aria-pressed="true"] { border-color:var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+  .card .k { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .card h2 { font-size:15px; margin:0; word-break:break-all; }
+  .card .n { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  .pill { font-size:11px; border-radius:999px; padding:2px 8px; border:1px solid var(--line); color:var(--muted); }
+  .pill.none { color:var(--rose); border-color:#4a2430; }
+  .pill.ok { color:var(--ok); border-color:#264226; }
+  .pill.mismatch { color:var(--amber); border-color:#4a3a16; }
+  .note { color:var(--muted); font-size:13px; min-height:3.1em; }
+  .detail {
+    margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+  }
+  .detail h3 { margin:0 0 8px; font-size:18px; }
+  .detail a { color:var(--teal); }
+  footer { margin-top:24px; color:var(--muted); font-size:12px; }
+  @media (max-width:800px){ .counters{grid-template-columns:1fr;} h1{font-size:22px;} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">這是介面示範，不是真實的 agent 工作台。星數、授權與 SKILL.md 數量都是 2026-12-01 晚上（Asia/Taipei）的快照，不會即時更新，也不會連網或代為安裝。</div>
+    <div class="warn">這支 Facebook 影片的說明文是另一則 Obsidian 六 repo 清單（接近條目 0095／0097），與畫面裡的九個官方／實驗室倉庫不符。本頁依畫面收錄，不依說明文合併。</div>
+    <h1>九個官方／實驗室 skill 倉庫</h1>
+    <p class="sub">依影片 114 的概念儀表板重製。點開任一張卡片，對照畫面星數與當日 API。片尾「300k+ stars」以當日九庫合計 308,537 可以成立；「1,200+ skills」以九庫 SKILL.md 合計 1,796 作為檔案數下限可以成立，但片中 1,208 是 HUD 示意。「100+ plugins」與「no prompts by hand」未獨立數成官方總數。</p>
+    <div class="counters">
+      <div class="counter"><b>308,537</b><span>當日 API 星數合計（畫面寫 300k+）</span></div>
+      <div class="counter"><b>1,796</b><span>九庫 HEAD 上的 SKILL.md 檔案數（畫面寫 1,200+）</span></div>
+      <div class="counter"><b>6 / 9</b><span>API 列出 SPDX 授權的倉庫（其餘三個 API 為空）</span></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="detail" id="detail" hidden></div>
+    <footer>示範資料來自 2026-12-01 的畫面與 GitHub API 快照。GitHub 連結只在你點下去時才會離開本頁。</footer>
+  </div>
+<script>
+const REPOS = [
+  {n:"01", name:"anthropics/skills", hud:"281.9K", api:"203,005", forks:"23,760", license:"API 未列 SPDX（README 稱許多 skill 為 Apache 2.0）", licClass:"none",
+    sha:"e4bb5d96", skills:20, url:"https://github.com/anthropics/skills",
+    blurb:"畫面：how Claude makes Word, PDF, PowerPoint, Excel。README 確有 docx／pdf／pptx／xlsx，方向相符。281.9K 與當日 203,005 差距很大，視為畫面錯誤。"},
+  {n:"02", name:"anthropics/knowledge-work-plugins", hud:"37.3K", api:"37,450", forks:"4,171", license:"Apache-2.0", licClass:"ok",
+    sha:"0f946530", skills:252, url:"https://github.com/anthropics/knowledge-work-plugins",
+    blurb:"畫面：turns Claude into a sales, legal, finance specialist。頂層確有這些領域資料夾。法務細節見條目 0131。37.3K 與 API 接近。"},
+  {n:"03", name:"vercel-labs/agent-skills", hud:"35K（長條 35.6K）", api:"35,272", forks:"3,078", license:"API 未列 SPDX", licClass:"none",
+    sha:"5a37a632", skills:9, url:"https://github.com/vercel-labs/agent-skills",
+    blurb:"畫面：faster React, web design reviews like a senior。確有 web-design-guidelines 與 react-best-practices。35K 接近 API；35.6K 略高。另見 0031、0141。"},
+  {n:"04", name:"huggingface/skills", hud:"11.4K", api:"11,440", forks:"809", license:"Apache-2.0", licClass:"ok",
+    sha:"aafb3adf", skills:20, url:"https://github.com/huggingface/skills",
+    blurb:"畫面：train and ship AI models／fine-tune · push to Hub。README 有 hf-cli、vision trainer、TRL 等，方向相符。11.4K 與 API 相符。"},
+  {n:"05", name:"openai/plugins", hud:"8.4K", api:"8,488", forks:"1,130", license:"API 未列 SPDX", licClass:"none",
+    sha:"981b02c0", skills:541, url:"https://github.com/openai/plugins",
+    blurb:"畫面：62 ready Codex plugins, from Figma to Notion。plugins/ 底下確有 62 個外掛資料夾，含 figma 與 notion。這不是 openai/skills。8.4K 與 API 相符。541 是外掛內的 SKILL.md 數，不是 62。"},
+  {n:"06", name:"NVIDIA/skills", hud:"卡片 6.2K → 長條 4.2K", api:"4,250", forks:"577", license:"Apache-2.0（README 另標 + CC-BY-4.0）", licClass:"ok",
+    sha:"b3d4dff4", skills:649, url:"https://github.com/NVIDIA/skills",
+    blurb:"畫面：500+ skills from NVIDIA own product repos。樹上 649 個 SKILL.md，500+ 以檔案數可成立。6.2K 視為畫面錯誤，4.2K 與 API 相符。不要把 500+ 當成 plugin 數。"},
+  {n:"07", name:"cloudflare/skills", hud:"3.5K", api:"3,554", forks:"374", license:"Apache-2.0", licClass:"ok",
+    sha:"ff191de7", skills:24, url:"https://github.com/cloudflare/skills",
+    blurb:"畫面：builds and ships on Workers，並示意 wrangler deploy。確有 wrangler 與 workers-* skill。這不是 security-audit-skill（0094）。3.5K 接近 API。"},
+  {n:"08", name:"microsoft/skills", hud:"3.3K", api:"3,286", forks:"378", license:"MIT", licClass:"ok",
+    sha:"47eb3888", skills:215, url:"https://github.com/microsoft/skills",
+    blurb:"畫面：175 skills + AGENTS.md templates for Azure。README 確寫 175 skills 與 AGENTS.md 範本；當日樹上有 215 個 SKILL.md，本頁把 175 當官方自述。3.3K 接近 API。"},
+  {n:"09", name:"awslabs/cli-agent-orchestrator", hud:"卡片 3.7K → 1.7K", api:"1,792", forks:"358", license:"Apache-2.0", licClass:"ok",
+    sha:"26b4ae61", skills:66, url:"https://github.com/awslabs/cli-agent-orchestrator",
+    blurb:"畫面：one boss agent runs Claude Code, Codex, Kiro。官方說明是本機 supervisor 協調這些 CLI。3.7K 曾閃過，稍後卡片改為 1.7K，與 API 相符。"}
+];
+const grid = document.getElementById('grid');
+const detail = document.getElementById('detail');
+function pill(text, cls){ return `<span class="pill ${cls||''}">${text}</span>`; }
+function starClass(hud, api){
+  // rough mismatch: anthropics 281.9K vs 203005, nvidia 6.2K, awslabs 3.7K
+  if (hud.includes('281.9') || hud.includes('6.2K') || hud.includes('3.7K')) return 'mismatch';
+  return 'ok';
+}
+REPOS.forEach((r,i) => {
+  const btn = document.createElement('button');
+  btn.className = 'card';
+  btn.type = 'button';
+  btn.setAttribute('aria-pressed','false');
+  btn.innerHTML = `
+    <div class="k"><span class="n">${r.n}</span>${pill(r.license.split('（')[0], r.licClass)}</div>
+    <h2>${r.name}</h2>
+    <div class="meta">
+      ${pill('畫面 '+r.hud, starClass(r.hud))}
+      ${pill('API '+r.api, 'ok')}
+      ${pill(r.skills+' 個 SKILL.md')}
+    </div>
+    <p class="note">${r.blurb}</p>`;
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.card').forEach(c => c.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    detail.hidden = false;
+    detail.innerHTML = `<h3>${r.n} · ${r.name}</h3>
+      <p>${r.blurb}</p>
+      <p>畫面星數 ${r.hud}；2026-12-01 API ${r.api} 星、${r.forks} 個 fork。授權：${r.license}。HEAD ${r.sha}，樹上 ${r.skills} 個 SKILL.md。</p>
+      <p><a href="${r.url}" target="_blank" rel="noopener">${r.url}</a></p>`;
+  });
+  grid.appendChild(btn);
+});
+</script>
+</body>
+</html>

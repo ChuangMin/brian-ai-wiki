@@ -848,5 +848,25 @@
     "duration": 6.5,
     "size_bytes": 124909,
     "what_it_shows": "約 7.0–13.5 秒，講解卡上六塊圖依序被框起；已裁掉下方 20 行提示，避免整段重製作者提示。無追蹤橫幅"
+  },
+  {
+    "file": "v102-concat-editor-facts.gif",
+    "video_number": "影片 113",
+    "entry_name": "AI郵報：Concat 開源剪輯軟體（本機字幕／去背／TTS 與 MCP；最新版安裝檔沒有 iOS）",
+    "reel_url": "https://www.facebook.com/reel/1696357232275399",
+    "segment_start": 16.0,
+    "duration": 6.5,
+    "size_bytes": 440276,
+    "what_it_shows": "約 16.0–22.5 秒，講解卡從「iOS 能裝嗎？」走到「版本 0.2／AGPL／商用要注意」；未收入 GitHub 專案頁上的編輯器宣傳截圖，也未收入片尾追蹤卡。無私人資料"
+  },
+  {
+    "file": "v103-nine-official-skill-repos.gif",
+    "video_number": "影片 114",
+    "entry_name": "Altair AI：九個官方／實驗室 agent skill 倉庫概念儀表板（說明文是另一則 Obsidian 六 repo 清單）",
+    "reel_url": "https://www.facebook.com/reel/2358156251641958",
+    "segment_start": 14.5,
+    "duration": 5.4,
+    "size_bytes": 578054,
+    "what_it_shows": "約 14.5–19.9 秒四張關鍵畫面：Microsoft 175 skills 卡 → AWS CLI Agent Orchestrator → 片尾「9 repos → 1,200+ skills」；已裁掉底部 Follow 橫幅"
   }
 ]
