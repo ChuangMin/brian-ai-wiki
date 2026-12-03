@@ -4,7 +4,7 @@
 
 [Daily news](../news/index.md) — morning briefings (Chinese).
 
-[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (437 nodes, 896 edges).
+[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (441 nodes, 903 edges).
 
 Brian's public wiki. It collects AI tools and viewpoints from Facebook videos, screenshots, and recommendation lists, files them by topic, and marks credibility such as engagement bait and concept animation. New videos keep getting added.
 
@@ -14,7 +14,7 @@ Credibility tags are separate from categories: ⚠️ engagement bait (traffic f
 
 Entries tagged engagement bait put ⚠️ beside the link and beside URLs in the description.
 
-158 entries.
+159 entries.
 
 Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patterns](docs/agent-patterns.md).
 
@@ -30,7 +30,7 @@ Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patte
 - [Automation workflows](docs/automation-workflows.md) (5) — n8n and similar automation: rules first, human approval gates
 - [Finance and trading](docs/finance-trading.md) (5) — trading charts, Claude techniques for finance, and trading-bot engagement bait
 - [Security and governance](docs/security-governance.md) (8) — agent alignment incidents, privacy concerns, AI-assisted financial security
-- [Physical AI and hardware](docs/physical-ai.md) (3) — ESP32, robots, and other physical devices
+- [Physical AI and hardware](docs/physical-ai.md) (4) — ESP32, robots, and other physical devices
 - [Cost and tradeoffs](docs/cost-tradeoffs.md) (6) — token cost, command-output compression, agents versus traditional tools
 - [Teams and organization](docs/teams-org.md) (1) — collaboration cost, decision structure, organization design
 - [Talks](docs/talks.md) (5) — talks and podcast clips: first-hand comments from AI leaders and practitioners
@@ -160,6 +160,7 @@ Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patte
 | Video 112 | 0xwhrrari: six points from Anthropic’s multi-agent research system (a typography card, with the author’s own Claude Code prompt) | [status/2125973796079218926](https://x.com/0xwhrrari/status/2125973796079218926) | 2026-11-27 |
 | Video 113 | AI Post: Concat, an open-source video editor (local captions / background removal / TTS and MCP; the latest installer has no iOS build) | [reel/1696357232275399](https://www.facebook.com/reel/1696357232275399) | 2026-11-30 |
 | Video 114 | Altair AI: a concept HUD of nine official or lab agent-skill repos (the caption is a different six-repo Obsidian list) | [reel/2358156251641958](https://www.facebook.com/reel/2358156251641958) | 2026-12-01 |
+| Video 115 | Fatih Makes: sending a model to a 3D printer with hand gestures (a Jarvis / Holo Desk demo; Mark 59 is in the paid Academy) | [reel/DgDDsvoi_Rf](https://www.instagram.com/reel/DgDDsvoi_Rf/) | 2026-12-02 |
 | Facebook post (2026-11-15) | Isaac Wong (@isaac.startup): 7 daily Claude Code commands (/grill-me and others; comment Claude to join the community) | ⚠️ [group post](https://www.facebook.com/groups/1317626560441303/posts/1436491405221484/) | 2026-11-15 |
 | Facebook post (MIT PE, 2026-11-15) | MIT Professional Education: Applied Agentic AI for Organizational Transformation (8-week online course) | [official course page](https://professional.mit.edu/course-catalog/applied-agentic-ai-organizational-transformation) / [page post](https://www.facebook.com/MITProfessionalEducation/posts/gain-insights-to-move-from-ai-experimentation-to-scalable-implementation-across-/1601396092028738/) | 2026-11-15 |
 | GitHub | labring/sealos-skills: agent skills for deploying apps, databases, and object storage on Sealos Cloud | [labring/sealos-skills](https://github.com/labring/sealos-skills) | 2026-11-14 |

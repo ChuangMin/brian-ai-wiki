@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatih Makes 手勢列印查核卡（影片 115 重製）</title>
+<style>
+  :root {
+    --bg: #f3f1ea; --card: #fffcf6; --line: #d8d3c6; --text: #22201b;
+    --muted: #6f6a60; --bright: #111; --accent: #2c2b25; --done: #1f6b4a;
+    --warn: #8a4b12; --ok: #1f6b4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: #163f8a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; color: var(--bright); }
+  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .banner {
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 12px 0 16px;
+    background: #efe8d8; border: 1px solid #d3c7a8;
+  }
+  button {
+    font: inherit; background: #fff; color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step.done { border-color: var(--done); }
+  .step .k { font-size: 11px; color: var(--muted); }
+  .step .t { font-weight: 600; }
+  .explain { min-height: 8em; font-size: 14px; margin: 0; }
+  .explain .tag { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line); }
+  .tag.ok { color: var(--ok); border-color: #b7d4c4; background: #eef6f1; }
+  .tag.warn { color: var(--warn); border-color: #e2c4a4; background: #f8efe4; }
+  .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+  <h1>Fatih Makes 手勢列印查核卡<small>依影片 115 的實機示範重製，不是 Jarvis 本體，也不會替你安裝或連到列印機</small></h1>
+  <div class="banner">查核時間是 2026-12-02 台北時間。這是實機示範，作者也說還有要改進的地方。公開程式是 Mark 57（FatihMakes/Mark-LVII，CC BY-NC 4.0）；Mark 59 在付費 Academy 早鳥。到查證日尚未找到已公開的 Mark 58 發行。畫面「約 4 小時 20 分鐘」是字幕，本頁未計時重測。</div>
+  <div class="row">
+    <button class="primary" id="play" type="button">播放一輪</button>
+    <button id="step" type="button">下一則</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>查核步驟（示意）</h2>
+      <div class="steps" id="steps"></div>
+    </div>
+    <div class="card">
+      <h2>這一則</h2>
+      <p class="explain" id="explain"></p>
+    </div>
+  </div>
+  <p class="foot">來源：影片 115。<a href="https://www.instagram.com/reel/DgDDsvoi_Rf/">Instagram Reel</a>；幾乎同一段的 YouTube Short <a href="https://www.youtube.com/shorts/fNsCvpZM-gA">Printing models with holo desk</a>；公開倉庫 <a href="https://github.com/FatihMakes/Mark-LVII">FatihMakes/Mark-LVII</a>；Academy <a href="https://joinfatihmakes.com/">joinfatihmakes.com</a>。不要和 SEQ 0041 的 Apex JARVIS 概念介面合併。</p>
+</div>
+<script>
+const STEPS = [
+  {
+    k: "1 · 這是什麼",
+    t: "實機手勢示範，不是概念動畫",
+    tag: "已看到畫面",
+    kind: "ok",
+    body: "Fatih Makes（Instagram 帳號 fatihmakes）上傳的約 25.8 秒直式 Reel（2026-11-22 14:51:10 UTC）。Brian 於 2026-12-02 01:48 Asia/Taipei 經 LINE 傳來，沒有備註。畫面是作者坐在桌前用手勢操作 Holo Desk 式介面，旁邊有一台封閉式 3D 列印機，不是後製儀表板。"
+  },
+  {
+    k: "2 · 畫面做了什麼",
+    t: "拍掌喚醒，用手勢把模型送去列印",
+    tag: "畫面字幕，未重測",
+    kind: "warn",
+    body: "開場可見 J.A.R.V.I.S 開機與 home、Activate；接著用雙手在檔案列、列印機鏡頭與橘色模型預覽上做手勢。字幕依序有 I got that、Understood sir、I'll leave that job in your capable hands to complete it，以及 Expected in about 4 hours 20 minutes。預估時間是畫面字卡，本頁未計時重測。列印機外觀接近 Bambu Lab 機種，本頁不指定確切型號。"
+  },
+  {
+    k: "3 · 作者怎麼說",
+    t: "這還是示範；Mark 59 在 Academy",
+    tag: "說明文，不是引流標記",
+    kind: "ok",
+    body: "說明文寫可以用手勢直接把模型送到 3D 列印機，但這只是示範，還有要改進的地方。它也寫已在 Academy 推出 Mark 59，並會儘快把 Mark 58 放到 YouTube；Everything you need is in the bio 是普通置頂／課程呼籲，沒有要留言關鍵字換檔，故不標引流。"
+  },
+  {
+    k: "4 · 公開程式是 Mark 57",
+    t: "FatihMakes/Mark-LVII，缺 printer_control.py",
+    tag: "已核到倉庫與檔案樹",
+    kind: "ok",
+    body: "2026-12-02 台北時間 GitHub API 為 2,421 星、979 個 fork，HEAD 752ff618（2026-11-11 推送）。LICENSE 檔標題是 MARK 56 — JARVIS，採 CC BY-NC 4.0，不許商業使用。readme.md 寫 MARK LVII (57)，目錄說明列出 plugins/printer_control.py（3D printers, over MQTT），但該 commit 的 plugins/ 實際只有 __init__.py 與 _template.py。本頁不把這份公開樹當成影片裡正在跑的程式。"
+  },
+  {
+    k: "5 · Mark 58 與 59",
+    t: "59 在付費 Academy；58 尚未找到公開發行",
+    tag: "已核到行銷頁，未加入課程",
+    kind: "warn",
+    body: "joinfatihmakes.com 是付費 FatihMakes Academy（經 Whop，從每月 14.99 美元起）。2026-11-14 貼文寫 Mark 59 已在 Academy 以 early access 推出，Mark 58 很快會上 GitHub 與 YouTube。到 2026-12-02，GitHub 上找不到 Mark-LVIII、Mark-58 或 Torvis 公開倉庫；頻道也沒有找到 Mark 58 安裝影片。會員數與外掛名單是該頁自述，本頁未加入 Academy。"
+  },
+  {
+    k: "6 · 同一天的 YouTube Short",
+    t: "幾乎可確定是同一段，另有一支不要合併",
+    tag: "已核到公開 Short",
+    kind: "ok",
+    body: "@FatihMakes 在 Instagram 上傳約 83 秒前，放了約 26 秒 Short「Printing models with holo desk」（fNsCvpZM-gA），片長與主題相同，幾乎可確定是同一段。2026-11-24 的「Creating models with hand gesture and sending them to print with Jarvis」是另一支，只交叉、不合併。也不要和 SEQ 0041 的 Apex JARVIS 概念介面合併。"
+  },
+  {
+    k: "7 · SkillSpector",
+    t: "整份應用當 skill 掃，分數會被抬高",
+    tag: "pattern 命中，不是惡意證明",
+    kind: "warn",
+    body: "skillspector 2.12.0 在 752ff618 跑 scan --no-llm --recursive：沒有偵測到子 skill，改把整份桌面助手當單一 skill 掃。issues 368，risk score 100、CRITICAL、DO_NOT_INSTALL。DO_NOT_INSTALL 不是惡意軟體證明。抽查後，被標成 rm -rf ~ 的實際是 rm -rf ~/jarvis-src；shell=True 出現在說明已修正的註解；GetAsyncKeyState 是文件寫明的按住說話熱鍵。"
+  }
+];
+
+const stepsEl = document.getElementById("steps");
+const explainEl = document.getElementById("explain");
+let i = 0;
+let timer = null;
+
+function render() {
+  stepsEl.innerHTML = STEPS.map((s, n) => {
+    const cls = n === i ? "step on" : (n < i ? "step done" : "step");
+    return `<button class="${cls}" type="button" data-i="${n}"><div class="k">${s.k}</div><div class="t">${s.t}</div></button>`;
+  }).join("");
+  const s = STEPS[i];
+  explainEl.innerHTML = `<span class="tag ${s.kind}">${s.tag}</span><strong>${s.t}</strong><br>${s.body}`;
+}
+
+stepsEl.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-i]");
+  if (!b) return;
+  stop();
+  i = Number(b.dataset.i);
+  render();
+});
+
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+document.getElementById("play").onclick = () => {
+  stop();
+  i = 0;
+  render();
+  timer = setInterval(() => {
+    if (i >= STEPS.length - 1) { stop(); return; }
+    i += 1;
+    render();
+  }, 2600);
+};
+document.getElementById("step").onclick = () => {
+  stop();
+  i = (i + 1) % STEPS.length;
+  render();
+};
+document.getElementById("reset").onclick = () => { stop(); i = 0; render(); };
+render();
+</script>
+</body>
+</html>

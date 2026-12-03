@@ -4,7 +4,7 @@
 
 [每日新聞](news/index.md) — 每天早上的新聞簡報。
 
-[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（437 個節點、896 條連線）。
+[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（441 個節點、903 條連線）。
 
 Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片、截圖與推薦清單整理 AI 工具與觀點，依主題分類收錄，並另外標示引流、概念動畫等可信度；之後的新影片會繼續加進來。
 
@@ -14,7 +14,7 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 
 標了引流的條目，連結和說明裡的網址旁邊都會加上 ⚠️。
 
-共 158 則。
+共 159 則。
 
 從既有條目歸納的分工類型見 [Agent 分工模式](docs/agent-patterns.md)。
 
@@ -30,7 +30,7 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 - [自動化工作流](docs/automation-workflows.md)（5）— n8n 等流程自動化，規則優先與人工核准閘門
 - [金融與交易](docs/finance-trading.md)（5）— 交易圖表、財務 Claude 技巧，以及交易機器人導流片
 - [安全與治理](docs/security-governance.md)（8）— agent 對齊事故、隱私疑慮、AI 輔助金融資安
-- [實體 AI 與硬體](docs/physical-ai.md)（3）— ESP32、機器人等實體裝置
+- [實體 AI 與硬體](docs/physical-ai.md)（4）— ESP32、機器人等實體裝置
 - [成本與取捨](docs/cost-tradeoffs.md)（6）— token 成本、指令輸出壓縮、agent 與傳統工具的成本對比
 - [團隊與組織](docs/teams-org.md)（1）— 協作成本、決策結構、組織設計
 - [演講與 Talk](docs/talks.md)（5）— 演講、訪談、Podcast 片段：AI 領袖與從業者的第一手說法
@@ -96,6 +96,7 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 | 影片 112 | 0xwhrrari：Anthropic 多代理研究系統六要點（講解卡，附作者自己的 Claude Code 提示） | [status/2125973796079218926](https://x.com/0xwhrrari/status/2125973796079218926) | 2026-11-27 |
 | 影片 113 | AI郵報：Concat 開源剪輯軟體（本機字幕／去背／TTS 與 MCP；最新版安裝檔沒有 iOS） | [reel/1696357232275399](https://www.facebook.com/reel/1696357232275399) | 2026-11-30 |
 | 影片 114 | Altair AI：九個官方／實驗室 agent skill 倉庫概念儀表板（說明文是另一則 Obsidian 六 repo 清單） | [reel/2358156251641958](https://www.facebook.com/reel/2358156251641958) | 2026-12-01 |
+| 影片 115 | Fatih Makes：用手勢把模型送到 3D 列印機（Jarvis／Holo Desk 示範；Mark 59 在付費 Academy） | [reel/DgDDsvoi_Rf](https://www.instagram.com/reel/DgDDsvoi_Rf/) | 2026-12-02 |
 | Facebook 貼文（2026-11-15） | Isaac Wong（@isaac.startup）：7 個 Claude Code 每日指令（/grill-me 等；留言 Claude 加社群） | ⚠️ [社團貼文](https://www.facebook.com/groups/1317626560441303/posts/1436491405221484/) | 2026-11-15 |
 | Facebook 貼文（MIT PE，2026-11-15） | MIT Professional Education：Applied Agentic AI for Organizational Transformation（8 週線上課） | [官方課程頁](https://professional.mit.edu/course-catalog/applied-agentic-ai-organizational-transformation)／[粉專貼文](https://www.facebook.com/MITProfessionalEducation/posts/gain-insights-to-move-from-ai-experimentation-to-scalable-implementation-across-/1601396092028738/) | 2026-11-15 |
 | GitHub | labring/sealos-skills：在 Sealos Cloud 部署應用、資料庫與物件儲存的 agent skill 包 | [labring/sealos-skills](https://github.com/labring/sealos-skills) | 2026-11-14 |
