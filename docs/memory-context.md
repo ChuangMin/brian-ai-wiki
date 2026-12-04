@@ -159,3 +159,42 @@ Altair AI 上傳的 25 秒 Facebook Reel（2026-11-08），動態設計（非真
 ![動態設計 OPEN SOURCE 面板：obsidian-skills、defuddle、clipper、help、importer](../assets/gifs/v50-altair-obsidian-open-source.gif)
 
 GIF：影片 0:01–0:03.5，OPEN SOURCE 工具清單看板（動態設計，非錄屏）。
+
+### ⚠️ [小礦工挖挖礦：TencentDB Agent Memory 團隊記憶中心（⚠️ 留言「團隊記憶」換連結）](https://github.com/TencentCloud/TencentDB-Agent-Memory) ⚠️
+
+字卡加產品介面截圖介紹騰訊開源的 TencentCloud/TencentDB-Agent-Memory：四種記憶資產（對話記憶、技能、知識庫、程式碼圖）與 L0 到 L3 提煉。倉庫與多數功能說明查得到；畫面 31.2K 星略舊。說明文與片尾要留言「團隊記憶」才私訊連結，屬引流；官方倉庫與網站可直接開啟。PersonaMem 48% 到 76% 是官方 README 基準表，本則未重跑。官方文件寫的是個人 Skill 預設私有，不是所有新記憶。來源：影片 117。
+
+![TencentCloud/TencentDB-Agent-Memory 的 GitHub 預覽](https://opengraph.githubassets.com/1/TencentCloud/TencentDB-Agent-Memory)
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・字卡講解・可信度中高（PersonaMem 為官方表未重跑；「新記憶預設私有」比文件更寬） | 31,342 | ⚠️ [影片 117](https://www.facebook.com/reel/3051734151847922) ⚠️ |
+
+小礦工挖挖礦上傳的約 83.8 秒直式 Facebook Reel（1080×1440、30 fps；info.json 的 timestamp 為 1796256017，即 2026-12-03 00:00:17 UTC、2026-12-03 08:00:17 Asia/Taipei；upload_date 欄為 20261203）。Brian 於 2026-12-04 18:17 Asia/Taipei 在對話傳來 https://www.facebook.com/reel/3051734151847922 ，沒有經 LINE，也沒有備註。畫面是字卡加產品介面截圖的講解片，不是連續操作錄屏；角落有上傳者的柴犬安全帽貼圖。說明文與畫面主題相符。說明文與片尾都要觀眾留言「團隊記憶」，再私訊傳連結，屬引流，故標 ⚠️。官方倉庫與網站都可直接開啟，不必靠私訊。
+
+說明文稱這是免費開源、讓 AI 助手共用團隊記憶的 TencentDB Agent Memory，GitHub 上有三萬一千兩百顆星；把對話、文件、程式碼變成四種記憶資產：對話記憶、技能、知識庫和程式碼圖；講過的事不必再講，做過的做法能存起來重複用，改程式前還能先看影響範圍；新記憶預設私有，要分享才開給團隊；Claude Code、Codex、CodeBuddy、OpenClaw 都能接，多數不用外掛；官方基準測試 PersonaMem 從 48% 提到 76%；MIT 授權。
+
+畫面依序是：騰訊開源／AI 助手的記憶、GitHub 卡片寫 Star 31.2k 與「31,200 顆星」、四種記憶資產圖（Skill、Wiki、CodeGraph、Chat Memory 匯入 Memory Hub）、對話記憶與偏好／決定、L0 Conversation → L1 Atom → L2 Scenario → L3 Persona、技能做法可存成有版本、可編輯的資產、知識庫把文件變頁面、程式碼圖先看影響（畫面打出 deepseek-ai/deepseek-harness，3,839 個檔、40,300 個節點、226,215 條邊，這是產品截圖上的數字，本則未自行測量）、冷啟動可匯入程式碼庫／文件／過去對話、新記憶預設私有→要分享才開給團隊、四步驟累積迴圈、多種助手都能接（畫面點名 Claude Code、Codex、CodeBuddy、OpenClaw，並寫多數不用外掛）、PersonaMem 沒開 48%／開了 76%，以及 MIT 授權／騰訊雲開源。片尾是「想要這個工具嗎？留言「團隊記憶」，我傳給你」，GIF 已略過這張引流卡。
+
+查證（2026-12-04 傍晚 Asia/Taipei，GitHub API、預設分支原始檔與公開頁）：
+
+官方倉庫為 [TencentCloud/TencentDB-Agent-Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory)，未封存，語言以 TypeScript 為主，建立於 2026-04-07；當日 31,342 星、3,081 個 fork、89 個 watch、861 個未關 issue。畫面 31.2K／31,200 與當日星數方向相符但略舊。官網 [tencentdb-agent-memory.com](https://tencentdb-agent-memory.com/) 當日可開啟。GitHub API 的 license 欄是 Other／NOASSERTION，但預設分支根目錄 LICENSE 寫明 TencentDB Agent Memory is licensed under the MIT，標題 Copyright (C) 2026 Tencent，故本則以 MIT 計。預設分支是 `feat/server_team`，不是 `main`；當日 HEAD 為 b388ad7d（2026-12-02 12:45:29 UTC、20:45:29 Asia/Taipei）。`main` 停在 1907450f（2026-11-24 12:40:13 UTC、20:40:13 Asia/Taipei），比預設分支舊，查證以預設分支為準。倉庫最近推送 2026-12-04 02:13:31 UTC（10:13:31 Asia/Taipei）。
+
+四種記憶資產可對上預設分支 README 與 README_CN：Chat Memory（對話記憶）、Skill、Wiki（文件知識庫）、CodeGraph（程式碼圖）。L0 Conversation → L1 Atom → L2 Scenario → L3 Persona 是 README 原句，指把原始對話一層層提煉。Wiki 支援 Markdown、純文字、HTML、Word、Excel、PowerPoint 與 PDF；CodeGraph 可查 callers／callees，並在改程式前做 impact analysis，與畫面「先看影響」方向相符。畫面上 deepseek-harness 的檔案／節點／邊數量未獨立核對。
+
+隱私：說明文與字卡寫「新記憶預設私有，要分享才開給團隊」。官方 README 對應原句是 Personal Skills are private by default; they can be shared with the team and assigned to other Agents（中文：個人 Skill 預設私有；可分享給團隊，再配裝給其他 Agent）。範圍比影片更窄，本則不把官方文件理解成所有新記憶、知識庫或程式碼圖都預設私有。Chat Memory 另寫 session bindings and permissions 決定哪個 Agent 能讀哪些記憶，並非同一句預設私有。
+
+接上助手：畫面點名的 Claude Code、Codex、CodeBuddy、OpenClaw 都在 README 的支援表裡。同一張表還有 DeepSeek Harness、WorkBuddy、Hermes、OpenCode 與 Pi，影片沒提到。README 原句 Most clients don't require a plugin, hook, or MCP server，與「多數不用外掛」相符；接法是把 Agent 的 base URL 指到 Proxy 並設定 User Key。Pi 是例外，要用 MemoryCore 的 pi-plugin 擴充。本則未實機接入。
+
+PersonaMem：預設分支 README 與 README_CN 的 Benchmark 表都寫沒開是 48%、開了是 76%、相對提升 +59%，並說明這項測試看 Agent 在長期互動後能否正確理解並運用使用者資訊。數字與影片一致，但是官方自列基準，本則沒有重跑，也不把 +59% 當成獨立驗證。相對提升可由 (76-48)/48 算出約 58.3%，與表上四捨五入的 +59% 相符。
+
+SkillSpector 靜態掃描（2026-12-04 台北時間，skillspector 2.12.0，`scan --no-llm`，預設分支 commit b388ad7d）：只掃兩份官方 skill 包，沒有把整座 monorepo 或 MemoryCore/src 當單一 skill 掃。
+
+- `agents/skills/setup-proxy`（SKILL.md 與 setup-proxy.sh）：issues 36（HIGH 25、MEDIUM 11）；risk score 100、severity CRITICAL、recommendation DO_NOT_INSTALL、max_issue_severity HIGH；覆蓋率 50.0%（2 個元件中 1 個完整、1 個部分，狀態 partial）。這是 pattern 命中，DO_NOT_INSTALL 不是惡意軟體證明。多數 HIGH 是這支安裝 skill 本來就要寫入 `~/.claude/settings.json`、`~/.codex/config.toml`、credentials.yaml 或探測本機 Proxy，另有 curl 探測與 npx 呼叫。
+- MemoryCore 給 OpenClaw 用的安裝 skill，只掃 SKILL.md、SKILL-MIGRATION.md 與 SKILL-DIAGNOSTIC-EXPORT.md，不含 MemoryCore 引擎原始碼：issues 3（HIGH 1、MEDIUM 2）；risk score 32、severity MEDIUM、recommendation CAUTION、max_issue_severity HIGH；覆蓋率 66.7%（3 個元件中 2 個完整、1 個部分，狀態 partial）。唯一的 HIGH 是遷移說明裡刪除 `/tmp` 備份檔，屬 pattern 命中，不是實測漏洞。
+
+可對照同一上傳帳號的其他講解片（例如 SEQ 0050 RuView、0071 CLI-Anything、0086 PPT Master、0092 Scrapling、0107 Claude Science），題材不同，不要合併。SEQ 0009 的 Hy-Memory 是騰訊混元另一個記憶引擎（[Tencent-Hunyuan/Hy-Memory](https://github.com/Tencent-Hunyuan/Hy-Memory)），不是本則這個 TencentCloud 倉庫，也不要合併。
+
+互動重現：[tencentdb-agent-memory](https://wiki.singularityengine.dev/demos/tencentdb-agent-memory/)（查核卡，對照說明文、畫面與官方文件，不會代為安裝或寫入你的助手設定）。配樂：有旁白與持續配樂（loudness range 約 0.9 LU，true peak 約 -1.5 dBFS），曲名未標；未另做逐字聽寫。GIF：五張字卡，取自約 5、10、20、63、78 秒，可見 31.2K 星、四種記憶資產、L0 到 L3、預設私有字卡，以及 PersonaMem 48 到 76；已略過片尾留言換連結卡。
+
+![五張字卡：31.2K 星、四種記憶資產、L0 到 L3、預設私有、PersonaMem 48 到 76](../assets/gifs/v106-tencentdb-agent-memory.gif)

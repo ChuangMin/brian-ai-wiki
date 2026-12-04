@@ -878,5 +878,25 @@
     "duration": 6.25,
     "size_bytes": 555451,
     "what_it_shows": "八張關鍵畫面，取自約 1.8、3.5、14.5、17.2、19.2、22.2、24.4、25.0 秒：J.A.R.V.I.S 開機與 home、Activate、手勢操作 Holo Desk、I got that 與模型卡、Understood sir、capable hands、以及片尾 4 hours／20 minutes 字卡。已裁掉上方層架，不特寫架上紙物。無帳號數字 ID、也沒有可讀住址"
+  },
+  {
+    "file": "v105-openworker-desktop-facts.gif",
+    "video_number": "影片 116",
+    "entry_name": "Altair AI：Andrew Ng 的 OpenWorker 桌面助手概念儀表板（andrewyng/openworker；4,000 美元月薪是說明文宣稱）",
+    "reel_url": "https://www.facebook.com/reel/1156537100691883",
+    "segment_start": 3.0,
+    "duration": 3.5,
+    "size_bytes": 341319,
+    "what_it_shows": "四張關鍵畫面，取自約 3、7、15、20 秒：工作漏斗、即時任務與 NVIDIA OpenShell 面板；已裁掉底部 Follow 橫幅，保留 SAVE IT。無私人資料"
+  },
+  {
+    "file": "v106-tencentdb-agent-memory.gif",
+    "video_number": "影片 117",
+    "entry_name": "小礦工挖挖礦：TencentDB Agent Memory 團隊記憶中心（⚠️ 留言「團隊記憶」換連結）",
+    "reel_url": "https://www.facebook.com/reel/3051734151847922",
+    "segment_start": 5.0,
+    "duration": 5.0,
+    "size_bytes": 182488,
+    "what_it_shows": "五張字卡，取自約 5、10、20、63、78 秒：31.2K 星、四種記憶資產、L0 到 L3、預設私有字卡，以及 PersonaMem 48 到 76；已略過片尾留言換連結卡。無私人資料"
   }
 ]
