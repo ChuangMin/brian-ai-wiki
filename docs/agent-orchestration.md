@@ -434,3 +434,37 @@ Iron Giant（@irongiantXBT）上傳的約 24 秒直式 X 影片（1800×2400；2
 互動重現：[multi-agent-research-parts](https://wiki.singularityengine.dev/demos/multi-agent-research-parts/)（可逐步走完六點，並標出兩個 90% 的差別；不整段抄寫提示，不會代為啟動研究代理）。GIF：約 7.0–13.5 秒，六塊圖依序被框起，已裁掉下方 20 行提示（[v101-multi-agent-research-parts.gif](https://wiki.singularityengine.dev/assets/gifs/v101-multi-agent-research-parts.gif)）。
 
 ![講解卡上六塊圖依序被框起，已裁掉下方提示全文](../assets/gifs/v101-multi-agent-research-parts.gif)
+
+### 0160　Altair AI：Andrew Ng 的 OpenWorker 桌面助手概念儀表板（andrewyng/openworker；4,000 美元月薪是說明文宣稱）
+
+暗色概念儀表板介紹 andrewyng/openworker：把筆記做成 brief、排程早報與週報、連 Slack／日曆／程式碼審查，並以核准閘門與 NVIDIA OpenShell 沙箱處理風險操作。這是 Altair 概念 HUD，不是官方產品錄屏。倉庫與多數功能說明查得到；畫面 19.7K 星略舊，4,000 美元月薪與儀表板上的時數、核准百分比是宣稱，未查到官方出處。來源：影片 116。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 概念動畫・可信度中（月薪與儀表板數字為宣稱） | 20,162 | [影片 116](https://www.facebook.com/reel/1156537100691883) |
+
+Altair AI 上傳的約 25.0 秒直式 Facebook Reel（1080×1350、30 fps；info.json 的 timestamp 為 1796316722，即 2026-12-03 16:52:02 UTC、2026-12-04 00:52:02 Asia/Taipei；upload_date 欄為 20261203）。Brian 於 2026-12-04 18:09 Asia/Taipei 在對話傳來 https://www.facebook.com/reel/1156537100691883 ，沒有經 LINE，也沒有備註。畫面是風格化暗色概念儀表板，標題寫 andrewyng // OPENWORKER，並標 LOCAL-FIRST AGENT、APPROVAL GATE、DOES THE WORK NOT THE CHAT，不是官方產品或操作錄屏。底部 Altair AI | Follow Altair AI for more tips & tricks，以及橘色 SAVE IT，是普通追蹤／收藏呼籲，沒有要留言關鍵字換檔，故不標引流。說明文與畫面主題相符。
+
+說明文稱 Andrew Ng 把價值每月 4,000 美元的助手免費放到 GitHub；OpenWorker 有 19.7K 星，跳過聊天、直接做事；能把筆記做成 brief／文件／報告，送 Slack、更新日曆、審查程式碼，並自動交出早報與週報；風險操作先問你，預設未經核准不執行，風險指令鎖在 NVIDIA 沙箱；可用 Claude、GPT、Gemini 或免費本機模型，接上 25+ 應用；要用在自己的應用就執行 `npx @openworkerai/openworker-harness-builder --agent claude --project .`；不是工程師可從倉庫下載 Mac／Windows 桌面應用。
+
+畫面頂列固定寫 19.7K 星、2.8K fork、CONNECT 25+，核准百分比在約 96.01% 到 96.30% 間跳動。中央是工作漏斗（IN notes／slack／calendar／code，OUT brief／doc／report／reply）；右側即時任務會輪播 notes→finished brief、草稿文件、Slack 回覆、日曆改期（ASK）、Gmail 發票（ASK）、shell `rm -rf`（LOCK）、審查 PR #412 等示意列。另有 MODEL MIX（Claude／GPT／Gemini／Local）、DECISION TRACE、CONNECTOR CALLS，以及 NVIDIA OPENSHELL 面板。左上工作時數從約 +413 小時累加到 +437 小時、AUTO 約 96.1% 等，都是 HUD 示意數字，不是可核的產品遙測。底部指令列會打出與說明文相同的 npx 指令。
+
+查證（2026-12-04 傍晚 Asia/Taipei，GitHub API、原始檔與公開頁）：
+
+官方倉庫為 [andrewyng/openworker](https://github.com/andrewyng/openworker)，擁有者是 GitHub 使用者 andrewyng（顯示名稱 Andrew Ng，個人頁連結 [andrewng.org](http://andrewng.org)），MIT，未封存。當日 20,162 星、2,899 個 fork、135 個 watch；倉庫建立於 2026-07-20，最近推送 2026-12-04 06:07:15 UTC（14:07:15 Asia/Taipei），預設分支 main 的 HEAD 為 83dc779b。畫面 19.7K 星與當日星數方向相符但略舊；2.8K fork 與 2,899 接近。官網 [openworker.com](https://openworker.com) 標題為 OpenWorker — Put AI to work.，當日頁面也寫 20.1k，與 API 較近。
+
+說明文「價值每月 4,000 美元」在 README、發行說明與官網首頁文案中都沒有出現，視為說明文宣稱，不是官方標價。「跳過聊天、直接做事」是行銷用語；官網示範流程仍有 Approve／Not now 的核准步驟。README 把產品寫成 Desktop App 加 Harness SDK，並註明桌面應用仍在 open beta。
+
+「把筆記做成 brief／文件／報告」與「連 GitHub、Slack、email、日曆」可對上 README 的用途表；也可在 Slack 用 @OpenWorker 交辦。「排程早報與週報」可對上 README 原句 Schedule morning briefs, weekly reports and other repeatable tasks, with transcripts to review；說明文寫 on autopilot 是簡化，官方仍把未值守的詢問留在 inbox 等人回答，且未值守不會自行核准。本則未實機重測。
+
+核准閘門：README「Governed by design」寫 Actions are approval-gated by default，另有不可降低的危險操作底線，以及可選的 auto-approve。說明文「預設未經核准什麼都不跑」方向對，但比文件簡略。NVIDIA 沙箱：指令與檔案工具可在 [NVIDIA OpenShell](https://github.com/NVIDIA/OpenShell) 裡跑，一個 agent 一個 Linux 容器，連線器留在沙箱外；macOS 可用系統內建沙箱、Windows 用看不到個人設定檔的本機帳戶。沙箱是可選能力，不是畫面那種永遠鎖死的產品錄屏。
+
+模型：README 寫可接 OpenAI、Anthropic、Google Gemini、OpenRouter，或經 Ollama、LM Studio、llama.cpp、vLLM 跑本機模型，與畫面及說明文方向相符。「免費本機模型」取決於你自己準備的模型。「25+ connectors」是 README 架構圖的原文，本則未逐一盤點。畫面 CONNECTOR CALLS 點名 Slack、GCal、Gmail、GitHub、Notion、Drive、Jira，只是示意。
+
+說明文中的 `npx @openworkerai/openworker-harness-builder --agent claude --project .` 與 `skills/README.md` 完全相同；npm 套件存在，當日 latest 為 0.1.0-beta.9，MIT。桌面應用：README 提供 macOS（Apple Silicon，signed & notarized）與 Windows 10/11 x64 下載（download.openworker.com），並寫 Windows 安裝檔尚未程式碼簽章，SmartScreen 會警告。GitHub 最新發行版 v0.3.1（2026-10-05）另外也有 Linux 與 Intel Mac 安裝檔，說明文沒提到 Linux。應用宣稱會自動更新，本則不把現行安裝檔等同於那個標籤。
+
+SkillSpector 靜態掃描（2026-12-04 台北時間，skillspector 2.12.0，`scan --no-llm`，commit 83dc779b）：只掃官方 agent skill `skills/openworker-harness-builder`，沒有把整份桌面應用／SDK 當單一 skill 掃。issues 23（HIGH 4、MEDIUM 16、LOW 3）；risk score 57、severity HIGH、recommendation DO_NOT_INSTALL、max_issue_severity HIGH；覆蓋率 94.1%（17 個元件中 16 個完整、1 個部分，狀態 partial）。這是 pattern 命中，DO_NOT_INSTALL 不是惡意軟體證明。抽查 4 則 HIGH：都在說明文件裡提到 `~/.env` 或 access tokens，不是可執行的洩漏程式。Dockerfile 裡被標成 `rm -rf /` 的實際是清理 apt 清單的 `rm -rf /var/lib/apt/lists/*`。多數 MEDIUM 是文件在說明官方的 auto-approve 選項。
+
+可對照同一上傳帳號的其他概念儀表板（例如 SEQ 0158），題材不同，不要合併；SEQ 0099 只在別則裡提到 Andrew Ng 的課程，不是 OpenWorker，也不要合併。互動重現：[openworker-desktop-facts](https://wiki.singularityengine.dev/demos/openworker-desktop-facts/)（查核卡，對照說明文、畫面與官方文件，不會代為安裝或連到你的 Slack／日曆）。配樂：有配樂（loudness range 約 7.6 LU，true peak 約 -0.8 dBFS），曲名未標；未另做逐字聽寫。GIF：四張關鍵畫面，取自約 3、7、15、20 秒，可見工作漏斗、即時任務與 NVIDIA OpenShell 面板；已裁掉底部 Follow 橫幅，保留 SAVE IT（[v105-openworker-desktop-facts.gif](https://wiki.singularityengine.dev/assets/gifs/v105-openworker-desktop-facts.gif)）。
+
+![OpenWorker 概念儀表板的工作漏斗、即時任務與 NVIDIA OpenShell 面板](../assets/gifs/v105-openworker-desktop-facts.gif)

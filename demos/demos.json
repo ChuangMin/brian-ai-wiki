@@ -328,5 +328,25 @@
     "source": "影片 115",
     "sourceUrl": "https://www.instagram.com/reel/DgDDsvoi_Rf/",
     "added": "2026-12-02"
+  },
+  {
+    "id": "openworker-desktop-facts",
+    "title": "OpenWorker 桌面助手查核卡（影片 116 重製）",
+    "desc": "依 Altair AI 的概念儀表板重製：對照 Andrew Ng 的公開倉庫 andrewyng/openworker、說明文的 4,000 美元月薪宣稱、核准閘門與 NVIDIA OpenShell，以及 npx 安裝指令。這不是官方產品本體，也不會代為安裝或連到 Slack、日曆。畫面 19.7K 星在 2026-12-04 已略舊。",
+    "category": "Agent 系統與編排",
+    "path": "openworker-desktop-facts/",
+    "source": "影片 116",
+    "sourceUrl": "https://www.facebook.com/reel/1156537100691883",
+    "added": "2026-12-04"
+  },
+  {
+    "id": "tencentdb-agent-memory",
+    "title": "TencentDB Agent Memory 查核卡（影片 117 重製）",
+    "desc": "依小礦工挖挖礦的字卡講解重製：對照騰訊開源倉庫 TencentCloud/TencentDB-Agent-Memory、留言「團隊記憶」引流、PersonaMem 官方基準表，以及「新記憶預設私有」和文件的落差。這不是官方產品本體，也不會代為安裝。畫面 31.2K 星在 2026-12-04 已略舊。",
+    "category": "記憶與上下文",
+    "path": "tencentdb-agent-memory/",
+    "source": "影片 117",
+    "sourceUrl": "https://www.facebook.com/reel/3051734151847922",
+    "added": "2026-12-04"
   }
 ]
