@@ -348,5 +348,15 @@
     "source": "影片 117",
     "sourceUrl": "https://www.facebook.com/reel/3051734151847922",
     "added": "2026-12-04"
+  },
+  {
+    "id": "aipost-five-skill-repos",
+    "title": "五個公開 agent skill 倉庫查核卡（影片 118 重製）",
+    "desc": "依 AI郵報的字卡講解重製：對照與 SEQ 0094 相同的五個公開倉庫、已過時的 54 萬／31 萬星數字、留言「Skill」引流，以及 Skill Shot 29 的公開課程頁。這不是官方產品本體，也不會代為報名。「11/29 三十萬觀看」未核對。",
+    "category": "Skills／MCP／工具",
+    "path": "aipost-five-skill-repos/",
+    "source": "影片 118",
+    "sourceUrl": "https://www.facebook.com/reel/1149756874361724",
+    "added": "2026-12-07"
   }
 ]

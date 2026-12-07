@@ -4,7 +4,7 @@
 
 [每日新聞](news/index.md) — 每天早上的新聞簡報。
 
-[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（449 個節點、925 條連線）。
+[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（452 個節點、933 條連線）。
 
 Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片、截圖與推薦清單整理 AI 工具與觀點，依主題分類收錄，並另外標示引流、概念動畫等可信度；之後的新影片會繼續加進來。
 
@@ -14,7 +14,7 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 
 標了引流的條目，連結和說明裡的網址旁邊都會加上 ⚠️。
 
-共 161 則。
+共 162 則。
 
 從既有條目歸納的分工類型見 [Agent 分工模式](docs/agent-patterns.md)。
 
@@ -22,7 +22,7 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 
 - [Agent 系統與編排](docs/agent-orchestration.md)（29）— 多 agent 指揮、swarm、中斷續跑、商用 agent OS 與 agent 平台全景
 - [記憶與上下文](docs/memory-context.md)（11）— 知識圖譜、程式碼圖譜、長期記憶、跨 agent 交接
-- [Skills／MCP／工具](docs/skills-mcp-tools.md)（24）— 通用的 agent 能力元件：MCP、skill、開發方法論 skill、語音、抽取模型
+- [Skills／MCP／工具](docs/skills-mcp-tools.md)（25）— 通用的 agent 能力元件：MCP、skill、開發方法論 skill、語音、抽取模型
 - [程式開發與品質](docs/dev-quality.md)（5）— 版控、過程重播、瀏覽器自我驗收、verify＋gate 流程
 - [前端與 UI 設計](docs/frontend-ui.md)（26）— 設計系統、UI linter、設計 skill、介面模板與概念介面
 - [3D／動畫與 DCC](docs/dcc-animation.md)（11）— Blender 等 DCC 外掛、運鏡、程序化動畫、遊戲生成
@@ -99,6 +99,7 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 | 影片 115 | Fatih Makes：用手勢把模型送到 3D 列印機（Jarvis／Holo Desk 示範；Mark 59 在付費 Academy） | [reel/DgDDsvoi_Rf](https://www.instagram.com/reel/DgDDsvoi_Rf/) | 2026-12-02 |
 | 影片 116 | Altair AI：Andrew Ng 的 OpenWorker 桌面助手概念儀表板（andrewyng/openworker；4,000 美元月薪是說明文宣稱） | [reel/1156537100691883](https://www.facebook.com/reel/1156537100691883) | 2026-12-04 |
 | 影片 117 | 小礦工挖挖礦：TencentDB Agent Memory 團隊記憶中心（⚠️ 留言「團隊記憶」換連結） | [reel/3051734151847922](https://www.facebook.com/reel/3051734151847922) | 2026-12-04 |
+| 影片 118 | AI郵報：五個公開 agent skill 倉庫與 Skill Shot 29（⚠️ 留言「Skill」換課程連結） | [reel/1149756874361724](https://www.facebook.com/reel/1149756874361724) | 2026-12-07 |
 | Facebook 貼文（2026-11-15） | Isaac Wong（@isaac.startup）：7 個 Claude Code 每日指令（/grill-me 等；留言 Claude 加社群） | ⚠️ [社團貼文](https://www.facebook.com/groups/1317626560441303/posts/1436491405221484/) | 2026-11-15 |
 | Facebook 貼文（MIT PE，2026-11-15） | MIT Professional Education：Applied Agentic AI for Organizational Transformation（8 週線上課） | [官方課程頁](https://professional.mit.edu/course-catalog/applied-agentic-ai-organizational-transformation)／[粉專貼文](https://www.facebook.com/MITProfessionalEducation/posts/gain-insights-to-move-from-ai-experimentation-to-scalable-implementation-across-/1601396092028738/) | 2026-11-15 |
 | GitHub | labring/sealos-skills：在 Sealos Cloud 部署應用、資料庫與物件儲存的 agent skill 包 | [labring/sealos-skills](https://github.com/labring/sealos-skills) | 2026-11-14 |

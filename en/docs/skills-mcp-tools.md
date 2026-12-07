@@ -422,3 +422,56 @@ A SkillSpector static scan (evening of 2026-12-01, Asia/Taipei; skillspector 2.1
 Interactive recreation: [nine-official-skill-repos](https://wiki.singularityengine.dev/demos/nine-official-skill-repos/) (nine tappable fact cards; stars and licenses are a 2026-12-01 snapshot, the page does not go online or install anything). GIF: four keyframes from about 14.5–19.9 s, from the Microsoft 175-skills card through the AWS CLI Agent Orchestrator card to the closing “9 repos → 1,200+ skills,” with the Follow banner cropped ([v103-nine-official-skill-repos.gif](https://wiki.singularityengine.dev/assets/gifs/v103-nine-official-skill-repos.gif)).
 
 ![Concept HUD moving from the Microsoft skills card to the closing 9 repos → 1,200+ skills card](../../assets/gifs/v103-nine-official-skill-repos.gif)
+
+### ⚠️ [AI Post (AI郵報): five public agent-skill repos and Skill Shot 29 (comment「Skill」for the course link)](https://github.com/mattpocock/skills) ⚠️
+
+Typography over an X post video covering the same five public agent-skill repos as SEQ 0094, then a promo for the Skill Shot 29 live class on 12/22. All five repos check out, but the on-screen 540k stars and “largest one 310k” are stale. The caption and end card ask viewers to comment「Skill」for a private-message course link, so this is gated bait; the public course page can be opened directly. The claim that an 11/29 recap video reached 300k views in a week was not verified. Source: Video 118.
+
+![GitHub preview of mattpocock/skills](https://opengraph.githubassets.com/1/mattpocock/skills)
+
+![GitHub preview of addyosmani/agent-skills](https://opengraph.githubassets.com/1/addyosmani/agent-skills)
+
+![GitHub preview of cloudflare/security-audit-skill](https://opengraph.githubassets.com/1/cloudflare/security-audit-skill)
+
+![GitHub preview of kepano/obsidian-skills](https://opengraph.githubassets.com/1/kepano/obsidian-skills)
+
+![GitHub preview of google/elephant-goldfish-model](https://opengraph.githubassets.com/1/google/elephant-goldfish-model)
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ gated bait · typography explainer · mid credibility (the five repos match an existing entry; star counts are stale; the 11/29 view count is unverified) | — (per-repo in body) | ⚠️ [Video 118](https://www.facebook.com/reel/1149756874361724) ⚠️ |
+
+An ~31.6s vertical Facebook Reel by AI郵報 (1080×1920, 30 fps; info.json timestamp 1796542229, i.e. 2026-12-06 07:30:29 UTC / 2026-12-06 15:30:29 Asia/Taipei; upload_date 20261206). Brian sent [this share link](https://www.facebook.com/share/r/1Cq635Jse4/) in chat at 2026-12-07 00:02 Asia/Taipei, not via LINE, and with no caption of his own; it resolves to https://www.facebook.com/reel/1149756874361724 . The first half is typography over an X post video (on-screen credit: X post video; AI-generated voiceover), not a live workflow recorded by this uploader. The background is a stylized Agent Skills graph and star board. The second half is a short viewpoint animation, then screenshots of AI郵報 Academy’s Skill Shot 29 page and an early-bird countdown. The caption matches what is on screen. Both the caption and the end card ask viewers to comment「Skill」for a DM course link, so the entry is marked ⚠️. The public course page can be opened directly: [Skill Shot 29](https://academy.aiposthub.com/p/skill-shot-29-agent-skills-workflow).
+
+The caption says Google, Cloudflare, and a former Chrome engineer published AI work skills as agent-followable workflows; Skill Shot 29 is a live class at 20:00 on 12/22, with 維元 walking through grill-me, pstack, and OpenSpec, and an early-bird window until 12:00 on 12/15.
+
+On-screen cards include Google and Cloudflare publishing AI methods; a “write tests first” line; five skill repos totaling 540k stars, the largest at 310k; an 11/29 recap said to have passed 300k views in a week; a viewpoint card about writing methods down as skills instead of repeating them; the Skill Shot 29 course page (a “310k-star project,” a 314.4k Stars mock folder, and grill-me / pstack / OpenSpec); then an early-bird countdown to 12:00 on 12/15 and the comment-「Skill」CTA. The GIF skips the course poster and the bait end card.
+
+The background graph names the same five repos as [SEQ 0094](skills-mcp-tools.md). The star board shows MAT 307.2K, ADY 113.9K, CFL 65.9K, OBS 50.0K, and DGL 13.4K, with a header of 5 REPOS and 548.4k STARS, matching [mattpocock/skills](https://github.com/mattpocock/skills) (grill-me is visible), [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill), [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills), and [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model). Job counts, tok/s, and coverage on the HUD are animation, not product telemetry.
+
+Verification (early 2026-12-07 Asia/Taipei, GitHub API and the public course page): all five repos exist and are not archived.
+
+- [mattpocock/skills](https://github.com/mattpocock/skills): 341,013 stars, 28,939 forks, MIT, default branch main at c31e1691 (pushed 2026-12-06 13:30:16 UTC / 21:30:16 Asia/Taipei).
+- [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills): 122,993 stars, 12,786 forks, MIT.
+- [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill): 82,699 stars, 5,637 forks, MIT.
+- [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills): 56,674 stars, 3,995 forks, MIT.
+- [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model): 25,430 stars, 1,885 forks, Apache-2.0.
+
+The five-repo total is 628,809 stars, about 629k, higher than the on-screen “540k” and the 548.4k header, so those figures are stale. The largest repo is mattpocock/skills at 341,013, also higher than the typography “310k,” the 307.2K board, and the course page’s 314.4k Stars. The course graphic places 314.4k Stars next to grill-me / pstack / openspec folders, which can look like a total for those three tools; 314.4k is only in the ballpark of an older mattpocock/skills count, not the sum of the three. grill-me is a skill inside mattpocock/skills (it hands off to the sibling grilling skill); pstack is [backnotprop/pstack](https://github.com/backnotprop/pstack) (6,175 stars that day, MIT); OpenSpec is [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) (76,529 stars that day, MIT, site [openspec.dev](https://openspec.dev/)).
+
+The “11/29 recap passed 300k views in a week” line appears in the caption and typography, but no URL is given, so the source and the count are unverified.
+
+The public course page confirms the live session is Tuesday 2026-12-22, 20:00–21:30 GMT+8, with a matching title, and lists a regular price of NT$800. The caption and typography also give an early-bird cutoff of 12:00 on 12/15; the extracted course-page body did not show an early-bird price or that 12/15 field, so the early-bird terms should be read from the live page. The instructor is listed as 維元 (“資料科學家的工作日常”). This entry does not repeat the course page’s personal-history list.
+
+SkillSpector static scan (2026-12-07 Taipei time, skillspector 2.12.0, `scan --no-llm`): only official skill packages were scanned, not the five repos or the full pstack skills directory as one skill.
+
+- `skills/productivity/grill-me` in mattpocock/skills (commit c31e1691) is a short handoff to grilling: 0 issues; risk score 0, severity LOW, recommendation SAFE; coverage 100% (2 of 2 components fully inspected).
+- The sibling `skills/productivity/grilling` is the actual skill: 1 issue (MEDIUM EA2, a pattern match on wording about not asking the user for facts the agent can look up); risk score 8, severity LOW, recommendation SAFE; coverage 100% (2 of 2 fully inspected). Pattern-only, not a demonstrated vulnerability.
+- `skills/openspec` in Fission-AI/OpenSpec (commit 7413e414, SKILL.md plus two reference files): 0 issues; risk score 0, severity LOW, recommendation SAFE; coverage 100% (3 of 3 fully inspected, status complete_with_caveats).
+- backnotprop/pstack has about 60 official skills and was not scanned as a set.
+
+The five repos are already in SEQ 0094 (Altair’s five-repo board) and SEQ 0058 (mattpocock/skills); grill-me also appears in SEQ 0139. This is an AI郵報 typography recap plus a class promo, and should not be merged with 0094, 0058, or 0139. Same-uploader entries 0153 and 0157 are different subjects and should not be merged either.
+
+Interactive recreation: [aipost-five-skill-repos](https://wiki.singularityengine.dev/demos/aipost-five-skill-repos/) (a fact card; it does not sign you up or comment for a link). Audio: voiceover and music (loudness range about 2.7 LU, true peak about -1.8 dBFS); the video itself labels the voiceover as AI-generated; the track is not named; no verbatim transcript was made. GIF: four typography cards from about 5, 8, 10, and 14 seconds; the course poster and comment-bait end card are omitted.
+
+![Four typography cards: write tests first, five repos at 540k stars, the largest at 310k, and the 11/29 recap claim](../../assets/gifs/v107-aipost-five-skill-repos.gif)
