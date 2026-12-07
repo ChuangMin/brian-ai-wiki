@@ -422,3 +422,56 @@ SkillSpector 靜態掃描（2026-12-01 晚上 Asia/Taipei，skillspector 2.12.0�
 互動重現：[nine-official-skill-repos](https://wiki.singularityengine.dev/demos/nine-official-skill-repos/)（九張可點查核卡；星數與授權是 2026-12-01 快照，不會連網，也不會代為安裝）。GIF：約 14.5–19.9 秒四張關鍵畫面，從 Microsoft 175 skills 卡走到 AWS CLI Agent Orchestrator，再停在片尾 9 repos → 1,200+ skills；已裁掉底部 Follow 橫幅（[v103-nine-official-skill-repos.gif](https://wiki.singularityengine.dev/assets/gifs/v103-nine-official-skill-repos.gif)）。
 
 ![概念儀表板從 Microsoft skills 卡走到片尾 9 repos → 1,200+ skills](../assets/gifs/v103-nine-official-skill-repos.gif)
+
+### ⚠️ [AI郵報：五個公開 agent skill 倉庫與 Skill Shot 29（⚠️ 留言「Skill」換課程連結）](https://github.com/mattpocock/skills) ⚠️
+
+字卡疊在一支 X 貼文影片上，介紹與 SEQ 0094 相同的五個公開 agent skill 倉庫，並宣傳 12/22 的 Skill Shot 29 直播課。五個倉庫都查得到，但畫面 54 萬星與最大一個 31 萬星都已過時。說明文與片尾要留言「Skill」才私訊課程連結，屬引流；公開課程頁可直接開啟。「11/29 整理影片一週 30 萬人看」未核對來源與數字。來源：影片 118。
+
+![mattpocock/skills 的 GitHub 預覽](https://opengraph.githubassets.com/1/mattpocock/skills)
+
+![addyosmani/agent-skills 的 GitHub 預覽](https://opengraph.githubassets.com/1/addyosmani/agent-skills)
+
+![cloudflare/security-audit-skill 的 GitHub 預覽](https://opengraph.githubassets.com/1/cloudflare/security-audit-skill)
+
+![kepano/obsidian-skills 的 GitHub 預覽](https://opengraph.githubassets.com/1/kepano/obsidian-skills)
+
+![google/elephant-goldfish-model 的 GitHub 預覽](https://opengraph.githubassets.com/1/google/elephant-goldfish-model)
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・字卡講解・可信度中（五個倉庫對得上既有條目；星數已過時；11/29 觀看數未核） | —（各 repo 見內文） | ⚠️ [影片 118](https://www.facebook.com/reel/1149756874361724) ⚠️ |
+
+AI郵報上傳的約 31.6 秒直式 Facebook Reel（1080×1920、30 fps；info.json 的 timestamp 為 1796542229，即 2026-12-06 07:30:29 UTC、2026-12-06 15:30:29 Asia/Taipei；upload_date 欄為 20261206）。Brian 於 2026-12-07 00:02 Asia/Taipei 在對話傳來 [這則分享連結](https://www.facebook.com/share/r/1Cq635Jse4/)，沒有經 LINE，也沒有備註；對應 https://www.facebook.com/reel/1149756874361724 。前半是字卡疊在一支 X 貼文影片上（畫面註記：畫面：X 貼文影片。旁白為 AI 生成語音），不是本則自己的操作錄屏；背景是風格化的 Agent Skills 圖譜與星數看板。後半是觀點動畫，以及 AI郵報學院 Skill Shot 29 的課程頁截圖與早鳥倒數卡。說明文與畫面主題相符。說明文與片尾都要觀眾留言「Skill」，再私訊課程連結，屬引流，故標 ⚠️。公開課程頁可直接開啟：[Skill Shot 29 課程頁](https://academy.aiposthub.com/p/skill-shot-29-agent-skills-workflow)，不必靠私訊。
+
+說明文稱 Google、Cloudflare 和前 Chrome 工程師公開 AI 工作技能，把做事方法整理成代理可以遵循的流程；Skill Shot 29 直播課在 12/22 20:00，由維元拆解 grill-me、pstack、OpenSpec，早鳥至 12/15 中午 12:00。
+
+畫面字卡依序是：Google、Cloudflare 都公開 AI 工作方法；一句「先寫測試」、AI 就照他的整套流程做；五個技能庫 54 萬星、最多的一個 31 萬星；整理影片 11/29、一週超過 30 萬人看；觀點是高手不再每次從頭講做法，改寫成技能交給 AI；接著是 Skill Shot 29 課程頁（拆解 31 萬星專案、314.4k Stars 示意資料夾，並點名 grill-me、pstack、OpenSpec）；最後是早鳥倒數 12/15（二）中午 12:00 截止、留言「Skill」課程連結私訊給你、過了就恢復原價，以及 AI POST 標誌。GIF 已略過課程海報與留言換連結卡。
+
+背景圖譜可以讀到與 [SEQ 0094](skills-mcp-tools.md) 相同的五個倉庫，星數看板寫 MAT 307.2K、ADY 113.9K、CFL 65.9K、OBS 50.0K、DGL 13.4K，頂列還有 5 REPOS、548.4k STARS。對得上的是 [mattpocock/skills](https://github.com/mattpocock/skills)（可見 grill-me）、[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)（可見 spec-driven-development、test-driven-development、shipping-and-launch）、[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)（可見 recon）、[kepano/obsidian-skills](https://github.com/kepano/obsidian-skills)（可見 json-canvas），以及 [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model)。看板與圖譜上的工作數、tok/s、coverage 等是示意數字，不是可核的產品遙測。
+
+查證（2026-12-07 凌晨 Asia/Taipei，GitHub API 與公開課程頁）：五個倉庫都存在、未封存。
+
+- [mattpocock/skills](https://github.com/mattpocock/skills)：341,013 星、28,939 個 fork，MIT，預設分支 main 的 HEAD 為 c31e1691（推送 2026-12-06 13:30:16 UTC、21:30:16 Asia/Taipei）。
+- [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)：122,993 星、12,786 個 fork，MIT。
+- [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)：82,699 星、5,637 個 fork，MIT。
+- [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills)：56,674 星、3,995 個 fork，MIT。
+- [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model)：25,430 星、1,885 個 fork，Apache-2.0。
+
+五個加總 628,809 星，約 62.9 萬，比畫面「54 萬星」與頂列 548.4k 都高，那些數字已過時。最大一個是 mattpocock/skills，當日 341,013 星，比字卡「31 萬星」、看板 307.2K 與課程頁 314.4k Stars 都高，同樣已過時。課程頁把 314.4k Stars 畫在 grill-me／pstack／openspec 資料夾旁，容易讓人以為是這三個工具的合計；314.4k 只接近舊的 mattpocock/skills 星數，不是這三個倉庫相加。grill-me 是 mattpocock/skills 裡的 skill（實際執行會呼叫同倉的 grilling）；pstack 是 [backnotprop/pstack](https://github.com/backnotprop/pstack)（當日 6,175 星，MIT）；OpenSpec 是 [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec)（當日 76,529 星，MIT，網站 [openspec.dev](https://openspec.dev/)）。
+
+「11/29 整理影片一週超過 30 萬人看」在說明文與字卡都有，但沒有附上該則影片網址，本則未核對來源與觀看數，視為未驗證。
+
+公開課程頁確認直播在 2026-12-22 星期二 20:00–21:30 GMT+8，標題與影片相符，並寫原價 NT$800。說明文與字卡另寫早鳥至 12/15 中午 12:00、過了恢復原價；本則在課程頁摘錄的正文裡沒有看到早鳥價或 12/15 欄位，早鳥條件以課程頁當時顯示為準。講師在課程頁署名維元（「資料科學家的工作日常」）。本則不轉述課程頁上的個人經歷清單。
+
+SkillSpector 靜態掃描（2026-12-07 台北時間，skillspector 2.12.0，`scan --no-llm`）：只掃官方 skill 包，沒有把五個倉庫或 pstack 的整份 skill 目錄當單一 skill 掃。
+
+- `mattpocock/skills` 的 `skills/productivity/grill-me`（commit c31e1691）是一份很短的轉接說明，會改去呼叫 grilling：issues 0；risk score 0、severity LOW、recommendation SAFE；覆蓋率 100%（2 個元件都完整）。
+- 同倉 `skills/productivity/grilling` 才是實際內容：issues 1（MEDIUM 1，EA2，命中「能自己查的事實不要拿去問使用者」這類寫法）；risk score 8、severity LOW、recommendation SAFE；覆蓋率 100%（2 個元件都完整）。這是 pattern 命中，不是實測漏洞。
+- `Fission-AI/OpenSpec` 的 `skills/openspec`（commit 7413e414，含 SKILL.md 與兩份 references）：issues 0；risk score 0、severity LOW、recommendation SAFE；覆蓋率 100%（3 個元件都完整，狀態 complete_with_caveats）。
+- `backnotprop/pstack` 底下官方 skills 目錄有約 60 份，本則沒有整包掃描。
+
+這五個倉庫已見 SEQ 0094（Altair AI 的五 repo 看板）與 SEQ 0058（mattpocock/skills）；grill-me 也在 SEQ 0139 的指令清單裡出現過。本則是 AI郵報的字卡新聞加課程宣傳，不要和 0094、0058 或 0139 合併。可對照同一上傳帳號的 0153、0157，題材不同，也不要合併。
+
+互動重現：[aipost-five-skill-repos](https://wiki.singularityengine.dev/demos/aipost-five-skill-repos/)（查核卡，對照字卡、說明文、倉庫星數與公開課程頁，不會代為報名或留言換連結）。配樂：有旁白與配樂（loudness range 約 2.7 LU，true peak 約 -1.8 dBFS），畫面註記旁白為 AI 生成語音，曲名未標；未另做逐字聽寫。GIF：四張字卡，取自約 5、8、10、14 秒，可見先寫測試、五庫 54 萬星、最大 31 萬星，以及 11/29 整理影片字卡；已略過課程海報與留言換連結卡。
+
+![四張字卡：先寫測試、五庫 54 萬星、最大 31 萬星、11/29 整理影片](../assets/gifs/v107-aipost-five-skill-repos.gif)
