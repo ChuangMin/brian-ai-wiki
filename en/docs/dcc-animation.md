@@ -157,3 +157,54 @@ An approximately 31.9-second vertical Facebook Reel by Altair AI (1080×1350; th
 Interactive demo: [motion-studio-repos](https://wiki.singularityengine.dev/demos/motion-studio-repos/)
 
 ![The Helix anime.js card, the Stack TRELLIS 3D view, and the closing 14-card Grid; the bottom Follow bar is cropped out](../../assets/gifs/v95-motion-studio-repos.gif)
+
+### 0163　Aifocus: NVIDIA and Dalian University of Technology’s NeDO neural deformable solver (scottstts/NeDO-Web-Sim)
+
+An Aifocus reel of about 48 seconds. The picture is the community NeDO Web Sim cloth and soft-body demo. The official solver is NeDO, from NVIDIA and Dalian University of Technology. The training set of 15 single-layer garments and 56 human motion sequences, and about 110K parameters, check out. The paper and project page say training took 98 minutes; the official README corrects the released checkpoint to 48 minutes and 47 seconds. “100× faster” is a caption simplification. “First-year calculus” and the iPhone 16 browser test are unverified. The ending is an ordinary Follow, so this is not marked ⚠️. Source: Video 119.
+
+![GitHub preview of zhojyu/nedo](https://opengraph.githubassets.com/1/zhojyu/nedo)
+
+![GitHub preview of scottstts/NeDO-Web-Sim](https://opengraph.githubassets.com/1/scottstts/NeDO-Web-Sim)
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| Visual explainer · mid credibility (training set and about 110K parameters check out; paper/project page say 98 minutes, README corrects the released checkpoint to 48m47s; “100× faster” is a simplification; first-year calculus and iPhone 16 unverified) | 1,449 ([zhojyu/nedo](https://github.com/zhojyu/nedo), 2026-12-09); 67 ([scottstts/NeDO-Web-Sim](https://github.com/scottstts/NeDO-Web-Sim), 2026-12-09) | [Video 119](https://www.facebook.com/reel/2992795477779743) |
+
+Aifocus uploaded this vertical Facebook Reel of about 48.0 seconds (1080×1350, 30 fps; info.json timestamp 1796728547, which is 2026-12-08 11:15:47 UTC and 2026-12-08 19:15:47 Asia/Taipei; upload_date 20261208). Brian sent [this reel](https://www.facebook.com/reel/2992795477779743) in chat, not through LINE. The audio is nearly silent (ebur128 integrated loudness −70.0 LUFS, true peak −100.4 dBFS).
+
+Fixed title cards sit above and below the demo. The bottom credit says the footage is from developer Scott’s X account (@scottstts), and that a developer packaged it as a drop-in web component. The middle shows striped cloth on a dress form, with material, wind, jolt, reset, and pause controls. Later a tray of soft desserts is poked. The opening and closing frames are the NeDO Web Sim landing page, “Cloth and gel, solved on the GPU.”, with cards Atelier Nocturne and Gelée. There is no comment-for-link end card. The caption ends with a request to follow @aifocus.io, which is an ordinary follow, so this entry is not marked ⚠️.
+
+The caption says NVIDIA and Dalian University of Technology released the physics solver NeDO, with a try-it site at [zhoujingyu.com/nedo](https://zhoujingyu.com/nedo/?fullscreen). It says the system is small and more than 100× faster than mainstream techniques, and that a phone browser can pull virtual cloth. It says the community released drop-in NeDO-Web-Sim. It describes unsupervised training on one RTX 4090 for 98 minutes, with only 15 simple single-layer garments and 56 human motion sequences. Generalization examples include a robot arm folding a T-shirt, a crushed soda can, shattering glass, and a crumpled teapot restored. It says the solver only receives gradients, and that developers can add new forces with first-year calculus. It says the network is about 110K parameters, and that the team tested an iPhone 16 browser. It says Scott (scottstts) released NeDO-Web-Sim for Three.js, WebGPU, and WebGL, with silk, cotton, denim, jelly, and rubber presets, and about 100 fps for soft-ball scenes on an Apple M5.
+
+Checked on 2026-12-09, Taipei time:
+
+- Project page [Neural Deformable Optimizer (NeDO)](https://zhoujingyu.com/nedo/): Jingyu Zhou, Chenyang Zhou, and Junjie Cao (Dalian University of Technology); Miles Macklin and Anka He Chen (NVIDIA). The project page says it was released on December 6, 2026. Paper: [nedo.pdf](https://zhoujingyu.com/nedo.pdf).
+- Official repo [zhojyu/nedo](https://github.com/zhojyu/nedo): 1,449 stars, 146 forks, Apache-2.0, not archived.
+- Community repo [scottstts/NeDO-Web-Sim](https://github.com/scottstts/NeDO-Web-Sim): 67 stars, 5 forks, Apache-2.0.
+
+Training set: the project page and paper say 15 garment assets and 56 human motion sequences, fully unsupervised. That matches the caption.
+
+Training time has to be kept as two statements. The project page and paper say training took 98 minutes on one NVIDIA RTX 4090. The official README, for the released pretrained checkpoint (`checkpoints/2026-12-05.pt`), says taking ~~98 minutes~~ **48 minutes and 47 seconds** on a single NVIDIA RTX 4090, and elsewhere says the test training takes 48 minutes. The caption’s 98 minutes matches the paper and project page, not the README’s corrected checkpoint time.
+
+Speed: “more than 100× faster” is a caption simplification, not one quoted 100× in the paper. The paper says that in the same wall-clock time the residual is two orders of magnitude lower than VBD and four orders lower than Newton; on the same time step it runs several times faster than VBD and two orders of magnitude faster than GIPC.
+
+Parameters: the project page and paper say around 110K. The NeDO-Web-Sim README says the bundled weights `nedo-2026-12-05` have 113,574 parameters, Apache-2.0. “About 110K” holds.
+
+Gradients: the paper says the network reads the current gradient of the potential and a short history of previous gradients and updates. The caption’s “only receives gradients” matches that direction.
+
+First-year calculus to add new forces: not found in the paper or project-page text searched. Marked unverified.
+
+iPhone 16 browser: not found in the paper or project page. The project page quotes a community Snapchat Lens soft-body demo, “30 fps on a phone,” which is not an iPhone 16 test. Marked unverified.
+
+Web Sim: install line is `npm install nedo-web-sim`. It supports the Three.js WebGPURenderer and WebGLRenderer. Cloth presets are silk, cotton, and denim; soft-body presets are jelly and rubber. The performance table’s tested environment is Apple M5 and Chrome 158. Squishy Ball effective 60 Hz FPS is 114.7 in fp32 and 134.5 in f16. The caption’s “about 100 fps” is in the ballpark, but it is not that exact table cell.
+
+Neither repo has a SKILL.md, so neither is a skill package. SkillSpector 2.12.0, `scan --no-llm`, on sparse source clones without large weights (2026-12-09, Taipei time):
+
+- [zhojyu/nedo](https://github.com/zhojyu/nedo): risk score 33, severity MEDIUM, recommendation CAUTION; 11 issues (4 MEDIUM, 7 LOW). The MEDIUM hits are `pickle.load` in `prepare_data.py` (AST10) and ffmpeg via subprocess in `render.py` (AST4). LOW hits include getattr (AST7) and dependency listings in pyproject (SC4). Coverage 98.4% (62 fully inspected, 1 partial, 63 total).
+- [scottstts/NeDO-Web-Sim](https://github.com/scottstts/NeDO-Web-Sim): risk score 16, severity LOW, recommendation CAUTION; 13 issues (2 MEDIUM, 11 LOW). The two MEDIUM hits are AE4, suspicious Unicode normalization or mixed-script content, in `docs/design.md` and `src/core/types.ts`, which contain math and box-drawing characters. The LOW hits are dependency listings in package.json (SC1). Coverage 86.4% (95 fully inspected, 15 partial, 110 total).
+
+These are rule and pattern hits, not proof of a vulnerability or of malware.
+
+Interactive recreation: [nedo-web-sim-facts](https://wiki.singularityengine.dev/demos/nedo-web-sim-facts/) (a fact card comparing the caption, the paper/project page/README training times, and the two public repos; it does not install anything). Audio: nearly silent; no identifiable voiceover or track name. GIF: dress-form cloth at about 6 and 14 seconds, and the Gelée soft-body tray at about 33 and 38 seconds.
+
+![Dress-form cloth and the Gelée soft-body tray](../../assets/gifs/v108-nedo-web-sim.gif)

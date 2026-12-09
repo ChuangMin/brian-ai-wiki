@@ -4,7 +4,7 @@
 
 [每日新聞](news/index.md) — 每天早上的新聞簡報。
 
-[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（452 個節點、933 條連線）。
+[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（459 個節點、948 條連線）。
 
 Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片、截圖與推薦清單整理 AI 工具與觀點，依主題分類收錄，並另外標示引流、概念動畫等可信度；之後的新影片會繼續加進來。
 
@@ -14,7 +14,7 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 
 標了引流的條目，連結和說明裡的網址旁邊都會加上 ⚠️。
 
-共 162 則。
+共 164 則。
 
 從既有條目歸納的分工類型見 [Agent 分工模式](docs/agent-patterns.md)。
 
@@ -25,11 +25,11 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 - [Skills／MCP／工具](docs/skills-mcp-tools.md)（25）— 通用的 agent 能力元件：MCP、skill、開發方法論 skill、語音、抽取模型
 - [程式開發與品質](docs/dev-quality.md)（5）— 版控、過程重播、瀏覽器自我驗收、verify＋gate 流程
 - [前端與 UI 設計](docs/frontend-ui.md)（26）— 設計系統、UI linter、設計 skill、介面模板與概念介面
-- [3D／動畫與 DCC](docs/dcc-animation.md)（11）— Blender 等 DCC 外掛、運鏡、程序化動畫、遊戲生成
+- [3D／動畫與 DCC](docs/dcc-animation.md)（12）— Blender 等 DCC 外掛、運鏡、程序化動畫、遊戲生成
 - [AI 影像與影片](docs/ai-media.md)（6）— AI 生成影片與圖片、prompt、AI 渲染、程式化影片
 - [自動化工作流](docs/automation-workflows.md)（5）— n8n 等流程自動化，規則優先與人工核准閘門
 - [金融與交易](docs/finance-trading.md)（5）— 交易圖表、財務 Claude 技巧，以及交易機器人導流片
-- [安全與治理](docs/security-governance.md)（8）— agent 對齊事故、隱私疑慮、AI 輔助金融資安
+- [安全與治理](docs/security-governance.md)（9）— agent 對齊事故、隱私疑慮、AI 輔助金融資安
 - [實體 AI 與硬體](docs/physical-ai.md)（4）— ESP32、機器人等實體裝置
 - [成本與取捨](docs/cost-tradeoffs.md)（6）— token 成本、指令輸出壓縮、agent 與傳統工具的成本對比
 - [團隊與組織](docs/teams-org.md)（1）— 協作成本、決策結構、組織設計
@@ -100,6 +100,8 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 | 影片 116 | Altair AI：Andrew Ng 的 OpenWorker 桌面助手概念儀表板（andrewyng/openworker；4,000 美元月薪是說明文宣稱） | [reel/1156537100691883](https://www.facebook.com/reel/1156537100691883) | 2026-12-04 |
 | 影片 117 | 小礦工挖挖礦：TencentDB Agent Memory 團隊記憶中心（⚠️ 留言「團隊記憶」換連結） | [reel/3051734151847922](https://www.facebook.com/reel/3051734151847922) | 2026-12-04 |
 | 影片 118 | AI郵報：五個公開 agent skill 倉庫與 Skill Shot 29（⚠️ 留言「Skill」換課程連結） | [reel/1149756874361724](https://www.facebook.com/reel/1149756874361724) | 2026-12-07 |
+| 影片 119 | Aifocus：NVIDIA 與大連理工的 NeDO 神經變形求解器（scottstts/NeDO-Web-Sim） | [reel/2992795477779743](https://www.facebook.com/reel/2992795477779743) | 2026-12-09 |
+| 影片 120 | Glacier AI Tech：Well-Kept Secrets 互動動畫講解網路、加密與比特幣（21 種語言） | [reel/1251389210721125](https://www.facebook.com/reel/1251389210721125) | 2026-12-09 |
 | Facebook 貼文（2026-11-15） | Isaac Wong（@isaac.startup）：7 個 Claude Code 每日指令（/grill-me 等；留言 Claude 加社群） | ⚠️ [社團貼文](https://www.facebook.com/groups/1317626560441303/posts/1436491405221484/) | 2026-11-15 |
 | Facebook 貼文（MIT PE，2026-11-15） | MIT Professional Education：Applied Agentic AI for Organizational Transformation（8 週線上課） | [官方課程頁](https://professional.mit.edu/course-catalog/applied-agentic-ai-organizational-transformation)／[粉專貼文](https://www.facebook.com/MITProfessionalEducation/posts/gain-insights-to-move-from-ai-experimentation-to-scalable-implementation-across-/1601396092028738/) | 2026-11-15 |
 | GitHub | labring/sealos-skills：在 Sealos Cloud 部署應用、資料庫與物件儲存的 agent skill 包 | [labring/sealos-skills](https://github.com/labring/sealos-skills) | 2026-11-14 |

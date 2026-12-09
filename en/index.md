@@ -4,7 +4,7 @@
 
 [Daily news](../news/index.md) — morning briefings (Chinese).
 
-[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (452 nodes, 933 edges).
+[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (459 nodes, 948 edges).
 
 Brian's public wiki. It collects AI tools and viewpoints from Facebook videos, screenshots, and recommendation lists, files them by topic, and marks credibility such as engagement bait and concept animation. New videos keep getting added.
 
@@ -14,7 +14,7 @@ Credibility tags are separate from categories: ⚠️ engagement bait (traffic f
 
 Entries tagged engagement bait put ⚠️ beside the link and beside URLs in the description.
 
-162 entries.
+164 entries.
 
 Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patterns](docs/agent-patterns.md).
 
@@ -25,11 +25,11 @@ Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patte
 - [Skills / MCP / tools](docs/skills-mcp-tools.md) (25) — shared agent building blocks: MCP, skills, methodology skills, speech, extraction models
 - [Software development and quality](docs/dev-quality.md) (5) — version control, process replay, browser self-check, verify-then-gate
 - [Frontend and UI design](docs/frontend-ui.md) (26) — design systems, UI linters, design skills, interface templates, and concept interfaces
-- [3D / animation and DCC](docs/dcc-animation.md) (11) — Blender and other DCC add-ons, camera moves, procedural animation, game generation
+- [3D / animation and DCC](docs/dcc-animation.md) (12) — Blender and other DCC add-ons, camera moves, procedural animation, game generation
 - [AI image and video](docs/ai-media.md) (6) — AI-generated video and images, prompts, AI rendering, programmatic video
 - [Automation workflows](docs/automation-workflows.md) (5) — n8n and similar automation: rules first, human approval gates
 - [Finance and trading](docs/finance-trading.md) (5) — trading charts, Claude techniques for finance, and trading-bot engagement bait
-- [Security and governance](docs/security-governance.md) (8) — agent alignment incidents, privacy concerns, AI-assisted financial security
+- [Security and governance](docs/security-governance.md) (9) — agent alignment incidents, privacy concerns, AI-assisted financial security
 - [Physical AI and hardware](docs/physical-ai.md) (4) — ESP32, robots, and other physical devices
 - [Cost and tradeoffs](docs/cost-tradeoffs.md) (6) — token cost, command-output compression, agents versus traditional tools
 - [Teams and organization](docs/teams-org.md) (1) — collaboration cost, decision structure, organization design
@@ -164,6 +164,8 @@ Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patte
 | Video 116 | Altair AI: a concept HUD of Andrew Ng’s OpenWorker desktop assistant (andrewyng/openworker; the $4,000-a-month figure is a caption claim) | [reel/1156537100691883](https://www.facebook.com/reel/1156537100691883) | 2026-12-04 |
 | Video 117 | Xiao Kuang Gong (小礦工挖挖礦): TencentDB Agent Memory, a team-level memory hub (comment「團隊記憶」for the link) | [reel/3051734151847922](https://www.facebook.com/reel/3051734151847922) | 2026-12-04 |
 | Video 118 | AI Post (AI郵報): five public agent-skill repos and Skill Shot 29 (comment「Skill」for the course link) | [reel/1149756874361724](https://www.facebook.com/reel/1149756874361724) | 2026-12-07 |
+| Video 119 | Aifocus: NVIDIA and Dalian University of Technology’s NeDO neural deformable solver (scottstts/NeDO-Web-Sim) | [reel/2992795477779743](https://www.facebook.com/reel/2992795477779743) | 2026-12-09 |
+| Video 120 | Glacier AI Tech: Well-Kept Secrets, interactive animations explaining the internet, encryption, and Bitcoin (21 languages) | [reel/1251389210721125](https://www.facebook.com/reel/1251389210721125) | 2026-12-09 |
 | Facebook post (2026-11-15) | Isaac Wong (@isaac.startup): 7 daily Claude Code commands (/grill-me and others; comment Claude to join the community) | ⚠️ [group post](https://www.facebook.com/groups/1317626560441303/posts/1436491405221484/) | 2026-11-15 |
 | Facebook post (MIT PE, 2026-11-15) | MIT Professional Education: Applied Agentic AI for Organizational Transformation (8-week online course) | [official course page](https://professional.mit.edu/course-catalog/applied-agentic-ai-organizational-transformation) / [page post](https://www.facebook.com/MITProfessionalEducation/posts/gain-insights-to-move-from-ai-experimentation-to-scalable-implementation-across-/1601396092028738/) | 2026-11-15 |
 | GitHub | labring/sealos-skills: agent skills for deploying apps, databases, and object storage on Sealos Cloud | [labring/sealos-skills](https://github.com/labring/sealos-skills) | 2026-11-14 |

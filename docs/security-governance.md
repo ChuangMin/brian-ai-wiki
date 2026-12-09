@@ -118,3 +118,33 @@ Hacking Tutorials Daily 上傳的約 30 秒直式 Facebook Reel（2026-10-15；1
 David Ooi 上傳的約 56 秒直式 Facebook Reel（2026-11-15；1080×1920；info.json 的 timestamp 為 1794708729，即 2026-11-15 02:12:09 UTC、2026-11-15 10:12:09 Asia/Taipei；upload_date 欄為 20261115）。Brian 於 2026-11-15 19:26 Asia/Taipei 經 LINE 傳來 https://www.facebook.com/share/r/1FYnAjgrm6/ （canonical https://www.facebook.com/reel/1123871826917666/）。說明文以「这个东西也合法？」作開場，介紹開源工具 God's Eye View（github.com/bilawalsidhu/gods-eye-view），並寫畫面是「录的当下的真实数据」；另指向工具清單 github.com/jivoi/awesome-osint。說明文寫 ★62.9k，並有「追踪我，下一个工具更疯」這類一般追蹤呼籲，沒有要留言關鍵字換東西，故不標引流。軟體由 Bilawal Sidhu 與 Sameh Khamis（Halfpixel）維護；David Ooi 是解說者，不是作者。查證（2026-11-15 約 19:27 台北時間）：https://github.com/bilawalsidhu/gods-eye-view 為 64,974 星、12,837 fork，原始碼 MIT（第三方資料各有自己的條款，例如 TeleGeography 海纜資料為 CC BY-NC-SA），專案首頁 https://godseyeview.ai 。README 寫 23 層、其中 21 層有免 key 路徑；資料來源包括 OpenSky＋adsb.lol（航班）、CelesTrak（衛星）、USGS（地震）、WFIGS／NIFC（火場範圍）、NASA FIRMS（可選 key）、AISStream（免費 key 開船舶層）、各城市公開 CCTV API，以及交通層在沒有 TomTom key 時走模擬。README 也寫只用公開資料，不做具名搜人、人臉辨識，並且聲明不供導航、緊急應變、醫療或投資決策使用。片中可見的 TOP SECRET／NOFORN 是裝飾用的 HUD 樣式，不是密等標示。「合法？」是鉤子：這是把公開資料源疊在 3D 地球上的 OSINT 儀表板，不是破解或入侵工具；解說者也疊了「你不用是黑客」。把這些說成「當下真實數據」則說過頭：上傳日是 2026-11-15，但 HUD 的 REC 日期可見 2026-11-05、11-06、11-09、11-12（例如 Starlink 飛過吉隆坡為 11-09，地球全景約 11-12，AXM381 降落 KLIA 約 11-06，後段地球還出現 11-05）；倫敦 TfL 公開交通監視器特寫時間戳仍是 Mon 02 Nov 19:11，卻疊了 LIVE。船舶層疊字寫「每一艘」，也說過頭，AIS 涵蓋不是全球每一艘船。「4,000 個公開監視器」是片中對洛杉磯公開監視器的疊字，本則未另行點算。說明文星數略舊（God's Eye View 62.9k vs 當日 64,974；awesome-osint 畫面寫 30.7k vs 當日 31,087）。https://github.com/jivoi/awesome-osint 為 CC BY-SA 4.0 的公開 OSINT 工具目錄，約 1,458 項；本則只記錄它被提及，不轉述操作步驟。畫面依序大致是：地球全景與航班／衛星計數（疊字約 5,775 架飛機、11,441 顆衛星）、Starlink-4378 飛過 KL、AXM381 飛進 KLIA、倫敦與奧斯汀／洛杉磯的公開監視器網、USGS 過去 24 小時地震（疊字 43 次 ≥2.5 級，並標 M5.1 印尼 Tanimbar 群島）、美國 NIFC 官方火場範圍，以及解說者在吉隆坡房間示範；後半打開 GitHub 與 README 圖層表，再掃過 awesome-osint 目錄。可對照 SEQ 0103（OSIRIS；該則有代幣導流與把他人地圖當成自家功能的問題）與 SEQ 0129（三個免費威脅地圖）。SkillSpector 靜態掃描（2026-11-15 台北時間，skillspector 2.12.0，--no-llm，當日 clone 的 commit 3d25a28）：score 100、severity CRITICAL、recommendation DO_NOT_INSTALL；issues 2,815。多數是模式噪音（SC9 executable content、.git hooks 樣本、空白字元等）；另有 24 則 HIGH PE3 credential-pattern（對應 README 與 .env.example 裡有說明的可選 API key），以及 24 則 MEDIUM external-transmission（抓取公開資料源）。這是規則與模式掃描，不是已確認的漏洞或利用證明；此 repo 是大型網頁應用，不是 skill／MCP 包，可執行檔清單會被大量列記。安裝前應自行評估。配樂：有解說口白，曲名未標。GIF：0:03–0:06 地球、0:07–0:09 Starlink 飛過 KL、0:24–0:25 NIFC 火場範圍、0:40–0:42 GitHub 頁（已略過 TfL 監視器特寫；https://wiki.singularityengine.dev/assets/gifs/v93-gods-eye-view.gif）。
 
 ![God's Eye View：地球全景、Starlink 飛過吉隆坡、NIFC 火場範圍與 GitHub 頁；已略過 TfL 監視器特寫](../assets/gifs/v93-gods-eye-view.gif)
+
+### 0164　Glacier AI Tech：Well-Kept Secrets 互動動畫講解網路、加密與比特幣（21 種語言）
+
+Glacier AI Tech 的約 24 秒直式 Reel，是 [Well-Kept Secrets](https://well-kept-secrets.vercel.app/) 的螢幕錄影，用逐步動畫講解網路、加密、比特幣與安全系統。作者署名 Dilum Sanjaya。側欄 14 個單元，各單元分母加總為 80 課。語言選單目視 21 種，與說明文相符。沒有留言換連結，不標 ⚠️。沒有找到官方原始碼倉庫。來源：影片 120。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 畫面講解・可信度中高（公開網站可直接開啟；21 種語言是畫面語言選單的目視計數；沒有找到官方原始碼倉庫） | — | [影片 120](https://www.facebook.com/reel/1251389210721125) |
+
+Glacier AI Tech 上傳的約 24.2 秒直式 Facebook Reel（1080×1920、30 fps；info.json 的 timestamp 為 1796726685，即 2026-12-08 10:44:45 UTC、2026-12-08 18:44:45 Asia/Taipei；upload_date 欄為 20261208）。Brian 在對話傳來 [這則 Reel](https://www.facebook.com/reel/1251389210721125)，沒有經 LINE。有聲音（積分響度 −14.3 LUFS，LRA 2.2 LU，true peak −0.6 dBFS），曲名未標，未另做逐字聽寫。
+
+說明文：Explore how the internet, encryption, Bitcoin, and security systems work through interactive animations. Learn complex concepts step by step in 21 different languages! 沒有留言換連結，故不標 ⚠️。
+
+畫面是瀏覽器錄影，網址 well-kept-secrets.vercel.app。浮水印 @glacieraitech。頁面右上署名 designed by DilumSanjaya。開頭外側有裝飾性插畫邊框，其後是課程畫面。
+
+側欄 14 個單元：01 The Stakes、02 Secret Codes、03 Public Keys、04 HTTPS & the Web、05 Wi-Fi & the Café、06 Logins & Identity、07 Breaking Software、08 Money、09 Cryptocurrency、10 Critical Infrastructure、11 The AI Age、12 Quantum Computers、13 Post-Quantum、14 Whole Systems。上方分頁 Learn、Challenges、Sandbox、Case Files。
+
+看得到的課包括 RSA Step by Step（03 Public Keys，lesson 2 of 5，13 steps；畫面公開鑰 (3233, 17)）、Elliptic Curves、HTTP in the Clear（04，lesson 1 of 5）、From Caesar to Enigma（beginner，12 steps），以及 AI Bug Hunters（11 The AI Age，lesson 2 of 7）。這些是教學動畫，用預先準備的小數字示範機制。
+
+語言選單目視 21 種：English、Español、Português、Français、Italiano、Deutsch、Nederlands、Polski、Türkçe、Bahasa Indonesia、Tiếng Việt、Ελληνικά、Українська、Русский、简体中文、繁體中文、日本語、한국어、हिन्दी、العربية、Hebrew。與說明文 21 languages 相符。這是畫面選單的目視計數，不是逐一核對語系檔。
+
+網站 meta 描述：A visual explainer of how the world’s systems are kept secure, and what could break them: from the first secret codes to HTTPS, Bitcoin, power grids, AI and quantum computers, each an animated diagram you step through.
+
+側欄各單元進度分母為 4、6、5、5、5、5、5、5、7、7、7、9、6、4，加總 80 課。
+
+沒有找到官方 GitHub 倉庫，因此沒有做 SkillSpector。
+
+互動重現：[well-kept-secrets-facts](https://wiki.singularityengine.dev/demos/well-kept-secrets-facts/)（查核卡，對照說明文、14 個單元與 21 種語言；不是官方課程本體，也不提供破解步驟）。GIF：約 3 秒 RSA Step by Step、約 9 秒橢圓曲線與側欄、約 18 秒 From Caesar to Enigma 回顧、約 23 秒語言選單。
+
+![RSA、橢圓曲線、Caesar to Enigma 與 21 種語言選單](../assets/gifs/v109-well-kept-secrets.gif)

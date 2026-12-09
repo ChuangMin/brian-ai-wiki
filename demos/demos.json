@@ -358,5 +358,25 @@
     "source": "影片 118",
     "sourceUrl": "https://www.facebook.com/reel/1149756874361724",
     "added": "2026-12-07"
+  },
+  {
+    "id": "nedo-web-sim-facts",
+    "title": "NeDO 查核卡（影片 119 重製）",
+    "desc": "依 Aifocus 的畫面講解重製：對照 NeDO Web Sim 的布料與軟體示範、訓練資料 15／56 與約 11 萬參數，以及論文／項目頁的 98 分鐘和 README 更正的 48 分 47 秒。「快上百倍」是簡化。大一微積分與 iPhone 16 未驗證。",
+    "category": "3D／動畫與 DCC",
+    "path": "nedo-web-sim-facts/",
+    "source": "影片 119",
+    "sourceUrl": "https://www.facebook.com/reel/2992795477779743",
+    "added": "2026-12-09"
+  },
+  {
+    "id": "well-kept-secrets-facts",
+    "title": "Well-Kept Secrets 查核卡（影片 120 重製）",
+    "desc": "依 Glacier AI Tech 的螢幕錄影重製：對照 Well-Kept Secrets 的 14 個單元、分母加總 80 課，以及語言選單目視 21 種。公開網站可直接開啟。沒有找到官方原始碼倉庫。",
+    "category": "安全與治理",
+    "path": "well-kept-secrets-facts/",
+    "source": "影片 120",
+    "sourceUrl": "https://www.facebook.com/reel/1251389210721125",
+    "added": "2026-12-09"
   }
 ]

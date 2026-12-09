@@ -157,3 +157,54 @@ Altair AI 上傳的約 31.9 秒直式 Facebook Reel（1080×1350；info.json 的
 互動 Demo：[motion-studio-repos](https://wiki.singularityengine.dev/demos/motion-studio-repos/)
 
 ![Helix 的 anime.js 卡、Stack 的 TRELLIS 3D 檢視，與片尾 14 張 Grid；已裁掉底部 Follow 橫幅](../assets/gifs/v95-motion-studio-repos.gif)
+
+### 0163　Aifocus：NVIDIA 與大連理工的 NeDO 神經變形求解器（scottstts/NeDO-Web-Sim）
+
+Aifocus 的約 48 秒 Reel，畫面是社群 NeDO Web Sim 的布料與軟體示範。官方求解器是 NVIDIA 與大連理工大學的 NeDO。訓練資料 15 款單層衣物與 56 組人體動作、約 11 萬參數對得上。論文與專案頁寫訓練 98 分鐘；官方 README 把釋出的 checkpoint 更正為 48 分 47 秒。「快上百倍」是說明文的簡化。大一微積分與 iPhone 16 瀏覽器實測未驗證。片尾只是 Follow，不標 ⚠️。來源：影片 119。
+
+![zhojyu/nedo 的 GitHub 預覽](https://opengraph.githubassets.com/1/zhojyu/nedo)
+
+![scottstts/NeDO-Web-Sim 的 GitHub 預覽](https://opengraph.githubassets.com/1/scottstts/NeDO-Web-Sim)
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 畫面講解・可信度中（訓練資料與約 11 萬參數對得上；論文／專案頁寫 98 分鐘，README 把釋出 checkpoint 更正為 48 分 47 秒；「快上百倍」是簡化；大一微積分與 iPhone 16 未驗證） | 1,449（[zhojyu/nedo](https://github.com/zhojyu/nedo)，2026-12-09）；67（[scottstts/NeDO-Web-Sim](https://github.com/scottstts/NeDO-Web-Sim)，2026-12-09） | [影片 119](https://www.facebook.com/reel/2992795477779743) |
+
+Aifocus 上傳的約 48.0 秒直式 Facebook Reel（1080×1350、30 fps；info.json 的 timestamp 為 1796728547，即 2026-12-08 11:15:47 UTC、2026-12-08 19:15:47 Asia/Taipei；upload_date 欄為 20261208）。Brian 在對話傳來 [這則 Reel](https://www.facebook.com/reel/2992795477779743)，沒有經 LINE。音軌接近靜音（ebur128 積分響度 −70.0 LUFS，true peak −100.4 dBFS）。
+
+畫面上下是固定字卡：動漫主角唔再怕衫袖「穿崩」、NVIDIA 研超輕量物理引擎、手機開網頁都玩到電影級特效。底部註明影片來源：開發者Scott X帳戶（@scottstts），以及有開發者打包成「即插即用」網頁組件。中段是人台上的條紋上衣布料模擬，右側有材質、風力、Jolt、Reset、Pause；後段是托盤上的軟體甜點被按壓。開頭與結尾是 NeDO Web Sim 落地頁「Cloth and gel, solved on the GPU.」，卡片為 Atelier Nocturne 與 Gelée。沒有留言換連結的片尾卡。結尾說明文請 Follow @aifocus.io，屬一般追蹤，不是留言換連結，故不標 ⚠️。
+
+說明文稱 NVIDIA 與大連理工大學發布物理求解器 NeDO，試玩網站 [zhoujingyu.com/nedo](https://zhoujingyu.com/nedo/?fullscreen)。又稱系統小、比主流技術快上百倍，手機瀏覽器就能拉扯虛擬布料；社群推出即插即用的 NeDO-Web-Sim。訓練採無監督，一張 RTX 4090、98 分鐘，訓練教材僅 15 款簡單單層衣物及 56 組人體動作。泛化例子包括機械臂摺 T 恤、汽水罐被壓扁、玻璃杯碎裂、揉皺的茶壺還原。稱它只接收梯度；開發者用大學一年級程度的基本微積分就能加入新作用力。神經網絡約 11 萬參數。團隊成員實測 iPhone 16 瀏覽器。社群開發者 Scott（scottstts）的 NeDO-Web-Sim 支援 Three.js、WebGPU 與 WebGL，內置絲綢、棉、牛仔布、啫喱、橡膠；蘋果 M5 測試軟球場景約每秒 100 格。
+
+查證（2026-12-09 台北時間）：
+
+- 項目頁 [Neural Deformable Optimizer (NeDO)](https://zhoujingyu.com/nedo/)：作者 Jingyu Zhou、Chenyang Zhou、Junjie Cao（大連理工大學）；Miles Macklin、Anka He Chen（NVIDIA）。項目頁寫 2026 年 12 月 6 日發布。論文 [nedo.pdf](https://zhoujingyu.com/nedo.pdf)。
+- 官方庫 [zhojyu/nedo](https://github.com/zhojyu/nedo)：1,449 星、146 個 fork，Apache-2.0，未封存。
+- 社群庫 [scottstts/NeDO-Web-Sim](https://github.com/scottstts/NeDO-Web-Sim)：67 星、5 個 fork，Apache-2.0。
+
+訓練資料：項目頁與論文寫 15 garment assets and 56 human motion sequences，fully unsupervised。與說明文相符。
+
+訓練時間要分開記。項目頁與論文寫訓練 98 分鐘、單張 NVIDIA RTX 4090。官方 README 對釋出的 pretrained checkpoint（`checkpoints/2026-12-05.pt`）寫 taking ~~98 minutes~~ **48 minutes and 47 seconds** on a single NVIDIA RTX 4090，並另寫測試中訓練 takes 48 minutes。說明文的 98 分鐘對得上論文與項目頁，不是 README 更正後的 checkpoint 時間。
+
+速度：「快上百倍／一百倍」是說明文簡化，不是論文的單一 100×。論文寫相同 wall-clock 下殘差比 VBD 低兩個數量級、比 Newton 低四個數量級；同一個 time step 上比 VBD 快數倍（several times faster than VBD），比 GIPC 快兩個數量級。
+
+參數：項目頁與論文寫 around 110K。NeDO-Web-Sim README 寫內附權重 `nedo-2026-12-05`、113,574 parameters、Apache-2.0。「約 11 萬」成立。
+
+梯度：論文寫網絡讀取目前位能梯度與一小段先前梯度／更新的歷史。說明文「只接收梯度」方向相符。
+
+大一微積分就能加入新作用力：在已搜的論文與項目頁文字中沒有找到，標為未驗證。
+
+iPhone 16 瀏覽器：論文與項目頁沒有找到這句。項目頁引用社群 Snapchat Lens 軟體示範寫「30 fps on a phone」，那不是 iPhone 16 實測，標為未驗證。
+
+Web Sim：安裝寫 `npm install nedo-web-sim`。支援 Three.js 的 WebGPURenderer 與 WebGLRenderer。布料預設 silk／cotton／denim，軟體預設 jelly／rubber。效能表測試環境 Apple M5、Chrome 158。Squishy Ball 的 Effective 60 Hz FPS：fp32 為 114.7，f16 為 134.5。說明文「約 100 格」量級接近，但不是表上那一格的精確數字。
+
+兩個倉庫都沒有 SKILL.md，不是 skill 包。SkillSpector 2.12.0 以 `scan --no-llm` 掃不含大型權重的稀疏原始碼（2026-12-09 台北時間）：
+
+- [zhojyu/nedo](https://github.com/zhojyu/nedo)：risk score 33、severity MEDIUM、recommendation CAUTION；issues 11（MEDIUM 4、LOW 7）。MEDIUM 為 `prepare_data.py` 的 `pickle.load`（AST10）與 `render.py` 以 subprocess 呼叫 ffmpeg（AST4）。LOW 含 getattr（AST7）與 pyproject 相依套件列記（SC4）。覆蓋率 98.4%（62 個完整、1 個部分，共 63）。
+- [scottstts/NeDO-Web-Sim](https://github.com/scottstts/NeDO-Web-Sim)：risk score 16、severity LOW、recommendation CAUTION；issues 13（MEDIUM 2、LOW 11）。兩則 MEDIUM 是 AE4（可疑的 Unicode 正規化或混用文字），檔案是 `docs/design.md` 與 `src/core/types.ts`，內容是數學與框線符號。LOW 是 package.json 相依套件列記（SC1）。覆蓋率 86.4%（95 個完整、15 個部分，共 110）。
+
+以上是規則與模式命中，不是已確認的漏洞或惡意程式證明。
+
+互動重現：[nedo-web-sim-facts](https://wiki.singularityengine.dev/demos/nedo-web-sim-facts/)（查核卡，對照說明文、論文／項目頁／README 的訓練時間，以及兩個公開倉庫；不會代為安裝）。配樂：音軌接近靜音，沒有可辨識的旁白或曲名。GIF：約 6、14 秒的人台布料，以及約 33、38 秒的 Gelée 軟體托盤。
+
+![人台布料與 Gelée 軟體托盤](../assets/gifs/v108-nedo-web-sim.gif)
