@@ -908,5 +908,25 @@
     "duration": 4.0,
     "size_bytes": 280331,
     "what_it_shows": "四張字卡，取自約 5、8、10、14 秒：先寫測試、五庫 54 萬星、最大 31 萬星，以及 11/29 整理影片字卡；已略過課程海報與留言換連結卡。無私人資料"
+  },
+  {
+    "file": "v108-nedo-web-sim.gif",
+    "video_number": "影片 119",
+    "entry_name": "Aifocus：NVIDIA 與大連理工的 NeDO 神經變形求解器（scottstts/NeDO-Web-Sim）",
+    "reel_url": "https://www.facebook.com/reel/2992795477779743",
+    "segment_start": 6.0,
+    "duration": 4.0,
+    "size_bytes": 324226,
+    "what_it_shows": "四格：約 6、14 秒的人台條紋上衣布料，以及約 33、38 秒的 Gelée 軟體托盤。上下固定字卡與底部來源列仍在畫面上。無私人資料"
+  },
+  {
+    "file": "v109-well-kept-secrets.gif",
+    "video_number": "影片 120",
+    "entry_name": "Glacier AI Tech：Well-Kept Secrets 互動動畫講解網路、加密與比特幣（21 種語言）",
+    "reel_url": "https://www.facebook.com/reel/1251389210721125",
+    "segment_start": 3.0,
+    "duration": 4.0,
+    "size_bytes": 430437,
+    "what_it_shows": "四格：約 3 秒 RSA Step by Step、約 9 秒橢圓曲線與 14 單元側欄、約 18 秒 From Caesar to Enigma 回顧、約 23 秒 21 種語言選單。無私人資料"
   }
 ]
