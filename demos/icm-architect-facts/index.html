@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>icm-architect 查核卡（影片 121 重製）</title>
+<style>
+  :root {
+    --bg: #f3f1ea; --card: #fffcf6; --line: #d8d3c6; --text: #22201b;
+    --muted: #6f6a60; --bright: #111; --accent: #2c2b25; --done: #1f6b4a;
+    --warn: #8a4b12; --ok: #1f6b4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: #163f8a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; color: var(--bright); }
+  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .banner {
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 12px 0 16px;
+    background: #efe8d8; border: 1px solid #d3c7a8;
+  }
+  button {
+    font: inherit; background: #fff; color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step.done { border-color: var(--done); }
+  .step .k { font-size: 11px; color: var(--muted); }
+  .step .t { font-weight: 600; }
+  .explain { min-height: 8em; font-size: 14px; margin: 0; }
+  .explain .tag { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line); }
+  .tag.ok { color: var(--ok); border-color: #b7d4c4; background: #eef6f1; }
+  .tag.warn { color: var(--warn); border-color: #e2c4a4; background: #f8efe4; }
+  .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+  <h1>icm-architect 查核卡（影片 121 重製）<small>依影片 121 的 README 捲動重製，不是官方產品本體</small></h1>
+  <div class="banner">查核時間是 2026-12-10 台北時間。兩個模式與 MIT 對得上。說明文「六種工作區模式」與倉庫的五種 forms 不符。公開 GitHub 網址已在畫面上，不標引流。</div>
+  <div class="row">
+    <button class="primary" id="play" type="button">播放一輪</button>
+    <button id="step" type="button">下一則</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>查核步驟（示意）</h2>
+      <div class="steps" id="steps"></div>
+    </div>
+    <div class="card">
+      <h2>這一則</h2>
+      <p class="explain" id="explain"></p>
+    </div>
+  </div>
+  <p class="foot">來源：影片 121。<a href="https://www.facebook.com/reel/1155388507376191">Facebook Reel</a>（分享連結 <a href="https://www.facebook.com/share/r/1JkkD6kh9b/">share/r/1JkkD6kh9b</a>）；<a href="https://github.com/RinDig/icm-architect">RinDig/icm-architect</a>。</p>
+</div>
+<script>
+const STEPS = [
+  {
+    k: "01",
+    t: "畫面是公開 README",
+    tag: "ok",
+    tagText: "網址在畫面上",
+    html: "全程是 <a href=\"https://github.com/RinDig/icm-architect\">RinDig/icm-architect</a> 的 GitHub README。頂部固定寫出這個網址。說明文寫 GitHub link is in the comments，但公開網址已在畫面上，不是留言換連結。"
+  },
+  {
+    k: "02",
+    t: "Build 與 Restructure 對得上",
+    tag: "ok",
+    tagText: "兩個模式",
+    html: "README 寫 Two modes。Build 從描述工作的方式抽出結構並搭工作區。Restructure 稽核既有資料夾，分類檔案，提出遷移對照供核准後再遷移並驗證。"
+  },
+  {
+    k: "03",
+    t: "「六種模式」對不上五種 forms",
+    tag: "warn",
+    tagText: "數量不符",
+    html: "說明文寫 Six workspace patterns。README 與 references/forms.md 列出五種 forms：Pipeline、Record library、Knowledge bundle、Context map、System map。說明文舉的例子對得上其中四種，但六種這個數字對不上。"
+  },
+  {
+    k: "04",
+    t: "MIT 與 walk test 對得上",
+    tag: "ok",
+    tagText: "對得上",
+    html: "GitHub license 與 README 都是 MIT。walk test 是讓沒有記憶的 agent 只靠檔案定位、行動並回報狀態。2026-12-10 為 10,854 星。"
+  },
+  {
+    k: "05",
+    t: "SkillSpector 是模式命中",
+    tag: "ok",
+    tagText: "非漏洞證明",
+    html: "2026-12-10 用 <code>skillspector scan --no-llm</code> 掃這份 skill：score 14、LOW、CAUTION，2 則 MEDIUM（LP3、EA2）。這是 pattern 命中，不是已確認漏洞。"
+  }
+];
+
+function paint(active) {
+  stepsEl.innerHTML = STEPS.map((s, n) => {
+    const cls = n === active ? 'step on' : (n < active ? 'step done' : 'step');
+    return `<button class="${cls}" type="button" data-i="${n}"><div class="k">${s.k}</div><div class="t">${s.t}</div></button>`;
+  }).join('');
+  const s = STEPS[active];
+  explainEl.innerHTML = `<span class="tag ${s.tag}">${s.tagText}</span>${s.html}`;
+  i = active;
+}
+function play() {
+  stop();
+  paint(0);
+  let n = 0;
+  timer = setInterval(() => {
+    n += 1;
+    if (n >= STEPS.length) { stop(); return; }
+    paint(n);
+  }, 2200);
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function next() { stop(); paint((i + 1) % STEPS.length); }
+function reset() { stop(); paint(0); }
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('step').addEventListener('click', next);
+document.getElementById('reset').addEventListener('click', reset);
+stepsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  stop();
+  paint(Number(b.dataset.i));
+});
+paint(0);
+</script>
+</body>
+</html>
+

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azaris／Jarvis 平台查核卡（影片 131 重製）</title>
+<style>
+  :root {
+    --bg: #f3f1ea; --card: #fffcf6; --line: #d8d3c6; --text: #22201b;
+    --muted: #6f6a60; --bright: #111; --accent: #2c2b25; --done: #1f6b4a;
+    --warn: #8a4b12; --ok: #1f6b4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: #163f8a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; color: var(--bright); }
+  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .banner {
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 12px 0 16px;
+    background: #efe8d8; border: 1px solid #d3c7a8;
+  }
+  button {
+    font: inherit; background: #fff; color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step.done { border-color: var(--done); }
+  .step .k { font-size: 11px; color: var(--muted); }
+  .step .t { font-weight: 600; }
+  .explain { min-height: 8em; font-size: 14px; margin: 0; }
+  .explain .tag { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line); }
+  .tag.ok { color: var(--ok); border-color: #b7d4c4; background: #eef6f1; }
+  .tag.warn { color: var(--warn); border-color: #e2c4a4; background: #f8efe4; }
+  .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+  <h1>Azaris／Jarvis 平台查核卡（影片 131 重製）<small>依影片 131 重製，不是 Azaris 本體，也不會連到 Azaris 或替你留言</small></h1>
+  <div class="banner">查核時間是 2026-12-13 台北時間。依 azaris.ai 文件、launch.azaris.ai、Inkbox 部落格與 OpenAI 公告。影片要留言「Azaris」換連結，屬引流；公開網站可直接開啟。</div>
+  <div class="row">
+    <button class="primary" id="play" type="button">播放一輪</button>
+    <button id="step" type="button">下一則</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>查核步驟（示意）</h2><div class="steps" id="steps"></div></div>
+    <div class="card"><h2>這一則</h2><p class="explain" id="explain"></p></div>
+  </div>
+  <p class="foot">來源：影片 131。<a href="https://www.facebook.com/reel/1782242676390235">Facebook Reel</a>。公開來源：<a href="https://azaris.ai">azaris.ai</a>。</p>
+</div>
+<script>
+const STEPS = [
+  {k:"01", t:"留言「Azaris」是引流", tag:"warn", tagText:"⚠️ 引流", html:"說明文最後要留言 Azaris 才私訊連結。公開網站可直接開啟，不必留言：azaris.ai（文件）與 launch.azaris.ai（方案頁）。"},
+  {k:"02", t:"平台存在、就是 Jarvis 影片用的", tag:"ok", tagText:"已查證", html:"azaris.ai 有文件站；launch.azaris.ai 寫「Every Jarvis video you've watched was running on Azaris」。"},
+  {k:"03", t:"作者與產品的關係", tag:"warn", tagText:"Reel 沒講", html:"Reel 沒說，但 Luke 較長的 YouTube 影片說明寫他是 Azaris 共同創辦人。這是創辦人的產品宣傳，不是第三方評測。"},
+  {k:"04", t:"「不綁模型」", tag:"warn", tagText:"部分", html:"官方文件與 Inkbox 都寫 model-agnostic；方案含每月 AI 額度，也可接自己的 ChatGPT 方案或 OpenAI／Claude 金鑰。畫面的選單是有限的目錄，不是「任何模型」。"},
+  {k:"05", t:"GPT-6.1 Sol、Claude、Grok、DeepSeek", tag:"warn", tagText:"部分", html:"GPT-6.1 Sol 確實存在（OpenAI 公告，gpt-6.1-sol）。Claude 系列、Grok、DeepSeek 在畫面清單與圖示裡看得到，但官方文件沒列出 Grok、DeepSeek，本則沒有實際操作。"},
+  {k:"06", t:"一鍵換模型，記憶跟著走", tag:"warn", tagText:"部分", html:"文件寫各通道共用同一個 agent 與記憶，換模型在聊天裡選；與影片一致，但沒有實測換模型前後記憶是否完整保留。"},
+  {k:"07", t:"每個 agent 一個電話號碼、各種通道", tag:"warn", tagText:"部分", html:"iMessage 與電話由 Inkbox 提供（2026-11-04 部落格）。畫面有 WhatsApp，但 FAQ 只列 Telegram、Slack、Discord、Buzz；「每個 agent 一個號碼」沒在公開文件找到。"},
+  {k:"08", t:"超過一千種工具", tag:"ok", tagText:"官方宣稱", html:"launch.azaris.ai 寫 1,000+ integrations；Luke 較長影片說約 1,300 個。廠商自己的數字，沒有獨立驗證。"},
+  {k:"09", t:"「免費試看看」", tag:"warn", tagText:"部分", html:"官網寫 Free for 3 days，之後每月 97 美元，隨時可取消；不是長期免費。FAQ 另有分潤計畫，私訊的連結可能是推薦連結（沒有證據，只是提醒）。"},
+  {k:"10", t:"安全性", tag:"warn", tagText:"未驗證", html:"影片沒有評估。文件寫每位客戶一台獨立機器、金鑰放保險庫、操作有紀錄，但是廠商自述；agent 會讀信箱與日曆，連接前要自行評估權限。"}
+];
+
+function paint(active) {
+  stepsEl.innerHTML = STEPS.map((s, n) => {
+    const cls = n === active ? 'step on' : (n < active ? 'step done' : 'step');
+    return `<button class="${cls}" type="button" data-i="${n}"><div class="k">${s.k}</div><div class="t">${s.t}</div></button>`;
+  }).join('');
+  const s = STEPS[active];
+  explainEl.innerHTML = `<span class="tag ${s.tag}">${s.tagText}</span>${s.html}`;
+  i = active;
+}
+function play() {
+  stop();
+  paint(0);
+  let n = 0;
+  timer = setInterval(() => {
+    n += 1;
+    if (n >= STEPS.length) { stop(); return; }
+    paint(n);
+  }, 2200);
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function next() { stop(); paint((i + 1) % STEPS.length); }
+function reset() { stop(); paint(0); }
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('step').addEventListener('click', next);
+document.getElementById('reset').addEventListener('click', reset);
+stepsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  stop();
+  paint(Number(b.dataset.i));
+});
+paint(0);
+</script>
+</body>
+</html>
+

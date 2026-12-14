@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 本週熱門前五名星數查核卡（影片 132 重製）</title>
+<style>
+  :root {
+    --bg: #f3f1ea; --card: #fffcf6; --line: #d8d3c6; --text: #22201b;
+    --muted: #6f6a60; --bright: #111; --accent: #2c2b25; --done: #1f6b4a;
+    --warn: #8a4b12; --ok: #1f6b4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: #163f8a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; color: var(--bright); }
+  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .banner {
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 12px 0 16px;
+    background: #efe8d8; border: 1px solid #d3c7a8;
+  }
+  button {
+    font: inherit; background: #fff; color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step.done { border-color: var(--done); }
+  .step .k { font-size: 11px; color: var(--muted); }
+  .step .t { font-weight: 600; }
+  .explain { min-height: 8em; font-size: 14px; margin: 0; }
+  .explain .tag { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line); }
+  .tag.ok { color: var(--ok); border-color: #b7d4c4; background: #eef6f1; }
+  .tag.warn { color: var(--warn); border-color: #e2c4a4; background: #f8efe4; }
+  .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+  <h1>GitHub 本週熱門前五名星數查核卡（影片 132 重製）<small>依影片 132 重製，回答「他們有什麼功能所以多了很多星？」；不會安裝或 clone 任何東西</small></h1>
+  <div class="banner">查核時間是 2026-12-13 台北時間。依 GitHub 每週熱門、各倉庫 README 與 releases、githubtrending.today 每日星數。漲星原因是推測，沒有來源能證明因果。</div>
+  <div class="row">
+    <button class="primary" id="play" type="button">播放一輪</button>
+    <button id="step" type="button">下一則</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>查核步驟（示意）</h2><div class="steps" id="steps"></div></div>
+    <div class="card"><h2>這一則</h2><p class="explain" id="explain"></p></div>
+  </div>
+  <p class="foot">來源：影片 132。<a href="https://www.facebook.com/reel/1467938371629098">Facebook Reel</a>。榜單：<a href="https://github.com/trending?since=weekly">GitHub 每週熱門</a>。</p>
+</div>
+<script>
+const STEPS = [
+  {k:"01", t:"本週新增星數", tag:"ok", tagText:"已查證", html:"Orca +19,818、Strata +9,798、Magnitude +8,325、DESIGN.md 選集 +5,515、OpenUI +5,302，與今天 GitHub 每週熱門頁完全一致。這五個是影片挑出的 AI 專案，同一頁另有 hindsight +7,402 等倉庫。"},
+  {k:"02", t:"Orca：讓代理分工修程式", tag:"ok", tagText:"功能對得上", html:"README：一個 agent 拆工作、開多個 worker agent 再收回結果；Bots 可在 Slack、Linear、GitHub 請它修 bug，回來拿到測過的 PR。總星數 178,797。"},
+  {k:"03", t:"Orca 為什麼漲", tag:"warn", tagText:"推測", html:"不是單週爆紅：每日新增從 11 月中約 700～1,200，升到 12/7～12/10 每天約 3,100～3,400。11/19 加入 Bots，12/9 可在聊天中途換 agent。推測是長期功能與幾乎每天發版，沒有單一事件。"},
+  {k:"04", t:"Strata：免註冊在本機看圖寫程式", tag:"ok", tagText:"部分對得上", html:"README 寫 No account needed，可在本機聊天、寫程式、處理圖片；桌面 app 有聊天、檔案與即時預覽。「看圖寫程式」的說法較籠統。總星數 62,102。"},
+  {k:"05", t:"Strata 為什麼漲", tag:"warn", tagText:"推測", html:"每日新增 12/1～12/3 約 270～350，12/6 達 2,609。時間與 12/4～12/5 的 0.2.26、0.2.27 支援 Qwen4-35B-A3B 重合。只是時間重合，不是證明。"},
+  {k:"06", t:"Magnitude：用固態硬碟分擔模型容量", tag:"ok", tagText:"功能對得上", html:"README：把模型分散到 GPU、RAM 與 SSD，讓一般 Mac 與 PC 跑較大的模型。總星數 18,707。"},
+  {k:"07", t:"Magnitude 為什麼漲", tag:"warn", tagText:"推測", html:"12/1～12/5 每天約 60～200，12/6 升到 975，12/7～12/10 每天約 1,300～1,660。同期有多篇介紹 SSD 串流大模型的文章；本週版本多是修補。推測與曝光有關。"},
+  {k:"08", t:"DESIGN.md 選集：從真實網站整理設計規範", tag:"ok", tagText:"功能對得上", html:"README：從真實網站整理的 DESIGN.md 集合，放進專案讓 coding agent 生成風格一致的 UI。總星數 139,920。12/2 起每日新增升到約 1,350～1,500，之後降到約 490。漲星原因無法證實。"},
+  {k:"09", t:"OpenUI：讓 AI 邊生成邊顯示介面", tag:"ok", tagText:"功能對得上", html:"README：生成式 UI 框架，核心是精簡、以串流為先的 OpenUI Lang，模型輸出時逐步渲染介面。總星數 23,285。12/5～12/7 每天約 1,000～1,255；12/7 發佈 Vue、Svelte 1.3.0 與 Swift 版。原因無法證實。"},
+  {k:"10", t:"影片沒說的", tag:"warn", tagText:"影片未說明", html:"影片只給一句功能說明，沒有解釋漲星原因。五個專案都在解決 AI 寫程式或本機跑模型的需求，上榜本身也會帶來曝光（推測）。"}
+];
+
+function paint(active) {
+  stepsEl.innerHTML = STEPS.map((s, n) => {
+    const cls = n === active ? 'step on' : (n < active ? 'step done' : 'step');
+    return `<button class="${cls}" type="button" data-i="${n}"><div class="k">${s.k}</div><div class="t">${s.t}</div></button>`;
+  }).join('');
+  const s = STEPS[active];
+  explainEl.innerHTML = `<span class="tag ${s.tag}">${s.tagText}</span>${s.html}`;
+  i = active;
+}
+function play() {
+  stop();
+  paint(0);
+  let n = 0;
+  timer = setInterval(() => {
+    n += 1;
+    if (n >= STEPS.length) { stop(); return; }
+    paint(n);
+  }, 2200);
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function next() { stop(); paint((i + 1) % STEPS.length); }
+function reset() { stop(); paint(0); }
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('step').addEventListener('click', next);
+document.getElementById('reset').addEventListener('click', reset);
+stepsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  stop();
+  paint(Number(b.dataset.i));
+});
+paint(0);
+</script>
+</body>
+</html>
+

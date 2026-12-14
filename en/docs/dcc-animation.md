@@ -208,3 +208,43 @@ These are rule and pattern hits, not proof of a vulnerability or of malware.
 Interactive recreation: [nedo-web-sim-facts](https://wiki.singularityengine.dev/demos/nedo-web-sim-facts/) (a fact card comparing the caption, the paper/project page/README training times, and the two public repos; it does not install anything). Audio: nearly silent; no identifiable voiceover or track name. GIF: dress-form cloth at about 6 and 14 seconds, and the Gelée soft-body tray at about 33 and 38 seconds.
 
 ![Dress-form cloth and the Gelée soft-body tray](../../assets/gifs/v108-nedo-web-sim.gif)
+
+### 0169　⚠️ [Do Agenticly: Claude builds a rain-soaked neon alley in Blender in eight layers from pure Python (comment “SYSTEM” for the 8-layer guide; no public source found)](https://www.facebook.com/reel/1466015249062188) ⚠️
+
+A Do Agenticly reel of about 29.6 seconds showing Claude building a rain-soaked neon alley in Blender in eight layers from pure Python: blockout, model, color, texture, materials, neon, rain, and air. The screen shows each layer’s script name and stats, such as 804K triangles, 97 neon tubes, and 11,000 raindrops, and states 0 image textures. The caption asks viewers to comment “SYSTEM” to get the 8-layer guide and the four prompts, so this is gated bait. No public source was found, so this entry can only record what the video and caption show. Source: Video 125.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ gated bait · visual explainer · mid credibility (the eight layer names and the per-layer stats on screen match the caption; the 2,443 lines, the four prompts, and the guide contents could not be checked; no public source) | — | ⚠️ [Video 125](https://www.facebook.com/reel/1466015249062188) ⚠️ |
+
+Do Agenticly uploaded this vertical Facebook video of about 29.6 seconds (1080×1920, 30 fps, AV1; info.json timestamp 1796883552, which is 2026-12-10 06:19:12 UTC and 2026-12-10 14:19:12 Asia/Taipei; upload_date 20261210). Brian sent [this reel](https://www.facebook.com/reel/1466015249062188) in chat, not through LINE. There is audio (integrated loudness −14.1 LUFS, LRA 4.4 LU); the track is not named, and no verbatim transcript was made.
+
+The caption reads: “Comment SYSTEM and we’ll send you the 8-layer system that built this.” It continues: “Claude built this rain-soaked neon alley in Blender, layer by layer, from pure Python: blockout, model, color, texture, materials, neon, rain, air. 2,443 lines of code. 0 image textures. No scans, no downloaded models, no AI video. The guide has the 8 layers, the 4 prompts we used, and the checks that caught our mistakes before the render.” The end card shows a “Comment SYSTEM” label. That is comment-keyword bait, so this entry is marked ⚠️. Searching the public web and Facebook found no public page or repository for the guide, so there is nothing to link directly.
+
+On screen: the opening shows the finished neon alley with “Claude + Blender” at the top. A progress bar runs from 01/08 to 08/08, and each layer shows a script name and stats, typed out on screen:
+
+- 1 Blockout: alley_plan.py, 72 blocks, a 63 m alley.
+- 2 Model: alley_build.py, 804K triangles, 354 windows.
+- 3 Color: alley_color.py, 61 materials, 88 colours.
+- 4 Texture: alley_tex.py, 21 patterns, 0 image textures.
+- 5 Materials: alley_mat.py, 5,182 shader nodes.
+- 6 Neon: alley_light.py, 97 neon tubes, 178 lights.
+- 7 Rain: alley_rain.py, 11,000 raindrops, wet asphalt.
+- 8 Air: alley_air.py, volumetric haze, steam.
+
+The closing card reads “no scans · no downloaded textures · no AI video” with “Comment SYSTEM” over it.
+
+Checked on 2026-12-11, Taipei time (from the screen and public web searches only; the guide and scripts were not obtained, and nothing was rerun):
+
+- Eight layers and their order: the caption lists blockout, model, color, texture, materials, neon, rain, air, matching the on-screen labels 1 to 8 in the same order. Matches.
+- Per-layer stats: the numbers above are read from the on-screen captions, and they agree with the caption’s 0 image textures (the alley_tex.py line also says 0 image textures). They are figures shown in the video, not independent measurements.
+- 2,443 lines of code: a caption claim. The screen shows no line counts and the scripts were not obtained, so this could not be summed or checked.
+- Pure Python, no scans, no downloaded models, no AI video: claims in the caption and the closing card. The footage looks like a Blender render, but no files or process were found to back it up, so this is unverified.
+- Four prompts and the checks that caught mistakes: mentioned only in the caption; the contents were not seen.
+- Public source for the guide: searches for “Do Agenticly” and the keywords found no public page, repository, or download link. It is not a repository, so SkillSpector was not run.
+
+Related but different entries: SEQ 0104 (Higgsfield + Fable 5.2 shooter-game models) and SEQ 0127 (Fable 5.2 coding a 3D Shibuya) have a similar theme but different sources and content, so they are not merged.
+
+Interactive recreation: [blender-neon-alley-layers-facts](https://wiki.singularityengine.dev/demos/blender-neon-alley-layers-facts/) (an eight-layer fact card that lists the on-screen stats and verification status; it does not render anything or comment). GIF: blockout at about 4 seconds, color at about 9 seconds, neon at about 17 seconds, and air at about 24 seconds; the end-card “Comment SYSTEM” bait is omitted. Token usage: 未提供.
+
+![The blockout, color, neon, and air layers](../../assets/gifs/v114-blender-neon-alley-layers.gif)

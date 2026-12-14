@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude larping 九個儀表板小清單（影片 128 重製）</title>
+<style>
+  :root {
+    --bg: #f3f1ea; --card: #fffcf6; --line: #d8d3c6; --text: #22201b;
+    --muted: #6f6a60; --bright: #111; --accent: #2c2b25; --done: #1f6b4a;
+    --warn: #8a4b12; --ok: #1f6b4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: #163f8a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; color: var(--bright); }
+  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .banner {
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 12px 0 16px;
+    background: #efe8d8; border: 1px solid #d3c7a8;
+  }
+  button {
+    font: inherit; background: #fff; color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step.done { border-color: var(--done); }
+  .step .k { font-size: 11px; color: var(--muted); }
+  .step .t { font-weight: 600; }
+  .explain { min-height: 8em; font-size: 14px; margin: 0; }
+  .explain .tag { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line); }
+  .tag.ok { color: var(--ok); border-color: #b7d4c4; background: #eef6f1; }
+  .tag.warn { color: var(--warn); border-color: #e2c4a4; background: #f8efe4; }
+  .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+  <h1>Claude larping 九個儀表板小清單（影片 128 重製）<small>依影片 128 重製，這不是真的 agent，也不會控制任何東西</small></h1>
+  <div class="banner">這是搞笑概念動畫：畫面上的場景與數字都是虛構設計，沒有可核對的外部資料，也沒有倉庫或連結。</div>
+  <div class="row">
+    <button class="primary" id="play" type="button">播放一輪</button>
+    <button id="step" type="button">下一則</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>九個場景（示意）</h2><div class="steps" id="steps"></div></div>
+    <div class="card"><h2>場景說明</h2><p class="explain" id="explain"></p></div>
+  </div>
+  <p class="foot">來源：影片 128。<a href="https://www.facebook.com/reel/28962781493400358">Facebook Reel</a>。</p>
+</div>
+<script>
+const STEPS = [
+  {k:"01", t:"Master Control", tag:"warn", tagText:"虛構", html:"日數 01 / 14、預算 $2,400。把出門曬太陽當成十四天專案，還要派工、算預算。笑點：goal: touch grass"},
+  {k:"02", t:"Inbox War Room", tag:"warn", tagText:"虛構", html:"48,375 個項目、5.8 days。節點有 inbox_zero、unsubscribe.vec、reply_draft：連退訂電子報都像作戰。笑點：目標 NEWSLETTER"},
+  {k:"03", t:"Sleep Debt Scanner", tag:"warn", tagText:"虛構", html:"睡眠 4h 12m、債務 -31.4h、影片 23；原因欄寫 one more video。笑點：一支影片的代價"},
+  {k:"04", t:"Playlist Memory Graph", tag:"warn", tagText:"虛構", html:"約 41,200 筆、skip rate 0.94、mood match 0.95；節點有 gym_bangers.md、sad_lofi、cry_in_car.md，下一首是 same song。笑點：同一首歌"},
+  {k:"05", t:"Post gm Decision Pipeline", tag:"warn", tagText:"虛構", html:"12 個 head、延遲約 312 ms、每個字 $0.31、viral fit 0.88；head 有 coffee_state、vowel_count。笑點：十二個 agent 發一個字"},
+  {k:"06", t:"Text Back? Decision Tree", tag:"warn", tagText:"虛構", html:"深度 9、搜尋 3,984 個節點；reply now／wait／leave on read，double_text 被擋，結論 wait 3 min。笑點：等三分鐘再回"},
+  {k:"07", t:"Plant Watering Ops", tag:"warn", tagText:"虛構", html:"土壤濕度 31.1%、thirst index 0.81、用水 40 ml：24/7 監看一盆蕨類。笑點：一盆蕨類"},
+  {k:"08", t:"Grocery Trading Floor", tag:"warn", tagText:"虛構", html:"購物車 $18.55、EGGS +3.2%、4 個部位；avocado HOLD，還有 strategy.py 的 if avocado.ripe 判斷。笑點：雞蛋漲 3.2%"},
+  {k:"09", t:"Weekend Plans", tag:"warn", tagText:"虛構", html:"訊號 2,186、3 個行事曆、0 位朋友有空、待在家機率 0.97；節點有 cal/work、friends.json、sat.sofa。笑點：0 位朋友有空"}
+];
+
+function paint(active) {
+  stepsEl.innerHTML = STEPS.map((s, n) => {
+    const cls = n === active ? 'step on' : (n < active ? 'step done' : 'step');
+    return `<button class="${cls}" type="button" data-i="${n}"><div class="k">${s.k}</div><div class="t">${s.t}</div></button>`;
+  }).join('');
+  const s = STEPS[active];
+  explainEl.innerHTML = `<span class="tag ${s.tag}">${s.tagText}</span>${s.html}`;
+  i = active;
+}
+function play() {
+  stop();
+  paint(0);
+  let n = 0;
+  timer = setInterval(() => {
+    n += 1;
+    if (n >= STEPS.length) { stop(); return; }
+    paint(n);
+  }, 2200);
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function next() { stop(); paint((i + 1) % STEPS.length); }
+function reset() { stop(); paint(0); }
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('step').addEventListener('click', next);
+document.getElementById('reset').addEventListener('click', reset);
+stepsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  stop();
+  paint(Number(b.dataset.i));
+});
+paint(0);
+</script>
+</body>
+</html>
+

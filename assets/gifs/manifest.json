@@ -928,5 +928,125 @@
     "duration": 4.0,
     "size_bytes": 430437,
     "what_it_shows": "四格：約 3 秒 RSA Step by Step、約 9 秒橢圓曲線與 14 單元側欄、約 18 秒 From Caesar to Enigma 回顧、約 23 秒 21 種語言選單。無私人資料"
+  },
+  {
+    "file": "v110-icm-architect.gif",
+    "video_number": "影片 121",
+    "entry_name": "Pinoyfreecoder：icm-architect 用資料夾結構當 agent 架構（RinDig/icm-architect）",
+    "reel_url": "https://www.facebook.com/reel/1155388507376191",
+    "segment_start": 1.0,
+    "duration": 3.0,
+    "size_bytes": 451571,
+    "what_it_shows": "三格：約 1 秒 README 開頭與頂部倉庫網址、約 25 秒捲到 Install 與五種 forms、約 29 秒回到 What it does。底部是一般 Follow，不是留言換連結。無私人資料"
+  },
+  {
+    "file": "v111-seven-claude-animation-skills.gif",
+    "video_number": "影片 122",
+    "entry_name": "Artem Novitckii：七個 Claude 動畫 skill（teardown、anatomy、factory-skill、TinyCharts、SeeCode、anima、machine-skill；⚠️ 留言「ANIMATE」換連結）",
+    "reel_url": "https://www.facebook.com/reel/3319980734862320",
+    "segment_start": 8.0,
+    "duration": 4.0,
+    "size_bytes": 429029,
+    "what_it_shows": "四格：約 8 秒 teardown、約 16 秒 anatomy、約 28 秒 factory-skill、約 38 秒 TinyCharts；已略過片尾留言 ANIMATE 卡。無私人資料"
+  },
+  {
+    "file": "v112-magnitude-local-inference.gif",
+    "video_number": "影片 123",
+    "entry_name": "Nick Saraev：Magnitude 在一般電腦跑大型 AI 模型（開源推論引擎；⚠️ 留言「LOCAL」換連結）",
+    "reel_url": "https://www.facebook.com/reel/1166808946278895",
+    "segment_start": 5.0,
+    "duration": 4.0,
+    "size_bytes": 403392,
+    "what_it_shows": "四格：約 5 秒載入 Qwen3.6 35B-A3B、約 14 秒星數 10,455 與 Crossed 9,000、約 25 秒 5% of the model, per word、約 37 秒 Claude Code／Codex／Cline 連到 Magnitude；已略過片尾留言 Local 卡。無私人資料"
+  },
+  {
+    "file": "v113-harness2-recursive-harness.gif",
+    "video_number": "影片 124",
+    "entry_name": "hayderdotdev：Harness² 讓 AI agent 遞迴改進自己的執行設定（google-research/harness2；⚠️ 留言「HARNESS」換設定指南）",
+    "reel_url": "https://www.facebook.com/reel/1010563482130010",
+    "segment_start": 6.0,
+    "duration": 4.0,
+    "size_bytes": 515739,
+    "what_it_shows": "四格：約 6 秒 It's called Harness²、約 16 秒 Its memory、約 30 秒 a better setup、約 40 秒 +11.5 pts 成績畫面；已略過片尾留言 harness 卡。無私人資料"
+  },
+  {
+    "file": "v114-blender-neon-alley-layers.gif",
+    "video_number": "影片 125",
+    "entry_name": "Do Agenticly：Claude 用純 Python 分八層在 Blender 蓋出雨夜霓虹巷（⚠️ 留言「SYSTEM」換八層指南；未找到公開來源）",
+    "reel_url": "https://www.facebook.com/reel/1466015249062188",
+    "segment_start": 4.0,
+    "duration": 4.0,
+    "size_bytes": 613759,
+    "what_it_shows": "四格：約 4 秒 blockout、約 9 秒 color、約 17 秒 neon、約 24 秒 air；已略過片尾留言 SYSTEM 卡。無私人資料"
+  },
+  {
+    "file": "v115-x-cnemalek-seven-repos.gif",
+    "video_number": "影片 126",
+    "entry_name": "@cnemalek：Anthropic「第二大腦」七個 GitHub repo 清單（附的影片是無關的公司資料夾概念動畫）",
+    "reel_url": "https://x.com/cnemalek/status/2131004272460382438",
+    "segment_start": 1.0,
+    "duration": 4.0,
+    "size_bytes": 397718,
+    "what_it_shows": "四格：約 1 秒 1/7 安裝、約 8 秒 3/7 六部門、約 16 秒 6/7 Make MCP、約 23 秒 7/7 Autopilot；是貼文附的概念動畫，不是倉庫畫面。無私人資料"
+  },
+  {
+    "file": "v116-david-ooi-magnitude-66gb.gif",
+    "video_number": "影片 127",
+    "entry_name": "David Ooi：24GB 顯示卡跑 66GB 模型的 Magnitude（開源推論引擎；⚠️ 留言「RUN」換連結與硬體清單）",
+    "reel_url": "https://www.facebook.com/reel/1895563678374223",
+    "segment_start": 6.8,
+    "duration": 4.0,
+    "size_bytes": 214912,
+    "what_it_shows": "四格：約 7 秒 GitHub About、約 17 秒 README 專家圖卡、約 29 秒 The Neuron 的 66 GB／41 tokens 報導、約 36 秒 decode 數字但書；已略過片尾留言 RUN 字幕。無私人資料"
+  },
+  {
+    "file": "v117-claude-larping-hud.gif",
+    "video_number": "影片 128",
+    "entry_name": "Artem Novitckii：「the art of claude larping」九個誇張的 Claude 儀表板（搞笑概念動畫，不是實作）",
+    "reel_url": "https://www.facebook.com/reel/28962781493400358",
+    "segment_start": 0.5,
+    "duration": 5.0,
+    "size_bytes": 470292,
+    "what_it_shows": "五格：約 0.5 秒 Master Control、約 2.5 秒 Inbox War Room、約 4.5 秒 Playlist Memory Graph、約 6.5 秒 Text Back 決策樹、約 8.5 秒 Grocery Trading Floor；無片尾字卡或促銷海報。無私人資料"
+  },
+  {
+    "file": "v118-mcpmarket-agent-skills.gif",
+    "video_number": "影片 129",
+    "entry_name": "Tech by aly：MCP Market 的 Agent Skills 目錄（可逛、可裝、可賣 Claude／Codex 技能的市集）",
+    "reel_url": "https://www.facebook.com/reel/1472989091460832",
+    "segment_start": 1.0,
+    "duration": 4.0,
+    "size_bytes": 300091,
+    "what_it_shows": "四格：約 1 秒首頁、約 4 秒技能卡片牆、約 8 秒搜尋 agent skill、約 12.5 秒 Background Coding Agent 頁面；已略過片尾吉祥物 FOLLOW FOR MORE 字卡。無私人資料"
+  },
+  {
+    "file": "v119-aitmpl-claude-code-templates.gif",
+    "video_number": "影片 130",
+    "entry_name": "UTech：AITMPL（Claude Code Templates）一千多個可直接裝的 skills、agents、hooks、MCP 元件（⚠️ 留言「temp」換連結）",
+    "reel_url": "https://www.facebook.com/reel/2443501919517274",
+    "segment_start": 2.0,
+    "duration": 4.0,
+    "size_bytes": 204693,
+    "what_it_shows": "四格：約 2 秒首頁與統計、約 6 秒搜尋 frontend、約 16 秒 Frontend Design 頁、約 22 秒 Mods 頁；已略過片尾 Follow For More 字卡。無私人資料"
+  },
+  {
+    "file": "v120-azaris-jarvis-model-agnostic.gif",
+    "video_number": "影片 131",
+    "entry_name": "Luke Builds AI：Azaris（Jarvis 背後的託管式多模型 agent 平台）一鍵換模型、記憶跟著走（⚠️ 留言「Azaris」換連結）",
+    "reel_url": "https://www.facebook.com/reel/1782242676390235",
+    "segment_start": 13.0,
+    "duration": 5.0,
+    "size_bytes": 352610,
+    "what_it_shows": "五格：約 13 秒輸入框的 GPT-6.1 Sol、約 19.5 秒模型清單、約 31 秒通道選單、約 47 秒整合視窗、約 59 秒全螢幕語音 HUD；影片沒有片尾字卡。無私人資料"
+  },
+  {
+    "file": "v121-augur-github-weekly-top5.gif",
+    "video_number": "影片 132",
+    "entry_name": "奧微軟體（augur｜奧微軟體）：GitHub 本週最紅的 5 個 AI 開源專案（12/13）：Orca、Strata、Magnitude、DESIGN.md 選集、OpenUI",
+    "reel_url": "https://www.facebook.com/reel/1467938371629098",
+    "segment_start": 2.0,
+    "duration": 6.0,
+    "size_bytes": 358175,
+    "what_it_shows": "六格：片頭、OpenUI、DESIGN.md 選集、Magnitude、Strata、Orca；已略過片尾前五名回顧與訂閱字卡。無私人資料"
   }
 ]

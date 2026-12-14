@@ -468,3 +468,123 @@ SkillSpector 靜態掃描（2026-12-04 台北時間，skillspector 2.12.0，`sca
 可對照同一上傳帳號的其他概念儀表板（例如 SEQ 0158），題材不同，不要合併；SEQ 0099 只在別則裡提到 Andrew Ng 的課程，不是 OpenWorker，也不要合併。互動重現：[openworker-desktop-facts](https://wiki.singularityengine.dev/demos/openworker-desktop-facts/)（查核卡，對照說明文、畫面與官方文件，不會代為安裝或連到你的 Slack／日曆）。配樂：有配樂（loudness range 約 7.6 LU，true peak 約 -0.8 dBFS），曲名未標；未另做逐字聽寫。GIF：四張關鍵畫面，取自約 3、7、15、20 秒，可見工作漏斗、即時任務與 NVIDIA OpenShell 面板；已裁掉底部 Follow 橫幅，保留 SAVE IT（[v105-openworker-desktop-facts.gif](https://wiki.singularityengine.dev/assets/gifs/v105-openworker-desktop-facts.gif)）。
 
 ![OpenWorker 概念儀表板的工作漏斗、即時任務與 NVIDIA OpenShell 面板](../assets/gifs/v105-openworker-desktop-facts.gif)
+
+### 0168　⚠️ [hayderdotdev：Harness² 讓 AI agent 遞迴改進自己的執行設定（google-research/harness2；⚠️ 留言「HARNESS」換設定指南）](https://github.com/google-research/harness2) ⚠️
+
+hayderdotdev 的約 51 秒 Reel，以 3D 機器人動畫介紹 Harness²（google-research/harness2）：模型本身不變，而是測試並改進模型外圍的執行設定（harness，包含提示、工具、記憶、skills 等），並把每次改進的經驗累積下來給之後的任務用。說明文要留言「HARNESS」才給 setup guide，屬引流；GitHub 倉庫與論文可直接開啟。與 SEQ 0130（所謂 Google 9 頁 Agent Harness Engineering 文件）題材相近但不是同一份東西，不合併。來源：影片 124。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・動畫講解・可信度中高（倉庫、Apache-2.0、論文作者單位與 +11.5 分都對得上 README／論文；畫面星數動畫已過時） | 27,918（2026-12-11；畫面 27,049） | ⚠️ [影片 124](https://www.facebook.com/reel/1010563482130010) ⚠️ |
+
+hayderdotdev 上傳的約 51.0 秒直式 Facebook 影片（1080×1920、30 fps、AV1；info.json 的 timestamp 為 1796844676，即 2026-12-09 19:31:16 UTC、2026-12-10 03:31:16 Asia/Taipei；upload_date 欄為 20261209）。Brian 在對話傳來 [分享連結](https://www.facebook.com/share/r/1DE6r4Z7dx/)，沒有經 LINE；解析後的影片 id 為 1010563482130010，對應 [這則 Reel](https://www.facebook.com/reel/1010563482130010)。有旁白（積分響度 −14.1 LUFS，LRA 1.6 LU），曲名未標，未另做逐字聽寫。
+
+說明文：Your AI agent can rewrite its own setup now 🧰。列出 Open source, from Google researchers；The model stays the same；The setup around it gets tested and improved；Real runs use paid model calls。結尾 Comment HARNESS and I'll send you the setup guide. 片尾畫面也有留言框打 harness，接著出現一則私訊畫面：「Here's your setup guide」、Harness²、Setup guide 按鈕。這是留言關鍵字換指南，屬引流，故標 ⚠️。公開來源可直接開啟：[google-research/harness2](https://github.com/google-research/harness2)、[論文 arXiv:2610.14224](https://arxiv.org/abs/2610.14224)、[專案網站 harness2.github.io](https://harness2.github.io/)。README 的 Install 與 [setup guide](https://github.com/google-research/harness2/blob/main/docs/SETUP.md) 也是公開的。
+
+畫面：GitHub 頁 google-research／harness2，側欄 Apache-2.0 license、27.0k stars；星數動畫從 2,178 跳到 27,049。標題字卡 It's called Harness²，副標 Recursive Agent Harnessing for an Open World。動畫以機器人為主角，字幕出現 first does、that same、After that it、the right、what it learned、starts from、a single、by up to、The code。中段成績畫面引用 README 原文：Across three professional benchmarks and four model–harness configurations, a single Harness² step improves GLM-5 and Gemini 3.5 Flash over their base harnesses, with gains of up to 11.5 points on WorkBuddy-Bench…，大字 +11.5 pts。示範畫面顯示 $ harness2-demo --output runs/demo --k 2，上方是 README 的 The local demo runs both recursion modes with deterministic editors and real Python executions. It requires no model credentials. 程式畫面可見 paid model 與 Codex or OpenCode 字樣。
+
+查證（2026-12-11 台北時間，GitHub API、README、arXiv 與 Hugging Face 論文頁）：
+
+- [google-research/harness2](https://github.com/google-research/harness2) 存在、未封存，Apache-2.0，27,918 星、2,788 個 fork；建立於 2026-10-06。開源：對得上。
+
+- 星數：畫面側欄 27.0k，動畫停在 27,049；今天是 27,918。畫面數字已過時。
+
+- 來自 Google 研究者：論文作者單位寫 Northwestern University 與 Google Cloud AI Research，第一作者註明在 Google Cloud AI Research 實習期間完成這項工作。README 的 Disclaimer 寫 This is not an officially supported Google product. 所以「from Google researchers」大致成立，但不是 Google 官方支援的產品。
+
+- 模型不變、改進外圍設定：README 寫 harness 是模型周圍讓它能當 agent 運作的系統（提示、工具、記憶、skills、編排等），Harness² 在保持模型權重不變的情況下做兩層遞迴：任務層用 Propose–Probe–Compose 改進當前任務的執行 harness；harnessing 層把採用的 harness 與有證據支持的經驗更新到持續的 improvement harness。可編輯的元件有八個：system prompt、guardrails、memory、tool guidance、subagents、skills、scripts、plugins。與說明文相符。本則沒有實際執行。
+
+- +11.5 分：README 與論文摘要都寫單一步驟最多在 WorkBuddy-Bench 提升 11.5 分、JobBench 4.5 分、LAB 部分通過率 11.8 個百分點。與畫面 +11.5 pts 相符。這是作者自報的基準測試結果，本則沒有重跑。
+
+- 真實執行要付費呼叫模型：README 寫 Model-backed runs incur API costs，並說本機 demo 不需要模型憑證。與說明文相符。
+
+SkillSpector 2.12.0，`scan --no-llm`（2026-12-11 台北時間），掃整份倉庫（140 個檔，含 third_party 與 tests）：score 100、CRITICAL、DO_NOT_INSTALL；issues 123（CRITICAL 4、HIGH 39、MEDIUM 59、LOW 21）；覆蓋率 97.0%（133 個元件中 129 個完整，partial）。4 則 CRITICAL 都是 AST8，位於 tests/ 底下的測試檔。46 則命中在 third_party/。這是規則與模式命中，DO_NOT_INSTALL 不是惡意程式的證明。
+
+互動重現：[harness2-recursive-harness-facts](https://wiki.singularityengine.dev/demos/harness2-recursive-harness-facts/)（查核卡；不會代為留言或安裝）。GIF：約 6 秒 It's called Harness²、約 16 秒 Its memory、約 30 秒 a better setup、約 40 秒 +11.5 pts 成績畫面；已略過片尾留言 harness 卡。token 用量未提供。
+
+![It's called Harness²、記憶、better setup 與 +11.5 pts 成績畫面](../assets/gifs/v113-harness2-recursive-harness.gif)
+
+### 0170　[@cnemalek：Anthropic「第二大腦」七個 GitHub repo 清單（附的影片是無關的公司資料夾概念動畫）](https://x.com/cnemalek/status/2131004272460382438)
+
+@cnemalek 在 X 發的阿拉伯文長貼文，說 Anthropic 團隊悄悄在 GitHub 公開了 Claude Code 的內部工作，全部免費，並稱為「第二大腦」：七個倉庫，不用範本、不用設定精靈，clone 下來 Claude Code 就有 Anthropic 團隊的知識。貼文分兩組列出：Anthropic 自家三個，社群四個。貼文附的 24 秒影片與這份清單無關，是 Claude Code 公司資料夾的概念動畫，和影片 90（SEQ 0132）是同一段畫面。貼文沒有要求留言或追蹤換連結，連結全部是公開的 GitHub 頁面，所以不標 ⚠️。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 貼文清單・倉庫皆為公開真實倉庫・說明多數對得上・影片與文字不符・可信度中 | 見下列七個倉庫（2026-12-11） | [影片 126](https://x.com/cnemalek/status/2131004272460382438) |
+
+貼文時間 2026-12-10 20:33（Asia/Taipei；X 資料為 2026-12-10T12:33:05Z）。2026-12-11 讀取時，X 顯示約 2,389 個讚、273 次轉發、4,304 個書籤、264,612 次曝光、35 則回覆。長文取自 X 連結的完整內文（note_tweet），不是只有開頭 280 字。
+
+貼文列的七個倉庫，星數、授權與狀態取自 GitHub 公開頁面與 API（2026-12-11 台北時間，皆未封存）：
+
+- [anthropics/claude-code](https://github.com/anthropics/claude-code)：Anthropic 的組織，158,947 星。貼文說「從 v2.1.198 起子代理預設平行執行」。
+- [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks)：Anthropic 的組織，56,084 星，MIT。貼文說有 Orchestrator-Subagents 模式的可執行筆記本。
+- [anthropics/skills](https://github.com/anthropics/skills)：Anthropic 的組織，206,920 星。貼文說是 Anthropic 團隊與 Claude 一起用的技能資料夾（PDF、文件、簡報）。
+- [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents)：社群，MIT，27,139 星。貼文說有 100 多個專用子代理。
+- [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI)：社群，MIT，61,731 星。貼文說超過 53K 星。
+- [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)：社群，MIT，46,161 星。貼文說超過 28K 星。
+- [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers)：92,752 星，授權欄為 NOASSERTION。貼文說有 20 多個 MCP 伺服器。
+
+查證（2026-12-11 台北時間，貼文長文、GitHub API 與頁面、claude-code 的 CHANGELOG；沒有實際 clone 後執行任何程式）：
+
+- 七個倉庫都存在、公開、未封存，且前三個確實在 anthropics 組織下。屬實。
+- 「Anthropic 悄悄公開內部工作」：anthropics 組織的 claude-code、claude-cookbooks、skills 都是 Anthropic 自己維護的公開倉庫，但貼文沒有證據說它們是「內部工作」或「悄悄」公開，這是貼文的說法，未驗證。
+- 「v2.1.198 起子代理預設平行」：部分屬實。claude-code 的 CHANGELOG 2.1.198 寫的是 Subagents now run in the background by default（預設在背景執行，Claude 可繼續工作），不是「平行」。同一版的條目沒有提到平行。
+- 「Opus 5.5」：屬實。CHANGELOG 2.1.345 有 Opus 5.5 的字樣。貼文說有人還在用 Opus 5.5 開空白對話，這是貼文的口氣，不是可查證的資料。
+- 「claude-cookbooks 有 Orchestrator-Subagents 模式」：大致對得上。倉庫的 patterns/agents/ 下有 orchestrator_workers.ipynb、async_multi_agent_orchestration.ipynb 與 README（Building Effective Agents 的參考實作）；貼文說「和文章同一份程式碼」，文章沒有附上，無法比對。
+- 「anthropics/skills 是 Anthropic 團隊自己用的技能」：部分。倉庫 README 與目錄存在，內容含文件類技能，但「團隊自己在用」沒有查到公開說明，未驗證。
+- 「VoltAgent 100 多個專用子代理」：屬實。categories 目錄下有 166 個代理檔、README 列出 170 個項目。放進 .claude/agents 即可使用的做法，是該倉庫 README 的用法，這裡未實際執行。
+- crewAI「超過 53K 星」、LangGraph「超過 28K 星」：下限成立，但數字已偏舊，實測為 61,731 與 46,161。
+- modelcontextprotocol/servers「20 多個 MCP 伺服器」：不成立。README 寫明這個倉庫只放 MCP 指導小組維護的少數參考伺服器，src/ 現有 7 個（everything、fetch、filesystem、git、memory、sequentialthinking、time），其餘已移到 servers-archived。
+- 「七個倉庫就是第二大腦」「差距到一月就結束」：貼文的比喻與預測，沒有可驗證的依據。
+- 影片：24 秒、1080×1350、沒有音訊，內容是 Claude Code 公司資料夾概念動畫，七步、六個部門、5→17→22→37 分鐘計時、最後 7/7 Autopilot 與 Telegram 核准。與清單的任何倉庫都沒有關係，與影片 90（SEQ 0132，Altair AI）是同一段素材。影片中的 37 分鐘、20 筆名單等數字是動畫宣稱，不是量測。
+- 沒有逐字稿：影片無聲音，也沒有字幕。
+
+SkillSpector 2.12.0 `--no-llm`（只跑規則與模式，結果只是模式命中；DO_NOT_INSTALL 不是惡意程式的證明；沒有重跑任何程式）。只掃了兩個以文字與技能內容為主的倉庫，其餘三個是大型程式專案或已知產品倉庫，沒有逐一掃描：
+
+- anthropics/skills（commit c82f95b）：414 個元件，掃描 367 個（覆蓋 88.6%，部分檔案只掃了一部分），196 個命中（HIGH 57、MEDIUM 122、LOW 17），主要是 Data Exfiltration（74）、Excessive Agency（41）、Privilege Escalation（21）、Dangerous Code Execution（16）。分數 100／CRITICAL／DO_NOT_INSTALL，來自整個倉庫的範例腳本與文件類技能的寫檔、呼叫外部程式等模式。
+- VoltAgent/awesome-claude-code-subagents：202 個元件全數掃描，14 個命中（HIGH 6、MEDIUM 4、LOW 4），多為 Excessive Agency（4）、Data Exfiltration（3）。同樣是 100／CRITICAL／DO_NOT_INSTALL。
+- 其餘五個倉庫沒有掃描。若要使用，建議只裝需要的單一技能或單一子代理，先讀過內容，不要整個倉庫 clone 進專案。
+
+相近的條目：SEQ 0109（15 個 agent team 的 GitHub repo）與 SEQ 0132（同一段公司資料夾概念動畫，另一來源）。主題與素材相近，但來源與內容不同，不合併。
+
+互動重現：[seven-repos-claim-check](https://wiki.singularityengine.dev/demos/seven-repos-claim-check/)（七個倉庫與宣稱的查核卡，不會安裝或 clone 任何東西）。GIF：約 1 秒 1/7 安裝、約 8 秒 3/7 六部門、約 16 秒 6/7 Make MCP、約 23 秒 7/7 Autopilot 四格，是貼文附的概念動畫，不是倉庫畫面。token 用量未提供。
+
+![貼文附的 Claude Code 公司資料夾概念動畫，四個步驟畫面](../assets/gifs/v115-x-cnemalek-seven-repos.gif)
+
+### 0175　⚠️ [Luke Builds AI：Azaris（Jarvis 背後的託管式多模型 agent 平台）一鍵換模型、記憶跟著走（⚠️ 留言「Azaris」換連結）](https://azaris.ai) ⚠️
+
+Luke Builds AI 的約 72 秒 Reel：他說「很多人問 Jarvis 怎麼跑的」，這次直接展示 Jarvis 背後的平台 Azaris（azaris.ai）。畫面是對著螢幕拍的 Azaris 網頁版：左側是他的一排 agent，輸入框下方的模型選單目前是 GPT-6.1 Sol，展開後可選 Anthropic 的 Claude 系列、xAI 的 Grok、DeepSeek 等；再展開「How do you want to talk to Jarvis?」（Telegram、iMessage、WhatsApp、WhatsApp Business、Discord、Slack、Buzz）、整合清單，最後切到全螢幕語音介面，Jarvis 開口自我介紹。說明文最後要留言「Azaris」才私訊連結，屬引流，故標 ⚠️；平台與文件都是公開網站，條目直接連到 azaris.ai，不需留言。這是 Azaris 共同創辦人自己的產品宣傳，Reel 本身沒有講明這層關係（他的較長 YouTube 影片說明有寫）。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・產品導覽・可信度中（平台、模型選單、通道與「1,000+ 工具」對得上官方頁；「任何模型」「記憶一鍵跟著走」只有畫面與官方文字、沒有實測；「免費」其實是 3 天試用，之後每月 97 美元） | 不適用（閉源 SaaS，沒有公開倉庫） | ⚠️ [影片 131](https://www.facebook.com/reel/1782242676390235) ⚠️ |
+
+Luke Builds AI 上傳的約 72.4 秒直式 Facebook 影片（1080×1920、AV1；info.json 的 timestamp 為 1793489709，即 2026-10-31 23:35:09 UTC、2026-11-01 07:35:09 Asia/Taipei；upload_date 欄為 20261031；info.json 的 view_count 為 31,535，影片標題欄寫 65K views・987 reactions）。Brian 在對話傳來連結 https://www.facebook.com/reel/1782242676390235，沒有經 LINE。有音訊（積分響度 −14.1 LUFS），有燒進畫面的逐字英文字幕。逐字稿是用箱子上的 faster-whisper（small 模型）自動聽寫，再對照字幕與同一支影片在 YouTube 的公開自動字幕（[Luke Builds AI 的 YouTube 版](https://www.youtube.com/watch?v=XUA0EfcbRfw)）；自動聽寫可能有小錯字，下面只引大意。
+
+說明文：Many of you asked for it, so I am finally showing you how Jarvis actually runs. I can switch him between GPT-6.1, Claude, Grok, DeepSeek, pretty much any model. I just need to do one click and all his memory and everything he knows about how I work comes with him. 結尾 Comment 「Azaris」 and I’ll send you the link.（留言「Azaris」換連結）。標籤 #jarvis #aiagents #azaris。
+
+旁白大意：很多人問怎麼擁有自己的 Jarvis，今天展示背後的平台 Azaris；它像 Grok Bot 一樣左側列出所有 agent（自動字幕把這個名字轉成 Grockbots／Rockbot，確切說的是哪個產品無法從字幕確認），但說自己「完全不綁模型」；現在 Jarvis 跑在 GPT-6.1 Sol，可以改選任何 Claude、Grok、DeepSeek 模型；每個 agent 有自己的電話號碼，可傳訊、可叫它打電話給你（走 iMessage 整合），另有 Slack、Telegram、WhatsApp、Discord；有超過一千種工具可接；開語音全螢幕可直接對話，Jarvis 說「Hello everyone, I’m Jarvis, Luke’s assistant」。最後說：想免費試看看，留言 Azaris。
+
+畫面：片頭字卡 How I built Jarvis，藍色圓形 HUD 介面；Azaris 網頁版聊天，輸入框顯示 GPT-6.1 Sol；模型清單（搜尋框 Search models…）列出 Anthropic 的 Claude Sonnet 5.5、Opus 5.5、Opus 5、Haiku 5.5、Fable 5、Opus 4.8、Opus 4.7、Sonnet 4.6、Opus 4.6，每個標「Uses AI credits」、1M context 與 $ 價位標記；左側圖示列有多家模型供應商的圖示（依圖示辨認，有 OpenAI、Google Gemini、xAI、DeepSeek 等）；通道選單「How do you want to talk to Jarvis?」有 Telegram、iMessage、WhatsApp、WhatsApp Business…、Discord、Slack、Buzz；整合視窗是一面應用圖示牆；結尾是全螢幕語音 HUD。聊天視窗裡可見的文字也在說：換到新模型時，Azaris 已經認識你，不必重新教一遍。沒有片尾字卡。
+
+查證（2026-12-13 台北時間；[azaris.ai 文件](https://azaris.ai/docs/what-is-azaris)、[launch.azaris.ai](https://launch.azaris.ai/)、[FAQ](https://azaris.ai/docs/faq)、[平台導覽](https://azaris.ai/docs/video-tutorials/azaris-walkthrough)、[Inkbox 部落格](https://inkbox.ai/blog/azaris-assistants-on-imessage-and-phone-calls)、[OpenAI GPT-6.1 Sol 公告](https://openai.com/index/introducing-gpt-6-1-sol/)）：
+
+- 平台存在、就是 Jarvis 影片用的那個：屬實。azaris.ai 有文件站；launch.azaris.ai 首頁寫「Get your own Jarvis」「Every Jarvis video you’ve watched was running on Azaris」。
+- 作者與產品的關係：Reel 沒講。Luke 在他較長的 YouTube 影片說明寫自己是 Azaris 共同創辦人，並說 Azaris 是和共同創辦人在 Hermes harness 上做的平台。所以這是創辦人的產品宣傳，不是第三方評測。
+- 「不綁模型」：部分屬實。官方文件與 Inkbox 都寫 model-agnostic；FAQ 說方案含每月 AI 額度，也可接自己的 ChatGPT 方案或 OpenAI／Claude 金鑰；平台導覽說可在聊天裡選模型，GPT 模型走 ChatGPT 方案、其他走 Azaris 額度。畫面的選單是有限的目錄（有搜尋與價位），不是「任何模型」。
+- GPT-6.1 Sol、Claude、Grok、DeepSeek 都能選：GPT-6.1 Sol 確實存在（OpenAI 公告頁，API 型號 gpt-6.1-sol）；Claude 系列、Grok 與 DeepSeek 在畫面的清單與供應商圖示裡看得到，但官方文件沒有列出 Grok、DeepSeek，本則沒有實際操作，列為「畫面可見、未獨立驗證」。
+- 「一鍵換模型，記憶跟著走」：部分。官方文件寫記憶存在專屬的記憶服務、各通道共用同一個 agent 與記憶，換模型是在聊天裡選；與影片的說法一致，但沒有實測換模型前後記憶是否完整保留。文件也寫記憶由隱私政策列出的 AI 模型根據你的對話建立。
+- 「每個 agent 有自己的電話號碼，可傳訊、可打電話」：部分。Inkbox 部落格（2026-11-04）寫 iMessage 與電話通道由 Inkbox 提供，Azaris 官網寫 iMessage 與雙向通話；「每個 agent 各一個號碼」沒有在公開文件找到。
+- 通道清單（iMessage、Slack、Telegram、WhatsApp、Discord）：部分。畫面的通道選單有 WhatsApp 與 WhatsApp Business；FAQ 只列 Telegram、Slack、Discord、Buzz，官網首頁列 iMessage、Telegram、Slack、Discord，沒有 WhatsApp。文件可能比產品舊，也可能功能尚未全面開放。
+- 「超過一千種工具」：官方宣稱屬實。launch.azaris.ai 寫「1,000+ integrations」；Luke 較長影片說約 1,300 個。這是廠商自己的數字，沒有獨立驗證。
+- 「可以免費試看看」：部分。官網寫「Free for 3 days」，之後每月 97 美元，隨時可取消；不是長期免費。
+- 與 Grok Bot 的比較（說它不是完全不綁模型）：沒有查核，影片也沒有拿出佐證。
+- 留言「Azaris」換的連結：沒有留言，也沒有取得私訊內容；公開網站已可直接開啟。FAQ 列有分潤計畫（Business 方案 40%、其他方案每月 10 美元），所以私訊的連結有可能是推薦連結；這點沒有證據，只是提醒。
+- 安全性：影片沒有評估。官方文件寫每位客戶一台獨立機器、金鑰放保險庫、操作留下紀錄，但這是廠商自述，本則沒有驗證；agent 會讀信箱、日曆並代發訊息，連接前要自行評估權限。
+
+SkillSpector：沒有執行。Azaris 是閉源託管服務，沒有公開倉庫或 skill 包可掃。
+
+相近條目：SEQ 0041（Apex，JARVIS 風格的 AI 幕僚長介面）與 SEQ 0159（Fatih Makes，Jarvis／Holo Desk 手勢示範）只是名字同樣叫 Jarvis，內容、來源都不同；SEQ 0110（多模型分工的 Fable 5.2 CEO）談的是在一個流程裡分工使用多個模型，與這則的「換模型但記憶不變」不同。皆不合併。
+
+互動重現：[azaris-jarvis-claims-check](https://wiki.singularityengine.dev/demos/azaris-jarvis-claims-check/)（查核卡，列出影片的說法與查證狀態；不會連到 Azaris，也不會代為留言）。GIF：約 13 秒輸入框的 GPT-6.1 Sol、約 19.5 秒模型清單、約 31 秒通道選單、約 47 秒整合視窗、約 59 秒全螢幕語音 HUD；影片沒有片尾字卡可略過。token 用量未提供。
+
+![Azaris 的模型輸入框、模型清單、通道選單、整合視窗與語音介面](../assets/gifs/v120-azaris-jarvis-model-agnostic.gif)
