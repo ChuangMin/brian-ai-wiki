@@ -475,3 +475,158 @@ SkillSpector 靜態掃描（2026-12-07 台北時間，skillspector 2.12.0，`sca
 互動重現：[aipost-five-skill-repos](https://wiki.singularityengine.dev/demos/aipost-five-skill-repos/)（查核卡，對照字卡、說明文、倉庫星數與公開課程頁，不會代為報名或留言換連結）。配樂：有旁白與配樂（loudness range 約 2.7 LU，true peak 約 -1.8 dBFS），畫面註記旁白為 AI 生成語音，曲名未標；未另做逐字聽寫。GIF：四張字卡，取自約 5、8、10、14 秒，可見先寫測試、五庫 54 萬星、最大 31 萬星，以及 11/29 整理影片字卡；已略過課程海報與留言換連結卡。
 
 ![四張字卡：先寫測試、五庫 54 萬星、最大 31 萬星、11/29 整理影片](../assets/gifs/v107-aipost-five-skill-repos.gif)
+
+### 0165　Pinoyfreecoder：icm-architect 用資料夾結構當 agent 架構（RinDig/icm-architect）
+
+Pinoyfreecoder 的約 41 秒 Reel，畫面是 [RinDig/icm-architect](https://github.com/RinDig/icm-architect) 的 GitHub README 捲動，頂部直接寫出倉庫網址。這是依 ICM（Interpretable Context Methodology）把流程整理成資料夾與 Markdown 的 agent skill，有 Build 與 Restructure 兩個模式。說明文寫六種工作區模式，但 README 與 references/forms.md 列出的是五種 forms。說明文寫 GitHub link is in the comments，畫面上已直接顯示公開網址，不是留言換連結，不標 ⚠️。來源：影片 121。
+
+![RinDig/icm-architect 的 GitHub 預覽](https://opengraph.githubassets.com/1/RinDig/icm-architect)
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 畫面講解・可信度中高（公開 GitHub 頁可直接開啟；兩個模式與 MIT 對得上；說明文「六種工作區模式」與 README／SKILL.md 的五種 forms 不符） | 10,854（2026-12-10） | [影片 121](https://www.facebook.com/reel/1155388507376191) |
+
+Pinoyfreecoder 上傳的約 41.2 秒直式 Facebook 影片（1080×1920、30 fps；info.json 的 timestamp 為 1796710501，即 2026-12-08 06:15:01 UTC、2026-12-08 14:15:01 Asia/Taipei；upload_date 欄為 20261208）。Brian 在對話傳來 [分享連結](https://www.facebook.com/share/r/1JkkD6kh9b/)，沒有經 LINE；解析後的影片 id 為 1155388507376191，對應 [這則 Reel](https://www.facebook.com/reel/1155388507376191)。有聲音（積分響度 −14.1 LUFS，LRA 2.0 LU），曲名未標，未另做逐字聽寫。
+
+畫面全程是 GitHub README 捲動。頂部固定字卡寫 https://github.com/RinDig/icm-architect。底部固定 Follow @pinoyfreecoder，屬一般追蹤。
+
+說明文稱 AI agents 不一定需要另一個 framework，有時需要更好的資訊組織方式；介紹開源 agent skill icm-architect，把想法、流程甚至雜亂的既有資料夾整理成 AI agent 能理解與導航的結構化工作區。概念基於 ICM，用資料夾結構、編號步驟與 Markdown 定義工作如何進行。說明文列出 Build mode、Restructure mode、Six workspace patterns（例子包括 pipelines、knowledge libraries、record collections 與 system maps）、各資料夾的職責說明、walk test，以及 Claude Code、Codex、Gemini CLI 等環境。並提醒這是 agent skill，不是獨立 AI 應用。稱 MIT 授權。結尾寫 GitHub link is in the comments。
+
+查證（2026-12-10 台北時間）：
+
+- [RinDig/icm-architect](https://github.com/RinDig/icm-architect)：存在、未封存，MIT，10,854 星、1,038 個 fork。稀疏 checkout 的 HEAD 為 8bc2f56。根目錄有 SKILL.md。
+- 兩個模式對得上。README 的 Build 從你描述工作的方式抽出已有結構，選一種 form，搭出最小工作區；Restructure 稽核既有資料夾，把檔案分成 catalog／contract／factory／product／dead，提出遷移對照供核准，再遷移並驗證。
+- 模式數量不符。說明文寫 Six workspace patterns。README 寫三種 primitives（sequence、shelf、catalog），其上的 forms 是 Pipeline、Record library、Knowledge bundle、Context map、System map，共五種。SKILL.md 寫 the five forms in depth。[references/forms.md](https://github.com/RinDig/icm-architect/blob/main/references/forms.md) 的五個小節也是這五種。說明文舉的例子對得上其中四種，但「六種」對不上。
+- walk test 對得上：沒有記憶的 agent 必須只靠檔案就能定位、行動並回報狀態。
+- 相容環境：README 安裝表列出 Codex、Gemini CLI、Hermes Agent、Claude Code、Claude apps，以及 Cursor、GitHub Copilot 與其他 Agent Skills 用戶端。說明文點名的三個方向相符。
+- MIT 對得上。
+- 「GitHub link is in the comments」是說連結放在留言區，不是要觀眾留言某個關鍵字才私訊連結；影片頂部已直接顯示公開網址，故不標 ⚠️。
+- README 連到論文 [Interpretable Context Methodology: Folder Structure as Agent Architecture](https://arxiv.org/abs/2603.16021)（Van Clief & McDermott）。本則沒有另讀論文全文。
+
+SkillSpector 2.12.0 以 `scan --no-llm` 掃這份 skill 倉庫（不含 .git，2026-12-10 台北時間）：risk score 14、severity LOW、recommendation CAUTION；issues 2，皆 MEDIUM。LP3 在 SKILL.md 第 1 行（沒有宣告 permissions）。EA2 在 SKILL.md 第 53 行附近，該處正文是 Build mode 用來從對話抽出工作結構的提問清單。這兩則是規則與模式命中，不是已確認的漏洞或惡意程式證明。覆蓋率 100%（25 個元件都完整，狀態 partial）。
+
+互動重現：[icm-architect-facts](https://wiki.singularityengine.dev/demos/icm-architect-facts/)（查核卡，對照兩個模式、六種模式與五種 forms，以及公開 GitHub 網址；不會代為安裝）。配樂：有聲音，曲名未標。GIF：約 1 秒 README 開頭、約 25 秒 Install 與 forms、約 29 秒 What it does。
+
+![icm-architect 的 GitHub README：開頭、Install 與 What it does](../assets/gifs/v110-icm-architect.gif)
+
+### 0166　⚠️ [Artem Novitckii：七個 Claude 動畫 skill（teardown、anatomy、factory-skill、TinyCharts、SeeCode、anima、machine-skill；⚠️ 留言「ANIMATE」換連結）](https://novitckii.com/resources/claude-3d-animation-skills/) ⚠️
+
+Artem Novitckii 的約 60 秒 Reel，介紹七個把一句話做成互動動畫的 Claude skill。畫面上的倉庫路徑與公開資源頁對得上。說明文與片尾要留言「ANIMATE」才給 7 個 skill 與安裝步驟，屬引流；公開資源頁可直接開啟。來源：影片 122。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・畫面講解・可信度中高（六個 GitHub 倉庫與 TinyCharts 網站都查得到；說明文列 6 個具名 skill 加 1 個 bonus，合計 7） | —（各 repo 見內文） | ⚠️ [影片 122](https://www.facebook.com/reel/3319980734862320) ⚠️ |
+
+Artem Novitckii 上傳的約 59.7 秒直式 Facebook 影片（1080×1920、30 fps；info.json 的 timestamp 為 1796758411，即 2026-12-08 19:33:31 UTC、2026-12-09 03:33:31 Asia/Taipei；upload_date 欄為 20261208）。Brian 在對話傳來 [分享連結](https://www.facebook.com/share/r/14xok69n1k1/)，沒有經 LINE；解析後的影片 id 為 3319980734862320，對應 [這則 Reel](https://www.facebook.com/reel/3319980734862320)。有旁白（積分響度 −14.1 LUFS，LRA 3.1 LU，true peak −0.8 dBFS），曲名未標，未另做逐字聽寫。
+
+說明文開頭：Comment “ANIMATE” and I’ll send you all 7 skills + the install steps for each. 片尾畫面有留言框寫 ANIMATE。這是留言關鍵字換連結，屬引流，故標 ⚠️。公開資源頁可直接開啟：[7 Claude skills for 3D animations](https://novitckii.com/resources/claude-3d-animation-skills/)，頁面寫 From the reel: you commented ANIMATE，並列出 7 個 skill 與安裝步驟。
+
+說明文稱一句話變成互動 3D 動畫，不用 Blender、不用 After Effects，只要在 Claude Code 下一個 prompt。列出 Teardown、Anatomy、Factory Skill、TinyCharts、SeeCode、Anima，以及 Bonus Machine Skill。
+
+查證（2026-12-11 台北時間）：
+
+- [elvarofficial/teardown](https://github.com/elvarofficial/teardown)：4,949 星、726 個 fork，MIT。
+- [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)：31,076 星、2,675 個 fork，MIT。
+- [AirsupHQ/factory-skill](https://github.com/AirsupHQ/factory-skill)：217 星、34 個 fork。GitHub 授權欄是 NOASSERTION；LICENSE 正文是 MIT License。
+- [TinyCharts](https://april-zhu.com/tinycharts)：網站寫 Free skill，並有 Get Pro · $34.90。資源頁寫 6 個 MIT GitHub 倉庫加 TinyCharts（免費，或 Pro $34.90）。
+- [Aryanutkarsh/SeeCode](https://github.com/Aryanutkarsh/SeeCode)：1,143 星、89 個 fork，MIT。
+- [Garinmckayl/anima](https://github.com/Garinmckayl/anima)：409 星、40 個 fork，MIT。
+- [AirsupHQ/machine-skill](https://github.com/AirsupHQ/machine-skill)：839 星、113 個 fork，MIT。
+
+七個的算法：說明文編號 1 到 6，再加 Bonus，合計 7，與資源頁一致。
+
+SeeCode 匯出 MP4：畫面匯出選單可見 MP4 (video)，資源頁也寫 export to MP4。沒有實際匯出檔案。
+
+Anima「每一點都引用真實研究」：資源頁寫 citation pinned to every number，方向相符。本則沒有逐點核對引用。
+
+不用 Blender、不用 After Effects：說明文描述，本則沒有安裝執行來驗證。
+
+SkillSpector 2.12.0，`scan --no-llm`（2026-12-11 台北時間），掃各 skill 包；SeeCode 只掃 `skills/seecode`；TinyCharts 掃官方 `tinycharts.tar.gz` 解開的 skill 資料夾：
+
+- teardown：score 19、LOW、CAUTION；issues 6，皆 MEDIUM（RP1 5、LP3 1）。覆蓋率 70.0%（7/10，partial）。
+- anatomy：score 60、HIGH、DO_NOT_INSTALL；issues 14（HIGH 1 AS1；MEDIUM 13）。覆蓋率 100%（9/9）。
+- factory-skill：score 12、LOW、SAFE；issues 6，皆 MEDIUM RP1。覆蓋率 100%（8/8）。
+- SeeCode `skills/seecode`：score 10、LOW、CAUTION；issues 2（MEDIUM LP3、LOW EA3）。覆蓋率 83.9%（151/180，partial）。
+- anima：score 31、MEDIUM、CAUTION；issues 6，皆 MEDIUM。覆蓋率 100%（11/11）。
+- machine-skill：score 16、LOW、SAFE；issues 8（MEDIUM 6、LOW 2）。覆蓋率 100%（9/9）。
+- TinyCharts：score 63、HIGH、DO_NOT_INSTALL；issues 9（HIGH 6 AE1，referenced artifact was not completely inspected；MEDIUM LP3、AST4）。覆蓋率 81.6%（31/38，partial）。
+
+以上是規則與模式命中。DO_NOT_INSTALL 不是惡意程式的證明。
+
+互動重現：[seven-claude-animation-skills-facts](https://wiki.singularityengine.dev/demos/seven-claude-animation-skills-facts/)（查核卡；不會代為留言或安裝）。GIF：約 8 秒 teardown、約 16 秒 anatomy、約 28 秒 factory-skill、約 38 秒 TinyCharts；已略過片尾留言 ANIMATE 卡。
+
+![teardown、anatomy、factory-skill 與 TinyCharts 的畫面](../assets/gifs/v111-seven-claude-animation-skills.gif)
+
+### 0173　[Tech by aly：MCP Market 的 Agent Skills 目錄（可逛、可裝、可賣 Claude／Codex 技能的市集）](https://mcpmarket.com/tools/skills)
+
+Tech by aly 的約 15.3 秒螢幕錄影 Reel，介紹網站 MCP Market（mcpmarket.com）的 Agent Skills 目錄：一個給 Claude、Codex、ChatGPT 等 agent 找、裝、賣技能（skill）與 MCP 工具的市集。畫面依序是首頁 Discover The Best Claude Skills、Browse All Agent Skills 的技能卡片牆、搜尋 agent skill，最後點進 Background Coding Agent 的介紹頁，結尾是吉祥物與 FOLLOW FOR MORE 的字卡。說明文只是普通的追蹤呼籲（Follow for more amazing websites），沒有留言換連結，網站連結公開，所以不標 ⚠️。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 網站導覽・網站與畫面對得上・卡片上的「388k」是被包裝的開源專案的星數，不是技能本身的星數・可信度中高 | 畫面 388k；openclaw/openclaw 現為 396,024（2026-12-12） | [影片 129](https://www.facebook.com/reel/1472989091460832) |
+
+Tech by aly 上傳的約 15.3 秒直式 Facebook 影片（1080×1920、AV1；info.json 的 timestamp 為 1795191653，即 2026-11-20 16:20:53 UTC、2026-11-21 00:20:53 Asia/Taipei；upload_date 欄為 20261120；擷取時顯示約 11,083 次觀看）。Brian 在對話傳來分享連結（https://www.facebook.com/share/r/1KuhPFQmLM/），沒有經 LINE；解析後的影片 id 為 1472989091460832，對應 [這則 Reel](https://www.facebook.com/reel/1472989091460832)。有音訊（積分響度 −14.2 LUFS），沒有字幕，沒有做逐字聽寫（箱子沒有語音辨識工具）。
+
+說明文：Looking for amazing AI tools and agent skills? MCP Market is a marketplace where you can discover skills and tools to enhance your AI agents and explore new possibilities with AI. 網站：mcpmarket.com。Follow for more amazing websites and useful tech tools! 標籤 #MCPMarket #AITools #ArtificialIntelligence #AgentSkills。
+
+畫面：瀏覽器（分頁寫 Agent Skills Directory & Marketplace，網址 mcpmarket.com/tools/skills）。首頁標題 Discover The Best Claude Skills，頂端橫幅 NEW MCP Market Hub — Manage the skills and tools your agents use。接著 mcpmarket.com/tools/skills/all 的 Browse All Agent Skills 卡片牆，捲動並用滑鼠掠過卡片，卡片上有技能名稱、一句描述與 388k 的星形數字；可辨認的卡片有 Background Coding Agent、Agent Skill Creator、Sherpa ONNX Local Text-to-Speech、OpenClaw Channel Configurator、Shipguard Pro（標 PREMIUM，價格 $10.99）等。再來是搜尋框輸入 agent skill 的結果、分類按鈕（Developer Tools、Data Science & ML、AI Development、Productivity & Workflow），最後點進 Background Coding Agent（by openclaw）頁面，看 About、Key Features（含 387,936 GitHub stars）。
+
+查證（2026-12-12 台北時間；mcpmarket.com 的公開頁面、GitHub API、搜尋結果；直接用 curl 抓網站會被擋，改用網頁讀取）：
+
+- [MCP Market 的 Agent Skills 目錄](https://mcpmarket.com/tools/skills) 存在，標題與副標與影片相符：給 Claude.ai、Claude Code、Codex 與 ChatGPT 找、裝、賣技能，並有 Official Skills 區（Firecrawl、Shopify、Figma、Supabase、Stripe 等）。屬實。
+- 說明文「找 skills 與 tools 強化 agent」：屬實，網站同時有 MCP Servers 與 Agent Skills 兩個入口。
+- 卡片上的 388k：不是各技能自己的星數。[Background Coding Agent 頁面](https://mcpmarket.com/tools/skills/background-coding-agent) 寫 387,936 GitHub stars，作者是 openclaw；對應的來源是 [openclaw/openclaw](https://github.com/openclaw/openclaw)（MIT，未封存，今天 396,024 星），技能放在該倉庫的 skills/ 底下。所以同一個倉庫的多個技能卡都顯示同一個約 388k 的數字，容易讓人以為每個技能都有 38 萬顆星。
+- 影片「Background Coding Agent」的描述：頁面寫它在隔離的背景工作階段裡啟動並監督 Claude Code、Codex、OpenCode 做長時間編碼，使用隔離的 Git worktree 與通知。倉庫裡對應的技能是 skills/coding-agent，SKILL.md 描述為把編碼工作交給 Codex、Claude Code 或 OpenCode 當背景 worker，與頁面相符。
+- Shipguard Pro 標 PREMIUM、價格 $10.99：部分。畫面價格取自 2026-11-20 前後；賣家頁（搜尋結果摘錄）現在列 $19.99，第三方市集列 $9.99。價格會變動，本則沒有登入或購買，也沒有檢查技能內容。
+- 網站「軟體多、技能數十萬」之類的規模：畫面有技能總數的小字，字太小讀不準，不採用。
+- 技能是否安全或好用：影片沒有評估。這是市集，任何人都能上架（頁面有 Sell Skills），上架技能沒有統一審查資訊。
+
+SkillSpector 2.12.0，`scan --no-llm`（2026-12-12 台北時間；openclaw/openclaw commit 994f0d3；只是規則與模式掃描，不是安全保證）。只掃了影片裡出現且在該倉庫有原始檔的三個技能資料夾，不是整個倉庫也不是整個市集：
+
+- skills/coding-agent（Background Coding Agent）：score 0、LOW、SAFE；issues 0；覆蓋率 100%（1 個檔）。
+- skills/sherpa-onnx-tts（Sherpa ONNX Local Text-to-Speech）：score 13、LOW、CAUTION；2 個 MEDIUM（MCP Least Privilege、Rogue Agent 模式）；覆蓋率 50%（2 個檔中 1 個）。
+- skills/skill-creator（Agent Skill Creator）：score 41、MEDIUM、CAUTION；3 個命中（HIGH 2、MEDIUM 1，Privilege Escalation 與 MCP Least Privilege 模式）；覆蓋率 100%。
+- 市集上其他幾十萬個技能沒有掃描。命中只是樣式，不代表有惡意。
+
+相近條目：SEQ 0158（九個官方 skill 倉庫的概念動畫）與 SEQ 0136（labring/sealos-skills）也談 agent skill，但這則介紹的是 MCP Market 這個市集網站本身，來源與內容不同，不合併。
+
+互動重現：[mcpmarket-skills-claims-check](https://wiki.singularityengine.dev/demos/mcpmarket-skills-claims-check/)（查核卡，列出影片的說法與查證狀態；不會連到市集，也不會安裝任何技能）。GIF：約 1 秒首頁 Discover The Best Claude Skills、約 4 秒 Browse All Agent Skills 卡片牆、約 8 秒搜尋 agent skill、約 12.5 秒 Background Coding Agent 介紹頁；已略過片尾吉祥物 FOLLOW FOR MORE 字卡。token 用量未提供。
+
+![MCP Market 首頁、技能卡片牆、搜尋結果與 Background Coding Agent 頁面](../assets/gifs/v118-mcpmarket-agent-skills.gif)
+
+### 0174　⚠️ [UTech：AITMPL（Claude Code Templates）一千多個可直接裝的 skills、agents、hooks、MCP 元件（⚠️ 留言「temp」換連結）](https://www.aitmpl.com) ⚠️
+
+UTech 的約 26 秒螢幕錄影 Reel，介紹網站 AITMPL（aitmpl.com，開源專案 davila7/claude-code-templates）：一個給 Claude Code 用的元件目錄，有 skills、agents、commands、settings、hooks、MCPs、plugins 等，每個元件都能複製 CLI 指令，或複製整段提示給 AI 編碼 agent 用。畫面是瀏覽器逛 aitmpl.com：首頁數字、搜尋 frontend、點進 Frontend Design 技能（安裝指令與終端機示範）、再看 Mods 頁。說明文最後要留言「temp」才私訊連結，屬引流，故標 ⚠️；網站與 GitHub 倉庫都是公開的，條目直接連到 aitmpl.com 與 GitHub，不需留言。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・網站導覽・可信度高（網站、MIT 倉庫、安裝指令與數字都對得上，說明文的「1,000+」是低估；畫面計數已過時） | 34,964（2026-12-12） | ⚠️ [影片 130](https://www.facebook.com/reel/2443501919517274) ⚠️ |
+
+UTech 上傳的約 26.2 秒直式 Facebook 影片（1080×1920、AV1；info.json 的 timestamp 為 1797005729，即 2026-12-11 16:15:29 UTC、2026-12-12 00:15:29 Asia/Taipei；upload_date 欄為 20261211；擷取時顯示約 2,764 次觀看）。Brian 在對話傳來分享連結（https://www.facebook.com/share/r/1Jc9RQPviY/），沒有經 LINE；解析後的影片 id 為 2443501919517274，對應 [這則 Reel](https://www.facebook.com/reel/2443501919517274)。有音訊（積分響度 −14.3 LUFS），沒有字幕，沒有做逐字聽寫（箱子沒有語音辨識工具）。
+
+說明文：AITMPL has 1,000+ ready-to-use components designed to extend and customize your AI coding workflow. 列出 Skills、Agents、Commands、Settings、Hooks、MCPs、Plugins，and a lot more。You can copy the CLI command or the entire prompt and use it with your AI coding agent. 結尾 Comment “temp” and I’ll DM you the link.（留言「temp」換連結）。標籤 #ClaudeCode #AICoding #AITools 等。
+
+畫面：Chrome 開 aitmpl.com，首頁 AI Templates，統計 1,592,426 Downloads、272 Component PRs、239,968 npm Installs；側欄分類與數量：Skills 886、Agents 422、Commands 288、Settings 72、Hooks 62、MCPs 184、Mods 27、Plugins 34。搜尋 frontend 得到 13 個元件（Frontend Design、Artifacts Builder、Cc Skill Frontend Patterns、Frontend Dev Guidelines 等）。點進 aitmpl.com/component/skill/creative-design/frontend-design：安裝指令 npx claude-code-templates@latest --skill creative-design/frontend-design，下方終端機示範裝好後在 Claude Code 說 Use the frontend-design skill on this project，顯示 Installed to: .claude/skills/frontend-design/SKILL.md、Total files downloaded: 2。最後是 aitmpl.com/mods/：Mods（BETA），function-hooks 外掛，說明要 CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1。片尾字卡 Follow For More。
+
+查證（2026-12-12 台北時間；[aitmpl.com](https://www.aitmpl.com)、[davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) 的 GitHub API 與 README、npm 公開資料）：
+
+- 網站與開源專案：aitmpl.com 存在；GitHub 倉庫 davila7/claude-code-templates 未封存、MIT，34,964 星、4,364 個 fork，最近推送 2026-12-12 03:11 UTC（2026-12-12 11:11 Asia/Taipei），描述為 Open-source registry and CLI for Claude Code components。免費、開源：對得上。
+- 「1,000+ 現成元件」：屬實但低估。畫面側欄各分類相加約 1,975 個（886＋422＋288＋72＋62＋184＋27＋34）；網站今天標題寫 2,130+，頁內寫 2,135+ 個元件，README 寫超過 1,980 個。
+- 元件種類（Skills、Agents、Commands、Settings、Hooks、MCPs、Plugins）：對得上網站分類，另有 Mods（影片後段展示）與 loops。
+- 「複製 CLI 指令或整段提示」：網站每個元件頁都寫出安裝指令；README 的範例為 npx claude-code-templates@latest --skill creative-design/frontend-design，與畫面完全相同。npm 套件 claude-code-templates 最新版 1.33.1，MIT。對得上。
+- 畫面計數已過時：影片的 1,592,426 Downloads、239,968 npm Installs，今天網站是 1,798,813 與 306,467（npm 公開下載統計加總也是 306,467）；Component PRs 272 現為 858 Merged PRs。影片當時的數字，不代表現況。
+- Mods 為 BETA：頁面寫是 Claude Code 2.1.259+ 搭配 CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1 的早期功能；本則沒有實測。
+- 元件品質與安全：影片沒有評估。網站寫每個元件都是可先讀的純文字檔，但目錄由社群貢獻，本則不保證每個元件安全。
+- 留言「temp」換的連結：沒有留言，也沒有取得內容；公開來源已可直接開啟，不需要留言。
+
+SkillSpector 2.12.0，`scan --no-llm`（2026-12-12 台北時間；倉庫 commit 358f57a；只是規則與模式掃描，不是安全保證）。倉庫有約 7,400 個元件檔，不是單一 skill 包，沒有整庫掃描；只掃了影片裡裝的那一個技能與網站同一組合的另一個技能：
+
+- cli-tool/components/skills/creative-design/frontend-design（影片展示的技能）：score 13、LOW、SAFE；1 個 HIGH 命中（Anti-Refusal 模式，SKILL.md 第 69 行，從內容看是介面文案裡「錯誤訊息不要道歉」這類句子，疑似誤判）；覆蓋率 100%（2 個檔）。
+- cli-tool/components/skills/development/senior-frontend（網站同一組合的 senior-frontend，影片沒有展示）：score 0、LOW、SAFE；0 個問題；覆蓋率 100%（6 個檔）。
+- 其他數千個元件沒有掃描。命中只是樣式，不代表有惡意。
+
+相近條目：SEQ 0154（Anthropic 官方學習路徑）、SEQ 0173（MCP Market 技能市集）與 SEQ 0158（九個官方 skill 倉庫）也談 agent skill 的找法與來源；這則介紹的是 AITMPL／Claude Code Templates 這個目錄與 CLI，來源與內容不同，不合併。
+
+互動重現：[aitmpl-claude-code-templates-facts](https://wiki.singularityengine.dev/demos/aitmpl-claude-code-templates-facts/)（查核卡，列出影片的說法與查證狀態；不會安裝任何元件，也不會代為留言）。GIF：約 2 秒首頁與統計、約 6 秒搜尋 frontend 的結果、約 16 秒 Frontend Design 頁、約 22 秒 Mods 頁；已略過片尾 Follow For More 字卡。token 用量未提供。
+
+![AITMPL 首頁、搜尋 frontend、Frontend Design 技能頁與 Mods 頁](../assets/gifs/v119-aitmpl-claude-code-templates.gif)

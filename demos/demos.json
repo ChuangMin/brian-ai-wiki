@@ -378,5 +378,125 @@
     "source": "影片 120",
     "sourceUrl": "https://www.facebook.com/reel/1251389210721125",
     "added": "2026-12-09"
+  },
+  {
+    "id": "icm-architect-facts",
+    "title": "icm-architect 查核卡（影片 121 重製）",
+    "desc": "依 Pinoyfreecoder 的 README 捲動重製：對照 Build／Restructure 兩個模式、MIT，以及說明文「六種工作區模式」與倉庫五種 forms 的差異。公開 GitHub 網址已在畫面上。",
+    "category": "Skills／MCP／工具",
+    "path": "icm-architect-facts/",
+    "source": "影片 121",
+    "sourceUrl": "https://www.facebook.com/reel/1155388507376191",
+    "added": "2026-12-10"
+  },
+  {
+    "id": "seven-claude-animation-skills-facts",
+    "title": "七個 Claude 動畫 skill 查核卡（影片 122 重製）",
+    "desc": "依 Artem Novitckii 的影片重製：對照七個 Claude 動畫 skill、公開資源頁，以及留言「ANIMATE」引流。不會代為留言。",
+    "category": "Skills／MCP／工具",
+    "path": "seven-claude-animation-skills-facts/",
+    "source": "影片 122",
+    "sourceUrl": "https://www.facebook.com/reel/3319980734862320",
+    "added": "2026-12-11"
+  },
+  {
+    "id": "magnitude-local-inference-facts",
+    "title": "Magnitude 本地推論查核卡（影片 123 重製）",
+    "desc": "依 Nick Saraev 的影片重製：對照開源推論引擎 Magnitude 的星數、約 5% 專家、16 GB RAM 跑 35B 的宣稱，以及留言「LOCAL」引流。不會代為留言。",
+    "category": "實體 AI 與硬體",
+    "path": "magnitude-local-inference-facts/",
+    "source": "影片 123",
+    "sourceUrl": "https://www.facebook.com/reel/1166808946278895",
+    "added": "2026-12-11"
+  },
+  {
+    "id": "harness2-recursive-harness-facts",
+    "title": "Harness² 遞迴改進設定查核卡（影片 124 重製）",
+    "desc": "依 hayderdotdev 的影片重製：對照 Harness² 的星數、作者單位、模型不變而改進外圍設定，以及留言「HARNESS」引流。不會代為留言。",
+    "category": "Agent 系統與編排",
+    "path": "harness2-recursive-harness-facts/",
+    "source": "影片 124",
+    "sourceUrl": "https://www.facebook.com/reel/1010563482130010",
+    "added": "2026-12-11"
+  },
+  {
+    "id": "blender-neon-alley-layers-facts",
+    "title": "雨夜霓虹巷八層查核卡（影片 125 重製）",
+    "desc": "依 Do Agenticly 的影片重製：列出 Claude 用 Python 在 Blender 分八層蓋出雨夜霓虹巷的畫面統計與查證狀態，以及留言「SYSTEM」引流。不會代為留言。",
+    "category": "3D／動畫與 DCC",
+    "path": "blender-neon-alley-layers-facts/",
+    "source": "影片 125",
+    "sourceUrl": "https://www.facebook.com/reel/1466015249062188",
+    "added": "2026-12-11"
+  },
+  {
+    "id": "seven-repos-claim-check",
+    "title": "七個 repo 清單查核卡（影片 126 重製）",
+    "desc": "依 @cnemalek 的 X 貼文重製：列出七個 GitHub 倉庫的星數與授權，以及「子代理預設平行」「20 多個 MCP 伺服器」等宣稱的查證狀態，並指出貼文附的影片與清單無關。不會安裝或 clone 任何東西。",
+    "category": "Agent 系統與編排",
+    "path": "seven-repos-claim-check/",
+    "source": "影片 126",
+    "sourceUrl": "https://x.com/cnemalek/status/2131004272460382438",
+    "added": "2026-12-11"
+  },
+  {
+    "id": "magnitude-66gb-claims-check",
+    "title": "Magnitude 66GB 說法查核卡（影片 127 重製）",
+    "desc": "依 David Ooi 的影片重製：列出「24GB 顯卡跑 66GB 模型」「GPU、RAM、SSD 三層」「這是他們自己的測算」等說法與查證狀態，以及留言「RUN」引流。不會下載模型或代為留言。",
+    "category": "實體 AI 與硬體",
+    "path": "magnitude-66gb-claims-check/",
+    "source": "影片 127",
+    "sourceUrl": "https://www.facebook.com/reel/1895563678374223",
+    "added": "2026-12-11"
+  },
+  {
+    "id": "claude-larping-hud-scenes",
+    "title": "Claude larping 九個儀表板小清單（影片 128 重製）",
+    "desc": "依 Artem Novitckii 的搞笑短片重製：列出九個把生活瑣事做成 Claude 任務控制台的場景，各自的虛構指標與笑點。不是真的 agent，也不會控制任何東西。",
+    "category": "搞笑與迷因",
+    "path": "claude-larping-hud-scenes/",
+    "source": "影片 128",
+    "sourceUrl": "https://www.facebook.com/reel/28962781493400358",
+    "added": "2026-12-12"
+  },
+  {
+    "id": "mcpmarket-skills-claims-check",
+    "title": "MCP Market 技能市集查核卡（影片 129 重製）",
+    "desc": "依 Tech by aly 的影片重製：列出 MCP Market 技能目錄的介紹、卡片上 388k 星數的真正意思、價格與安全性的查證狀態。不會連到市集，也不會安裝任何技能。",
+    "category": "Skills／MCP／工具",
+    "path": "mcpmarket-skills-claims-check/",
+    "source": "影片 129",
+    "sourceUrl": "https://www.facebook.com/reel/1472989091460832",
+    "added": "2026-12-12"
+  },
+  {
+    "id": "aitmpl-claude-code-templates-facts",
+    "title": "AITMPL 元件目錄查核卡（影片 130 重製）",
+    "desc": "依 UTech 的影片重製：列出 AITMPL（Claude Code Templates）「1,000+ 元件」「複製 CLI 指令」與畫面計數的查證狀態，以及留言「temp」引流。不會安裝元件或代為留言。",
+    "category": "Skills／MCP／工具",
+    "path": "aitmpl-claude-code-templates-facts/",
+    "source": "影片 130",
+    "sourceUrl": "https://www.facebook.com/reel/2443501919517274",
+    "added": "2026-12-12"
+  },
+  {
+    "id": "azaris-jarvis-claims-check",
+    "title": "Azaris／Jarvis 平台查核卡（影片 131 重製）",
+    "desc": "依 Luke Builds AI 的影片重製：列出 Azaris「不綁模型」「一鍵換模型記憶跟著走」「電話與通道」「1,000+ 工具」「免費」的查證狀態，以及留言「Azaris」引流。不會連到 Azaris 或代為留言。",
+    "category": "Agent 系統與編排",
+    "path": "azaris-jarvis-claims-check/",
+    "source": "影片 131",
+    "sourceUrl": "https://www.facebook.com/reel/1782242676390235",
+    "added": "2026-12-13"
+  },
+  {
+    "id": "github-weekly-top5-stars-check",
+    "title": "GitHub 本週熱門前五名星數查核卡（影片 132 重製）",
+    "desc": "依奧微軟體的週榜影片重製，回答「他們有什麼功能所以多了很多星？」：列出 Orca、Strata、Magnitude、DESIGN.md 選集、OpenUI 的本週新增星數、功能與星數走勢，並區分已查證、影片說法與推測。不會安裝或 clone 任何東西。",
+    "category": "程式開發與品質",
+    "path": "github-weekly-top5-stars-check/",
+    "source": "影片 132",
+    "sourceUrl": "https://www.facebook.com/reel/1467938371629098",
+    "added": "2026-12-13"
   }
 ]

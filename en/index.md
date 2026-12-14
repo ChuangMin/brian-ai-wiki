@@ -4,7 +4,7 @@
 
 [Daily news](../news/index.md) — morning briefings (Chinese).
 
-[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (459 nodes, 948 edges).
+[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (500 nodes, 1064 edges).
 
 Brian's public wiki. It collects AI tools and viewpoints from Facebook videos, screenshots, and recommendation lists, files them by topic, and marks credibility such as engagement bait and concept animation. New videos keep getting added.
 
@@ -14,27 +14,27 @@ Credibility tags are separate from categories: ⚠️ engagement bait (traffic f
 
 Entries tagged engagement bait put ⚠️ beside the link and beside URLs in the description.
 
-164 entries.
+176 entries.
 
 Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patterns](docs/agent-patterns.md).
 
 ## Categories
 
-- [Agent systems and orchestration](docs/agent-orchestration.md) (29) — multi-agent command, swarms, resume-after-interrupt, commercial agent OSes, and the agent-platform landscape
+- [Agent systems and orchestration](docs/agent-orchestration.md) (32) — multi-agent command, swarms, resume-after-interrupt, commercial agent OSes, and the agent-platform landscape
 - [Memory and context](docs/memory-context.md) (11) — knowledge graphs, code graphs, long-term memory, handoff across agents
-- [Skills / MCP / tools](docs/skills-mcp-tools.md) (25) — shared agent building blocks: MCP, skills, methodology skills, speech, extraction models
-- [Software development and quality](docs/dev-quality.md) (5) — version control, process replay, browser self-check, verify-then-gate
+- [Skills / MCP / tools](docs/skills-mcp-tools.md) (29) — shared agent building blocks: MCP, skills, methodology skills, speech, extraction models
+- [Software development and quality](docs/dev-quality.md) (6) — version control, process replay, browser self-check, verify-then-gate
 - [Frontend and UI design](docs/frontend-ui.md) (26) — design systems, UI linters, design skills, interface templates, and concept interfaces
-- [3D / animation and DCC](docs/dcc-animation.md) (12) — Blender and other DCC add-ons, camera moves, procedural animation, game generation
+- [3D / animation and DCC](docs/dcc-animation.md) (13) — Blender and other DCC add-ons, camera moves, procedural animation, game generation
 - [AI image and video](docs/ai-media.md) (6) — AI-generated video and images, prompts, AI rendering, programmatic video
 - [Automation workflows](docs/automation-workflows.md) (5) — n8n and similar automation: rules first, human approval gates
 - [Finance and trading](docs/finance-trading.md) (5) — trading charts, Claude techniques for finance, and trading-bot engagement bait
 - [Security and governance](docs/security-governance.md) (9) — agent alignment incidents, privacy concerns, AI-assisted financial security
-- [Physical AI and hardware](docs/physical-ai.md) (4) — ESP32, robots, and other physical devices
+- [Physical AI and hardware](docs/physical-ai.md) (6) — ESP32, robots, and other physical devices
 - [Cost and tradeoffs](docs/cost-tradeoffs.md) (6) — token cost, command-output compression, agents versus traditional tools
 - [Teams and organization](docs/teams-org.md) (1) — collaboration cost, decision structure, organization design
 - [Talks](docs/talks.md) (5) — talks and podcast clips: first-hand comments from AI leaders and practitioners
-- [Comedy and memes](docs/memes.md) (2) — workplace memes, comedy sketches, and jokes about AI
+- [Comedy and memes](docs/memes.md) (3) — workplace memes, comedy sketches, and jokes about AI
 - [Productivity and open-source tools](docs/productivity-tools.md) (2) — useful tools that are not themselves AI: conversion, desktop efficiency, small open-source utilities
 - [Systems design and engineering fundamentals](docs/systems-design.md) (11) — non-AI backend and distributed-systems basics and operations (such as a TLS checkup)
 
@@ -166,6 +166,18 @@ Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patte
 | Video 118 | AI Post (AI郵報): five public agent-skill repos and Skill Shot 29 (comment「Skill」for the course link) | [reel/1149756874361724](https://www.facebook.com/reel/1149756874361724) | 2026-12-07 |
 | Video 119 | Aifocus: NVIDIA and Dalian University of Technology’s NeDO neural deformable solver (scottstts/NeDO-Web-Sim) | [reel/2992795477779743](https://www.facebook.com/reel/2992795477779743) | 2026-12-09 |
 | Video 120 | Glacier AI Tech: Well-Kept Secrets, interactive animations explaining the internet, encryption, and Bitcoin (21 languages) | [reel/1251389210721125](https://www.facebook.com/reel/1251389210721125) | 2026-12-09 |
+| Video 121 | Pinoyfreecoder: icm-architect, folder structure as agent architecture (RinDig/icm-architect) | [reel/1155388507376191](https://www.facebook.com/reel/1155388507376191) | 2026-12-10 |
+| Video 122 | Artem Novitckii: seven Claude animation skills (teardown, anatomy, factory-skill, TinyCharts, SeeCode, anima, machine-skill; comment “ANIMATE” for the link) | [reel/3319980734862320](https://www.facebook.com/reel/3319980734862320) | 2026-12-11 |
+| Video 123 | Nick Saraev: Magnitude runs large AI models on a normal PC (open-source inference engine; comment “LOCAL” for the link) | [reel/1166808946278895](https://www.facebook.com/reel/1166808946278895) | 2026-12-11 |
+| Video 124 | hayderdotdev: Harness² lets an AI agent recursively improve its own setup (google-research/harness2; comment “HARNESS” for the setup guide) | [reel/1010563482130010](https://www.facebook.com/reel/1010563482130010) | 2026-12-11 |
+| Video 125 | Do Agenticly: Claude builds a rain-soaked neon alley in Blender in eight layers from pure Python (comment “SYSTEM” for the 8-layer guide; no public source found) | [reel/1466015249062188](https://www.facebook.com/reel/1466015249062188) | 2026-12-11 |
+| Video 126 | @cnemalek: seven GitHub repos for Anthropic’s “second brain” (the attached video is an unrelated company-folder concept animation) | [x.com/cnemalek/status/2131004272460382438](https://x.com/cnemalek/status/2131004272460382438) | 2026-12-11 |
+| Video 127 | David Ooi: Magnitude runs a 66 GB model on a 24 GB graphics card (open-source inference engine; comment “RUN” for the link and hardware list) | [reel/1895563678374223](https://www.facebook.com/reel/1895563678374223) | 2026-12-11 |
+| Video 128 | Artem Novitckii: “the art of claude larping”, nine over-the-top Claude dashboards (a comedy concept animation, not a real build) | [reel/28962781493400358](https://www.facebook.com/reel/28962781493400358) | 2026-12-12 |
+| Video 129 | Tech by aly: MCP Market’s Agent Skills directory (a marketplace to browse, install, and sell Claude and Codex skills) | [reel/1472989091460832](https://www.facebook.com/reel/1472989091460832) | 2026-12-12 |
+| Video 130 | UTech: AITMPL (Claude Code Templates), 1,000+ ready-to-install skills, agents, hooks, and MCP components (comment “temp” for the link) | [reel/2443501919517274](https://www.facebook.com/reel/2443501919517274) | 2026-12-12 |
+| Video 131 | Luke Builds AI: Azaris, the hosted multi-model agent platform behind Jarvis, with one-click model switching and memory that follows (comment “Azaris” for the link) | [reel/1782242676390235](https://www.facebook.com/reel/1782242676390235) | 2026-12-13 |
+| Video 132 | 奧微軟體 (augur｜奧微軟體): the 5 hottest AI open-source projects on GitHub this week (12/13): Orca, Strata, Magnitude, the DESIGN.md collection, OpenUI | [reel/1467938371629098](https://www.facebook.com/reel/1467938371629098) | 2026-12-13 |
 | Facebook post (2026-11-15) | Isaac Wong (@isaac.startup): 7 daily Claude Code commands (/grill-me and others; comment Claude to join the community) | ⚠️ [group post](https://www.facebook.com/groups/1317626560441303/posts/1436491405221484/) | 2026-11-15 |
 | Facebook post (MIT PE, 2026-11-15) | MIT Professional Education: Applied Agentic AI for Organizational Transformation (8-week online course) | [official course page](https://professional.mit.edu/course-catalog/applied-agentic-ai-organizational-transformation) / [page post](https://www.facebook.com/MITProfessionalEducation/posts/gain-insights-to-move-from-ai-experimentation-to-scalable-implementation-across-/1601396092028738/) | 2026-11-15 |
 | GitHub | labring/sealos-skills: agent skills for deploying apps, databases, and object storage on Sealos Cloud | [labring/sealos-skills](https://github.com/labring/sealos-skills) | 2026-11-14 |

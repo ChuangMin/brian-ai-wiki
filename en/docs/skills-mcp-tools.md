@@ -475,3 +475,158 @@ The five repos are already in SEQ 0094 (Altair’s five-repo board) and SEQ 0058
 Interactive recreation: [aipost-five-skill-repos](https://wiki.singularityengine.dev/demos/aipost-five-skill-repos/) (a fact card; it does not sign you up or comment for a link). Audio: voiceover and music (loudness range about 2.7 LU, true peak about -1.8 dBFS); the video itself labels the voiceover as AI-generated; the track is not named; no verbatim transcript was made. GIF: four typography cards from about 5, 8, 10, and 14 seconds; the course poster and comment-bait end card are omitted.
 
 ![Four typography cards: write tests first, five repos at 540k stars, the largest at 310k, and the 11/29 recap claim](../../assets/gifs/v107-aipost-five-skill-repos.gif)
+
+### 0165　Pinoyfreecoder: icm-architect, folder structure as agent architecture (RinDig/icm-architect)
+
+A Pinoyfreecoder reel of about 41 seconds. The picture is a scroll through the GitHub README of [RinDig/icm-architect](https://github.com/RinDig/icm-architect), and the top of the frame shows the repo URL. It is an agent skill, based on ICM (Interpretable Context Methodology), that organizes a process into folders and Markdown, with Build and Restructure modes. The caption says six workspace patterns, but the README and references/forms.md list five forms. The caption says “GitHub link is in the comments,” while the public URL is already on screen. This is not comment-for-link bait, so it is not marked ⚠️. Source: Video 121.
+
+![GitHub preview of RinDig/icm-architect](https://opengraph.githubassets.com/1/RinDig/icm-architect)
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| Visual explainer · mid-to-high credibility (the public GitHub page can be opened directly; the two modes and MIT check out; the caption’s “six workspace patterns” does not match the five forms in the README and SKILL.md) | 10,854 (2026-12-10) | [Video 121](https://www.facebook.com/reel/1155388507376191) |
+
+Pinoyfreecoder uploaded this vertical Facebook video of about 41.2 seconds (1080×1920, 30 fps; info.json timestamp 1796710501, which is 2026-12-08 06:15:01 UTC and 2026-12-08 14:15:01 Asia/Taipei; upload_date 20261208). Brian sent the [share link](https://www.facebook.com/share/r/1JkkD6kh9b/) in chat, not through LINE. It resolves to video id 1155388507376191, [this reel](https://www.facebook.com/reel/1155388507376191). There is sound (integrated loudness −14.1 LUFS, LRA 2.0 LU); the track is not named, and no verbatim transcript was made.
+
+The whole video is a scroll of the GitHub README. A fixed title at the top reads https://github.com/RinDig/icm-architect. A fixed “Follow @pinoyfreecoder” sits at the bottom; that is an ordinary follow.
+
+The caption says AI agents do not always need another framework, and sometimes need a better way to organize information. It introduces the open-source agent skill icm-architect, which turns ideas, processes, and messy existing folders into structured workspaces an agent can understand and navigate. It says the idea is ICM, using folder structures, numbered steps, and Markdown instead of heavy orchestration code. It lists Build mode, Restructure mode, six workspace patterns (pipelines, knowledge libraries, record collections, and system maps), clear folder responsibilities, a walk test, and environments such as Claude Code, Codex, and Gemini CLI. It says this is an agent skill, not a standalone AI application, and that it is MIT-licensed. It ends with “GitHub link is in the comments.”
+
+Checked on 2026-12-10, Taipei time:
+
+- [RinDig/icm-architect](https://github.com/RinDig/icm-architect): exists, not archived, MIT, 10,854 stars, 1,038 forks. Sparse checkout HEAD 8bc2f56. SKILL.md is at the repo root.
+- The two modes check out. In the README, Build extracts the structure already present in how you describe the work, picks a form, and scaffolds the smallest workspace that carries it. Restructure audits an existing folder, classifies files as catalog / contract / factory / product / dead, proposes a migration map for approval, then migrates and validates.
+- The pattern count does not match. The caption says six workspace patterns. The README names three primitives (sequence, shelf, catalog) and five forms: Pipeline, Record library, Knowledge bundle, Context map, and System map. SKILL.md says “the five forms in depth.” [references/forms.md](https://github.com/RinDig/icm-architect/blob/main/references/forms.md) has those same five sections. The examples in the caption match four of them, but “six” does not match five.
+- The walk test checks out: an agent with no memory must orient, act, and report status from the files alone.
+- Compatible environments: the README install table lists Codex, Gemini CLI, Hermes Agent, Claude Code, Claude apps, and Cursor, GitHub Copilot, and other Agent Skills clients. The three named in the caption match that direction.
+- MIT checks out.
+- “GitHub link is in the comments” says the link was posted in the comments. It does not ask viewers to comment a keyword to receive a private link. The public URL is already shown at the top of the video, so this entry is not marked ⚠️.
+- The README links the paper [Interpretable Context Methodology: Folder Structure as Agent Architecture](https://arxiv.org/abs/2603.16021) (Van Clief & McDermott). This entry did not re-read the full paper.
+
+SkillSpector 2.12.0, `scan --no-llm`, on this skill repo without `.git` (2026-12-10, Taipei time): risk score 14, severity LOW, recommendation CAUTION; 2 issues, both MEDIUM. LP3 is at SKILL.md line 1 (no declared permissions). EA2 is near SKILL.md line 53, where the text is the Build-mode question list used to extract structure from dialogue. These are rule and pattern hits, not proof of a vulnerability or of malware. Coverage 100% (25 of 25 components fully inspected, status partial).
+
+Interactive recreation: [icm-architect-facts](https://wiki.singularityengine.dev/demos/icm-architect-facts/) (a fact card comparing the two modes, the caption’s six patterns with the repo’s five forms, and the public GitHub URL; it does not install anything). Audio: there is sound; the track is not named. GIF: README opening at about 1 second, Install and the forms at about 25 seconds, and What it does at about 29 seconds.
+
+![icm-architect GitHub README: opening, Install, and What it does](../../assets/gifs/v110-icm-architect.gif)
+
+### 0166　⚠️ [Artem Novitckii: seven Claude animation skills (teardown, anatomy, factory-skill, TinyCharts, SeeCode, anima, machine-skill; comment “ANIMATE” for the link)](https://novitckii.com/resources/claude-3d-animation-skills/) ⚠️
+
+An Artem Novitckii reel of about 60 seconds introducing seven Claude skills that turn one sentence into an interactive animation. The repo paths on screen match the public resource page. The caption and end card ask viewers to comment “ANIMATE” to receive the 7 skills and install steps, so this is gated bait. The public resource page can be opened directly. Source: Video 122.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ gated bait · visual explainer · mid-to-high credibility (six GitHub repos and the TinyCharts site all check out; the caption lists 6 named skills plus 1 bonus, 7 in total) | — (per repo in the body) | ⚠️ [Video 122](https://www.facebook.com/reel/3319980734862320) ⚠️ |
+
+Artem Novitckii uploaded this vertical Facebook video of about 59.7 seconds (1080×1920, 30 fps; info.json timestamp 1796758411, which is 2026-12-08 19:33:31 UTC and 2026-12-09 03:33:31 Asia/Taipei; upload_date 20261208). Brian sent the [share link](https://www.facebook.com/share/r/14xok69n1k1/) in chat, not through LINE. It resolves to video id 3319980734862320, [this reel](https://www.facebook.com/reel/3319980734862320). There is a voiceover (integrated loudness −14.1 LUFS, LRA 3.1 LU, true peak −0.8 dBFS); the track is not named, and no verbatim transcript was made.
+
+The caption opens: “Comment “ANIMATE” and I’ll send you all 7 skills + the install steps for each.” The end card shows a comment box reading ANIMATE. That is comment-keyword bait, so this entry is marked ⚠️. The public page can be opened directly: [7 Claude skills for 3D animations](https://novitckii.com/resources/claude-3d-animation-skills/). It says “From the reel: you commented ANIMATE,” and lists the 7 skills and install steps.
+
+The caption says one sentence becomes an interactive 3D animation, with no Blender and no After Effects, just one prompt in Claude Code. It lists Teardown, Anatomy, Factory Skill, TinyCharts, SeeCode, Anima, and bonus Machine Skill.
+
+Checked on 2026-12-11, Taipei time:
+
+- [elvarofficial/teardown](https://github.com/elvarofficial/teardown): 4,949 stars, 726 forks, MIT.
+- [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy): 31,076 stars, 2,675 forks, MIT.
+- [AirsupHQ/factory-skill](https://github.com/AirsupHQ/factory-skill): 217 stars, 34 forks. GitHub’s license field is NOASSERTION; the LICENSE text is the MIT License.
+- [TinyCharts](https://april-zhu.com/tinycharts): the site says Free skill, and shows Get Pro · $34.90. The resource page says 6 MIT-licensed GitHub repos plus TinyCharts (free, or Pro for $34.90).
+- [Aryanutkarsh/SeeCode](https://github.com/Aryanutkarsh/SeeCode): 1,143 stars, 89 forks, MIT.
+- [Garinmckayl/anima](https://github.com/Garinmckayl/anima): 409 stars, 40 forks, MIT.
+- [AirsupHQ/machine-skill](https://github.com/AirsupHQ/machine-skill): 839 stars, 113 forks, MIT.
+
+The count of seven: the caption numbers 1 through 6 and adds a bonus, for 7, matching the resource page.
+
+SeeCode MP4 export: the on-screen export menu shows MP4 (video), and the resource page says export to MP4. No file was exported for this entry.
+
+Anima “a real study cited on every point”: the resource page says “a citation pinned to every number,” which matches the direction. The citations were not checked one by one.
+
+No Blender and no After Effects: a caption claim, not tested by installing and running the skills.
+
+SkillSpector 2.12.0, `scan --no-llm` (2026-12-11, Taipei time), on each skill package. SeeCode was scanned only at `skills/seecode`. TinyCharts was the skill folder from the official `tinycharts.tar.gz`:
+
+- teardown: score 19, LOW, CAUTION; 6 issues, all MEDIUM (RP1 ×5, LP3 ×1). Coverage 70.0% (7/10, partial).
+- anatomy: score 60, HIGH, DO_NOT_INSTALL; 14 issues (1 HIGH AS1; 13 MEDIUM). Coverage 100% (9/9).
+- factory-skill: score 12, LOW, SAFE; 6 issues, all MEDIUM RP1. Coverage 100% (8/8).
+- SeeCode `skills/seecode`: score 10, LOW, CAUTION; 2 issues (MEDIUM LP3, LOW EA3). Coverage 83.9% (151/180, partial).
+- anima: score 31, MEDIUM, CAUTION; 6 issues, all MEDIUM. Coverage 100% (11/11).
+- machine-skill: score 16, LOW, SAFE; 8 issues (6 MEDIUM, 2 LOW). Coverage 100% (9/9).
+- TinyCharts: score 63, HIGH, DO_NOT_INSTALL; 9 issues (6 HIGH AE1, referenced artifact was not completely inspected; MEDIUM LP3 and AST4). Coverage 81.6% (31/38, partial).
+
+These are rule and pattern hits. DO_NOT_INSTALL is not proof of malware.
+
+Interactive recreation: [seven-claude-animation-skills-facts](https://wiki.singularityengine.dev/demos/seven-claude-animation-skills-facts/) (a fact card; it does not comment or install anything). GIF: teardown at about 8 seconds, anatomy at about 16 seconds, factory-skill at about 28 seconds, TinyCharts at about 38 seconds; the end-card comment bait is omitted.
+
+![teardown, anatomy, factory-skill, and TinyCharts](../../assets/gifs/v111-seven-claude-animation-skills.gif)
+
+### 0173　[Tech by aly: MCP Market’s Agent Skills directory (a marketplace to browse, install, and sell Claude and Codex skills)](https://mcpmarket.com/tools/skills)
+
+A screen-recording reel of about 15.3 seconds from Tech by aly about the website MCP Market (mcpmarket.com) and its Agent Skills directory: a marketplace where you find, install, and sell skills and MCP tools for agents such as Claude, Codex, and ChatGPT. The screen goes through the home page (“Discover The Best Claude Skills”), the “Browse All Agent Skills” card wall, a search for “agent skill”, and finally the Background Coding Agent detail page. It ends with a mascot and a “FOLLOW FOR MORE” card. The caption is an ordinary follow request (“Follow for more amazing websites”) with no comment-for-link, and the website link is public, so it is not marked ⚠️.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| a site tour · the site and the screen match · the “388k” on the cards is the star count of the open-source project they are packaged from, not of each skill · mid-high credibility | 388k on screen; openclaw/openclaw is now 396,024 (2026-12-12) | [Video 129](https://www.facebook.com/reel/1472989091460832) |
+
+Tech by aly uploaded this vertical Facebook video of about 15.3 seconds (1080×1920, AV1; info.json timestamp 1795191653, which is 2026-11-20 16:20:53 UTC and 2026-11-21 00:20:53 Asia/Taipei; upload_date 20261120; about 11,083 views when fetched). Brian sent a share link (https://www.facebook.com/share/r/1KuhPFQmLM/) in chat, not through LINE; it resolves to video id 1472989091460832, which is [this reel](https://www.facebook.com/reel/1472989091460832). It has an audio track (integrated loudness −14.2 LUFS), no subtitles, and no transcript was made (the box has no speech-recognition tool).
+
+Caption: “Looking for amazing AI tools and agent skills? MCP Market is a marketplace where you can discover skills and tools to enhance your AI agents and explore new possibilities with AI.” Website: mcpmarket.com. “Follow for more amazing websites and useful tech tools!” Tags #MCPMarket #AITools #ArtificialIntelligence #AgentSkills.
+
+On screen: a browser (tab “Agent Skills Directory & Marketplace”, address mcpmarket.com/tools/skills). The home page headline “Discover The Best Claude Skills” with a top banner “NEW MCP Market Hub — Manage the skills and tools your agents use”. Then the “Browse All Agent Skills” card wall at mcpmarket.com/tools/skills/all, scrolled with the mouse hovering over cards; each card has a skill name, a one-line description, and a star figure of 388k. Recognizable cards include Background Coding Agent, Agent Skill Creator, Sherpa ONNX Local Text-to-Speech, OpenClaw Channel Configurator, and Shipguard Pro (tagged PREMIUM, $10.99). Then a search for “agent skill” with category buttons (Developer Tools, Data Science & ML, AI Development, Productivity & Workflow), and finally the Background Coding Agent page (by openclaw) with About and Key Features, including “387,936 GitHub stars”.
+
+Checked on 2026-12-12, Taipei time (public mcpmarket.com pages, the GitHub API, and search results; fetching the site directly with curl is blocked, so a web reader was used):
+
+- The [MCP Market Agent Skills directory](https://mcpmarket.com/tools/skills) exists, and its title and subtitle match the video: discover, install, and sell skills for Claude.ai, Claude Code, Codex, and ChatGPT, with an Official Skills row (Firecrawl, Shopify, Figma, Supabase, Stripe, and others). True.
+- The caption’s “discover skills and tools to enhance agents”: true; the site has both an MCP Servers and an Agent Skills entry point.
+- The “388k” on the cards: it is not each skill’s own star count. The [Background Coding Agent page](https://mcpmarket.com/tools/skills/background-coding-agent) says 387,936 GitHub stars and is by openclaw; the source is [openclaw/openclaw](https://github.com/openclaw/openclaw) (MIT, not archived, 396,024 stars today), with the skill under that repo’s skills/ folder. So several skill cards from the same repo show the same figure of about 388k, which can make it look as if each skill has 388,000 stars.
+- The description of Background Coding Agent: the page says it launches and supervises Claude Code, Codex, and OpenCode for long-running coding jobs in isolated background sessions, using isolated Git worktrees and notifications. The matching skill in the repo is skills/coding-agent, whose SKILL.md describes delegating coding work to Codex, Claude Code, or OpenCode as background workers. Matches.
+- Shipguard Pro tagged PREMIUM at $10.99: partly. The on-screen price is from around 2026-11-20; the seller page (a search-result excerpt) now lists $19.99, and a third-party marketplace lists $9.99. Prices change. We did not log in or buy, and did not inspect the skill.
+- The total number of skills on the site: the screen has a small total-skills counter, but the text is too small to read reliably, so it is not used.
+- Whether the skills are safe or good: the video does not assess this. It is a marketplace where anyone can list a skill (the page has “Sell Skills”), and no uniform review information was found.
+
+SkillSpector 2.12.0, `scan --no-llm` (2026-12-12 Taipei time; openclaw/openclaw commit 994f0d3; rules and patterns only, not a security guarantee). Only the three skill folders that appear in the video and have source in that repo were scanned, not the whole repo or the whole marketplace:
+
+- skills/coding-agent (Background Coding Agent): score 0, LOW, SAFE; 0 issues; 100% coverage (1 file).
+- skills/sherpa-onnx-tts (Sherpa ONNX Local Text-to-Speech): score 13, LOW, CAUTION; 2 MEDIUM (MCP Least Privilege and Rogue Agent patterns); 50% coverage (1 of 2 files).
+- skills/skill-creator (Agent Skill Creator): score 41, MEDIUM, CAUTION; 3 hits (HIGH 2, MEDIUM 1; Privilege Escalation and MCP Least Privilege patterns); 100% coverage.
+- The hundreds of thousands of other skills on the site were not scanned. A hit is a pattern, not proof of malice.
+
+Related entries: SEQ 0158 (a concept animation about nine official skill repos) and SEQ 0136 (labring/sealos-skills) also cover agent skills, but this one is about the MCP Market marketplace site itself, with a different source and content, so they are not merged.
+
+Interactive recreation: [mcpmarket-skills-claims-check](https://wiki.singularityengine.dev/demos/mcpmarket-skills-claims-check/) (a fact card listing the video’s claims and their verification status; it does not connect to the marketplace or install any skill). GIF: about 1 s the home page “Discover The Best Claude Skills”, about 4 s the “Browse All Agent Skills” card wall, about 8 s the search for “agent skill”, and about 12.5 s the Background Coding Agent page; the closing mascot “FOLLOW FOR MORE” card was skipped. Token usage was not provided.
+
+![The MCP Market home page, skill card wall, search results, and the Background Coding Agent page](../../assets/gifs/v118-mcpmarket-agent-skills.gif)
+
+### 0174　⚠️ [UTech: AITMPL (Claude Code Templates), 1,000+ ready-to-install skills, agents, hooks, and MCP components (comment “temp” for the link)](https://www.aitmpl.com) ⚠️
+
+A screen-recording reel of about 26 seconds from UTech about the website AITMPL (aitmpl.com, the open-source project davila7/claude-code-templates): a catalog of components for Claude Code, including skills, agents, commands, settings, hooks, MCPs, and plugins. Each component has a copyable CLI command, or you can copy a whole prompt and give it to an AI coding agent. The screen is a browser tour of aitmpl.com: the home-page numbers, a search for “frontend”, the Frontend Design skill page (install command and a terminal demo), and the Mods page. The caption ends with “Comment ‘temp’ and I’ll DM you the link”, which is gated bait, so it is marked ⚠️. The website and the GitHub repo are public, and the entry links them directly, so no comment is needed.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ gated bait · a site tour · high credibility (the site, the MIT repo, the install command, and the figures match; the caption’s “1,000+” is an understatement; the counters on screen are out of date) | 34,964 (2026-12-12) | ⚠️ [Video 130](https://www.facebook.com/reel/2443501919517274) ⚠️ |
+
+UTech uploaded this vertical Facebook video of about 26.2 seconds (1080×1920, AV1; info.json timestamp 1797005729, which is 2026-12-11 16:15:29 UTC and 2026-12-12 00:15:29 Asia/Taipei; upload_date 20261211; about 2,764 views when fetched). Brian sent a share link (https://www.facebook.com/share/r/1Jc9RQPviY/) in chat, not through LINE; it resolves to video id 2443501919517274, which is [this reel](https://www.facebook.com/reel/2443501919517274). It has an audio track (integrated loudness −14.3 LUFS), no subtitles, and no transcript was made (the box has no speech-recognition tool).
+
+Caption: “AITMPL has 1,000+ ready-to-use components designed to extend and customize your AI coding workflow.” It lists Skills, Agents, Commands, Settings, Hooks, MCPs, Plugins, “and a lot more”. “You can copy the CLI command or the entire prompt and use it with your AI coding agent.” It ends with: Comment “temp” and I’ll DM you the link. Tags #ClaudeCode #AICoding #AITools and others.
+
+On screen: Chrome open at aitmpl.com. The home page “AI Templates” shows 1,592,426 Downloads, 272 Component PRs, and 239,968 npm Installs. The sidebar categories and counts are Skills 886, Agents 422, Commands 288, Settings 72, Hooks 62, MCPs 184, Mods 27, and Plugins 34. A search for “frontend” returns 13 components (Frontend Design, Artifacts Builder, Cc Skill Frontend Patterns, Frontend Dev Guidelines, and others). The page aitmpl.com/component/skill/creative-design/frontend-design shows the install command `npx claude-code-templates@latest --skill creative-design/frontend-design`, with a terminal demo below: after installing, Claude Code is told “Use the frontend-design skill on this project”, and the output shows “Installed to: .claude/skills/frontend-design/SKILL.md” and “Total files downloaded: 2”. The last screen is aitmpl.com/mods/: Mods (BETA), function-hooks plugins, which need CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1. The video ends with a “Follow For More” card.
+
+Checked on 2026-12-12, Taipei time ([aitmpl.com](https://www.aitmpl.com), the GitHub API and README for [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates), and public npm data):
+
+- The site and the open-source project: aitmpl.com exists; the GitHub repo davila7/claude-code-templates is not archived, MIT, with 34,964 stars and 4,364 forks, last pushed 2026-12-12 03:11 UTC (2026-12-12 11:11 Asia/Taipei), described as “Open-source registry and CLI for Claude Code components”. Free and open source: matches.
+- “1,000+ ready-to-use components”: true but an understatement. The sidebar categories on screen add up to about 1,975 (886 + 422 + 288 + 72 + 62 + 184 + 27 + 34); today the site’s title says 2,130+, the page text says 2,135+ components, and the README says more than 1,980.
+- Component types (Skills, Agents, Commands, Settings, Hooks, MCPs, Plugins): match the site’s categories, plus Mods (shown later in the video) and loops.
+- “Copy the CLI command or the whole prompt”: each component page shows its install command, and the README’s example `npx claude-code-templates@latest --skill creative-design/frontend-design` is identical to the one on screen. The npm package claude-code-templates is at 1.33.1, MIT. Matches.
+- The counters on screen are out of date: the video’s 1,592,426 Downloads and 239,968 npm Installs are 1,798,813 and 306,467 on the site today (the sum of public npm download counts is also 306,467), and the 272 Component PRs are now 858 merged PRs. They were the numbers at recording time, not current ones.
+- Mods being BETA: the page says it is an early feature for Claude Code 2.1.259+ with CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1. Not tested here.
+- Component quality and safety: the video does not assess this. The site says every component is a plain file you can read before installing, but the catalog is community-contributed and this entry does not vouch for every component.
+- What the “temp” comment returns: we did not comment and did not receive it. The public sources can be opened directly without commenting.
+
+SkillSpector 2.12.0, `scan --no-llm` (2026-12-12 Taipei time; repo commit 358f57a; rules and patterns only, not a security guarantee). The repo holds about 7,400 component files and is not a single skill package, so it was not scanned in full. Only the skill installed in the video and another skill from the site’s same collection were scanned:
+
+- cli-tool/components/skills/creative-design/frontend-design (the skill shown in the video): score 13, LOW, SAFE; 1 HIGH hit (an Anti-Refusal pattern at SKILL.md line 69, which on reading is a UI-copy sentence about error messages not apologizing, so it looks like a false positive); 100% coverage (2 files).
+- cli-tool/components/skills/development/senior-frontend (senior-frontend from the same site collection, not shown in the video): score 0, LOW, SAFE; 0 issues; 100% coverage (6 files).
+- The thousands of other components were not scanned. A hit is a pattern, not proof of malice.
+
+Related entries: SEQ 0154 (the Anthropic learning path), SEQ 0173 (the MCP Market skills marketplace), and SEQ 0158 (nine official skill repos) also cover where to find agent skills; this one is about the AITMPL / Claude Code Templates catalog and CLI, with a different source and content, so they are not merged.
+
+Interactive recreation: [aitmpl-claude-code-templates-facts](https://wiki.singularityengine.dev/demos/aitmpl-claude-code-templates-facts/) (a fact card listing the video’s claims and their verification status; it installs no component and posts no comment). GIF: about 2 s the home page and stats, about 6 s the “frontend” search results, about 16 s the Frontend Design page, and about 22 s the Mods page; the closing “Follow For More” card was skipped. Token usage was not provided.
+
+![The AITMPL home page, the frontend search, the Frontend Design skill page, and the Mods page](../../assets/gifs/v119-aitmpl-claude-code-templates.gif)

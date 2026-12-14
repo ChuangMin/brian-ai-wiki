@@ -4,7 +4,7 @@
 
 [每日新聞](news/index.md) — 每天早上的新聞簡報。
 
-[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（459 個節點、948 條連線）。
+[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（500 個節點、1064 條連線）。
 
 Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片、截圖與推薦清單整理 AI 工具與觀點，依主題分類收錄，並另外標示引流、概念動畫等可信度；之後的新影片會繼續加進來。
 
@@ -14,27 +14,27 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 
 標了引流的條目，連結和說明裡的網址旁邊都會加上 ⚠️。
 
-共 164 則。
+共 176 則。
 
 從既有條目歸納的分工類型見 [Agent 分工模式](docs/agent-patterns.md)。
 
 ## 分類
 
-- [Agent 系統與編排](docs/agent-orchestration.md)（29）— 多 agent 指揮、swarm、中斷續跑、商用 agent OS 與 agent 平台全景
+- [Agent 系統與編排](docs/agent-orchestration.md)（32）— 多 agent 指揮、swarm、中斷續跑、商用 agent OS 與 agent 平台全景
 - [記憶與上下文](docs/memory-context.md)（11）— 知識圖譜、程式碼圖譜、長期記憶、跨 agent 交接
-- [Skills／MCP／工具](docs/skills-mcp-tools.md)（25）— 通用的 agent 能力元件：MCP、skill、開發方法論 skill、語音、抽取模型
-- [程式開發與品質](docs/dev-quality.md)（5）— 版控、過程重播、瀏覽器自我驗收、verify＋gate 流程
+- [Skills／MCP／工具](docs/skills-mcp-tools.md)（29）— 通用的 agent 能力元件：MCP、skill、開發方法論 skill、語音、抽取模型
+- [程式開發與品質](docs/dev-quality.md)（6）— 版控、過程重播、瀏覽器自我驗收、verify＋gate 流程
 - [前端與 UI 設計](docs/frontend-ui.md)（26）— 設計系統、UI linter、設計 skill、介面模板與概念介面
-- [3D／動畫與 DCC](docs/dcc-animation.md)（12）— Blender 等 DCC 外掛、運鏡、程序化動畫、遊戲生成
+- [3D／動畫與 DCC](docs/dcc-animation.md)（13）— Blender 等 DCC 外掛、運鏡、程序化動畫、遊戲生成
 - [AI 影像與影片](docs/ai-media.md)（6）— AI 生成影片與圖片、prompt、AI 渲染、程式化影片
 - [自動化工作流](docs/automation-workflows.md)（5）— n8n 等流程自動化，規則優先與人工核准閘門
 - [金融與交易](docs/finance-trading.md)（5）— 交易圖表、財務 Claude 技巧，以及交易機器人導流片
 - [安全與治理](docs/security-governance.md)（9）— agent 對齊事故、隱私疑慮、AI 輔助金融資安
-- [實體 AI 與硬體](docs/physical-ai.md)（4）— ESP32、機器人等實體裝置
+- [實體 AI 與硬體](docs/physical-ai.md)（6）— ESP32、機器人等實體裝置
 - [成本與取捨](docs/cost-tradeoffs.md)（6）— token 成本、指令輸出壓縮、agent 與傳統工具的成本對比
 - [團隊與組織](docs/teams-org.md)（1）— 協作成本、決策結構、組織設計
 - [演講與 Talk](docs/talks.md)（5）— 演講、訪談、Podcast 片段：AI 領袖與從業者的第一手說法
-- [搞笑與迷因](docs/memes.md)（2）— 關於 AI 的職場迷因、搞笑短劇與梗圖
+- [搞笑與迷因](docs/memes.md)（3）— 關於 AI 的職場迷因、搞笑短劇與梗圖
 - [生產力與開源工具](docs/productivity-tools.md)（2）— 本身不是 AI 的實用工具：轉檔、桌面效率、開源小工具
 - [系統設計與工程基礎](docs/systems-design.md)（11）— 非 AI 的後端／分散式系統基礎與維運常識（如 TLS 健檢）
 
@@ -102,6 +102,18 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 | 影片 118 | AI郵報：五個公開 agent skill 倉庫與 Skill Shot 29（⚠️ 留言「Skill」換課程連結） | [reel/1149756874361724](https://www.facebook.com/reel/1149756874361724) | 2026-12-07 |
 | 影片 119 | Aifocus：NVIDIA 與大連理工的 NeDO 神經變形求解器（scottstts/NeDO-Web-Sim） | [reel/2992795477779743](https://www.facebook.com/reel/2992795477779743) | 2026-12-09 |
 | 影片 120 | Glacier AI Tech：Well-Kept Secrets 互動動畫講解網路、加密與比特幣（21 種語言） | [reel/1251389210721125](https://www.facebook.com/reel/1251389210721125) | 2026-12-09 |
+| 影片 121 | Pinoyfreecoder：icm-architect 用資料夾結構當 agent 架構（RinDig/icm-architect） | [reel/1155388507376191](https://www.facebook.com/reel/1155388507376191) | 2026-12-10 |
+| 影片 122 | Artem Novitckii：七個 Claude 動畫 skill（teardown、anatomy、factory-skill、TinyCharts、SeeCode、anima、machine-skill；⚠️ 留言「ANIMATE」換連結） | [reel/3319980734862320](https://www.facebook.com/reel/3319980734862320) | 2026-12-11 |
+| 影片 123 | Nick Saraev：Magnitude 在一般電腦跑大型 AI 模型（開源推論引擎；⚠️ 留言「LOCAL」換連結） | [reel/1166808946278895](https://www.facebook.com/reel/1166808946278895) | 2026-12-11 |
+| 影片 124 | hayderdotdev：Harness² 讓 AI agent 遞迴改進自己的執行設定（google-research/harness2；⚠️ 留言「HARNESS」換設定指南） | [reel/1010563482130010](https://www.facebook.com/reel/1010563482130010) | 2026-12-11 |
+| 影片 125 | Do Agenticly：Claude 用純 Python 分八層在 Blender 蓋出雨夜霓虹巷（⚠️ 留言「SYSTEM」換八層指南；未找到公開來源） | [reel/1466015249062188](https://www.facebook.com/reel/1466015249062188) | 2026-12-11 |
+| 影片 126 | @cnemalek：Anthropic「第二大腦」七個 GitHub repo 清單（附的影片是無關的公司資料夾概念動畫） | [x.com/cnemalek/status/2131004272460382438](https://x.com/cnemalek/status/2131004272460382438) | 2026-12-11 |
+| 影片 127 | David Ooi：24GB 顯示卡跑 66GB 模型的 Magnitude（開源推論引擎；⚠️ 留言「RUN」換連結與硬體清單） | [reel/1895563678374223](https://www.facebook.com/reel/1895563678374223) | 2026-12-11 |
+| 影片 128 | Artem Novitckii：「the art of claude larping」九個誇張的 Claude 儀表板（搞笑概念動畫，不是實作） | [reel/28962781493400358](https://www.facebook.com/reel/28962781493400358) | 2026-12-12 |
+| 影片 129 | Tech by aly：MCP Market 的 Agent Skills 目錄（可逛、可裝、可賣 Claude／Codex 技能的市集） | [reel/1472989091460832](https://www.facebook.com/reel/1472989091460832) | 2026-12-12 |
+| 影片 130 | UTech：AITMPL（Claude Code Templates）一千多個可直接裝的 skills、agents、hooks、MCP 元件（⚠️ 留言「temp」換連結） | [reel/2443501919517274](https://www.facebook.com/reel/2443501919517274) | 2026-12-12 |
+| 影片 131 | Luke Builds AI：Azaris（Jarvis 背後的託管式多模型 agent 平台）一鍵換模型、記憶跟著走（⚠️ 留言「Azaris」換連結） | [reel/1782242676390235](https://www.facebook.com/reel/1782242676390235) | 2026-12-13 |
+| 影片 132 | 奧微軟體（augur｜奧微軟體）：GitHub 本週最紅的 5 個 AI 開源專案（12/13）：Orca、Strata、Magnitude、DESIGN.md 選集、OpenUI | [reel/1467938371629098](https://www.facebook.com/reel/1467938371629098) | 2026-12-13 |
 | Facebook 貼文（2026-11-15） | Isaac Wong（@isaac.startup）：7 個 Claude Code 每日指令（/grill-me 等；留言 Claude 加社群） | ⚠️ [社團貼文](https://www.facebook.com/groups/1317626560441303/posts/1436491405221484/) | 2026-11-15 |
 | Facebook 貼文（MIT PE，2026-11-15） | MIT Professional Education：Applied Agentic AI for Organizational Transformation（8 週線上課） | [官方課程頁](https://professional.mit.edu/course-catalog/applied-agentic-ai-organizational-transformation)／[粉專貼文](https://www.facebook.com/MITProfessionalEducation/posts/gain-insights-to-move-from-ai-experimentation-to-scalable-implementation-across-/1601396092028738/) | 2026-11-15 |
 | GitHub | labring/sealos-skills：在 Sealos Cloud 部署應用、資料庫與物件儲存的 agent skill 包 | [labring/sealos-skills](https://github.com/labring/sealos-skills) | 2026-11-14 |

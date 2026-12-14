@@ -208,3 +208,43 @@ Web Sim：安裝寫 `npm install nedo-web-sim`。支援 Three.js 的 WebGPURende
 互動重現：[nedo-web-sim-facts](https://wiki.singularityengine.dev/demos/nedo-web-sim-facts/)（查核卡，對照說明文、論文／項目頁／README 的訓練時間，以及兩個公開倉庫；不會代為安裝）。配樂：音軌接近靜音，沒有可辨識的旁白或曲名。GIF：約 6、14 秒的人台布料，以及約 33、38 秒的 Gelée 軟體托盤。
 
 ![人台布料與 Gelée 軟體托盤](../assets/gifs/v108-nedo-web-sim.gif)
+
+### 0169　⚠️ [Do Agenticly：Claude 用純 Python 分八層在 Blender 蓋出雨夜霓虹巷（⚠️ 留言「SYSTEM」換八層指南；未找到公開來源）](https://www.facebook.com/reel/1466015249062188) ⚠️
+
+Do Agenticly 的約 29.6 秒 Reel，展示 Claude 在 Blender 裡用純 Python 分八層蓋出一條雨夜霓虹小巷：blockout、model、color、texture、materials、neon、rain、air。畫面逐層顯示對應的腳本檔名與統計，例如 804K 個三角形、97 條霓虹管、11,000 顆雨滴，並寫明 0 張圖片貼圖。說明文要留言「SYSTEM」才給八層指南與四個提示，屬引流；沒有找到公開來源，本則只能依畫面與說明文記錄。來源：影片 125。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・畫面講解・可信度中（八層名稱與各層統計畫面對得上說明文；2,443 行、四個提示與指南內容無法查證；沒有公開來源） | — | ⚠️ [影片 125](https://www.facebook.com/reel/1466015249062188) ⚠️ |
+
+Do Agenticly 上傳的約 29.6 秒直式 Facebook 影片（1080×1920、30 fps、AV1；info.json 的 timestamp 為 1796883552，即 2026-12-10 06:19:12 UTC、2026-12-10 14:19:12 Asia/Taipei；upload_date 欄為 20261210）。Brian 在對話傳來 [這則 Reel](https://www.facebook.com/reel/1466015249062188)，沒有經 LINE。有聲音（積分響度 −14.1 LUFS，LRA 4.4 LU），曲名未標，未另做逐字聽寫。
+
+說明文：Comment SYSTEM and we’ll send you the 8-layer system that built this. 並寫 Claude built this rain-soaked neon alley in Blender, layer by layer, from pure Python: blockout, model, color, texture, materials, neon, rain, air. 2,443 lines of code. 0 image textures. No scans, no downloaded models, no AI video. The guide has the 8 layers, the 4 prompts we used, and the checks that caught our mistakes before the render. 片尾畫面有 Comment SYSTEM 字卡。這是留言關鍵字換指南，屬引流，故標 ⚠️。本則搜尋公開網頁與 Facebook，沒有找到這份指南的公開頁或倉庫，所以不能直接連到來源。
+
+畫面：開頭是完成後的雨夜霓虹巷，頂端標 Claude + Blender。接著進度條 01/08 到 08/08，逐層顯示腳本檔名與統計，字樣打字出現：
+
+- 1 Blockout：alley_plan.py，72 blocks、a 63 m alley。
+- 2 Model：alley_build.py，804K triangles、354 windows。
+- 3 Color：alley_color.py，61 materials、88 colours。
+- 4 Texture：alley_tex.py，21 patterns、0 image textures。
+- 5 Materials：alley_mat.py，5,182 shader nodes。
+- 6 Neon：alley_light.py，97 neon tubes、178 lights。
+- 7 Rain：alley_rain.py，11,000 raindrops、wet asphalt。
+- 8 Air：alley_air.py，volumetric haze、steam。
+
+片尾字卡寫 no scans · no downloaded textures · no AI video，並疊上 Comment SYSTEM。
+
+查證（2026-12-11 台北時間，只依畫面與公開網頁搜尋；沒有取得指南或腳本，未重跑）：
+
+- 八層與順序：說明文列 blockout、model、color、texture、materials、neon、rain、air，與畫面 1 到 8 的標籤與順序一致。對得上。
+- 各層統計：上列數字取自畫面字幕，與說明文的 0 image textures 一致（alley_tex.py 一行也寫 0 image textures）。這是片中顯示的數字，不是獨立量測。
+- 2,443 行程式：說明文宣稱。畫面各行沒有行數，也沒有取得腳本，無法加總或驗證。
+- 純 Python、沒有掃描、沒有下載模型、沒有 AI 影片：說明文與片尾字卡的宣稱。畫面是 Blender 風格的算圖，沒有找到可佐證的檔案或過程，所以無法證實。
+- 四個提示與「抓出錯誤的檢查」：只在說明文提到，沒有看到內容。
+- 指南的公開來源：搜尋「Do Agenticly」與關鍵字後沒有找到公開頁、倉庫或下載連結。不是倉庫，所以沒有跑 SkillSpector。
+
+相近但不同的條目：SEQ 0104（Higgsfield＋Fable 5.2 的射擊遊戲模型）與 SEQ 0127（Fable 5.2 寫程式蓋渋谷），題材相近，來源與內容不同，不合併。
+
+互動重現：[blender-neon-alley-layers-facts](https://wiki.singularityengine.dev/demos/blender-neon-alley-layers-facts/)（八層查核卡，只列畫面統計與查證狀態；不會算圖，也不會代為留言）。GIF：約 4 秒 blockout、約 9 秒 color、約 17 秒 neon、約 24 秒 air；已略過片尾留言 SYSTEM 卡。token 用量未提供。
+
+![blockout、color、neon 與 air 四層的畫面](../assets/gifs/v114-blender-neon-alley-layers.gif)
