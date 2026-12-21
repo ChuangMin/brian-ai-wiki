@@ -588,3 +588,39 @@ SkillSpector：沒有執行。Azaris 是閉源託管服務，沒有公開倉庫�
 互動重現：[azaris-jarvis-claims-check](https://wiki.singularityengine.dev/demos/azaris-jarvis-claims-check/)（查核卡，列出影片的說法與查證狀態；不會連到 Azaris，也不會代為留言）。GIF：約 13 秒輸入框的 GPT-6.1 Sol、約 19.5 秒模型清單、約 31 秒通道選單、約 47 秒整合視窗、約 59 秒全螢幕語音 HUD；影片沒有片尾字卡可略過。token 用量未提供。
 
 ![Azaris 的模型輸入框、模型清單、通道選單、整合視窗與語音介面](../assets/gifs/v120-azaris-jarvis-model-agnostic.gif)
+
+### 0177　⚠️ [ai.native.founder（Christian A）：Software Factory 101，會自我學習與自我修復的軟體工廠（⚠️ 留言「factory」換完整指南）](https://factory.ai-native-founder.com/) ⚠️
+
+Instagram 帳號 ai.native.founder（顯示名稱 Christian A）的約 66 秒 Reel，標題字卡「Software Factory 101」。畫面是用手機對著螢幕拍的網頁：一張互動式的軟體工廠圖解，先看整個工廠（工作佇列、處理中的 agent、review gate、修正、自我改進與自我學習），再放大看核心的 harness（agent 在迴圈中執行、可使用工具與讀資料、有記憶可以自我改進、有檢查確認達到品質門檻），最後捲到一頁文字說明「AI-native 公司像一座會學習、會自我修復的軟體工廠」。說明文最後要留言「factory」才給完整指南與做法，屬引流，故標 ⚠️；影片裡出現的 one-pager 網頁本身是公開的，條目直接連到 factory.ai-native-founder.com，不需留言。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・概念圖解・可信度中高（圖上的組成、定義與網頁文字對得上公開的 one-pager；「每個新功能花更少時間與金錢」是網頁自己的說法，沒有數據；留言換的完整指南沒有取得） | 不適用（沒有倉庫） | ⚠️ [影片 133](https://www.instagram.com/reel/Dgt5pjzNSI4/) ⚠️ |
+
+ai.native.founder 上傳的約 66.3 秒直式 Instagram 影片（1080×1920、VP9；info.json 的 timestamp 為 1796796575，即 2026-12-09 06:09:35 UTC、2026-12-09 14:09:35 Asia/Taipei；upload_date 欄為 20261209；擷取時讚數 4,645，沒有觀看數）。Brian 在 2026-12-21 14:40 從手機傳來連結，沒有經 LINE。有音訊（積分響度 −15.0 LUFS），有燒進畫面的逐字英文字幕。逐字稿用箱子上的 faster-whisper（small）自動聽寫，並對照字幕；以下只引大意。
+
+說明文：A software factory is one that learns and heals itself. Agents do the core work, and people work alongside them, steering and making the calls. Every lesson improves the entire company. The basic unit of a software factory is an agent working in a loop, and a software factory is composed of many of these loops running at once. 結尾 Comment "factory" to get access to the full guide and how to build a software factory.（留言「factory」換完整指南）。
+
+旁白大意：這是一座軟體工廠，由工作佇列、做事的 agent、檢查成果是否正確的 review gate 組成；可用的成果送到正式環境，學到的東西回饋進 company brain，所以會一直變好，agent 會自我改進、自我學習。核心是 harness：agent 在迴圈中執行，有工具可用、能讀資料，也有記憶，並有檢查確認達到品質門檻才算完成。AI-native 公司像一座會學習、會自我修復的軟體工廠；核心是 agent 在自我改進的迴圈中打造東西，人與 agent 在同一個 session 裡合作。軟體工廠運作良好時，每個新功能花的時間與金錢都比前一個少，因為是在前面累積的成果上繼續。最後：留言 factory，取得這份打造軟體工廠的完整指南。
+
+畫面：螢幕上方標題 Software Factory 101，瀏覽器分頁列看得到多個分頁，網址列可辨識出「…/one-pager」。圖上的標籤依序有 A WORK QUEUE、THAT ARE PROCESSING、A REVIEW GATE、CORRECT、SELF IMPROVING AND SELF LEARNING、A HARNESS IS、IT HAS ACCESS、DONE AND READ INFORMATION、SELF LEARN、QUALITY BAR BEFORE。圖上的 Company brain 計數會變動，讀到過 167 lessons 等數字，屬示意動畫。後段是文字頁：THE DEFINITION 段落寫「An AI-native company runs like a software factory that learns and heals itself…」，THE SHIFT 是 AI-assisted 與 AI-native 的對照表，頁面註明 Loop、harness、factory 依 Addy Osmani 的模型，learning loop 是作者自己加的。影片沒有片尾字卡。
+
+查證（2026-12-21 台北時間；[The AI-Native Company 公開頁](https://factory.ai-native-founder.com/)、[AI-Native Founder 首頁](https://www.ai-native-founder.com/)）：
+
+- 公開來源存在：屬實。factory.ai-native-founder.com 的標題是「A software factory that learns and heals itself.」，開頭文字與說明文幾乎相同；頁面有四層說明與定義段落。影片畫面的網址列顯示「…/one-pager」，但 /one-pager 這個路徑今天回 404，首頁 ai-native-founder.com 則寫「The AI-Native Company one-pager」。
+- 「基本單位是在迴圈中工作的 agent，工廠是許多同時運行的迴圈」：對得上公開頁原文「The basic unit is one agent working in a loop, and a software factory is many of those loops running at once.」
+- 組成（工作佇列、harnessed loops、review gate、production、company brain）：對得上公開頁。公開頁把前三層（loop、harness、factory）標為依 Addy Osmani 的模型，learning loop 標為作者自己加的；影片沒有提到 Osmani。
+- harness 的內容（sandbox、tools、memory、done checks）：對得上公開頁第二層。
+- 「人與 agent 在同一個 session 合作」「每個新功能花更少時間與金錢」：前者對得上公開頁定義；後者是公開頁定義段的原句「When it works, each new feature takes less time and money to build than the one before.」，是作者的主張，頁面沒有附數據，本則無法驗證。
+- 公開頁的案例數字（例如 Stripe、Ramp、Anthropic 等公司自報的數字）：影片沒有出現，本則沒有逐一查證。
+- 「留言 factory 換完整指南」：沒有留言，也沒有取得內容。首頁 ai-native-founder.com 提供「Get the free lesson」，寫明確認 email 後開啟，內容包含 one-pager、迴圈示範與第一堂課；留言後拿到的是否就是這個，沒有證據。
+- 作者：首頁「About Christian」寫他曾在 Superhuman 負責 AI GTM，並參與 Grammarly 的 Event Store；這是作者自述，本則沒有獨立查證。
+- 安全性與實際效果：影片是概念圖解，沒有展示可執行的系統，也沒有提供數據。
+
+SkillSpector：沒有執行。這是概念圖解與網頁說明，沒有公開倉庫或 skill 包可掃。
+
+相近條目：SEQ 0117（SkillTree，共享 Company Brain）、SEQ 0168（Harness²，agent 遞迴改進自己的執行設定）與 SEQ 0078（Paperclip，把 agent 當一家公司來管）都談 agent 的組織或 harness，但來源與內容不同，不合併。演講類條目裡也有講者提到 software factory 一詞，只是用詞相同。
+
+互動重現：[software-factory-101-layers](https://wiki.singularityengine.dev/demos/software-factory-101-layers/)（四層說明卡：loop、harness、factory、learning loop，並列出查證狀態與留言「factory」引流；不會連到外部服務，也不會代為留言）。GIF：約 2 秒整個工廠圖、約 10 秒工作佇列與 review gate、約 20 秒 company brain、約 29 秒 harness、約 36 秒 harness 的組成、約 46 秒定義文字頁；影片沒有片尾字卡。token 用量未提供。
+
+![Software Factory 101 的工廠圖、harness 與定義文字頁](../assets/gifs/v122-software-factory-101.gif)
