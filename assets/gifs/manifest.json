@@ -1048,5 +1048,45 @@
     "duration": 6.0,
     "size_bytes": 358175,
     "what_it_shows": "六格：片頭、OpenUI、DESIGN.md 選集、Magnitude、Strata、Orca；已略過片尾前五名回顧與訂閱字卡。無私人資料"
+  },
+  {
+    "file": "v122-software-factory-101.gif",
+    "video_number": "影片 133",
+    "entry_name": "ai.native.founder（Christian A）：Software Factory 101，會自我學習與自我修復的軟體工廠（⚠️ 留言「factory」換完整指南）",
+    "reel_url": "https://www.instagram.com/reel/Dgt5pjzNSI4/",
+    "segment_start": 2.0,
+    "duration": 6.0,
+    "size_bytes": 583692,
+    "what_it_shows": "六格：約 2 秒整個工廠圖、約 10 秒工作佇列與 review gate、約 20 秒 company brain、約 29 秒 harness、約 36 秒 harness 組成、約 46 秒定義文字頁；影片沒有片尾字卡。無私人資料"
+  },
+  {
+    "file": "v123-control-ai-policy-dashboard.gif",
+    "video_number": "影片 134",
+    "entry_name": "Coding Withme：Control AI Policy Platform 的星座式法規網絡儀表板（設計展示；⚠️ 留言「code」換連結）",
+    "reel_url": "https://www.facebook.com/reel/2111180039596891",
+    "segment_start": 0.2,
+    "duration": 5.0,
+    "size_bytes": 334165,
+    "what_it_shows": "五格：約 0.2 秒法令關聯扇形與詳情卡、約 1.5 秒星座圖全景、約 3.2 秒 Constitution 中心、約 4.3 秒 BI ANALYSIS 分析卡、約 6.2 秒 Federal Decree-Law 節點；影片沒有片尾字卡。無私人資料"
+  },
+  {
+    "file": "v124-vigil-soc-overview.gif",
+    "video_number": "影片 135",
+    "entry_name": "Saroch Klongchu：Vigil SOC 開源 agentic AI 資安營運中心（告警流向總覽畫面）",
+    "reel_url": "https://www.facebook.com/watch/?v=1129064753518783",
+    "segment_start": 0.2,
+    "duration": 5.0,
+    "size_bytes": 427705,
+    "what_it_shows": "五格：約 0.2 秒 Overview 全景、約 3 秒拉近流向圖、約 6.5 秒流向圖特寫、約 11 秒流向圖與結果端、約 14.8 秒回到全景；影片沒有片尾字卡。無私人資料"
+  },
+  {
+    "file": "v125-voicestudio-local-voice.gif",
+    "video_number": "影片 136",
+    "entry_name": "10xboost AndyLin：VoiceStudio 全本機開源語音工作室（ElevenLabs 替代、聲音複製、配音與 MCP）",
+    "reel_url": "https://www.facebook.com/reel/2274788176777149",
+    "segment_start": 1.0,
+    "duration": 6.0,
+    "size_bytes": 267311,
+    "what_it_shows": "六格：約 1 秒 GitHub 專案頁、約 15 秒「雲端配音又貴又上雲」字卡、約 33 秒影片配音介面、約 52 秒內建 MCP 串接開發工具字卡、約 80 秒全平台免費下載安裝字卡、約 86 秒硬體與系統限制 10 GB 字卡；片尾互動字卡未收錄。無私人資料"
   }
 ]

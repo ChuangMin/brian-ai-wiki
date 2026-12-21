@@ -148,3 +148,43 @@ Glacier AI Tech 上傳的約 24.2 秒直式 Facebook Reel（1080×1920、30 fps�
 互動重現：[well-kept-secrets-facts](https://wiki.singularityengine.dev/demos/well-kept-secrets-facts/)（查核卡，對照說明文、14 個單元與 21 種語言；不是官方課程本體，也不提供破解步驟）。GIF：約 3 秒 RSA Step by Step、約 9 秒橢圓曲線與側欄、約 18 秒 From Caesar to Enigma 回顧、約 23 秒語言選單。
 
 ![RSA、橢圓曲線、Caesar to Enigma 與 21 種語言選單](../assets/gifs/v109-well-kept-secrets.gif)
+
+### 0179　[Saroch Klongchu：Vigil SOC 開源 agentic AI 資安營運中心（告警流向總覽畫面）](https://github.com/Vigil-SOC/vigil)
+
+Saroch Klongchu 的約 15 秒橫式 Facebook 影片，畫面是 Vigil 主控台的 Overview 頁：中央是「How alerts flow through Vigil」流向圖，左側是告警來源（LogLM、Wazuh、Palo Alto NGFW、Entra ID、CrowdStrike、Defender、+2 more sources），中間是「Vigil engine」，右側是九種結果（Resolved automatically、Closed by a person、Still working、On a case, no run going、Needs you、Dismissed as noise、Excluded、Waiting for triage、Not picked up）；右側有「Incoming alerts」即時告警欄，下方有「Agents running now」工作流程卡片。鏡頭會拉近流向圖再拉回全景。說明文是泰文，介紹 Vigil SOC 是開源的 agentic AI SOC，並列出八項功能，附上公開倉庫連結。說明文直接附 GitHub 連結，畫面也沒有留言換連結，不標 ⚠️。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 倉庫展示・可信度高（畫面是公開倉庫 clients/web 裡的 Overview 流向圖，標題與說明文字逐字對得上原始碼；說明文列出的功能大多對得上倉庫內建 agent 與整合清單；畫面數字是示範資料） | 812（2026-12-21 擷取；授權 Apache-2.0） | [影片 135](https://www.facebook.com/watch/?v=1129064753518783) |
+
+Saroch Klongchu 上傳的約 15.0 秒橫式 Facebook 影片（1280×720；info.json 的 timestamp 為 1797783038，即 2026-12-20 16:10:38 UTC、2026-12-21 00:10:38 Asia/Taipei；upload_date 欄為 20261220；擷取時顯示約 2,588 次觀看，標題欄寫 9.4K views · 68 reactions）。Brian 在 2026-12-21 18:43 從手機傳來分享連結 https://www.facebook.com/share/v/1CG7TVoY3w/，沒有經 LINE；解析後的影片 id 為 1129064753518783，對應 [這支影片](https://www.facebook.com/watch/?v=1129064753518783)。影片沒有音訊軌，也沒有旁白或字幕，所以沒有做聽寫。影片只有 15 秒，是產品畫面錄影，不是演講，因此不放在演講與 Talk。
+
+說明文（泰文，中譯大意）：開源的 agentic AI SOC，能自行篩選告警、調查資安事件並做威脅獵捕。Vigil SOC 讓多個專責 AI agent 在資安營運中心（SOC）協同工作，透過 Model Context Protocol（MCP）連接既有的 SIEM、EDR、XDR、雲端安全與威脅情資工具。列出的功能：自動篩選並排序告警；AI 驅動的資安事件調查；以假設為基礎的威脅獵捕；資安事件關聯；把攻擊行為對應到 MITRE ATT&CK；惡意程式與數位鑑識分析；規劃事件回應與撰寫報告；取回過去的調查資料與判斷結果。最後附 https://github.com/Vigil-SOC/vigil。
+
+畫面：左欄是 Vigil 標誌與導覽（Home、Overview、Triage queue、Cases、Logs、Entity graph、Agents & workflows、Settings、More），下方有「4 decisions wait on you」與「Finish setup・1 left」。主畫面標題 Overview，中間是「How alerts flow through Vigil」，副標「Last 24 hours. Thicker lines carry more alerts; each alert is counted once, at the outcome it reached. Hover a source or an outcome to follow it.」。來源端：LogLM 377、Wazuh 160、Palo Alto NGFW 122、Entra ID 120、CrowdStrike 118、Defender 96、+2 more sources 151 alerts；中央「1,144 alerts in」。結果端：5 Resolved automatically（in 5 cases，30-day false close: Not measured yet）、8 Closed by a person（in 8 cases）、0 Still working、4 On a case, no run going、10 Needs you（4 decisions open, any day）、802 Dismissed as noise（judged benign by triage）、0 Excluded（names an excluded IP）、5 Waiting for triage（queued, not scored yet）、310 Not picked up（scored, no case opened）。下方一行「Also in the last 24 hours: Ticket created 9 · Paused 9 · Stuck 0 · Incidents 11」。右欄 Incoming alerts 列出 Successful sudo to root（Wazuh）、Credential dumping tool blocked（CrowdStrike，High）、TCP port scan（Palo Alto NGFW）、Excessive failed VPN logins（Splunk，連到 Case INC-1058）、Sign-in from a new country（Entra ID）等。下方 Agents running now 卡片：Incident response（1 running・response，95.5%）、Cloud incident（98.1%）、Forensic analysis（100.0%）、Full investigation（96.5%）、Root cause analysis（100.0%）、Shadow adjudication（100.0%）。這些數字是畫面上的示範資料，本則沒有另外驗證。影片沒有片尾字卡。
+
+查證（2026-12-21 台北時間；[Vigil-SOC/vigil 倉庫](https://github.com/Vigil-SOC/vigil)、[README](https://github.com/Vigil-SOC/vigil/blob/main/README.md)、[vigilsoc.org](https://vigilsoc.org)；淺層 clone 的 commit 為 2268c75，VERSION 檔為 1.4.0，最新 release 為 v1.4.1，發布於 2026-12-18 18:01 UTC、2026-12-19 02:01 Asia/Taipei）：
+
+- 畫面是 Vigil 的主控台：對得上。倉庫 clients/web/src/screens/overview/FlowDiagram.tsx 有 aria-label 與標題「How alerts flow through Vigil」、中央「alerts in」與「Vigil engine」、說明文字「Thicker lines carry more alerts; each alert is counted once, at the outcome it reached.」，以及「30-day false close」欄位；AlertRail.tsx 有「Incoming alerts」，AgentCards.tsx 有「Agents running now」。Triage 畫面的篩選標籤也有 Waiting for triage、Not picked up、Dismissed as noise。
+- 開源：對得上。倉庫公開，授權 Apache-2.0，README 寫明是 open source、agentic AI SOC，playbook 是 Markdown 檔，整合用 MCP。
+- 多個專責 agent：對得上。core/agents/manifests/ 有 14 個內建 agent 定義，包括 triage、investigator、threat_hunter、correlator、responder、auto_responder、reporter、mitre_analyst、malware_analyst、forensics、network_analyst、threat_intel、compliance、site_context。
+- 透過 MCP 連接 SIEM、EDR、XDR、雲端安全與威脅情資：對得上。mcp-config.json 列出 43 個整合項目，SIEM 類有 splunk、splunk-selfhosted、elastic、opensearch、wazuh；EDR／端點類有 crowdstrike、microsoft-defender、sentinelone、carbon-black；雲端安全類有 aws-security、gcp-scc、gcp-secops、amazon-security-lake；威脅情資類有 virustotal、misp、opencti、alienvault-otx、gcp-threat-intel。README 的架構圖也寫 MCP integrations 包含 SIEM、EDR、cloud、identity。說明文提到的 XDR 沒有在清單中看到同名項目。
+- 自動篩選並排序告警：對得上。triage agent 的說明是「Scores incoming alerts and groups them into cases」。
+- AI 驅動的事件調查：對得上。README 列出 investigate 工作流程 runtime，用於 Incident Response、Full Investigation、Forensic Analysis、Cloud Incident；畫面下方的 Agents running now 也有這些卡片。
+- 以假設為基礎的威脅獵捕：對得上。threat_hunter 的說明是「Runs hypothesis hunts across every source」；README 寫 hunt／adjudicate runtime 由 lead agent 跑假設迴圈。
+- 資安事件關聯：對得上。correlator agent 的說明是「Links related signals and cases」。
+- 對應 MITRE ATT&CK：對得上。mitre_analyst 的說明是「Maps activity to techniques and finds gaps」。
+- 惡意程式與數位鑑識分析：對得上。malware_analyst「Reads what sandboxes found a file does」、forensics agent「Preserves and examines evidence」；整合清單也有 cape-sandbox、anyrun、joe-sandbox、hybrid-analysis 等沙箱。
+- 規劃事件回應與撰寫報告：對得上。responder「Plans containment; changes wait for you」、reporter「Writes case summaries and executive briefs」。
+- 取回過去的調查與判斷：大致對得上。README 寫每次執行會寫入 append-only ledger，之後的執行會 recall 先前的判斷；threat_hunter 的工具清單有 recall_entity。不過影片本身沒有展示這項功能。
+- 「能自行」處理：部分成立。README 寫有自主的 SOC daemon，但強調是 human on the loop，對外動作要等人核准；responder 的說明也寫 changes wait for you。說明文沒有提到這個人為把關。
+- 側欄的 Logs 與 Entity graph：與目前 main 不完全一致。目前倉庫的導覽清單是 Home、Overview、Triage queue、Detections、Findings、Cases、Metrics、Agents & workflows、Medic、Proposed calibrations、Day 1 Report、Review、Settings；沒有看到 Logs 或 Entity graph 這兩個項目。影片可能錄的是另一個版本或設定，本則沒有確認。
+- 效果與準確度：說明文沒有給數字；畫面下方各工作流程的 95.5%～100.0% 是示範資料，不能當作效能數據。
+
+SkillSpector：掃描未完成（2.12.0 的 scan --no-llm 對倉庫 commit 2268c75 執行兩次，都在時限內沒有產出報告）。
+
+相近條目：站內資安類條目（例如四個合法資安練習平台、OSIRIS 開源 OSINT 儀表板、三個免費網路威脅即時地圖、God's Eye View OSINT 儀表板）主題不同；沒有找到其他介紹 Vigil SOC 的條目。不合併。
+
+互動重現：[vigil-soc-overview-facts](https://wiki.singularityengine.dev/demos/vigil-soc-overview-facts/)（查核卡，列出說明文各項功能與倉庫原始碼、agent 定義、整合清單的對照狀態；不會連到外部服務，也不會執行任何資安操作）。GIF：約 0.2 秒 Overview 全景、約 3 秒拉近流向圖、約 6.5 秒流向圖特寫、約 11 秒流向圖與結果端、約 14.8 秒回到全景；影片沒有片尾字卡。token 用量未提供。
+
+![Vigil SOC Overview：告警來源經 Vigil engine 流向各種結果](../assets/gifs/v124-vigil-soc-overview.gif)

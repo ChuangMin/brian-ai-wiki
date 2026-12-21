@@ -43,3 +43,46 @@ SkillSpector 靜態掃描（2026-11-30 台北時間，skillspector 2.12.0，`sca
 配樂：有旁白（畫面註明為 AI 生成語音）與持續配樂（loudness range 約 1.8 LU），曲名未標。GIF：約 16.0–22.5 秒，講解卡從「iOS 能裝嗎？」走到「版本 0.2／AGPL／商用要注意」；未收入 GitHub 專案頁上的編輯器宣傳截圖，也未收入片尾追蹤卡（[v102-concat-editor-facts.gif](https://wiki.singularityengine.dev/assets/gifs/v102-concat-editor-facts.gif)）。
 
 ![講解卡從「iOS 能裝嗎？」走到「版本 0.2／AGPL／商用要注意」](../assets/gifs/v102-concat-editor-facts.gif)
+
+### 0180　[10xboost AndyLin：VoiceStudio 全本機開源語音工作室（ElevenLabs 替代、聲音複製、配音與 MCP）](https://github.com/debpalash/VoiceStudio)
+
+10xboost AndyLin 的約 2 分 15 秒直式 Reel，用旁白加字卡介紹開源專案 VoiceStudio：全本機的 ElevenLabs 替代工具，可做聲音複製、影片配音、聲音設計、轉錄，並內建 /mcp 伺服器讓 Claude Code 或 Cursor 直接生成語音或轉錄。畫面輪流放 GitHub 專案頁截圖、官方介面截圖與重點字卡（01 複製、設計到影片配音、02 全平台免費下載安裝、03 4 個限制與授權提醒），頂端標示原始來源 github.com/debpalash/VoiceStudio。說明文直接附上專案、README、發布頁、授權說明與 MCP 文件連結；片尾字卡「你會想拿 VoiceStudio 來配音嗎？留言告訴我｜連結見說明」是請觀眾留言看法，專案連結已在說明欄，不是留言換連結，不標 ⚠️。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 專案介紹・可信度高（功能、平台、約 10 GB、Intel Mac、Windows 未簽章、AGPL-3.0 與 OmniVoice 非商業權重都對得上 README、文件與 v0.6.2-beta.1 發布頁；星數與說明文相近；「單日新增 656 顆星」與 Trendshift 的每日數字對不上） | 132,491（2026-12-21 晚間擷取；授權 AGPL-3.0） | [影片 136](https://www.facebook.com/reel/2274788176777149) |
+
+10xboost AndyLin 上傳的約 134.8 秒直式 Facebook Reel（1080×1920、AV1；info.json 的 timestamp 為 1797826802，即 2026-12-21 04:20:02 UTC、2026-12-21 12:20:02 Asia/Taipei；upload_date 欄為 20261221；擷取時顯示約 897 次觀看，標題欄寫 3.3K views · 16 reactions）。Brian 在 2026-12-21 21:40 從桌機傳來 https://www.facebook.com/reel/2274788176777149，沒有經 LINE。有音訊（積分響度 −17.1 LUFS），是中文旁白配背景音樂；用箱子上的 faster-whisper（small）聽寫了旁白，內容與說明文大致一致。這是解說型短片，不是演講，因此不放在演講與 Talk。
+
+說明文重點：截至 2026-12-21，VoiceStudio 在 GitHub 累計 131,249 顆星，單日新增 656 顆星衝上熱門榜；近期完成 v0.6.x Electron 架構重構並推出 v0.6.2-beta.1；定位為全本機、開源的 ElevenLabs 替代工具，支援 646 種語言，免帳號、免付費 API 金鑰。核心功能：一段參考音檔即可複製聲音，支援 16、24 與 32 位元 float 無壓縮 WAV 匯出；影片配音可拖入檔案或貼網址，雙軌對照原音與翻譯配音；聲音設計可用文字描述捏出新聲線，文稿支援停頓、笑聲、氣音標籤；可開啟內建 /mcp 伺服器，讓 Claude Code 或 Cursor 直接生成語音或轉錄。安裝與限制：支援 Apple Silicon Mac、Windows 10/11、Linux、Docker 及手機預覽版；需約 10 GB 空間；無 GPU 可跑 CPU；Intel Mac 僅能連遠端介面；Windows 安裝檔尚待簽章會跳警告；程式為 AGPL-3.0，預設 OmniVoice 權重限非商業使用，商用請改選可商用引擎並取得本人同意。說明文最後附 10倍學院 的推廣連結。
+
+查證（2026-12-21 台北時間；[debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio)、[README](https://github.com/debpalash/VoiceStudio/blob/main/README.md)、[LICENSE-NOTICE.md](https://github.com/debpalash/VoiceStudio/blob/main/LICENSE-NOTICE.md)、[docs/mcp.md](https://github.com/debpalash/VoiceStudio/blob/main/docs/mcp.md)、[v0.6.2-beta.1 發布頁](https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.2-beta.1)、[Trendshift](https://trendshift.io/repositories/28176)；淺層 clone 的 commit 為 9a4bdeb）：
+
+- 定位：對得上。GitHub 專案頁的 About 寫 VoiceStudio 是「open-source, fully-local ElevenLabs alternative」，README 標語為「AI voice studio. On your device.」。
+- 646 種語言：對得上。README 寫「Clone, design, dub, dictate, transcribe and narrate in 646 languages.」。
+- 免帳號：對得上。README 寫「Everything above is free, runs on your own hardware and needs no account. Pro and Cloud are optional.」；免付費 API 金鑰與 README 所說不需付費雲端一致。
+- 星數：大致對得上。說明文寫截至 2026-12-21 累計 131,249 顆星；本則於 2026-12-21 晚間擷取時為 132,491 顆，差距約 1,200，可能是當天持續增加，無法回推說明文當下的數字。
+- 單日新增 656 顆星：對不上。Trendshift 的每日星數為 2026-12-19 607、2026-12-20 1,012、2026-12-21 1,052，近幾天沒有 656 這個數字；GitHub trending 的歷史快照沒有查到。
+- v0.6.2-beta.1 與 Electron：對得上。發布列表有 v0.6.0（2026-12-10）、v0.6.1（2026-12-12）、v0.6.2-beta.1（2026-12-19 11:54 UTC、2026-12-19 19:54 Asia/Taipei）；CHANGELOG 有從 Tauri 移轉到 Electron 的說明。
+- 聲音複製只要一段參考音檔：對得上。README 寫加入一段乾淨的參考錄音即可生成，並稱「Turn a clean reference recording into speech in a familiar voice.」。
+- 16、24 與 32 位元 float WAV 匯出：對得上。docs/audio-quality.md 列出預設 16-bit WAV、「For editing (24-bit PCM)」與「Original (32-bit float)」。
+- 影片配音拖入檔案或貼網址：對得上。docs/electron-dubbing.md 寫「Upload or drop audio/video, or explicitly submit a video URL」。雙軌對照原音與翻譯配音：文件提到輸出可含原音與另一條配音軌，但畫面中的雙軌介面本則沒有逐一比對。
+- 聲音設計與文稿標籤：對得上。README 有 Voice design 區塊，docs/voice-design.md 寫不需要參考音檔；docs/mobile.md 有 [pause:0.5] 這類標記，docs/voice-design.md 與 docs/expressive-speech.md 提到停頓、笑聲、呼吸等表現。
+- 有聲書與語音輸入：對得上。README 列出「Stories, audiobooks and queued jobs」與「A floating dictation widget and local transcription」。
+- 內建 /mcp 伺服器：對得上。docs/mcp.md 寫 MCP 伺服器掛在執行中的後端 /mcp，讓 Claude Code、Cursor 等 agent 在本機合成語音、複製聲音、轉錄；工具清單有 generate_speech、clone_voice、design_voice、transcribe 等。
+- 首次開啟下載模型、約 8 秒載入：大致對得上。README 寫產生前會先詢問是否下載模型；docs/performance.md 多次寫模型延遲載入或重新載入約 8 秒。
+- 平台：對得上。README 有 Apple Silicon Mac DMG、Windows 10/11、Linux、Docker 與手機版；docs/mobile.md 寫 iOS 與 Android app 可在手機上離線執行，並可與電腦配對、選擇在手機或電腦上運算。
+- 約 10 GB 空間：對得上。docs/install/macos.md 與 docs/install/windows.md 都寫「~10 GB free disk for the app, its Python environment, and model weights.」。
+- 無 GPU 可跑 CPU：對得上。README 寫「No GPU? The app is fully usable on the CPU, just slower.」。
+- Intel Mac 僅能連遠端介面：對得上。README 的 Intel Mac 區塊寫介面可在 Intel 上執行，但要連到另一台電腦上的 VoiceStudio 後端。
+- Windows 安裝檔未簽章：對得上。v0.6.2-beta.1 發布頁的下載表把 Windows x64 與 ARM64 安裝檔標為 Unsigned，SmartScreen 會顯示警告；docs/install/windows.md 寫 Windows 安裝檔正改用 SignPath Foundation 簽章。
+- 授權：對得上。GitHub 顯示授權 AGPL-3.0；README 寫預設 OmniVoice 權重為非商業（CC-BY-NC），商用前要在 Model Manager 檢查各模型授權；README 與 LICENSE-NOTICE.md 都提到聲音複製需本人同意。
+- 旁白說的「首次開啟從 Hugging Face 下載模型」：大致對得上，文件有模型下載說明；模型來源是否一定是 Hugging Face，本則沒有逐項確認。
+
+SkillSpector：掃描未完成（2.12.0 的 scan --no-llm 對倉庫 commit 9a4bdeb 執行，在 900 秒時限內沒有產出報告）。
+
+相近條目：站內有 VibeVoice（微軟開源語音 AI，Skills／MCP／工具）與 earshot（本地端語音處理），以及 AI郵報：Concat 開源剪輯軟體（本機字幕／去背／TTS 與 MCP，生產力與開源工具）；主題相近但專案不同，沒有找到其他介紹 VoiceStudio 的條目。不合併。
+
+互動重現：[voicestudio-local-voice-facts](https://wiki.singularityengine.dev/demos/voicestudio-local-voice-facts/)（查核卡，列出說明文各項說法與 README、文件、發布頁的對照狀態；不會連到外部服務，也不會生成或複製任何聲音）。GIF：約 1 秒 GitHub 專案頁、約 15 秒「雲端配音又貴又上雲」字卡、約 33 秒影片配音介面、約 52 秒內建 MCP 串接開發工具字卡、約 80 秒全平台免費下載安裝字卡、約 86 秒「下載前注意硬體與系統限制」10 GB 字卡；後面的「誰適合本機裝來用」畫面帶有片尾互動字卡，未收錄。token 用量未提供。
+
+![VoiceStudio：GitHub 專案頁、配音介面與功能、安裝字卡](../assets/gifs/v125-voicestudio-local-voice.gif)

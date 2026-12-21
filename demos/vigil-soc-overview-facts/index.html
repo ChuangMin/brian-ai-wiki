@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigil SOC 總覽畫面查核卡（影片 135 重製）</title>
+<style>
+  :root {
+    --bg: #f3f1ea; --card: #fffcf6; --line: #d8d3c6; --text: #22201b;
+    --muted: #6f6a60; --bright: #111; --accent: #2c2b25; --done: #1f6b4a;
+    --warn: #8a4b12; --ok: #1f6b4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: #163f8a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; color: var(--bright); }
+  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .banner {
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 12px 0 16px;
+    background: #efe8d8; border: 1px solid #d3c7a8;
+  }
+  button {
+    font: inherit; background: #fff; color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step.done { border-color: var(--done); }
+  .step .k { font-size: 11px; color: var(--muted); }
+  .step .t { font-weight: 600; }
+  .explain { min-height: 8em; font-size: 14px; margin: 0; }
+  .explain .tag { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line); }
+  .tag.ok { color: var(--ok); border-color: #b7d4c4; background: #eef6f1; }
+  .tag.warn { color: var(--warn); border-color: #e2c4a4; background: #f8efe4; }
+  .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+  <h1>Vigil SOC 總覽畫面查核卡（影片 135 重製）<small>依影片 135 重製，不是 Vigil 本體，也不會連到外部服務或執行任何資安操作</small></h1>
+  <div class="banner">查核時間是 2026-12-21 台北時間。依 Vigil-SOC/vigil 公開倉庫（commit 2268c75）、README 與整合清單。說明文直接附 GitHub 連結，沒有留言換連結。</div>
+  <div class="row">
+    <button class="primary" id="play" type="button">播放一輪</button>
+    <button id="step" type="button">下一則</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>查核步驟（示意）</h2><div class="steps" id="steps"></div></div>
+    <div class="card"><h2>這一則</h2><p class="explain" id="explain"></p></div>
+  </div>
+  <p class="foot">來源：影片 135。<a href="https://www.facebook.com/watch/?v=1129064753518783">Facebook 影片</a>。公開來源：<a href="https://github.com/Vigil-SOC/vigil">Vigil-SOC/vigil</a>。</p>
+</div>
+<script>
+const stepsEl = document.getElementById("steps");
+const explainEl = document.getElementById("explain");
+let i = 0;
+let timer = null;
+const STEPS = [
+  {k:"01", t:"畫面是 Vigil 主控台", tag:"ok", tagText:"對得上", html:"倉庫 clients/web 的 FlowDiagram.tsx 有標題 How alerts flow through Vigil、Vigil engine 與逐字相同的說明文字；AlertRail.tsx 有 Incoming alerts，AgentCards.tsx 有 Agents running now。"},
+  {k:"02", t:"開源", tag:"ok", tagText:"對得上", html:"倉庫公開，授權 Apache-2.0；README 寫明是 open source、agentic AI SOC。"},
+  {k:"03", t:"多個專責 agent", tag:"ok", tagText:"對得上", html:"core/agents/manifests/ 有 14 個內建 agent 定義，包括 triage、investigator、threat_hunter、correlator、mitre_analyst、malware_analyst、forensics、responder、reporter。"},
+  {k:"04", t:"MCP 連接 SIEM、EDR、雲端安全、威脅情資", tag:"ok", tagText:"對得上", html:"mcp-config.json 列出 43 個整合，例如 splunk、elastic、wazuh、crowdstrike、microsoft-defender、sentinelone、aws-security、gcp-scc、virustotal、misp、opencti。清單中沒有看到同名的 XDR 項目。"},
+  {k:"05", t:"篩選告警、調查、假設式獵捕", tag:"ok", tagText:"對得上", html:"triage 為 Scores incoming alerts and groups them into cases；investigate runtime 用於 Incident Response、Full Investigation 等；threat_hunter 為 Runs hypothesis hunts across every source。"},
+  {k:"06", t:"關聯、MITRE ATT&CK、惡意程式與鑑識、回應與報告", tag:"ok", tagText:"對得上", html:"correlator、mitre_analyst、malware_analyst、forensics、responder、reporter 的說明都對得上。"},
+  {k:"07", t:"取回過去的調查與判斷", tag:"ok", tagText:"大致對得上", html:"README 寫每次執行寫入 append-only ledger，之後的執行會 recall 先前判斷；threat_hunter 有 recall_entity 工具。影片本身沒有展示。"},
+  {k:"08", t:"「能自行」處理", tag:"warn", tagText:"部分成立", html:"README 寫有自主 SOC daemon，但強調 human on the loop，對外動作要等人核准。說明文沒有提到這個人為把關。"},
+  {k:"09", t:"側欄 Logs 與 Entity graph", tag:"warn", tagText:"與 main 不完全一致", html:"目前 main 的導覽清單沒有 Logs 或 Entity graph。影片可能錄的是另一個版本或設定，未確認。"},
+  {k:"10", t:"畫面數字", tag:"warn", tagText:"示範資料", html:"1,144 alerts in、802 Dismissed as noise，以及各工作流程 95.5%～100.0%，都是畫面上的示範資料，不是效能數據。"}
+];
+
+function paint(active) {
+  stepsEl.innerHTML = STEPS.map((s, n) => {
+    const cls = n === active ? 'step on' : (n < active ? 'step done' : 'step');
+    return `<button class="${cls}" type="button" data-i="${n}"><div class="k">${s.k}</div><div class="t">${s.t}</div></button>`;
+  }).join('');
+  const s = STEPS[active];
+  explainEl.innerHTML = `<span class="tag ${s.tag}">${s.tagText}</span>${s.html}`;
+  i = active;
+}
+function play() {
+  stop();
+  paint(0);
+  let n = 0;
+  timer = setInterval(() => {
+    n += 1;
+    if (n >= STEPS.length) { stop(); return; }
+    paint(n);
+  }, 2200);
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function next() { stop(); paint((i + 1) % STEPS.length); }
+function reset() { stop(); paint(0); }
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('step').addEventListener('click', next);
+document.getElementById('reset').addEventListener('click', reset);
+stepsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  stop();
+  paint(Number(b.dataset.i));
+});
+paint(0);
+</script>
+</body>
+</html>
+
