@@ -411,3 +411,36 @@ AI郵報上傳的約 125 秒直式 Facebook Reel（1080×1920；2026-11-17 11:00
 互動重現：[abyssal-garden-spec](https://wiki.singularityengine.dev/demos/abyssal-garden-spec/)（依公開 prompt.txt 做規格導覽，加本頁自己的 2D 示意畫布，不是原作翻製，不會連網）。GIF：約 12.5–18.5 秒的水下光柱，已裁掉上方出處條與下方字幕（[v98-abyssal-garden.gif](https://wiki.singularityengine.dev/assets/gifs/v98-abyssal-garden.gif)）。
 
 ![Abyssal Garden 水下光柱（AI郵報錄製，已裁字幕）](../assets/gifs/v98-abyssal-garden.gif)
+
+### 0178　⚠️ [Coding Withme：Control AI Policy Platform 的星座式法規網絡儀表板（設計展示；⚠️ 留言「code」換連結）](https://fuselabcreative.com/our-projects/control-ai/) ⚠️
+
+Coding Withme 的約 7 秒 Reel，上方字卡「Pov:Dashboard looks like this」，畫面是一個深青色、宇宙風格的儀表板：左上角標示「Control AI Policy Platform」。開場是一個法令節點展開成扇形的關聯清單，右側是法令詳情卡（含 Sentiment Rate、Public Complains、RI Analysis）；接著鏡頭拉遠，看到以「Constitution」為中心、向外連到 Security and safety、Healthcare、Education、Family and community、Justice and Judiciary 等政策領域的星座式網絡圖，點開節點會出現 BI ANALYSIS 分析卡；最後聚焦一個「Federal Decree-Law No. 45 of 2021」節點，連到 Services 等卡片。畫面下半部疊著一段程式碼編輯器，整支影片都有「Comment "code" for link」字樣。說明文只描述儀表板外觀，沒有附連結；畫面要留言「code」才給連結，屬引流，故標 ⚠️。這個儀表板的公開設計案例頁可以直接開啟，條目直接連到該頁，不需留言。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・設計展示・可信度中（畫面上的產品名稱、星座圖與分析卡對得上公開的設計案例頁；但畫面下方的程式碼是另一個「Liquid Glass Weather」小工具，與儀表板無關；沒有找到公開原始碼） | 不適用（沒有找到公開倉庫） | ⚠️ [影片 134](https://www.facebook.com/reel/2111180039596891) ⚠️ |
+
+Coding Withme 上傳的約 6.7 秒直式 Facebook 影片（1080×1920、AV1；info.json 的 timestamp 為 1797763991，即 2026-12-20 10:53:11 UTC、2026-12-20 18:53:11 Asia/Taipei；upload_date 欄為 20261220；擷取時顯示約 4,545 次觀看，標題欄寫 65 reactions・12 shares）。Brian 在 2026-12-21 18:24 從手機傳來分享連結 https://www.facebook.com/share/r/1Qt3u711KM/，沒有經 LINE；解析後的影片 id 為 2111180039596891，對應 [這則 Reel](https://www.facebook.com/reel/2111180039596891)。有音訊（積分響度 −14.1 LUFS），是背景音樂；用箱子上的 faster-whisper（small）聽寫只得到一行歌詞，沒有旁白。畫面上沒有逐字字幕，只有標題字卡與留言提示。
+
+說明文：Crafting a clean and responsive dashboard UI from scratch! 📊✨ Simple layouts, sharp visuals, and smooth user flow in every pixel. What should we build next? 💻🚀 標籤 #CodingWithMe #DashboardUI #WebDevLife #UIDesignDaily #CodeShowcase。說明文沒有提到留言換連結，也沒有附任何連結；留言提示只出現在畫面上。
+
+畫面：上方白色字卡「Pov:Dashboard looks like this」；中段是儀表板錄影；中下方固定顯示「Comment "code" for link」；最下方是程式碼編輯器，麵包屑路徑指向 widgets 底下 Clock.widget 裡的 widget.json，但內容是 HTML：標題「Liquid Glass Weather」，有 .glass 類別，使用 backdrop-filter: blur(32px) 與半透明漸層，屬玻璃擬態樣式。這段程式碼在整支影片中沒有變動。編輯器路徑含有一個使用者名稱，屬本機路徑資訊，本則不轉載。影片沒有片尾字卡。
+
+查證（2026-12-21 台北時間；[Fuselab Creative 的 Control AI 案例頁](https://fuselabcreative.com/our-projects/control-ai/)、[Creativepool 上 George Railean 的案例](https://creativepool.com/george-railean/projects/ai-dashboard-design-for-control-ai-policy-platform)、[Dribbble 案例一](https://dribbble.com/shots/27503829-AI-Policy-Platform-Legislative-Network-Visualization)、[Dribbble 案例二](https://dribbble.com/shots/27704507-Regulatory-Intelligence-Platform-AI-Policy-Dashboard-Network)）：
+
+- 儀表板是什麼：畫面左上角寫「Control AI Policy Platform」。Fuselab Creative 的案例頁描述它是用來監看公眾反應、理解新法令、政策與事件之間關聯的 AI 應用；Creativepool 的案例描述為協助瀏覽美國政府政策的 AI 系統，把法律、聯邦機構、法規與合規缺口畫成互動節點圖。這些是設計公司的作品說明，本則沒有找到這個產品本身可公開使用的網站。
+- 星座式網絡圖：對得上。Fuselab 案例頁寫這是以 Constitution 節點（47%）為中心的力導向星系圖，外圍是各政策領域的群組中心，並列出 Healthcare（11%）、Education（25%）、Family and Community（33%）、Justice and Judiciary（13%）、Security（23%）等比例；畫面上 Constitution 旁也標 47%，其他領域旁的百分比與該頁列出的數字一致。
+- 詳情卡與 RI Analysis：對得上。案例頁提到 Detail Card、Summary Metrics Panel，以及 RI（Regulatory Intelligence）Analysis 模組與「Ask a question…」輸入列、「My agent」選擇器；畫面上都看得到。Dribbble 案例二也描述選取一項法令後會展開相關法令、服務、KPI 與合規缺口卡片。
+- 「從零打造乾淨、響應式的儀表板 UI」：無法驗證。影片只有約 7 秒的成品展示，沒有製作過程，也沒有說明是誰設計或實作的；公開資料顯示這是設計公司的作品，影片沒有交代來源或作者。
+- 畫面下方的程式碼：與儀表板不符。程式碼是「Liquid Glass Weather」玻璃擬態天氣小工具的 HTML／CSS 開頭，檔名卻是 widget.json；畫面中的儀表板是深色星座圖，兩者內容不同。這段程式碼不能當作儀表板的原始碼。
+- 「留言 code 換連結」：沒有留言，也沒有取得連結內容；不知道留言後拿到的是儀表板原始碼、天氣小工具，還是其他東西。
+- 原始碼是否公開：沒有找到。搜尋只找到設計案例頁（Fuselab Creative、Creativepool、Dribbble），沒有找到公開倉庫。
+- 注意名稱相近的產品：controlai.pro 是另一個「Control AI」產品（企業 AI 使用管控閘道），與這個法規網絡儀表板無關，不要混淆。
+
+SkillSpector：沒有執行。沒有找到這個儀表板的公開倉庫或 skill 包。
+
+相近條目：站內有其他儀表板類條目（例如 Vessa／Cadra 後台儀表板模板、Kinlo 後台儀表板），但主題與來源都不同；沒有找到其他介紹 Control AI Policy Platform 的條目。不合併。
+
+互動重現：[control-ai-policy-dashboard-facts](https://wiki.singularityengine.dev/demos/control-ai-policy-dashboard-facts/)（查核卡，列出畫面上的儀表板、公開設計案例與程式碼不符的查證狀態，以及留言「code」引流；不會連到外部服務，也不會代為留言）。GIF：約 0.2 秒開場的法令關聯扇形與詳情卡、約 1.5 秒星座圖全景、約 3.2 秒 Constitution 中心、約 4.3 秒 BI ANALYSIS 分析卡、約 6.2 秒 Federal Decree-Law 節點；影片沒有片尾字卡。token 用量未提供。
+
+![Control AI Policy Platform 儀表板：法令關聯扇形、星座圖、分析卡與法令節點](../assets/gifs/v123-control-ai-policy-dashboard.gif)
