@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceStudio 本機語音工作室查核卡（影片 136 重製）</title>
+<style>
+  :root {
+    --bg: #f3f1ea; --card: #fffcf6; --line: #d8d3c6; --text: #22201b;
+    --muted: #6f6a60; --bright: #111; --accent: #2c2b25; --done: #1f6b4a;
+    --warn: #8a4b12; --ok: #1f6b4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: #163f8a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; color: var(--bright); }
+  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .banner {
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 12px 0 16px;
+    background: #efe8d8; border: 1px solid #d3c7a8;
+  }
+  button {
+    font: inherit; background: #fff; color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step.done { border-color: var(--done); }
+  .step .k { font-size: 11px; color: var(--muted); }
+  .step .t { font-weight: 600; }
+  .explain { min-height: 8em; font-size: 14px; margin: 0; }
+  .explain .tag { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line); }
+  .tag.ok { color: var(--ok); border-color: #b7d4c4; background: #eef6f1; }
+  .tag.warn { color: var(--warn); border-color: #e2c4a4; background: #f8efe4; }
+  .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+  <h1>VoiceStudio 本機語音工作室查核卡（影片 136 重製）<small>依影片 136 重製，不是 VoiceStudio 本體，也不會連到外部服務或生成、複製任何聲音</small></h1>
+  <div class="banner">查核時間是 2026-12-21 台北時間。依 debpalash/VoiceStudio 公開倉庫（commit 9a4bdeb）、README、文件、v0.6.2-beta.1 發布頁與 Trendshift。說明文直接附專案連結，片尾請留言看法，不是留言換連結。</div>
+  <div class="row">
+    <button class="primary" id="play" type="button">播放一輪</button>
+    <button id="step" type="button">下一則</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>查核步驟（示意）</h2><div class="steps" id="steps"></div></div>
+    <div class="card"><h2>這一則</h2><p class="explain" id="explain"></p></div>
+  </div>
+  <p class="foot">來源：影片 136。<a href="https://www.facebook.com/reel/2274788176777149">Facebook Reel</a>。公開來源：<a href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a>。</p>
+</div>
+<script>
+const stepsEl = document.getElementById("steps");
+const explainEl = document.getElementById("explain");
+let i = 0;
+let timer = null;
+const STEPS = [
+  {k:"01", t:"全本機、開源的 ElevenLabs 替代", tag:"ok", tagText:"對得上", html:"GitHub About 寫 open-source, fully-local ElevenLabs alternative；README 標語為 AI voice studio. On your device."},
+  {k:"02", t:"646 種語言、免帳號", tag:"ok", tagText:"對得上", html:"README 寫 in 646 languages，以及 Everything above is free, runs on your own hardware and needs no account."},
+  {k:"03", t:"星數 131,249", tag:"ok", tagText:"大致對得上", html:"2026-12-21 晚間擷取為 132,491 顆，差距約 1,200，可能是當天持續增加。"},
+  {k:"04", t:"單日新增 656 顆星", tag:"warn", tagText:"對不上", html:"Trendshift 每日星數：12-19 為 607、12-20 為 1,012、12-21 為 1,052，近幾天沒有 656。"},
+  {k:"05", t:"聲音複製、WAV 匯出位元深度", tag:"ok", tagText:"對得上", html:"README 寫加入乾淨的參考錄音即可生成；docs/audio-quality.md 列出 16-bit、24-bit PCM 與 32-bit float。"},
+  {k:"06", t:"影片配音、聲音設計、文稿標籤", tag:"ok", tagText:"對得上", html:"docs/electron-dubbing.md 寫可拖入音訊或影片或提交影片網址；聲音設計不需參考音檔；文件有 [pause:0.5] 等標記與笑聲、呼吸等表現。"},
+  {k:"07", t:"內建 /mcp 伺服器", tag:"ok", tagText:"對得上", html:"docs/mcp.md 寫 MCP 伺服器掛在後端 /mcp，讓 Claude Code、Cursor 在本機合成語音、複製聲音、轉錄。"},
+  {k:"08", t:"平台、約 10 GB、CPU 可跑", tag:"ok", tagText:"對得上", html:"README 與安裝文件列出 Apple Silicon Mac、Windows 10/11、Linux、Docker、手機版；安裝文件寫 ~10 GB free disk；README 寫沒有 GPU 也能用 CPU，只是較慢。"},
+  {k:"09", t:"Intel Mac 與 Windows 未簽章", tag:"ok", tagText:"對得上", html:"README 寫 Intel Mac 要連到另一台電腦的後端；v0.6.2-beta.1 發布頁把 Windows 安裝檔標為 Unsigned，SmartScreen 會警告。"},
+  {k:"10", t:"AGPL-3.0 與 OmniVoice 非商業權重", tag:"ok", tagText:"對得上", html:"GitHub 顯示 AGPL-3.0；README 寫預設 OmniVoice 權重為 CC-BY-NC，商用前要檢查各模型授權；文件也提到複製聲音需本人同意。"}
+];
+
+function paint(active) {
+  stepsEl.innerHTML = STEPS.map((s, n) => {
+    const cls = n === active ? 'step on' : (n < active ? 'step done' : 'step');
+    return `<button class="${cls}" type="button" data-i="${n}"><div class="k">${s.k}</div><div class="t">${s.t}</div></button>`;
+  }).join('');
+  const s = STEPS[active];
+  explainEl.innerHTML = `<span class="tag ${s.tag}">${s.tagText}</span>${s.html}`;
+  i = active;
+}
+function play() {
+  stop();
+  paint(0);
+  let n = 0;
+  timer = setInterval(() => {
+    n += 1;
+    if (n >= STEPS.length) { stop(); return; }
+    paint(n);
+  }, 2200);
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function next() { stop(); paint((i + 1) % STEPS.length); }
+function reset() { stop(); paint(0); }
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('step').addEventListener('click', next);
+document.getElementById('reset').addEventListener('click', reset);
+stepsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  stop();
+  paint(Number(b.dataset.i));
+});
+paint(0);
+</script>
+</body>
+</html>
+

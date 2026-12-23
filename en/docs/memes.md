@@ -61,3 +61,35 @@ Checked on 2026-12-11, Taipei time (from the screen, the caption, and public web
 Interactive recreation: [claude-larping-hud-scenes](https://wiki.singularityengine.dev/demos/claude-larping-hud-scenes/) (a small list of the nine scenes; open one to see its fictional metrics and the joke; it is not a real agent and controls nothing). GIF: about 0.5 s Master Control, about 2.5 s Inbox War Room, about 4.5 s Playlist Memory Graph, about 6.5 s Text Back? Decision Tree, and about 8.5 s Grocery Trading Floor; there is no end card or promo poster. Token usage was not provided.
 
 ![Five scenes: Master Control, Inbox War Room, Playlist Memory Graph, the Text Back decision tree, and Grocery Trading Floor](../../assets/gifs/v117-claude-larping-hud.gif)
+
+### 0181　[Ali Harman: Obsidian larp, a multi-monitor knowledge-graph desk setup (mood clip, not a tool intro)](https://www.facebook.com/reel/1478399864367647)
+
+A vertical reel of about 29 seconds from Ali Harman; the caption is only “Obsidian larp” plus #ai #claude. The footage is a multi-monitor desk filmed in the dark: the top row of screens shows large colourful node graphs, the upper-left screen shows a “Macro Research Roadmap” table with green header bars, and the lower screen is a browser with a macroeconomics article highlighted in fluorescent colours, code blocks, and a Claude chat panel titled “Jarvis AI assistant project” on the right. The camera moves slowly while the graphs keep rotating and changing. The caption has no link, and the screen does not ask viewers to comment for a link, so it is not marked ⚠️.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| mood clip · not a tool intro (the footage is clearly a real multi-monitor desk; the status bar looks like Obsidian’s; there is no link and no explanation of what tool it is or how it was made, so no project can be verified) | n/a (no linked project or repo) | [Video 137](https://www.facebook.com/reel/1478399864367647) |
+
+Ali Harman uploaded this vertical Facebook reel of about 29.5 seconds (1080×1920, AV1; info.json timestamp 1797678410, which is 2026-12-19 11:06:50 UTC and 2026-12-19 19:06:50 Asia/Taipei; upload_date 20261219; about 15,119 views when fetched, while the title field says 114 reactions · 28 shares). Brian sent the share link https://www.facebook.com/share/r/1Fvj7A14yh/ from his phone on 2026-12-23 at 10:11, not through LINE; it resolves to reel id 1478399864367647. It has audio (integrated loudness −17.8 LUFS), an English film-dialogue clip with music rather than narration; transcribing it on the box with faster-whisper (small) returned only two lines of dialogue and no explanation. It is not a talk.
+
+Caption: “Obsidian larp#ai #claude”. No link and no comment keyword. “Larp” means role-playing or pretending; the wiki’s SEQ 0172, “the art of claude larping”, uses the word as a joke too.
+
+On screen:
+- Top row of screens: the middle shows a large node graph with nodes grouped in green, blue, red, and yellow and dense links, with list and filter panels beside it; the right screen shows another graph, mostly blue with a small yellow cluster. The status bar at the bottom of the middle screen shows words such as “properties”, “words”, and “characters”, close to Obsidian’s status bar, but the resolution is not enough to confirm it is Obsidian itself.
+- Upper-left screen: titled “Macro Research Roadmap”, a table with a “Status” column listing topics such as Business cycle, Inflation and interest rates, Surprises vs levels, Fed monetary policy, Bonds and yields, Employment and growth, Financial conditions and liquidity, and Macro → NQ, with statuses Done, Next, and Planned; below are sections with green header bars.
+- Lower screen: a browser showing a macroeconomics article about GDP, money supply, unemployment, and similar topics, highlighted in several fluorescent colours, with embedded code blocks; on the right is a Claude chat panel titled “Jarvis AI assistant project” containing Python snippets for importing data, plotting, and loading data, and the text JARVIS CORE v3.1. The browser tab bar shows Download Python and YouTube tabs.
+- There is no end card.
+
+Checked on 2026-12-23, Taipei time:
+- “Obsidian”: partly visible. The caption says Obsidian; the status bar on screen shows properties, words, and characters, close to Obsidian’s status bar, and the node graphs above look like a knowledge-graph view, but the footage is blurry, so it cannot be confirmed as Obsidian itself and could be another graph tool.
+- “Larp”: a jokey label, not a verifiable claim. The video does not say whether the setup is a real workflow or a staged mood shot.
+- Tool or project: no link. Neither the caption nor the screen gives a project, repo, or author page, so there is no public source to check. “Jarvis AI assistant project” on the lower screen is the title of a Claude chat, not a confirmed public project.
+- Content on screen: the research roadmap on the upper left and the macroeconomics article below are economics study or research material, not directly about AI tools; private tab titles are not reproduced here.
+
+SkillSpector: not run. There is no linked repo or skill package.
+
+Related entries: SEQ 0172, Artem Novitckii’s “the art of claude larping” with nine exaggerated Claude dashboards (Memes), also uses “larp” as a joke, but it is a procedurally styled HUD animation, whereas this is real footage of a multi-monitor desk; the wiki also has Obsidian second-brain entries (such as Altair AI’s Claude + Obsidian tool lists, Memory and context), which are tool lists and differ from this mood clip. Not merged; cross-referenced.
+
+Interactive recreation: [obsidian-larp-monitors-facts](https://wiki.singularityengine.dev/demos/obsidian-larp-monitors-facts/) (a fact card listing what each screen shows, whether Obsidian can be confirmed, and that there is no public source; it connects to no external service). GIF: the multi-monitor desk at about 0.5 s, 6 s, 12 s, 20 s, and 27 s; there is no end card. Token usage was not provided.
+
+![Obsidian larp: colourful node graphs, a research roadmap, and a highlighted page on a multi-monitor desk](../../assets/gifs/v126-obsidian-larp-monitors.gif)
