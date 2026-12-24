@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix Screener Option Buyer &amp; Seller Radar 查核卡（影片 138 重製）</title>
+<style>
+  :root {
+    --bg: #f3f1ea; --card: #fffcf6; --line: #d8d3c6; --text: #22201b;
+    --muted: #6f6a60; --bright: #111; --accent: #2c2b25; --done: #1f6b4a;
+    --warn: #8a4b12; --ok: #1f6b4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: #163f8a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; color: var(--bright); }
+  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .banner {
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 12px 0 16px;
+    background: #efe8d8; border: 1px solid #d3c7a8;
+  }
+  button {
+    font: inherit; background: #fff; color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step.done { border-color: var(--done); }
+  .step .k { font-size: 11px; color: var(--muted); }
+  .step .t { font-weight: 600; }
+  .explain { min-height: 8em; font-size: 14px; margin: 0; }
+  .explain .tag { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line); }
+  .tag.ok { color: var(--ok); border-color: #b7d4c4; background: #eef6f1; }
+  .tag.warn { color: var(--warn); border-color: #e2c4a4; background: #f8efe4; }
+  .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+  <h1>Phoenix Screener Option Buyer &amp; Seller Radar 查核卡（影片 138 重製）<small>依影片 138 重製，不是 Phoenix Screener 本體，也不會連到外部服務</small></h1>
+  <div class="banner">查核時間是 2026-12-24 台北時間。依影片畫面、說明文與 Phoenix Screener 官網。說明文寫 Link in Bio，但沒有留言換連結。</div>
+  <div class="row">
+    <button class="primary" id="play" type="button">播放一輪</button>
+    <button id="step" type="button">下一則</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>查核步驟（示意）</h2><div class="steps" id="steps"></div></div>
+    <div class="card"><h2>這一則</h2><p class="explain" id="explain"></p></div>
+  </div>
+  <p class="foot">來源：影片 138。<a href="https://www.facebook.com/reel/3555672711308076">Facebook Reel</a>。公開來源：<a href="https://phoenixscreener.com/option-radar">Phoenix Screener Option Buyer / Seller Radar</a>。教育用途，不是投資建議。</p>
+</div>
+<script>
+const stepsEl = document.getElementById("steps");
+const explainEl = document.getElementById("explain");
+let i = 0;
+let timer = null;
+const STEPS = [
+  {k:"01", t:"說明文介紹 Option Buyer & Seller Radar", tag:"ok", tagText:"有產品名稱", html:"說明文說 Phoenix Screener 的 Option Buyer &amp; Seller Radar 能在幾秒內掃描 218 檔 F&amp;O 股票，列出買方與賣方兩種設定。"},
+  {k:"02", t:"Link in BIO，但不是留言換連結", tag:"ok", tagText:"不標 ⚠️", html:"整支影片疊著 Link in BIO，說明文寫 Link in Bio – Register for FREE!，但沒有留言關鍵字，所以不標 ⚠️。"},
+  {k:"03", t:"Phoenix Screener 是公開網站", tag:"ok", tagText:"已查證", html:"phoenixscreener.com 是印度 NSE 選股網站。影片中的鳳凰標誌與左側選單（Dashboard、Algo Bots、Genie、Market Pulse、F&amp;O Ban List 等）和官網相符。"},
+  {k:"04", t:"官網確有 Option Buyer / Seller Radar", tag:"ok", tagText:"已查證", html:"官網 option-radar 頁標題是 Option Buying and Selling Stocks Today，麵包屑寫 Option Buyer / Seller Radar，並列出 Stocks scanned 218 with options。"},
+  {k:"05", t:"兩份清單：買方與賣方", tag:"ok", tagText:"已查證", html:"官網分成 Buyer-friendly 與 Seller-friendly 兩份清單：買方看權利金便宜、突破與新 OI，賣方看權利金貴、區間小、兩邊都有 OI 牆。"},
+  {k:"06", t:"IV 百分位與 OI 分析", tag:"ok", tagText:"已查證", html:"官網寫 IV 百分位是把今天的價平隱含波動率，和該股自己過去一年的 NSE 收盤資料比較；OI 看期貨增倉型態與 OI 牆。"},
+  {k:"07", t:"滿分 10 分與每一檔的理由", tag:"ok", tagText:"已查證", html:"官網寫每檔都有理由與滿分 10 分的分數，並列出各項規則的配分；F&amp;O 禁令名單上的股票會被排除。"},
+  {k:"08", t:"會員盤中每分鐘更新", tag:"warn", tagText:"官網這樣寫，未實測", html:"官網寫會員在盤中每分鐘看到即時清單，FAQ 寫登入會員在 9:15–15:30 用自己券商的資料更新；公開頁每晚依 NSE 盤後檔案更新。"},
+  {k:"09", t:"影片有沒有拍到雷達清單", tag:"warn", tagText:"無法確認", html:"影片是對螢幕實拍，畫面模糊。可辨識的是 Today's flow、紅綠色格子牆、Money Flow／Follow the Money 與 TradingView K 線，沒有清楚拍到 Buyer-friendly／Seller-friendly 清單。"},
+  {k:"10", t:"有沒有用到 AI", tag:"warn", tagText:"說明文沒提", html:"說明文沒有提到 AI。官網把 Option Radar 放在 Genie 決策工具下，但公開說明是依規則計分的篩選器。官網聲明這是教育用途的篩選器，不是投資建議。"}
+];
+
+function paint(active) {
+  stepsEl.innerHTML = STEPS.map((s, n) => {
+    const cls = n === active ? 'step on' : (n < active ? 'step done' : 'step');
+    return `<button class="${cls}" type="button" data-i="${n}"><div class="k">${s.k}</div><div class="t">${s.t}</div></button>`;
+  }).join('');
+  const s = STEPS[active];
+  explainEl.innerHTML = `<span class="tag ${s.tag}">${s.tagText}</span>${s.html}`;
+  i = active;
+}
+function play() {
+  stop();
+  paint(0);
+  let n = 0;
+  timer = setInterval(() => {
+    n += 1;
+    if (n >= STEPS.length) { stop(); return; }
+    paint(n);
+  }, 2200);
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function next() { stop(); paint((i + 1) % STEPS.length); }
+function reset() { stop(); paint(0); }
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('step').addEventListener('click', next);
+document.getElementById('reset').addEventListener('click', reset);
+stepsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  stop();
+  paint(Number(b.dataset.i));
+});
+paint(0);
+</script>
+</body>
+</html>
+

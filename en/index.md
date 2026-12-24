@@ -4,7 +4,7 @@
 
 [Daily news](../news/index.md) — morning briefings (Chinese).
 
-[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (515 nodes, 1107 edges).
+[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (524 nodes, 1122 edges).
 
 Brian's public wiki. It collects AI tools and viewpoints from Facebook videos, screenshots, and recommendation lists, files them by topic, and marks credibility such as engagement bait and concept animation. New videos keep getting added.
 
@@ -14,7 +14,7 @@ Credibility tags are separate from categories: ⚠️ engagement bait (traffic f
 
 Entries tagged engagement bait put ⚠️ beside the link and beside URLs in the description.
 
-181 entries.
+184 entries.
 
 Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patterns](docs/agent-patterns.md).
 
@@ -24,11 +24,11 @@ Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patte
 - [Memory and context](docs/memory-context.md) (11) — knowledge graphs, code graphs, long-term memory, handoff across agents
 - [Skills / MCP / tools](docs/skills-mcp-tools.md) (29) — shared agent building blocks: MCP, skills, methodology skills, speech, extraction models
 - [Software development and quality](docs/dev-quality.md) (6) — version control, process replay, browser self-check, verify-then-gate
-- [Frontend and UI design](docs/frontend-ui.md) (27) — design systems, UI linters, design skills, interface templates, and concept interfaces
+- [Frontend and UI design](docs/frontend-ui.md) (28) — design systems, UI linters, design skills, interface templates, and concept interfaces
 - [3D / animation and DCC](docs/dcc-animation.md) (13) — Blender and other DCC add-ons, camera moves, procedural animation, game generation
 - [AI image and video](docs/ai-media.md) (6) — AI-generated video and images, prompts, AI rendering, programmatic video
 - [Automation workflows](docs/automation-workflows.md) (5) — n8n and similar automation: rules first, human approval gates
-- [Finance and trading](docs/finance-trading.md) (5) — trading charts, Claude techniques for finance, and trading-bot engagement bait
+- [Finance and trading](docs/finance-trading.md) (7) — trading charts, Claude techniques for finance, and trading-bot engagement bait
 - [Security and governance](docs/security-governance.md) (10) — agent alignment incidents, privacy concerns, AI-assisted financial security
 - [Physical AI and hardware](docs/physical-ai.md) (6) — ESP32, robots, and other physical devices
 - [Cost and tradeoffs](docs/cost-tradeoffs.md) (6) — token cost, command-output compression, agents versus traditional tools
@@ -183,6 +183,9 @@ Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patte
 | Video 135 | Saroch Klongchu: Vigil SOC, an open-source agentic AI security operations centre (alert-flow overview screen) | [watch/?v=1129064753518783](https://www.facebook.com/watch/?v=1129064753518783) | 2026-12-21 |
 | Video 136 | 10xboost AndyLin: VoiceStudio, a fully local open-source voice studio (ElevenLabs alternative, voice cloning, dubbing, and MCP) | [reel/2274788176777149](https://www.facebook.com/reel/2274788176777149) | 2026-12-21 |
 | Video 137 | Ali Harman: Obsidian larp, a multi-monitor knowledge-graph desk setup (mood clip, not a tool intro) | [reel/1478399864367647](https://www.facebook.com/reel/1478399864367647) | 2026-12-23 |
+| Video 138 | Finance With Prabhu: Phoenix Screener’s Option Buyer & Seller Radar (buyer/seller radar for Indian F&O options) | [reel/3555672711308076](https://www.facebook.com/reel/3555672711308076) | 2026-12-24 |
+| Video 139 | Reznikov Engineering: The APEX tree, a feature map assigning features to Apex Core 0, Apex Lite, and Apex Pro | [reel/1874032257343066](https://www.facebook.com/reel/1874032257343066) | 2026-12-24 |
+| Video 140 | Dhar Lucero: the Quant Volatility Stack trading system built with Claude Fable 5.1 (a Polymarket crypto up/down dashboard) | [reel/1729447455204177](https://www.facebook.com/reel/1729447455204177) | 2026-12-24 |
 | Facebook post (2026-11-15) | Isaac Wong (@isaac.startup): 7 daily Claude Code commands (/grill-me and others; comment Claude to join the community) | ⚠️ [group post](https://www.facebook.com/groups/1317626560441303/posts/1436491405221484/) | 2026-11-15 |
 | Facebook post (MIT PE, 2026-11-15) | MIT Professional Education: Applied Agentic AI for Organizational Transformation (8-week online course) | [official course page](https://professional.mit.edu/course-catalog/applied-agentic-ai-organizational-transformation) / [page post](https://www.facebook.com/MITProfessionalEducation/posts/gain-insights-to-move-from-ai-experimentation-to-scalable-implementation-across-/1601396092028738/) | 2026-11-15 |
 | GitHub | labring/sealos-skills: agent skills for deploying apps, databases, and object storage on Sealos Cloud | [labring/sealos-skills](https://github.com/labring/sealos-skills) | 2026-11-14 |

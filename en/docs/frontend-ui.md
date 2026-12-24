@@ -440,3 +440,39 @@ Related entries: the wiki has other dashboard entries (for example the Vessa / C
 Interactive recreation: [control-ai-policy-dashboard-facts](https://wiki.singularityengine.dev/demos/control-ai-policy-dashboard-facts/) (a fact card listing the dashboard on screen, the public design case studies, the mismatched code, and the “code” comment bait; it connects to no external service and posts no comment). GIF: about 0.2 s the opening law-relation fan and detail card, about 1.5 s the constellation overview, about 3.2 s the Constitution centre, about 4.3 s the BI ANALYSIS card, and about 6.2 s the Federal Decree-Law node; there is no end card. Token usage was not provided.
 
 ![The Control AI Policy Platform dashboard: law-relation fan, constellation graph, analysis card, and law node](../../assets/gifs/v123-control-ai-policy-dashboard.gif)
+
+### 0183　[Reznikov Engineering: The APEX tree, a feature map assigning features to Apex Core 0, Apex Lite, and Apex Pro](https://www.facebook.com/reel/1874032257343066)
+
+A vertical reel of about 21 seconds from Reznikov Engineering. The caption says the author wants building the three upcoming versions (Apex Core 0, Apex Lite, and Apex Pro) to be quick and efficient, so they are mapping every feature, deciding which goes where, what can be reused from the current Apex, and what needs a new build or an upgrade. The footage is filmed off a desk monitor showing a node-graph editor titled “The APEX tree”: three main nodes, APEX Core 0, APEX Lite, and APEX Pro, sit in a row at the top, each linking down to many feature nodes, with many curved connections between nodes. The view pans and zooms across the graph and ends on the APEX Core 0 branch. The caption has no link and does not ask viewers to comment for a link, so it is not marked ⚠️.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| build-in-public log · partly verifiable (the same author, Reznikov Engineering, is indeed building Apex, and the public APEX-UI interface repo still exists; the author’s other posts describe Core 0, Lite, and Pro as three versions, with Core 0 free, source available, and self-hosted; the feature map itself is not public, and the node text is too small to check item by item) | APEX-UI 201 (checked 2026-12-24; 158 when 0041 was filed) | [Video 139](https://www.facebook.com/reel/1874032257343066) |
+
+Reznikov Engineering uploaded this vertical Facebook reel of about 21.4 seconds (1440×2560, AV1; info.json timestamp 1791491132, which is 2026-10-09 04:25:32 Asia/Taipei; upload_date 20261008; about 2,723 views when fetched, while the title field says 6.4K views · 62 reactions). Brian sent the share link https://www.facebook.com/share/r/1EHy1TiMtT/ from his phone on 2026-12-24 at 11:28, not through LINE; it resolves to reel id 1874032257343066. It has audio (integrated loudness −14.1 LUFS), background music; transcribing it on the box with faster-whisper (small) returned no speech, so there is no narration. It is not a talk. The Facebook page title is “The APEX Tree: Mapping Features for APEX Core 0, Lite, and Pro Build”.
+
+Caption: “I want the build of the 3 upcoming versions to be quick and efficient, so i am mapping every feature, deciding which goes where, what can i use from my current Apex and what needs a new build or an upgrade. Apex Core 0 / Apex Lite / Apex Pro ⏳ #aiassistant #buildinpublic #jarvis #aidevelopment #automation”. No link and no comment keyword.
+
+On screen:
+- At the top of the monitor, the title “The APEX tree”, with a subtitle saying roughly that the core branch defines each version’s features below it, next to tabs such as Lite experience, Code routines, and Feature checklist, and a version dropdown showing All.
+- Below the title, a legend uses colours to distinguish version branches, upgrades or reuse, build dependencies, scope approval, and similar states; another line explains dragging nodes, drawing links from ports, multi-select, and so on.
+- About 0–12 s: the three main nodes APEX Core 0, APEX Lite, and APEX Pro sit in a row at the top, Core 0 on the left, Lite in the middle, Pro on the right, with many feature nodes hanging below and dense links.
+- About 14–18 s: the view pans and zooms, bringing different parts of the graph to the centre.
+- About 19–21 s: the view settles on the APEX Core 0 branch, where nodes such as Coordinate tasks and specialists and Approximate personalisation are visible, but most node text is too small to read.
+- There is no end card.
+
+Checked on 2026-12-24, Taipei time:
+- “Apex” and the author: verified. The wiki’s SEQ 0041 records Apex by Reznikov Engineering (Ruben Mouradian), a JARVIS-style AI chief of staff; the public repo https://github.com/RubenM1990/APEX-UI still exists, and the GitHub API shows 201 stars, 84 forks, MIT, last pushed 2026-09-11. The site https://apex-eng.ai/ also presents Apex as an autonomous AI chief of staff.
+- “3 upcoming versions: Apex Core 0, Apex Lite, Apex Pro”: partly verified. The author’s other public posts say Apex is being rebuilt from zero, after five months of development, as three commercial versions: Core 0, free and open source (another post says source available), for technical users; Lite, hosted by them, one user and one business; Pro, hosted by them, 2 businesses with up to 5 users each, plus a Builder. The three main node names on screen match the caption.
+- “Mapping every feature”: the screen shows a feature map, but its content cannot be checked item by item. The monitor clearly shows a node-graph editor whose nodes are features, but the text is too small and there is no public copy of the map to compare.
+- “What can be reused from the current Apex and what needs a new build or an upgrade”: the screen has a legend distinguishing upgrades or reuse and similar states, but the decision for each node cannot be confirmed.
+- Which tool the node-graph editor is: cannot be confirmed. The screen shows no tool name or URL.
+- Whether Core 0 source is public: not found. No public Core 0 or Kalmex repo from Reznikov Engineering turned up on GitHub; the author’s page bio says “Built Apex | Building Kalmex”, and later posts call the product Kalmex.
+
+SkillSpector: not run. This reel links no repo; the related APEX-UI repo belongs to SEQ 0041.
+
+Related entries: SEQ 0041, “Apex: a JARVIS-style AI chief-of-staff interface” (Frontend and UI design), is the same author and the same Apex project, but it came from screenshots and covers the public APEX-UI interface source; this is a later video of the feature map for planning three versions, with different footage, so it is filed separately and cross-referenced.
+
+Interactive recreation: [apex-tree-feature-map-facts](https://wiki.singularityengine.dev/demos/apex-tree-feature-map-facts/) (a fact card listing the caption’s claims, what the screen shows, and the check results; it connects to no external service). GIF: the filmed monitor at about 0.5 s, 4 s, 10 s, 14 s, 16 s, 18 s, and 21 s; there is no end card. Token usage was not provided.
+
+![The APEX tree: a node graph on a monitor, with the main nodes APEX Core 0, APEX Lite, and APEX Pro linking down to feature nodes](../../assets/gifs/v128-apex-tree-feature-map.gif)

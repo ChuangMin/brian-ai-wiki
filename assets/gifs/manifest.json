@@ -1,1102 +1,1132 @@
 [
-  {
-    "file": "v01-hot-repos-node-graph-ui.gif",
-    "video_number": "影片 1",
-    "entry_name": "20 F*CKING HOT REPOS（@beamnxw）",
-    "reel_url": "https://www.facebook.com/reel/2050168028979180",
-    "segment_start": 13.0,
-    "duration": 5.5,
-    "size_bytes": 1884076,
-    "what_it_shows": "暗色終端風 UI：星點雲狀節點圖（力導向圖）隨選取 repo 平移聚焦、節點標籤高亮連線，下方清單同步高亮；可用 Canvas/D3 force + CSS 清單 active 狀態重現"
-  },
-  {
-    "file": "v02-nautilus-3d-cost-race.gif",
-    "video_number": "影片 2",
-    "entry_name": "Claude Code vs Blender 成本梗",
-    "reel_url": "https://www.facebook.com/reel/1867596277567322",
-    "segment_start": 3.5,
-    "duration": 6,
-    "size_bytes": 2200107,
-    "what_it_shows": "左右分屏 3D 機械鸚鵡螺展開動畫＋上方金額計數器飛快跳動；可用 Three.js 模型動畫 + requestAnimationFrame 數字滾動計數器重現"
-  },
-  {
-    "file": "v03-tradingview-bar-replay-chart.gif",
-    "video_number": "影片 3",
-    "entry_name": "TradingView K 線回放動畫",
-    "reel_url": "https://www.facebook.com/reel/1632204671708366",
-    "segment_start": 8,
-    "duration": 6,
-    "size_bytes": 1887350,
-    "what_it_shows": "K 線逐根回放、Premium/Discount 半透明色帶、右側成交量分布直方圖與狀態面板即時更新；可用 Canvas 2D 逐幀畫蠟燭 + 疊加矩形區塊重現"
-  },
-  {
-    "file": "v04-blender-fish-swarm-curve.gif",
-    "video_number": "影片 4",
-    "entry_name": "Blender 魚群沿曲線游動",
-    "reel_url": "https://www.facebook.com/reel/1433262628273189",
-    "segment_start": 9.5,
-    "duration": 5.5,
-    "size_bytes": 1792134,
-    "what_it_shows": "大量發光平面魚沿 Bezier 路徑游動並轉向俯衝，暖色加法混合發光；可用 Three.js InstancedMesh + CatmullRom 曲線取點 + additive blending 重現"
-  },
-  {
-    "file": "v05-isometric-port-dashboard.gif",
-    "video_number": "影片 5",
-    "entry_name": "自動化垂直港口動畫",
-    "reel_url": "https://www.facebook.com/reel/1665373244995510",
-    "segment_start": 2,
-    "duration": 6,
-    "size_bytes": 760630,
-    "what_it_shows": "等角視角 3D 多層港口：貨櫃經輸送帶與升降機移動，上方儀表板數字（出貨數／完成率）同步遞增；可用 Three.js OrthographicCamera 等角 + GSAP 時間軸同步 DOM 數字"
-  },
-  {
-    "file": "v06-video-to-game-threejs.gif",
-    "video_number": "影片 6",
-    "entry_name": "video-to-game",
-    "reel_url": "https://www.facebook.com/reel/1118797844231418",
-    "segment_start": 20.5,
-    "duration": 6,
-    "size_bytes": 2340431,
-    "what_it_shows": "AI 生成的 Three.js 遊戲實機畫面（第三人稱飛行／跑酷場景）與旁邊程式碼並排；參考低多邊形場景、相機跟隨與天空霧化"
-  },
-  {
-    "file": "v07-n8n-workflow-ui-motion.gif",
-    "video_number": "影片 7",
-    "entry_name": "n8n 客服工單自動化流程",
-    "reel_url": "https://www.facebook.com/reel/3209079722631476",
-    "segment_start": 5.5,
-    "duration": 6,
-    "size_bytes": 409808,
-    "what_it_shows": "霓虹綠終端風工作流 UI：節點依序亮起打勾、右側面板顯示 JSON、底部 log 逐行出現；可用 CSS keyframes + 依序 setTimeout 切換 active class 重現"
-  },
-  {
-    "file": "v08-chameleon-3d-cost-race.gif",
-    "video_number": "影片 8",
-    "entry_name": "Claude Code vs Blender：機械變色龍",
-    "reel_url": "https://www.facebook.com/reel/1413855857399181",
-    "segment_start": 3,
-    "duration": 6,
-    "size_bytes": 1426463,
-    "what_it_shows": "左右分屏機械變色龍沿樹枝行走、鱗片波浪式變色、金額計數器跳動；變色可用 shader 依位置+時間偏移 hue 重現"
-  },
-  {
-    "file": "v09-design-plugins-3d-layer-ui.gif",
-    "video_number": "影片 9",
-    "entry_name": "Impeccable（Claude Code 前端必裝 5 個設計外掛）",
-    "reel_url": "https://www.facebook.com/reel/1780228483203385",
-    "segment_start": 17.5,
-    "duration": 6,
-    "size_bytes": 1517639,
-    "what_it_shows": "UI 介面拆成多層玻璃平面做 3D 透視傾斜爆炸圖、紅色警示標籤逐一彈出；可用 CSS perspective + rotateX/rotateZ + translateZ 分層重現"
-  },
-  {
-    "file": "v10-virtucamera-phone-mocap.gif",
-    "video_number": "影片 10",
-    "entry_name": "VirtuCamera：手機手持運鏡驅動 AI 動畫",
-    "reel_url": "https://www.facebook.com/reel/2599932377114150",
-    "segment_start": 1,
-    "duration": 4.5,
-    "size_bytes": 2768084,
-    "what_it_shows": "三段直式分屏：手機手持控制 Blender 攝影機 → 簡易 3D 角色鏡頭 → 生成的寫實 AI 影片，同一運鏡同步；參考同步分屏敘事版型"
-  },
-  {
-    "file": "v11-spider-walker-procedural.gif",
-    "video_number": "影片 11",
-    "entry_name": "Spider Walker：多足生物程序化走路",
-    "reel_url": "https://www.facebook.com/reel/1442232340569116",
-    "segment_start": 26,
-    "duration": 6,
-    "size_bytes": 1832221,
-    "what_it_shows": "Blender 機械蜘蛛移動身體時各腳依步態順序 IK 自動抬腳落地、貼合地形；可用 Three.js CCDIKSolver 或 2D 兩節 IK + 步態相位重現"
-  },
-  {
-    "file": "v13-trading-dashboard-concept-ui.gif",
-    "video_number": "影片 13",
-    "entry_name": "⚠️ AI 交易機器人導流片（反面教材）",
-    "reel_url": "https://www.facebook.com/reel/1893910828071251",
-    "segment_start": 8,
-    "duration": 6,
-    "size_bytes": 2325935,
-    "what_it_shows": "暗綠玻璃擬態交易儀表板：權益曲線繪製、交易 log 捲動、底部角色卡輪流高亮，中途彩帶粒子爆發＋獲利彈窗；可用 Canvas 折線動畫 + canvas-confetti 重現（內容本身為假獲利，僅參考 UI）"
-  },
-  {
-    "file": "v16-hackers-vs-banks-map.gif",
-    "video_number": "影片 16",
-    "entry_name": "AI 會引發新的金融危機嗎？（Hà Bình／HB QuantFlow）",
-    "reel_url": "https://www.facebook.com/reel/1863665758475395",
-    "segment_start": 3,
-    "duration": 6,
-    "size_bytes": 1929944,
-    "what_it_shows": "暗紅世界地圖動態圖：攻擊路徑弧線從來源國飛向目標、事件標籤彈出、整體紅色脈衝警報；可用 D3-geo 投影 + SVG path stroke-dashoffset 弧線動畫重現"
-  },
-  {
-    "file": "v22-system-design-cards.gif",
-    "video_number": "影片 22",
-    "entry_name": "12 個系統設計基本概念",
-    "reel_url": "https://www.facebook.com/reel/3285768298275601",
-    "segment_start": 0.3,
-    "duration": 6,
-    "size_bytes": 2218488,
-    "what_it_shows": "深色格線背景 3×4 卡片依序淡入，每張卡內有小型示意動畫（流量分流點、快取方塊、分片條）並輪流綠框高亮；可用 CSS grid + animation-delay stagger 重現"
-  },
-  {
-    "file": "v23-https-terminal-steps.gif",
-    "video_number": "影片 23",
-    "entry_name": "10 個指令檢查網站 HTTPS",
-    "reel_url": "https://www.facebook.com/reel/4523349764619784",
-    "segment_start": 2.5,
-    "duration": 6,
-    "size_bytes": 2070334,
-    "what_it_shows": "左側步驟清單橘色高亮逐項前進、右側終端機逐行打出指令與輸出、紅字標出風險；背景綠色流動線條；可用 typewriter 效果 + 步驟 active class 重現"
-  },
-  {
-    "file": "v24-agent-teams-dashboard.gif",
-    "video_number": "影片 24",
-    "entry_name": "Claude Code Agent Teams",
-    "reel_url": "https://www.facebook.com/reel/1864411088067060",
-    "segment_start": 8,
-    "duration": 6,
-    "size_bytes": 477020,
-    "what_it_shows": "等寬字 TUI 風格儀表板：多個 agent 面板進度條推進、狀態數字更新、底部時間軸與 log 滾動；可用 CSS grid + monospace + setInterval 更新進度條重現"
-  },
-  {
-    "file": "v27-pdf-chatbot-motion-graphic.gif",
-    "video_number": "影片 27",
-    "entry_name": "AI PDF Chatbot（LangChain）",
-    "reel_url": "https://www.facebook.com/reel/1687227069493469",
-    "segment_start": 2.5,
-    "duration": 6,
-    "size_bytes": 540388,
-    "what_it_shows": "Stack / Workflow / Delivery 三區塊依序點亮，邊框描邊動畫、節點流程圖逐步連線、底部字幕切換；可用 SVG stroke 描邊 + 分段 reveal 重現"
-  },
-  {
-    "file": "v28-neon-countdown-cards.gif",
-    "video_number": "影片 28",
-    "entry_name": "5 個駭客 YouTube 頻道",
-    "reel_url": "https://www.facebook.com/reel/1045624941869807",
-    "segment_start": 0,
-    "duration": 6.5,
-    "size_bytes": 2161316,
-    "what_it_shows": "霓虹發光大字 #5→#1 倒數、每段換主色、頂部分段進度條、標題逐字出現；可用 CSS text-shadow 發光 + 分段 progress bar + 打字效果重現"
-  },
-  {
-    "file": "v29-aethelburg-webgl.gif",
-    "video_number": "影片 29",
-    "entry_name": "wearebrand WebGL 網站：Aethelburg",
-    "reel_url": "https://www.facebook.com/reel/1834273334429297",
-    "segment_start": 0.4,
-    "duration": 5.6,
-    "size_bytes": 2803049,
-    "what_it_shows": "WebGL 作品集網站：捲動時 3D 卡片／面板在空間中飛過，彩色粒子與故障（glitch）RGB 分離文字 'DISCOVER YOUR PATRONUS'；可用 Three.js 捲動驅動相機 + 粒子 + RGB shift 後處理重現"
-  },
-  {
-    "file": "v29-montfort-webgl.gif",
-    "video_number": "影片 29",
-    "entry_name": "wearebrand WebGL 網站：Montfort",
-    "reel_url": "https://www.facebook.com/reel/1834273334429297",
-    "segment_start": 6.3,
-    "duration": 5.1,
-    "size_bytes": 2335160,
-    "what_it_shows": "企業 WebGL 網站：捲動穿越雪山與體積雲、油輪在雲海中航行，最後拉遠成 3D 地球，細字標題淡入；可用 Three.js 體積雲／霧 shader + 捲動驅動相機路徑重現"
-  },
-  {
-    "file": "v30-bfs-ring-expansion-queue.gif",
-    "video_number": "影片 30",
-    "entry_name": "BFS 廣度優先搜尋（找暗戀對象幾次握手）",
-    "reel_url": "https://www.facebook.com/reel/1108544155324652",
-    "segment_start": 0,
-    "duration": 11,
-    "size_bytes": 2620287,
-    "what_it_shows": "BFS 由 YOU 一圈一圈向外擴散（節點依層著色）、上方 CHECKED/RING 計數、下方程式碼逐行高亮與 QUEUE 圓點進出，找到後以金色標出最短路徑；可用 SVG 節點 + 逐步狀態機 + 程式碼行高亮重現"
-  },
-  {
-    "file": "v31-prim-mst-heap-edges.gif",
-    "video_number": "影片 31",
-    "entry_name": "Prim 最小生成樹",
-    "reel_url": "https://www.facebook.com/reel/2132850694107274",
-    "segment_start": 0,
-    "duration": 14,
-    "size_bytes": 526331,
-    "what_it_shows": "Prim 演算法：從 A 起逐步把最小邊加入樹（青色實線）、候選邊在 heap 中以虛線表示、已在樹內的邊以紅色標示跳過，下方程式碼與說明同步；可用 SVG 邊線 class 切換 + 步驟資料陣列重現"
-  },
-  {
-    "file": "v33-paperclip-dashboard-orgchart.gif",
-    "video_number": "影片 33",
-    "entry_name": "Paperclip",
-    "reel_url": "https://www.facebook.com/reel/1785583925890920",
-    "segment_start": 14,
-    "duration": 10,
-    "what_it_shows": "Paperclip 暗色 SaaS 介面導覽：代理儀表板（統計卡片＋Issues by Priority/Status 長條圖）→ Issue 清單（IN PROGRESS / BLOCKED 分組）→ CEO→CTO→工程師 組織圖節點卡片與連線，游標移動點選；可用 CSS grid 卡片 + 小型長條圖 + SVG 樹狀連線重現（已裁掉底部字幕，畫面中央綠色大字幕疊在 UI 上無法裁除）",
-    "size_bytes": 900266
-  },
-  {
-    "file": "v35-portfolio-autoscroll.gif",
-    "video_number": "影片 35",
-    "entry_name": "Kishan 平面設計作品集",
-    "reel_url": "https://www.facebook.com/reel/1670796030659910",
-    "segment_start": 1,
-    "duration": 5,
-    "what_it_shows": "長版作品集頁面在模糊暗色背景上自動垂直捲動（PORTFOLIO 封面 → About me → Logo / Thumbnail / Social media 區塊），黑白粗體排版＋作品縮圖格；可用 CSS @keyframes translateY 自動捲動長圖 + backdrop blur 背景重現",
-    "size_bytes": 2797113
-  },
-  {
-    "file": "v36-six-charts-scanline.gif",
-    "video_number": "影片 36",
-    "entry_name": "六種圖表怎麼選",
-    "reel_url": "https://www.facebook.com/reel/1742098810210214",
-    "segment_start": 0,
-    "duration": 10.05,
-    "what_it_shows": "深色背景 2×3 圖表卡（長條、圓餅、折線、散佈、直方圖、箱形圖），一條發光掃描線橫向掃過各圖並逐一高亮資料點；可用 SVG/Canvas 畫圖表 + 移動的漸層遮罩線（mix-blend-mode）重現，整段 10 秒可無縫循環",
-    "size_bytes": 1951474
-  },
-  {
-    "file": "v37-view-transition-wipe.gif",
-    "video_number": "影片 37",
-    "entry_name": "Kinlo 後台儀表板（View Transitions 圓形轉場）",
-    "reel_url": "https://www.facebook.com/reel/1473800611304190",
-    "segment_start": 2,
-    "duration": 3.0,
-    "what_it_shows": "淺色電影院後台（影片中 logo 拼作 Kinlo）：游標點 Finance 側欄的 Cards 分頁、再點 Calendar，每次換頁都從點擊處以圓形 clip-path 擴散蓋過舊畫面；下方同時顯示 src/App.tsx 的 setTheme() 原始碼（document.startViewTransition + animate clipPath on ::view-transition-new(root)）",
-    "size_bytes": 957321,
-    "rebuild_note": "來源檔 本機來源影片（不公開）（檔名是 39，內容是影片 37）。重製：ffmpeg -ss 2 -t 3 -i reel39.mp4 -vf \"crop=1040:1100:20:560,fps=12,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" v37-view-transition-wipe.gif（裁切範圍含儀表板＋程式碼面板，720×762，36 格，約 0.96 MB）。可互動的重製版在 demos/view-transition-dashboard/。"
-  },
-  {
-    "file": "v40-vibevoice-diarization.gif",
-    "video_number": "影片 40",
-    "entry_name": "VibeVoice：微軟開源語音 AI（長音檔 ASR＋說話者分離＋即時 TTS）",
-    "reel_url": "https://www.facebook.com/watch/?v=2181912112534967",
-    "segment_start": 22.5,
-    "duration": 3.5,
-    "what_it_shows": "「誰講・幾秒」段落：VibeVoice 官方 demo 的 Jimmy Fallon 訪談片段（標題 Video subtitles from VibeVoice-ASR），下方逐句標出講者 1／講者 0 與中英字幕，示範說話者分離",
-    "size_bytes": 857138,
-    "rebuild_note": "來源檔 本機來源影片（不公開）（內容是影片 40）。重製：ffmpeg -ss 22.5 -t 3.5 -i reel43.mp4 -vf \"crop=1080:960:0:380,fps=10,scale=500:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" v40-vibevoice-diarization.gif"
-  },
-  {
-    "file": "v41-photo-sort-fly.gif",
-    "video_number": "影片 41",
-    "entry_name": "Claude 做的照片／影片自動分類網頁（單一 HTML）",
-    "reel_url": "https://www.instagram.com/reel/DfKEVgNSL3l/",
-    "segment_start": 10.5,
-    "duration": 3.5,
-    "what_it_shows": "手機拍筆電螢幕：按「開始整理」前縮圖堆成圓形一團，接著飛進「整理我的 Downloads 資料夾」頁面的各分類框，計數跟著跳動",
-    "size_bytes": 761297,
-    "rebuild_note": "來源檔 本機來源影片（不公開）（內容是影片 41）。手持翻拍畫面晃動、難壓縮，所以用較小尺寸：ffmpeg -ss 10.5 -t 3.5 -i reel44.mp4 -vf \"crop=1080:1300:0:150,fps=7,scale=300:-1:flags=lanczos,hqdn3d=4:4:6:6,split[a][b];[a]palettegen=max_colors=48:stats_mode=full[p];[b][p]paletteuse=dither=none\" v41-photo-sort-fly.gif。可互動的重製版在 demos/photo-sort-fly/。"
-  },
-  {
-    "file": "v43-android-adb-agent.gif",
-    "video_number": "影片 43",
-    "entry_name": "Android 手機 AI agent（ADB 無線偵錯＋Claude Code MCP）",
-    "reel_url": "https://www.facebook.com/reel/1628595922149351",
-    "segment_start": 2,
-    "duration": 4.0,
-    "what_it_shows": "影片下半部：左下 Windows cmd.exe 的執行紀錄捲動，桌上的真手機（加速播放）自己切換畫面、開 Telegram 與 Play 商店頁面；不含上半部那個查無此帳號的 GitHub 頁面",
-    "size_bytes": 833456,
-    "rebuild_note": "來源檔 本機來源影片（不公開）（內容是影片 43）。重製：ffmpeg -ss 2 -t 4 -i reel46.mp4 -vf \"crop=1000:570:40:1058,fps=10,scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" v43-android-adb-agent.gif"
-  },
-  {
-    "file": "v44-creatorverse-network.gif",
-    "video_number": "影片 44",
-    "entry_name": "FounderOS／Content Lab：創作者內容情報系統（Apify 爬取）",
-    "reel_url": "https://www.facebook.com/reel/1423421943269401",
-    "segment_start": 74.5,
-    "duration": 3.0,
-    "what_it_shows": "影片上半部的 App 畫面：Content Lab 的 Creatorverse 分頁，發光的創作者節點網路（@ines.calloway、@felixdanvers 等帳號標籤），上方 Your accounts 4／Tracked 25／Watch list 12／Suggested 3 篩選列與「Filming · no charges」標籤，鏡頭緩慢推移；不含下半部的真人講解畫面",
-    "size_bytes": 578981,
-    "rebuild_note": "來源檔 本機來源影片（不公開）（內容是影片 44）。重製：ffmpeg -ss 74.5 -t 3.0 -i reel47.mp4 -vf \"crop=1080:860:0:0,fps=10,scale=500:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\" v44-creatorverse-network.gif"
-  },
-  {
-    "file": "v46-gbrain-network.gif",
-    "video_number": "影片 46",
-    "entry_name": "gbrain：YC CEO Garry Tan 開源的 agent 第二大腦",
-    "reel_url": "https://x.com/imryven/status/2119433356584604119",
-    "segment_start": 0.0,
-    "duration": 2.5,
-    "what_it_shows": "動態設計：GBRAIN／GARRY TAN 字樣與發光節點網路動畫（非真實錄屏）",
-    "size_bytes": 978308,
-    "rebuild_note": "來源 本機來源影片（不公開）。ffmpeg -ss 0 -t 2.5 -i … -vf \"fps=8,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\""
-  },
-  {
-    "file": "v47-altair-skill-board.gif",
-    "video_number": "影片 47",
-    "entry_name": "Altair AI：五個公開 agent skill／設定清單",
-    "reel_url": "https://www.facebook.com/reel/1815732602882824",
-    "segment_start": 0.0,
-    "duration": 2.0,
-    "what_it_shows": "動態設計 skill 看板：列出 mattpocock/skills、addyosmani/agent-skills 等 repo 與星數（非真實錄屏）",
-    "size_bytes": 755194,
-    "rebuild_note": "來源 本機來源影片（不公開）。ffmpeg -ss 0 -t 2.0 -i … -vf \"fps=7,scale=420:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\""
-  },
-  {
-    "file": "v50-altair-obsidian-open-source.gif",
-    "video_number": "影片 50",
-    "entry_name": "Altair AI：Obsidian CEO 開源的 Claude＋Obsidian 工具清單",
-    "reel_url": "https://www.facebook.com/reel/1895633831459873",
-    "segment_start": 1.0,
-    "duration": 2.5,
-    "what_it_shows": "動態設計 OPEN SOURCE 面板：列出 obsidian-skills、defuddle、obsidian-clipper、obsidian-help、obsidian-importer 與星數（非真實錄屏）",
-    "size_bytes": 663435,
-    "rebuild_note": "來源 本機來源影片（不公開）。ffmpeg -ss 1 -t 2.5 -i … -vf \"fps=7,scale=420:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\""
-  },
-  {
-    "file": "v51-altair-plain-md-second-brain.gif",
-    "video_number": "影片 51",
-    "entry_name": "Altair AI：Claude＋Obsidian Second Brain 十個 repo 清單（純 Markdown 變體）",
-    "reel_url": "https://www.facebook.com/reel/2062559707739569",
-    "segment_start": 3.0,
-    "duration": 3.0,
-    "what_it_shows": "動態設計模擬儀表板：純 .md 第二大腦（無 Obsidian／Notion），顯示檔案數等 UI 計數（非真實操作、CLAUDE.md 內容未展示）",
-    "size_bytes": 932451,
-    "rebuild_note": "來源 本機來源影片（不公開）。ffmpeg -ss 3 -t 3 -i … -vf \"fps=8,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\""
-  },
-  {
-    "file": "v52-altair-multi-model-claude-code.gif",
-    "video_number": "影片 52",
-    "entry_name": "Altair AI：Claude Code 一場 session 三模型分工（Sonnet／Haiku／Opus）",
-    "reel_url": "https://www.facebook.com/reel/2504853660346325",
-    "segment_start": 5.0,
-    "duration": 3.0,
-    "what_it_shows": "動態設計：Sonnet／Haiku／Opus 三角色編排示意與模擬儀表板數字（非真實錄屏）",
-    "size_bytes": 471066,
-    "rebuild_note": "來源 本機來源影片（不公開）。ffmpeg -ss 5 -t 3 -i … -vf \"fps=8,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\""
-  },
-  {
-    "file": "v53-cangjie-skill-distill.gif",
-    "video_number": "影片 53",
-    "entry_name": "倉頡 SKILL 2.0（cangjie-skill）：長內容蒸餾成 Agent Skills",
-    "reel_url": "https://www.facebook.com/reel/1308612614774010",
-    "segment_start": 33.0,
-    "duration": 5,
-    "size_bytes": 2115626,
-    "what_it_shows": "倉頡／cangjie-skill 流程示意：影片連結→下載→抽音訊→語音轉文字→把文字蒸餾成可重用 Agent Skills（步驟／框架／安全邊界）；畫面為演示素材非實測數字"
-  },
-  {
-    "file": "v54-hacking-practice-sites.gif",
-    "video_number": "影片 54",
-    "entry_name": "四個合法資安練習平台（Hack The Box／TryHackMe／PortSwigger Academy／VulnHub）",
-    "reel_url": "https://www.facebook.com/reel/1445350007024379",
-    "segment_start": 4.0,
-    "duration": 10,
-    "size_bytes": 345498,
-    "what_it_shows": "黑底輪播四個平台 logo 與名稱：Hack The Box、TryHackMe、PortSwigger、VulnHub；無旁白"
-  },
-  {
-    "file": "v55-hallmark-design-skill.gif",
-    "video_number": "影片 55",
-    "entry_name": "Hallmark：Together AI 的反 AI 味設計 skill",
-    "reel_url": "https://www.facebook.com/reel/1745279943247041",
-    "segment_start": 22.0,
-    "duration": 10,
-    "size_bytes": 3810808,
-    "what_it_shows": "簡報式畫面介紹 Hallmark 50 種主題（紙張／字型／配色／元件／質感），並稱每套都有完成頁面當參考；非真實操作錄屏"
-  },
-  {
-    "file": "v56-osiris-osint.gif",
-    "video_number": "影片 56",
-    "entry_name": "OSIRIS：開源 OSINT 儀表板（osirisai.live）",
-    "reel_url": "https://www.facebook.com/reel/847344248401222",
-    "segment_start": 3.0,
-    "duration": 10,
-    "size_bytes": 1976677,
-    "what_it_shows": "OSIRIS 風格地圖儀表板：船隻／航班等圖層；此片段需與條目警告一併看（影片另有 Liveuamap 與代幣圖表誤用）"
-  },
-  {
-    "file": "v57-higgsfield-fable-game.gif",
-    "video_number": "影片 57",
-    "entry_name": "Higgsfield＋Fable 5.2：宣稱 3.5 小時做出射擊遊戲模型",
-    "reel_url": "https://www.facebook.com/reel/1610065000234607",
-    "segment_start": 2.0,
-    "duration": 10,
-    "size_bytes": 2446886,
-    "what_it_shows": "上半帶 HIGGSFIELD／FABLE 5.2 浮水印的第一人稱射擊畫面；下半標 Blender，介面靜止、模型在變形"
-  },
-  {
-    "file": "v58-text-to-cad.gif",
-    "video_number": "影片 58",
-    "entry_name": "text-to-cad：用文字讓 agent 做 3D／CAD 模型",
-    "reel_url": "https://www.facebook.com/reel/1051298501315719",
-    "segment_start": 8.0,
-    "duration": 10,
-    "size_bytes": 2218614,
-    "what_it_shows": "text-to-cad 畫面展示 3D 零件／折疊機構模型（非完整實測流程）"
-  },
-  {
-    "file": "v59-water-keeps.gif",
-    "video_number": "影片 59",
-    "entry_name": "What the water keeps：繪本風泛舟網頁",
-    "reel_url": "https://www.facebook.com/reel/1465699568821932",
-    "segment_start": 21.0,
-    "duration": 10,
-    "size_bytes": 2612767,
-    "what_it_shows": "循環的變形划船／水面動畫，無操作介面或提示詞"
-  },
-  {
-    "file": "v60-claude-scorpion-binders.gif",
-    "video_number": "影片 62",
-    "entry_name": "Claude Science：蠍毒蛋白結合劑設計",
-    "reel_url": "https://www.facebook.com/reel/1119597340441398",
-    "segment_start": 23.0,
-    "duration": 10,
-    "size_bytes": 251596,
-    "what_it_shows": "小礦工解說 Anthropic 蠍毒結合劑實驗數據的簡報畫面"
-  },
-  {
-    "file": "v61-broch-10-skills.gif",
-    "video_number": "影片 63",
-    "entry_name": "Broch Builds：10 個新 Claude Code／Codex skill",
-    "reel_url": "https://www.facebook.com/reel/1439815074924674",
-    "segment_start": 0.0,
-    "duration": 10,
-    "size_bytes": 2568370,
-    "what_it_shows": "技能清單／repo 看板輪播（片尾有留言換清單）"
-  },
-  {
-    "file": "v62-agent-team-repos.gif",
-    "video_number": "影片 64",
-    "entry_name": "15 個 AI agent team GitHub repo",
-    "reel_url": "https://www.facebook.com/reel/1827893618429238",
-    "segment_start": 5.0,
-    "duration": 10,
-    "size_bytes": 1732199,
-    "what_it_shows": "模擬 Grok Bot Teams 儀表板概念動畫"
-  },
-  {
-    "file": "v63-fable-ceo-audit.gif",
-    "video_number": "影片 65",
-    "entry_name": "Fable 5.2 當 CEO 過夜對帳",
-    "reel_url": "https://www.facebook.com/reel/1071773105932698",
-    "segment_start": 15.0,
-    "duration": 10,
-    "size_bytes": 3011506,
-    "what_it_shows": "模擬 CLAUDE CODE／FABLE 5.2 動態儀表板，數字未實測"
-  },
-  {
-    "file": "v64-higgsfield-x-fable.gif",
-    "video_number": "影片 66",
-    "entry_name": "Higgsfield X Fable 剪輯廣告",
-    "reel_url": "https://www.facebook.com/reel/1461806646088320",
-    "segment_start": 2.0,
-    "duration": 10,
-    "size_bytes": 1605569,
-    "what_it_shows": "筆電上的剪輯軟體擺拍，無操作步驟；畫面有 Comment SHORTS"
-  },
-  {
-    "file": "v65-astra-architecture.gif",
-    "video_number": "影片 67",
-    "entry_name": "Claude＋ChatGPT Astra 6 互動建築簡報",
-    "reel_url": "https://www.facebook.com/reel/1485883914602760",
-    "segment_start": 9.0,
-    "duration": 10,
-    "size_bytes": 1879874,
-    "what_it_shows": "完成的互動 3D 建築網頁（Verdant Residences），無 AI 操作畫面"
-  },
-  {
-    "file": "v66-10-ai-employees.gif",
-    "video_number": "影片 68",
-    "entry_name": "每間公司該建的 10 種 AI Employees",
-    "reel_url": "https://www.facebook.com/reel/2226812394848085",
-    "segment_start": 0.0,
-    "duration": 10,
-    "size_bytes": 2198740,
-    "what_it_shows": "素材片上疊模擬角色卡片，無真實軟體"
-  },
-  {
-    "file": "v67-ui-details-beat-slop.gif",
-    "video_number": "影片 69",
-    "entry_name": "9 個打敗 AI slop 的 UI 細節",
-    "reel_url": "https://www.facebook.com/reel/1690133082855724",
-    "segment_start": 0.0,
-    "duration": 9,
-    "size_bytes": 1508087,
-    "what_it_shows": "AI Slop→Premium 前後對照清單動畫"
-  },
-  {
-    "file": "v68-light-and-line.gif",
-    "video_number": "影片 70",
-    "entry_name": "光與線：視覺構成短片（設計靈感）",
-    "reel_url": "https://www.facebook.com/reel/1782325196375171",
-    "segment_start": 2.0,
-    "duration": 10,
-    "size_bytes": 1262506,
-    "what_it_shows": "極簡線條與光的動態構成（複製、位移成錐位線／柱廊）"
-  },
-  {
-    "file": "v69-skilltree-council.gif",
-    "video_number": "影片 72",
-    "entry_name": "SkillTree：宣稱 47 個 agent 跑一家公司（Ask the Council）",
-    "reel_url": "https://www.facebook.com/reel/1329619602540541",
-    "segment_start": 27.0,
-    "duration": 10,
-    "size_bytes": 2905470,
-    "what_it_shows": "Slack 機器人 Atlas、模型選擇器與 Ask the Council 辯論畫面"
-  },
-  {
-    "file": "v70-gilt-foundry-comic.gif",
-    "video_number": "影片 73",
-    "entry_name": "Gilt Foundry：互動漫畫網站（只展示完成品）",
-    "reel_url": "https://www.facebook.com/reel/1436171255368046",
-    "segment_start": 0.0,
-    "duration": 10,
-    "size_bytes": 3364420,
-    "what_it_shows": "MacBook 上操作黑白點綴色彩的卷軸互動漫畫網站，疊 GPT-6.1 Terra 文案"
-  },
-  {
-    "file": "v71-herdr-pi-panes.gif",
-    "video_number": "影片 74",
-    "entry_name": "Claude Code（Fable 5.2）＋Herdr：四個本機 Pi agent 並行分窗",
-    "reel_url": "https://www.facebook.com/reel/1609258920348255",
-    "segment_start": 7.0,
-    "duration": 10,
-    "size_bytes": 293931,
-    "what_it_shows": "Herdr 裡 1＋4 分窗：主窗 Claude Code 監看，四個本機 Pi pane（frontend／backend／database／review）並行"
-  },
-  {
-    "file": "v72-jev-engineering-fui.gif",
-    "video_number": "影片 75",
-    "entry_name": "JEV Engineering：多 agent 管線監控的科幻 FUI 儀表板（概念動畫，非產品錄屏）",
-    "reel_url": "https://www.facebook.com/reel/1773060590589981",
-    "segment_start": 8.0,
-    "duration": 5,
-    "size_bytes": 1913988,
-    "what_it_shows": "暗色科幻 FUI 儀表板 JEV ENGINEERING：多 agent 管線面板、機械水母與跳動的示範成本數字"
-  },
-  {
-    "file": "v73-fable-laptop-verdict.gif",
-    "video_number": "影片 76",
-    "entry_name": "Altair AI：Fable 5.2 讀完筆電，告訴我為什麼專案都開了不完（概念動畫）",
-    "reel_url": "https://www.facebook.com/reel/1980204536698183",
-    "segment_start": 3.0,
-    "duration": 5,
-    "size_bytes": 2026346,
-    "what_it_shows": "風格化 3D HUD：Fable 5.2 讀筆電的模擬儀表板、專案開始／交貨數字與 VERDICT"
-  },
-  {
-    "file": "v74-altair-overnight-brain-sort.gif",
-    "video_number": "影片 77",
-    "entry_name": "Altair AI：隔夜一指令整理筆記進第二大腦（併入 SEQ 0095）",
-    "reel_url": "https://www.facebook.com/reel/1473932208004781",
-    "segment_start": 24.0,
-    "duration": 5,
-    "size_bytes": 594611,
-    "what_it_shows": "概念示範收尾：143 files、37 cited、0 guesses，地圖在 session 開始時載入"
-  },
-  {
-    "file": "v75-karpathy-six-repos.gif",
-    "video_number": "影片 78",
-    "entry_name": "Altair AI：Karpathy 的六個免費 GitHub 專案（含 LLM Wiki gist）",
-    "reel_url": "https://www.facebook.com/reel/1655634979372088",
-    "segment_start": 10.0,
-    "duration": 5,
-    "size_bytes": 2881780,
-    "what_it_shows": "Karpathy／REPO SWARM 風格化儀表板，可見 LLM Wiki gist 等專案卡片"
-  },
-  {
-    "file": "v76-spacetime-curve.gif",
-    "video_number": "影片 79",
-    "entry_name": "Code with Bhurtel：Space-Time Curve（JavaScript 軟化重力網格動畫，非 AI 工具）",
-    "reel_url": "https://www.facebook.com/reel/1140316585123225",
-    "segment_start": 8.0,
-    "duration": 5,
-    "size_bytes": 2194698,
-    "what_it_shows": "黑洞已吞沒恆星與行星，發光線框網格深陷，底部靜態 gravityAt 片段仍在"
-  },
-  {
-    "file": "v77-small-specialist-models.gif",
-    "video_number": "影片 80",
-    "entry_name": "一人公司研究所：10 款專精小模型與三個挑選原則",
-    "reel_url": "https://www.facebook.com/reel/1761537521611500",
-    "segment_start": 138.0,
-    "duration": 5,
-    "size_bytes": 171324,
-    "what_it_shows": "插畫卡片「挑小模型三個原則」：夠專精、授權能商用、電腦跑得動"
-  },
-  {
-    "file": "v78-fable-social-hq.gif",
-    "video_number": "影片 81",
-    "entry_name": "Altair AI：Fable 5.2 用五個 agent 管社群（概念動畫，非產品錄屏）",
-    "reel_url": "https://www.facebook.com/reel/40885633571023865",
-    "segment_start": 16.0,
-    "duration": 5,
-    "size_bytes": 692471,
-    "what_it_shows": "概念儀表板從觸及 +212% 轉到 2 hrs saved / day、184K reach 與週報收尾"
-  },
-  {
-    "file": "v79-pixel-plays.gif",
-    "video_number": "影片 82",
-    "entry_name": "產品經理的背後靈 Philo：Pixel Plays（Amir Mushich 的五款零圖片像素網頁遊戲）",
-    "reel_url": "https://www.facebook.com/reel/1927405395307821",
-    "segment_start": 50.0,
-    "duration": 5,
-    "size_bytes": 422263,
-    "what_it_shows": "Balote 等角像素球場，疊「第二條 畫布 360×280」解說字"
-  },
-  {
-    "file": "v80-shibuya-fable.gif",
-    "video_number": "影片 83",
-    "entry_name": "Ming Cheng Ho（indiehack in）：Fable 5.2 寫程式蓋出渋谷 3D（製程尚未公開）",
-    "reel_url": "https://www.facebook.com/reel/2190397408553774",
-    "segment_start": 3.0,
-    "duration": 5,
-    "size_bytes": 2639919,
-    "what_it_shows": "風格化渋谷交叉口 3D，鏡頭從較平的視角推進出現深度，疊「2° 長焦把它壓平」字卡"
-  },
-  {
-    "file": "v81-ha-bridge.gif",
-    "video_number": "影片 84",
-    "entry_name": "HA Bridge：可視化畫 3D 戶型並綁定 Home Assistant 實體（官方付費中控）",
-    "reel_url": "https://www.facebook.com/reel/1885203799120310",
-    "segment_start": 8.0,
-    "duration": 5,
-    "size_bytes": 48679,
-    "what_it_shows": "裁掉含內網中控位址的頂欄後，等角 3D 戶型儀表盤上的燈光被點亮"
-  },
-  {
-    "file": "v82-live-threat-maps.gif",
-    "video_number": "影片 87",
-    "entry_name": "Hacking Tutorials Daily：三個免費網路威脅即時地圖（Kaspersky／Check Point／NETSCOUT）",
-    "reel_url": "https://www.facebook.com/reel/29346549524942796",
-    "segment_start": 4.0,
-    "duration": 5,
-    "size_bytes": 1581657,
-    "what_it_shows": "Kaspersky Cyberthreat Live Map 的旋轉地球，疊「is a spinning globe」字卡；右側可見 DEMO ON 控件"
-  },
-  {
-    "file": "v83-harness-engineering.gif",
-    "video_number": "影片 88",
-    "entry_name": "Machine Learning & AI：所謂 Google 9 頁 Agent Harness Engineering 文件（並非官方 Google PDF）",
-    "reel_url": "https://www.facebook.com/reel/1669067301263733",
-    "segment_start": 3.0,
-    "duration": 5,
-    "size_bytes": 390756,
-    "what_it_shows": "獨立六層 Harness Engineering 筆記第 1 頁，圖層依序亮起"
-  },
-  {
-    "file": "v84-legal-plugins.gif",
-    "video_number": "影片 89",
-    "entry_name": "AI懶人報：Anthropic 官方法務外掛（triage-nda／review-contract／legal-risk-assessment／claude-for-legal）",
-    "reel_url": "https://www.facebook.com/reel/2280311616036852",
-    "segment_start": 18.0,
-    "duration": 5,
-    "size_bytes": 334157,
-    "what_it_shows": "NDA 檢查表與綠燈／黃燈說明（畫面來源標示 Liam Barnes）"
-  },
-  {
-    "file": "v85-company-folder-autopilot.gif",
-    "video_number": "影片 90",
-    "entry_name": "Altair AI：Claude Code 空資料夾建六部門公司（概念動畫；說明文來自 @birmeya）",
-    "reel_url": "https://www.facebook.com/reel/1152801101050169",
-    "segment_start": 16.0,
-    "duration": 7,
-    "size_bytes": 652328,
-    "what_it_shows": "第 6 步 Make→Gmail→sheet 轉入第 7 步 Autopilot 與 8:00 Telegram 核准卡"
-  },
-  {
-    "file": "v86-four-models-one-brain.gif",
-    "video_number": "影片 91",
-    "entry_name": "Altair AI：Fable 5.2 四模型一腦任務分流（概念動畫；說明文與畫面不符）",
-    "reel_url": "https://www.facebook.com/reel/3438861689623518",
-    "segment_start": 18.0,
-    "duration": 7,
-    "size_bytes": 1728310,
-    "what_it_shows": "四模型分流球體把多個任務路由到 Fable／Opus／Sonnet／Haiku 車道"
-  },
-  {
-    "file": "v87-jev-agent-router.gif",
-    "video_number": "影片 92",
-    "entry_name": "DeepResource.ai：JEV agent-router 四路研究寫作分流（概念圖；說明文來自 @Flandermaxx）",
-    "reel_url": "https://www.facebook.com/reel/1513020620686286",
-    "segment_start": 12.0,
-    "duration": 6,
-    "size_bytes": 2134336,
-    "what_it_shows": "jev-agent-router 節點圖：jev-1.13.0 回答 Choice／Score／Noul，閘門 hold 或派遣到四路佇列"
-  },
-  {
-    "file": "v88-saga-pattern.gif",
-    "video_number": "影片 93",
-    "entry_name": "Know Your System：Saga pattern（跨服務補償交易：編排 vs 事件協同）",
-    "reel_url": "https://www.facebook.com/reel/2222208475400708",
-    "segment_start": 9.0,
-    "duration": 6,
-    "size_bytes": 497036,
-    "what_it_shows": "Saga 圖卡 2/6–3/6：本地步驟與補償（Refund, not rollback；Consistent）再接到事件協同"
-  },
-  {
-    "file": "v89-algory-ui.gif",
-    "video_number": "影片 94",
-    "entry_name": "ALGORY：「打造自動化避險基金第 289 天」",
-    "reel_url": "https://www.facebook.com/reel/1127435123333312",
-    "segment_start": 20.2,
-    "duration": 6.2,
-    "size_bytes": 2102991,
-    "what_it_shows": "紅色 Algory 介面 0:20–0:26：generation 環、權益曲線與策略點圖；已避開前半段 HUD 美元數字與截斷錢包"
-  },
-  {
-    "file": "v90-claude-code-subagent-tip.gif",
-    "video_number": "影片 95",
-    "entry_name": "DeepResource.ai：Claude Code Subagent Tip（Sonnet 寫碼／Haiku swarm／Opus advisor／JEV fork）",
-    "reel_url": "https://www.facebook.com/reel/1122824923965641",
-    "segment_start": 8.0,
-    "duration": 6.2,
-    "size_bytes": 2053418,
-    "what_it_shows": "CLAUDE CODE SUBAGENT TIP 看板 0:08–0:14：節點圖、htop、router.jsonl 與計數器在跳動"
-  },
-  {
-    "file": "v91-design-studio-repos.gif",
-    "video_number": "影片 97",
-    "entry_name": "Altair AI：10 個 repo 組成產品設計工作室",
-    "reel_url": "https://www.facebook.com/reel/1459698966355266",
-    "segment_start": 15.0,
-    "duration": 8.0,
-    "size_bytes": 2494414,
-    "what_it_shows": "DESIGN STUDIO 概念看板 0:15–0:23：從 09/10 走到 10/10、畫面合計 577.7K；已裁掉底部 Follow Altair AI 橫幅"
-  },
-  {
-    "file": "v92-meta-ads-agent-pipeline.gif",
-    "video_number": "影片 98",
-    "entry_name": "Andrey Superior（@andreysuperior）：Fable 5.2 團隊 agent 在 Meta Ads Manager 建立並發布活動（宣稱；Facebook 轉發）",
-    "reel_url": "https://www.facebook.com/reel/1111517925213954",
-    "segment_start": 12.0,
-    "duration": 7.0,
-    "size_bytes": 1127256,
-    "what_it_shows": "Ads Manager 錄影 0:12–0:19：文案預覽、Draft ready for review、Publishing your campaign 到 Campaign published；已裁到筆電螢幕，並遮去帳號數字、付款列與既有花費欄"
-  },
-  {
-    "file": "v93-gods-eye-view.gif",
-    "video_number": "影片 99",
-    "entry_name": "David Ooi：God's Eye View 開源 3D 地球 OSINT 儀表板（bilawalsidhu/gods-eye-view）",
-    "reel_url": "https://www.facebook.com/reel/1123871826917666/",
-    "segment_start": 3.0,
-    "duration": 8.0,
-    "size_bytes": 2728977,
-    "what_it_shows": "0:03–0:06 地球、0:07–0:09 Starlink 飛過 KL、0:24–0:25 NIFC 火場範圍、0:40–0:42 GitHub 頁；已略過 TfL 監視器特寫"
-  },
-  {
-    "file": "v94-poteto-trust-pyramid.gif",
-    "video_number": "影片 100",
-    "entry_name": "Lauren Tan（poteto）：All Code Is Slop (Except Mine)（AI Engineer CODE 2026）",
-    "reel_url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
-    "segment_start": 28.0,
-    "duration": 14.0,
-    "size_bytes": 165642,
-    "what_it_shows": "0:28–0:32 標題、0:02:06–0:02:11 金字塔、0:13:34–0:13:39 團隊 PR 圖；已裁到投影片區，不含講者姓名條"
-  },
-  {
-    "file": "v95-motion-studio-repos.gif",
-    "video_number": "影片 101",
-    "entry_name": "Altair AI：14 個免費 repo 組成動態影像工作室（概念動畫）",
-    "reel_url": "https://www.facebook.com/reel/1129832049651368/",
-    "segment_start": 1.2,
-    "duration": 10.6,
-    "size_bytes": 3140313,
-    "what_it_shows": "1.2–4.5 Helix 的 anime.js 卡、13.0–16.5 Stack 的 TRELLIS 3D 檢視、27.8–31.6 片尾 14 張 Grid；已裁掉底部 Follow 橫幅"
-  },
-  {
-    "file": "v96-vfx-pipeline-hud.gif",
-    "video_number": "影片 106",
-    "entry_name": "Altair AI：Fable 5.2 八 repo VFX 管線概念儀表板（12 鏡，非實作錄屏）",
-    "reel_url": "https://www.facebook.com/reel/1487099606683340/",
-    "segment_start": 1.5,
-    "duration": 5.5,
-    "size_bytes": 2661165,
-    "what_it_shows": "約 1.5–7.0 秒，SAM 2 到 ProPainter 的高亮與關係圖；已裁掉底部 Follow 橫幅"
-  },
-  {
-    "file": "v97-saas-landing-friday.gif",
-    "video_number": "影片 107",
-    "entry_name": "DeepResource.ai：Fable 5.2 八 repo 概念 HUD 做 SaaS 登陸頁（說明文來自 @Flandermaxx）",
-    "reel_url": "https://www.facebook.com/reel/1122956367317954/",
-    "segment_start": 6.5,
-    "duration": 6.0,
-    "size_bytes": 2075443,
-    "what_it_shows": "約 6.5–12.5 秒，Radix／Lucide／Astro 到 Flowbite 的過場"
-  },
-  {
-    "file": "v98-abyssal-garden.gif",
-    "video_number": "影片 109",
-    "entry_name": "AI郵報：Noniv 的 Abyssal Garden（單一 HTML、WebGPU 水下世界；Fable 5.2 為轉述）",
-    "reel_url": "https://www.facebook.com/reel/1453889810227728",
-    "segment_start": 12.5,
-    "duration": 6.0,
-    "size_bytes": 2429072,
-    "what_it_shows": "約 12.5–18.5 秒的水下光柱與氣泡；已裁掉上方出處條與下方字幕"
-  },
-  {
-    "file": "v99-anthropic-academy-path.gif",
-    "video_number": "影片 110",
-    "entry_name": "Altair AI：Anthropic Academy 七堂免費課學習路徑（概念動畫，非上課錄屏）",
-    "reel_url": "https://www.facebook.com/reel/2207522713309878",
-    "segment_start": 19.0,
-    "duration": 6.5,
-    "size_bytes": 1651372,
-    "what_it_shows": "約 19–25.5 秒，課程從 2／7 走到 3／7、劇院扇形繼續填色；已裁掉底部 Follow 橫幅"
-  },
-  {
-    "file": "v100-leon-cook-loop.gif",
-    "video_number": "影片 111",
-    "entry_name": "AI懶人報：Leon Lin 的 Cook（對參考圖設數字門檻的視覺迴圈 skill）",
-    "reel_url": "https://www.facebook.com/reel/1877078416807783",
-    "segment_start": 8.9,
-    "duration": 5.1,
-    "size_bytes": 122116,
-    "what_it_shows": "約 8.9–14.0 秒，從「你叫 AI 做畫面」走到「能跑 ≠ 做完／開源成 Cook」；只有講解字卡與標了「示意」的線稿，沒有 Athenaion 或 Shanshui 畫面。無底部追蹤橫幅，未裁切"
-  },
-  {
-    "file": "v101-multi-agent-research-parts.gif",
-    "video_number": "影片 112",
-    "entry_name": "0xwhrrari：Anthropic 多代理研究系統六要點（講解卡，附作者自己的 Claude Code 提示）",
-    "reel_url": "https://x.com/0xwhrrari/status/2125973796079218926",
-    "segment_start": 7.0,
-    "duration": 6.5,
-    "size_bytes": 124909,
-    "what_it_shows": "約 7.0–13.5 秒，講解卡上六塊圖依序被框起；已裁掉下方 20 行提示，避免整段重製作者提示。無追蹤橫幅"
-  },
-  {
-    "file": "v102-concat-editor-facts.gif",
-    "video_number": "影片 113",
-    "entry_name": "AI郵報：Concat 開源剪輯軟體（本機字幕／去背／TTS 與 MCP；最新版安裝檔沒有 iOS）",
-    "reel_url": "https://www.facebook.com/reel/1696357232275399",
-    "segment_start": 16.0,
-    "duration": 6.5,
-    "size_bytes": 440276,
-    "what_it_shows": "約 16.0–22.5 秒，講解卡從「iOS 能裝嗎？」走到「版本 0.2／AGPL／商用要注意」；未收入 GitHub 專案頁上的編輯器宣傳截圖，也未收入片尾追蹤卡。無私人資料"
-  },
-  {
-    "file": "v103-nine-official-skill-repos.gif",
-    "video_number": "影片 114",
-    "entry_name": "Altair AI：九個官方／實驗室 agent skill 倉庫概念儀表板（說明文是另一則 Obsidian 六 repo 清單）",
-    "reel_url": "https://www.facebook.com/reel/2358156251641958",
-    "segment_start": 14.5,
-    "duration": 5.4,
-    "size_bytes": 578054,
-    "what_it_shows": "約 14.5–19.9 秒四張關鍵畫面：Microsoft 175 skills 卡 → AWS CLI Agent Orchestrator → 片尾「9 repos → 1,200+ skills」；已裁掉底部 Follow 橫幅"
-  },
-  {
-    "file": "v104-fatihmakes-gesture-print.gif",
-    "video_number": "影片 115",
-    "entry_name": "Fatih Makes：用手勢把模型送到 3D 列印機（Jarvis／Holo Desk 示範；Mark 59 在付費 Academy）",
-    "reel_url": "https://www.instagram.com/reel/DgDDsvoi_Rf/",
-    "segment_start": 1.8,
-    "duration": 6.25,
-    "size_bytes": 555451,
-    "what_it_shows": "八張關鍵畫面，取自約 1.8、3.5、14.5、17.2、19.2、22.2、24.4、25.0 秒：J.A.R.V.I.S 開機與 home、Activate、手勢操作 Holo Desk、I got that 與模型卡、Understood sir、capable hands、以及片尾 4 hours／20 minutes 字卡。已裁掉上方層架，不特寫架上紙物。無帳號數字 ID、也沒有可讀住址"
-  },
-  {
-    "file": "v105-openworker-desktop-facts.gif",
-    "video_number": "影片 116",
-    "entry_name": "Altair AI：Andrew Ng 的 OpenWorker 桌面助手概念儀表板（andrewyng/openworker；4,000 美元月薪是說明文宣稱）",
-    "reel_url": "https://www.facebook.com/reel/1156537100691883",
-    "segment_start": 3.0,
-    "duration": 3.5,
-    "size_bytes": 341319,
-    "what_it_shows": "四張關鍵畫面，取自約 3、7、15、20 秒：工作漏斗、即時任務與 NVIDIA OpenShell 面板；已裁掉底部 Follow 橫幅，保留 SAVE IT。無私人資料"
-  },
-  {
-    "file": "v106-tencentdb-agent-memory.gif",
-    "video_number": "影片 117",
-    "entry_name": "小礦工挖挖礦：TencentDB Agent Memory 團隊記憶中心（⚠️ 留言「團隊記憶」換連結）",
-    "reel_url": "https://www.facebook.com/reel/3051734151847922",
-    "segment_start": 5.0,
-    "duration": 5.0,
-    "size_bytes": 182488,
-    "what_it_shows": "五張字卡，取自約 5、10、20、63、78 秒：31.2K 星、四種記憶資產、L0 到 L3、預設私有字卡，以及 PersonaMem 48 到 76；已略過片尾留言換連結卡。無私人資料"
-  },
-  {
-    "file": "v107-aipost-five-skill-repos.gif",
-    "video_number": "影片 118",
-    "entry_name": "AI郵報：五個公開 agent skill 倉庫與 Skill Shot 29（⚠️ 留言「Skill」換課程連結）",
-    "reel_url": "https://www.facebook.com/reel/1149756874361724",
-    "segment_start": 5.0,
-    "duration": 4.0,
-    "size_bytes": 280331,
-    "what_it_shows": "四張字卡，取自約 5、8、10、14 秒：先寫測試、五庫 54 萬星、最大 31 萬星，以及 11/29 整理影片字卡；已略過課程海報與留言換連結卡。無私人資料"
-  },
-  {
-    "file": "v108-nedo-web-sim.gif",
-    "video_number": "影片 119",
-    "entry_name": "Aifocus：NVIDIA 與大連理工的 NeDO 神經變形求解器（scottstts/NeDO-Web-Sim）",
-    "reel_url": "https://www.facebook.com/reel/2992795477779743",
-    "segment_start": 6.0,
-    "duration": 4.0,
-    "size_bytes": 324226,
-    "what_it_shows": "四格：約 6、14 秒的人台條紋上衣布料，以及約 33、38 秒的 Gelée 軟體托盤。上下固定字卡與底部來源列仍在畫面上。無私人資料"
-  },
-  {
-    "file": "v109-well-kept-secrets.gif",
-    "video_number": "影片 120",
-    "entry_name": "Glacier AI Tech：Well-Kept Secrets 互動動畫講解網路、加密與比特幣（21 種語言）",
-    "reel_url": "https://www.facebook.com/reel/1251389210721125",
-    "segment_start": 3.0,
-    "duration": 4.0,
-    "size_bytes": 430437,
-    "what_it_shows": "四格：約 3 秒 RSA Step by Step、約 9 秒橢圓曲線與 14 單元側欄、約 18 秒 From Caesar to Enigma 回顧、約 23 秒 21 種語言選單。無私人資料"
-  },
-  {
-    "file": "v110-icm-architect.gif",
-    "video_number": "影片 121",
-    "entry_name": "Pinoyfreecoder：icm-architect 用資料夾結構當 agent 架構（RinDig/icm-architect）",
-    "reel_url": "https://www.facebook.com/reel/1155388507376191",
-    "segment_start": 1.0,
-    "duration": 3.0,
-    "size_bytes": 451571,
-    "what_it_shows": "三格：約 1 秒 README 開頭與頂部倉庫網址、約 25 秒捲到 Install 與五種 forms、約 29 秒回到 What it does。底部是一般 Follow，不是留言換連結。無私人資料"
-  },
-  {
-    "file": "v111-seven-claude-animation-skills.gif",
-    "video_number": "影片 122",
-    "entry_name": "Artem Novitckii：七個 Claude 動畫 skill（teardown、anatomy、factory-skill、TinyCharts、SeeCode、anima、machine-skill；⚠️ 留言「ANIMATE」換連結）",
-    "reel_url": "https://www.facebook.com/reel/3319980734862320",
-    "segment_start": 8.0,
-    "duration": 4.0,
-    "size_bytes": 429029,
-    "what_it_shows": "四格：約 8 秒 teardown、約 16 秒 anatomy、約 28 秒 factory-skill、約 38 秒 TinyCharts；已略過片尾留言 ANIMATE 卡。無私人資料"
-  },
-  {
-    "file": "v112-magnitude-local-inference.gif",
-    "video_number": "影片 123",
-    "entry_name": "Nick Saraev：Magnitude 在一般電腦跑大型 AI 模型（開源推論引擎；⚠️ 留言「LOCAL」換連結）",
-    "reel_url": "https://www.facebook.com/reel/1166808946278895",
-    "segment_start": 5.0,
-    "duration": 4.0,
-    "size_bytes": 403392,
-    "what_it_shows": "四格：約 5 秒載入 Qwen3.6 35B-A3B、約 14 秒星數 10,455 與 Crossed 9,000、約 25 秒 5% of the model, per word、約 37 秒 Claude Code／Codex／Cline 連到 Magnitude；已略過片尾留言 Local 卡。無私人資料"
-  },
-  {
-    "file": "v113-harness2-recursive-harness.gif",
-    "video_number": "影片 124",
-    "entry_name": "hayderdotdev：Harness² 讓 AI agent 遞迴改進自己的執行設定（google-research/harness2；⚠️ 留言「HARNESS」換設定指南）",
-    "reel_url": "https://www.facebook.com/reel/1010563482130010",
-    "segment_start": 6.0,
-    "duration": 4.0,
-    "size_bytes": 515739,
-    "what_it_shows": "四格：約 6 秒 It's called Harness²、約 16 秒 Its memory、約 30 秒 a better setup、約 40 秒 +11.5 pts 成績畫面；已略過片尾留言 harness 卡。無私人資料"
-  },
-  {
-    "file": "v114-blender-neon-alley-layers.gif",
-    "video_number": "影片 125",
-    "entry_name": "Do Agenticly：Claude 用純 Python 分八層在 Blender 蓋出雨夜霓虹巷（⚠️ 留言「SYSTEM」換八層指南；未找到公開來源）",
-    "reel_url": "https://www.facebook.com/reel/1466015249062188",
-    "segment_start": 4.0,
-    "duration": 4.0,
-    "size_bytes": 613759,
-    "what_it_shows": "四格：約 4 秒 blockout、約 9 秒 color、約 17 秒 neon、約 24 秒 air；已略過片尾留言 SYSTEM 卡。無私人資料"
-  },
-  {
-    "file": "v115-x-cnemalek-seven-repos.gif",
-    "video_number": "影片 126",
-    "entry_name": "@cnemalek：Anthropic「第二大腦」七個 GitHub repo 清單（附的影片是無關的公司資料夾概念動畫）",
-    "reel_url": "https://x.com/cnemalek/status/2131004272460382438",
-    "segment_start": 1.0,
-    "duration": 4.0,
-    "size_bytes": 397718,
-    "what_it_shows": "四格：約 1 秒 1/7 安裝、約 8 秒 3/7 六部門、約 16 秒 6/7 Make MCP、約 23 秒 7/7 Autopilot；是貼文附的概念動畫，不是倉庫畫面。無私人資料"
-  },
-  {
-    "file": "v116-david-ooi-magnitude-66gb.gif",
-    "video_number": "影片 127",
-    "entry_name": "David Ooi：24GB 顯示卡跑 66GB 模型的 Magnitude（開源推論引擎；⚠️ 留言「RUN」換連結與硬體清單）",
-    "reel_url": "https://www.facebook.com/reel/1895563678374223",
-    "segment_start": 6.8,
-    "duration": 4.0,
-    "size_bytes": 214912,
-    "what_it_shows": "四格：約 7 秒 GitHub About、約 17 秒 README 專家圖卡、約 29 秒 The Neuron 的 66 GB／41 tokens 報導、約 36 秒 decode 數字但書；已略過片尾留言 RUN 字幕。無私人資料"
-  },
-  {
-    "file": "v117-claude-larping-hud.gif",
-    "video_number": "影片 128",
-    "entry_name": "Artem Novitckii：「the art of claude larping」九個誇張的 Claude 儀表板（搞笑概念動畫，不是實作）",
-    "reel_url": "https://www.facebook.com/reel/28962781493400358",
-    "segment_start": 0.5,
-    "duration": 5.0,
-    "size_bytes": 470292,
-    "what_it_shows": "五格：約 0.5 秒 Master Control、約 2.5 秒 Inbox War Room、約 4.5 秒 Playlist Memory Graph、約 6.5 秒 Text Back 決策樹、約 8.5 秒 Grocery Trading Floor；無片尾字卡或促銷海報。無私人資料"
-  },
-  {
-    "file": "v118-mcpmarket-agent-skills.gif",
-    "video_number": "影片 129",
-    "entry_name": "Tech by aly：MCP Market 的 Agent Skills 目錄（可逛、可裝、可賣 Claude／Codex 技能的市集）",
-    "reel_url": "https://www.facebook.com/reel/1472989091460832",
-    "segment_start": 1.0,
-    "duration": 4.0,
-    "size_bytes": 300091,
-    "what_it_shows": "四格：約 1 秒首頁、約 4 秒技能卡片牆、約 8 秒搜尋 agent skill、約 12.5 秒 Background Coding Agent 頁面；已略過片尾吉祥物 FOLLOW FOR MORE 字卡。無私人資料"
-  },
-  {
-    "file": "v119-aitmpl-claude-code-templates.gif",
-    "video_number": "影片 130",
-    "entry_name": "UTech：AITMPL（Claude Code Templates）一千多個可直接裝的 skills、agents、hooks、MCP 元件（⚠️ 留言「temp」換連結）",
-    "reel_url": "https://www.facebook.com/reel/2443501919517274",
-    "segment_start": 2.0,
-    "duration": 4.0,
-    "size_bytes": 204693,
-    "what_it_shows": "四格：約 2 秒首頁與統計、約 6 秒搜尋 frontend、約 16 秒 Frontend Design 頁、約 22 秒 Mods 頁；已略過片尾 Follow For More 字卡。無私人資料"
-  },
-  {
-    "file": "v120-azaris-jarvis-model-agnostic.gif",
-    "video_number": "影片 131",
-    "entry_name": "Luke Builds AI：Azaris（Jarvis 背後的託管式多模型 agent 平台）一鍵換模型、記憶跟著走（⚠️ 留言「Azaris」換連結）",
-    "reel_url": "https://www.facebook.com/reel/1782242676390235",
-    "segment_start": 13.0,
-    "duration": 5.0,
-    "size_bytes": 352610,
-    "what_it_shows": "五格：約 13 秒輸入框的 GPT-6.1 Sol、約 19.5 秒模型清單、約 31 秒通道選單、約 47 秒整合視窗、約 59 秒全螢幕語音 HUD；影片沒有片尾字卡。無私人資料"
-  },
-  {
-    "file": "v121-augur-github-weekly-top5.gif",
-    "video_number": "影片 132",
-    "entry_name": "奧微軟體（augur｜奧微軟體）：GitHub 本週最紅的 5 個 AI 開源專案（12/13）：Orca、Strata、Magnitude、DESIGN.md 選集、OpenUI",
-    "reel_url": "https://www.facebook.com/reel/1467938371629098",
-    "segment_start": 2.0,
-    "duration": 6.0,
-    "size_bytes": 358175,
-    "what_it_shows": "六格：片頭、OpenUI、DESIGN.md 選集、Magnitude、Strata、Orca；已略過片尾前五名回顧與訂閱字卡。無私人資料"
-  },
-  {
-    "file": "v122-software-factory-101.gif",
-    "video_number": "影片 133",
-    "entry_name": "ai.native.founder（Christian A）：Software Factory 101，會自我學習與自我修復的軟體工廠（⚠️ 留言「factory」換完整指南）",
-    "reel_url": "https://www.instagram.com/reel/Dgt5pjzNSI4/",
-    "segment_start": 2.0,
-    "duration": 6.0,
-    "size_bytes": 583692,
-    "what_it_shows": "六格：約 2 秒整個工廠圖、約 10 秒工作佇列與 review gate、約 20 秒 company brain、約 29 秒 harness、約 36 秒 harness 組成、約 46 秒定義文字頁；影片沒有片尾字卡。無私人資料"
-  },
-  {
-    "file": "v123-control-ai-policy-dashboard.gif",
-    "video_number": "影片 134",
-    "entry_name": "Coding Withme：Control AI Policy Platform 的星座式法規網絡儀表板（設計展示；⚠️ 留言「code」換連結）",
-    "reel_url": "https://www.facebook.com/reel/2111180039596891",
-    "segment_start": 0.2,
-    "duration": 5.0,
-    "size_bytes": 334165,
-    "what_it_shows": "五格：約 0.2 秒法令關聯扇形與詳情卡、約 1.5 秒星座圖全景、約 3.2 秒 Constitution 中心、約 4.3 秒 BI ANALYSIS 分析卡、約 6.2 秒 Federal Decree-Law 節點；影片沒有片尾字卡。無私人資料"
-  },
-  {
-    "file": "v124-vigil-soc-overview.gif",
-    "video_number": "影片 135",
-    "entry_name": "Saroch Klongchu：Vigil SOC 開源 agentic AI 資安營運中心（告警流向總覽畫面）",
-    "reel_url": "https://www.facebook.com/watch/?v=1129064753518783",
-    "segment_start": 0.2,
-    "duration": 5.0,
-    "size_bytes": 427705,
-    "what_it_shows": "五格：約 0.2 秒 Overview 全景、約 3 秒拉近流向圖、約 6.5 秒流向圖特寫、約 11 秒流向圖與結果端、約 14.8 秒回到全景；影片沒有片尾字卡。無私人資料"
-  },
-  {
-    "file": "v125-voicestudio-local-voice.gif",
-    "video_number": "影片 136",
-    "entry_name": "10xboost AndyLin：VoiceStudio 全本機開源語音工作室（ElevenLabs 替代、聲音複製、配音與 MCP）",
-    "reel_url": "https://www.facebook.com/reel/2274788176777149",
-    "segment_start": 1.0,
-    "duration": 6.0,
-    "size_bytes": 267311,
-    "what_it_shows": "六格：約 1 秒 GitHub 專案頁、約 15 秒「雲端配音又貴又上雲」字卡、約 33 秒影片配音介面、約 52 秒內建 MCP 串接開發工具字卡、約 80 秒全平台免費下載安裝字卡、約 86 秒硬體與系統限制 10 GB 字卡；片尾互動字卡未收錄。無私人資料"
-  },
-  {
-    "file": "v126-obsidian-larp-monitors.gif",
-    "video_number": "影片 137",
-    "entry_name": "Ali Harman：Obsidian larp 多螢幕知識圖譜桌面（搞笑氛圍影片，非工具介紹）",
-    "reel_url": "https://www.facebook.com/reel/1478399864367647",
-    "segment_start": 0.5,
-    "duration": 5.0,
-    "size_bytes": 527207,
-    "what_it_shows": "五格：約 0.5 秒、6 秒、12 秒、20 秒、27 秒的多螢幕桌面，上方為彩色節點關係圖與研究規劃表，下方為標註頁面與 Claude 對話面板；影片沒有片尾字卡。無私人資料"
-  }
+ {
+  "file": "v01-hot-repos-node-graph-ui.gif",
+  "video_number": "影片 1",
+  "entry_name": "20 F*CKING HOT REPOS（@beamnxw）",
+  "reel_url": "https://www.facebook.com/reel/2050168028979180",
+  "segment_start": 13.0,
+  "duration": 5.5,
+  "size_bytes": 1884076,
+  "what_it_shows": "暗色終端風 UI：星點雲狀節點圖（力導向圖）隨選取 repo 平移聚焦、節點標籤高亮連線，下方清單同步高亮；可用 Canvas/D3 force + CSS 清單 active 狀態重現"
+ },
+ {
+  "file": "v02-nautilus-3d-cost-race.gif",
+  "video_number": "影片 2",
+  "entry_name": "Claude Code vs Blender 成本梗",
+  "reel_url": "https://www.facebook.com/reel/1867596277567322",
+  "segment_start": 3.5,
+  "duration": 6,
+  "size_bytes": 2200107,
+  "what_it_shows": "左右分屏 3D 機械鸚鵡螺展開動畫＋上方金額計數器飛快跳動；可用 Three.js 模型動畫 + requestAnimationFrame 數字滾動計數器重現"
+ },
+ {
+  "file": "v03-tradingview-bar-replay-chart.gif",
+  "video_number": "影片 3",
+  "entry_name": "TradingView K 線回放動畫",
+  "reel_url": "https://www.facebook.com/reel/1632204671708366",
+  "segment_start": 8,
+  "duration": 6,
+  "size_bytes": 1887350,
+  "what_it_shows": "K 線逐根回放、Premium/Discount 半透明色帶、右側成交量分布直方圖與狀態面板即時更新；可用 Canvas 2D 逐幀畫蠟燭 + 疊加矩形區塊重現"
+ },
+ {
+  "file": "v04-blender-fish-swarm-curve.gif",
+  "video_number": "影片 4",
+  "entry_name": "Blender 魚群沿曲線游動",
+  "reel_url": "https://www.facebook.com/reel/1433262628273189",
+  "segment_start": 9.5,
+  "duration": 5.5,
+  "size_bytes": 1792134,
+  "what_it_shows": "大量發光平面魚沿 Bezier 路徑游動並轉向俯衝，暖色加法混合發光；可用 Three.js InstancedMesh + CatmullRom 曲線取點 + additive blending 重現"
+ },
+ {
+  "file": "v05-isometric-port-dashboard.gif",
+  "video_number": "影片 5",
+  "entry_name": "自動化垂直港口動畫",
+  "reel_url": "https://www.facebook.com/reel/1665373244995510",
+  "segment_start": 2,
+  "duration": 6,
+  "size_bytes": 760630,
+  "what_it_shows": "等角視角 3D 多層港口：貨櫃經輸送帶與升降機移動，上方儀表板數字（出貨數／完成率）同步遞增；可用 Three.js OrthographicCamera 等角 + GSAP 時間軸同步 DOM 數字"
+ },
+ {
+  "file": "v06-video-to-game-threejs.gif",
+  "video_number": "影片 6",
+  "entry_name": "video-to-game",
+  "reel_url": "https://www.facebook.com/reel/1118797844231418",
+  "segment_start": 20.5,
+  "duration": 6,
+  "size_bytes": 2340431,
+  "what_it_shows": "AI 生成的 Three.js 遊戲實機畫面（第三人稱飛行／跑酷場景）與旁邊程式碼並排；參考低多邊形場景、相機跟隨與天空霧化"
+ },
+ {
+  "file": "v07-n8n-workflow-ui-motion.gif",
+  "video_number": "影片 7",
+  "entry_name": "n8n 客服工單自動化流程",
+  "reel_url": "https://www.facebook.com/reel/3209079722631476",
+  "segment_start": 5.5,
+  "duration": 6,
+  "size_bytes": 409808,
+  "what_it_shows": "霓虹綠終端風工作流 UI：節點依序亮起打勾、右側面板顯示 JSON、底部 log 逐行出現；可用 CSS keyframes + 依序 setTimeout 切換 active class 重現"
+ },
+ {
+  "file": "v08-chameleon-3d-cost-race.gif",
+  "video_number": "影片 8",
+  "entry_name": "Claude Code vs Blender：機械變色龍",
+  "reel_url": "https://www.facebook.com/reel/1413855857399181",
+  "segment_start": 3,
+  "duration": 6,
+  "size_bytes": 1426463,
+  "what_it_shows": "左右分屏機械變色龍沿樹枝行走、鱗片波浪式變色、金額計數器跳動；變色可用 shader 依位置+時間偏移 hue 重現"
+ },
+ {
+  "file": "v09-design-plugins-3d-layer-ui.gif",
+  "video_number": "影片 9",
+  "entry_name": "Impeccable（Claude Code 前端必裝 5 個設計外掛）",
+  "reel_url": "https://www.facebook.com/reel/1780228483203385",
+  "segment_start": 17.5,
+  "duration": 6,
+  "size_bytes": 1517639,
+  "what_it_shows": "UI 介面拆成多層玻璃平面做 3D 透視傾斜爆炸圖、紅色警示標籤逐一彈出；可用 CSS perspective + rotateX/rotateZ + translateZ 分層重現"
+ },
+ {
+  "file": "v10-virtucamera-phone-mocap.gif",
+  "video_number": "影片 10",
+  "entry_name": "VirtuCamera：手機手持運鏡驅動 AI 動畫",
+  "reel_url": "https://www.facebook.com/reel/2599932377114150",
+  "segment_start": 1,
+  "duration": 4.5,
+  "size_bytes": 2768084,
+  "what_it_shows": "三段直式分屏：手機手持控制 Blender 攝影機 → 簡易 3D 角色鏡頭 → 生成的寫實 AI 影片，同一運鏡同步；參考同步分屏敘事版型"
+ },
+ {
+  "file": "v11-spider-walker-procedural.gif",
+  "video_number": "影片 11",
+  "entry_name": "Spider Walker：多足生物程序化走路",
+  "reel_url": "https://www.facebook.com/reel/1442232340569116",
+  "segment_start": 26,
+  "duration": 6,
+  "size_bytes": 1832221,
+  "what_it_shows": "Blender 機械蜘蛛移動身體時各腳依步態順序 IK 自動抬腳落地、貼合地形；可用 Three.js CCDIKSolver 或 2D 兩節 IK + 步態相位重現"
+ },
+ {
+  "file": "v13-trading-dashboard-concept-ui.gif",
+  "video_number": "影片 13",
+  "entry_name": "⚠️ AI 交易機器人導流片（反面教材）",
+  "reel_url": "https://www.facebook.com/reel/1893910828071251",
+  "segment_start": 8,
+  "duration": 6,
+  "size_bytes": 2325935,
+  "what_it_shows": "暗綠玻璃擬態交易儀表板：權益曲線繪製、交易 log 捲動、底部角色卡輪流高亮，中途彩帶粒子爆發＋獲利彈窗；可用 Canvas 折線動畫 + canvas-confetti 重現（內容本身為假獲利，僅參考 UI）"
+ },
+ {
+  "file": "v16-hackers-vs-banks-map.gif",
+  "video_number": "影片 16",
+  "entry_name": "AI 會引發新的金融危機嗎？（Hà Bình／HB QuantFlow）",
+  "reel_url": "https://www.facebook.com/reel/1863665758475395",
+  "segment_start": 3,
+  "duration": 6,
+  "size_bytes": 1929944,
+  "what_it_shows": "暗紅世界地圖動態圖：攻擊路徑弧線從來源國飛向目標、事件標籤彈出、整體紅色脈衝警報；可用 D3-geo 投影 + SVG path stroke-dashoffset 弧線動畫重現"
+ },
+ {
+  "file": "v22-system-design-cards.gif",
+  "video_number": "影片 22",
+  "entry_name": "12 個系統設計基本概念",
+  "reel_url": "https://www.facebook.com/reel/3285768298275601",
+  "segment_start": 0.3,
+  "duration": 6,
+  "size_bytes": 2218488,
+  "what_it_shows": "深色格線背景 3×4 卡片依序淡入，每張卡內有小型示意動畫（流量分流點、快取方塊、分片條）並輪流綠框高亮；可用 CSS grid + animation-delay stagger 重現"
+ },
+ {
+  "file": "v23-https-terminal-steps.gif",
+  "video_number": "影片 23",
+  "entry_name": "10 個指令檢查網站 HTTPS",
+  "reel_url": "https://www.facebook.com/reel/4523349764619784",
+  "segment_start": 2.5,
+  "duration": 6,
+  "size_bytes": 2070334,
+  "what_it_shows": "左側步驟清單橘色高亮逐項前進、右側終端機逐行打出指令與輸出、紅字標出風險；背景綠色流動線條；可用 typewriter 效果 + 步驟 active class 重現"
+ },
+ {
+  "file": "v24-agent-teams-dashboard.gif",
+  "video_number": "影片 24",
+  "entry_name": "Claude Code Agent Teams",
+  "reel_url": "https://www.facebook.com/reel/1864411088067060",
+  "segment_start": 8,
+  "duration": 6,
+  "size_bytes": 477020,
+  "what_it_shows": "等寬字 TUI 風格儀表板：多個 agent 面板進度條推進、狀態數字更新、底部時間軸與 log 滾動；可用 CSS grid + monospace + setInterval 更新進度條重現"
+ },
+ {
+  "file": "v27-pdf-chatbot-motion-graphic.gif",
+  "video_number": "影片 27",
+  "entry_name": "AI PDF Chatbot（LangChain）",
+  "reel_url": "https://www.facebook.com/reel/1687227069493469",
+  "segment_start": 2.5,
+  "duration": 6,
+  "size_bytes": 540388,
+  "what_it_shows": "Stack / Workflow / Delivery 三區塊依序點亮，邊框描邊動畫、節點流程圖逐步連線、底部字幕切換；可用 SVG stroke 描邊 + 分段 reveal 重現"
+ },
+ {
+  "file": "v28-neon-countdown-cards.gif",
+  "video_number": "影片 28",
+  "entry_name": "5 個駭客 YouTube 頻道",
+  "reel_url": "https://www.facebook.com/reel/1045624941869807",
+  "segment_start": 0,
+  "duration": 6.5,
+  "size_bytes": 2161316,
+  "what_it_shows": "霓虹發光大字 #5→#1 倒數、每段換主色、頂部分段進度條、標題逐字出現；可用 CSS text-shadow 發光 + 分段 progress bar + 打字效果重現"
+ },
+ {
+  "file": "v29-aethelburg-webgl.gif",
+  "video_number": "影片 29",
+  "entry_name": "wearebrand WebGL 網站：Aethelburg",
+  "reel_url": "https://www.facebook.com/reel/1834273334429297",
+  "segment_start": 0.4,
+  "duration": 5.6,
+  "size_bytes": 2803049,
+  "what_it_shows": "WebGL 作品集網站：捲動時 3D 卡片／面板在空間中飛過，彩色粒子與故障（glitch）RGB 分離文字 'DISCOVER YOUR PATRONUS'；可用 Three.js 捲動驅動相機 + 粒子 + RGB shift 後處理重現"
+ },
+ {
+  "file": "v29-montfort-webgl.gif",
+  "video_number": "影片 29",
+  "entry_name": "wearebrand WebGL 網站：Montfort",
+  "reel_url": "https://www.facebook.com/reel/1834273334429297",
+  "segment_start": 6.3,
+  "duration": 5.1,
+  "size_bytes": 2335160,
+  "what_it_shows": "企業 WebGL 網站：捲動穿越雪山與體積雲、油輪在雲海中航行，最後拉遠成 3D 地球，細字標題淡入；可用 Three.js 體積雲／霧 shader + 捲動驅動相機路徑重現"
+ },
+ {
+  "file": "v30-bfs-ring-expansion-queue.gif",
+  "video_number": "影片 30",
+  "entry_name": "BFS 廣度優先搜尋（找暗戀對象幾次握手）",
+  "reel_url": "https://www.facebook.com/reel/1108544155324652",
+  "segment_start": 0,
+  "duration": 11,
+  "size_bytes": 2620287,
+  "what_it_shows": "BFS 由 YOU 一圈一圈向外擴散（節點依層著色）、上方 CHECKED/RING 計數、下方程式碼逐行高亮與 QUEUE 圓點進出，找到後以金色標出最短路徑；可用 SVG 節點 + 逐步狀態機 + 程式碼行高亮重現"
+ },
+ {
+  "file": "v31-prim-mst-heap-edges.gif",
+  "video_number": "影片 31",
+  "entry_name": "Prim 最小生成樹",
+  "reel_url": "https://www.facebook.com/reel/2132850694107274",
+  "segment_start": 0,
+  "duration": 14,
+  "size_bytes": 526331,
+  "what_it_shows": "Prim 演算法：從 A 起逐步把最小邊加入樹（青色實線）、候選邊在 heap 中以虛線表示、已在樹內的邊以紅色標示跳過，下方程式碼與說明同步；可用 SVG 邊線 class 切換 + 步驟資料陣列重現"
+ },
+ {
+  "file": "v33-paperclip-dashboard-orgchart.gif",
+  "video_number": "影片 33",
+  "entry_name": "Paperclip",
+  "reel_url": "https://www.facebook.com/reel/1785583925890920",
+  "segment_start": 14,
+  "duration": 10,
+  "what_it_shows": "Paperclip 暗色 SaaS 介面導覽：代理儀表板（統計卡片＋Issues by Priority/Status 長條圖）→ Issue 清單（IN PROGRESS / BLOCKED 分組）→ CEO→CTO→工程師 組織圖節點卡片與連線，游標移動點選；可用 CSS grid 卡片 + 小型長條圖 + SVG 樹狀連線重現（已裁掉底部字幕，畫面中央綠色大字幕疊在 UI 上無法裁除）",
+  "size_bytes": 900266
+ },
+ {
+  "file": "v35-portfolio-autoscroll.gif",
+  "video_number": "影片 35",
+  "entry_name": "Kishan 平面設計作品集",
+  "reel_url": "https://www.facebook.com/reel/1670796030659910",
+  "segment_start": 1,
+  "duration": 5,
+  "what_it_shows": "長版作品集頁面在模糊暗色背景上自動垂直捲動（PORTFOLIO 封面 → About me → Logo / Thumbnail / Social media 區塊），黑白粗體排版＋作品縮圖格；可用 CSS @keyframes translateY 自動捲動長圖 + backdrop blur 背景重現",
+  "size_bytes": 2797113
+ },
+ {
+  "file": "v36-six-charts-scanline.gif",
+  "video_number": "影片 36",
+  "entry_name": "六種圖表怎麼選",
+  "reel_url": "https://www.facebook.com/reel/1742098810210214",
+  "segment_start": 0,
+  "duration": 10.05,
+  "what_it_shows": "深色背景 2×3 圖表卡（長條、圓餅、折線、散佈、直方圖、箱形圖），一條發光掃描線橫向掃過各圖並逐一高亮資料點；可用 SVG/Canvas 畫圖表 + 移動的漸層遮罩線（mix-blend-mode）重現，整段 10 秒可無縫循環",
+  "size_bytes": 1951474
+ },
+ {
+  "file": "v37-view-transition-wipe.gif",
+  "video_number": "影片 37",
+  "entry_name": "Kinlo 後台儀表板（View Transitions 圓形轉場）",
+  "reel_url": "https://www.facebook.com/reel/1473800611304190",
+  "segment_start": 2,
+  "duration": 3.0,
+  "what_it_shows": "淺色電影院後台（影片中 logo 拼作 Kinlo）：游標點 Finance 側欄的 Cards 分頁、再點 Calendar，每次換頁都從點擊處以圓形 clip-path 擴散蓋過舊畫面；下方同時顯示 src/App.tsx 的 setTheme() 原始碼（document.startViewTransition + animate clipPath on ::view-transition-new(root)）",
+  "size_bytes": 957321,
+  "rebuild_note": "來源檔 本機來源影片（不公開）（檔名是 39，內容是影片 37）。重製：ffmpeg -ss 2 -t 3 -i reel39.mp4 -vf \"crop=1040:1100:20:560,fps=12,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" v37-view-transition-wipe.gif（裁切範圍含儀表板＋程式碼面板，720×762，36 格，約 0.96 MB）。可互動的重製版在 demos/view-transition-dashboard/。"
+ },
+ {
+  "file": "v40-vibevoice-diarization.gif",
+  "video_number": "影片 40",
+  "entry_name": "VibeVoice：微軟開源語音 AI（長音檔 ASR＋說話者分離＋即時 TTS）",
+  "reel_url": "https://www.facebook.com/watch/?v=2181912112534967",
+  "segment_start": 22.5,
+  "duration": 3.5,
+  "what_it_shows": "「誰講・幾秒」段落：VibeVoice 官方 demo 的 Jimmy Fallon 訪談片段（標題 Video subtitles from VibeVoice-ASR），下方逐句標出講者 1／講者 0 與中英字幕，示範說話者分離",
+  "size_bytes": 857138,
+  "rebuild_note": "來源檔 本機來源影片（不公開）（內容是影片 40）。重製：ffmpeg -ss 22.5 -t 3.5 -i reel43.mp4 -vf \"crop=1080:960:0:380,fps=10,scale=500:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" v40-vibevoice-diarization.gif"
+ },
+ {
+  "file": "v41-photo-sort-fly.gif",
+  "video_number": "影片 41",
+  "entry_name": "Claude 做的照片／影片自動分類網頁（單一 HTML）",
+  "reel_url": "https://www.instagram.com/reel/DfKEVgNSL3l/",
+  "segment_start": 10.5,
+  "duration": 3.5,
+  "what_it_shows": "手機拍筆電螢幕：按「開始整理」前縮圖堆成圓形一團，接著飛進「整理我的 Downloads 資料夾」頁面的各分類框，計數跟著跳動",
+  "size_bytes": 761297,
+  "rebuild_note": "來源檔 本機來源影片（不公開）（內容是影片 41）。手持翻拍畫面晃動、難壓縮，所以用較小尺寸：ffmpeg -ss 10.5 -t 3.5 -i reel44.mp4 -vf \"crop=1080:1300:0:150,fps=7,scale=300:-1:flags=lanczos,hqdn3d=4:4:6:6,split[a][b];[a]palettegen=max_colors=48:stats_mode=full[p];[b][p]paletteuse=dither=none\" v41-photo-sort-fly.gif。可互動的重製版在 demos/photo-sort-fly/。"
+ },
+ {
+  "file": "v43-android-adb-agent.gif",
+  "video_number": "影片 43",
+  "entry_name": "Android 手機 AI agent（ADB 無線偵錯＋Claude Code MCP）",
+  "reel_url": "https://www.facebook.com/reel/1628595922149351",
+  "segment_start": 2,
+  "duration": 4.0,
+  "what_it_shows": "影片下半部：左下 Windows cmd.exe 的執行紀錄捲動，桌上的真手機（加速播放）自己切換畫面、開 Telegram 與 Play 商店頁面；不含上半部那個查無此帳號的 GitHub 頁面",
+  "size_bytes": 833456,
+  "rebuild_note": "來源檔 本機來源影片（不公開）（內容是影片 43）。重製：ffmpeg -ss 2 -t 4 -i reel46.mp4 -vf \"crop=1000:570:40:1058,fps=10,scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" v43-android-adb-agent.gif"
+ },
+ {
+  "file": "v44-creatorverse-network.gif",
+  "video_number": "影片 44",
+  "entry_name": "FounderOS／Content Lab：創作者內容情報系統（Apify 爬取）",
+  "reel_url": "https://www.facebook.com/reel/1423421943269401",
+  "segment_start": 74.5,
+  "duration": 3.0,
+  "what_it_shows": "影片上半部的 App 畫面：Content Lab 的 Creatorverse 分頁，發光的創作者節點網路（@ines.calloway、@felixdanvers 等帳號標籤），上方 Your accounts 4／Tracked 25／Watch list 12／Suggested 3 篩選列與「Filming · no charges」標籤，鏡頭緩慢推移；不含下半部的真人講解畫面",
+  "size_bytes": 578981,
+  "rebuild_note": "來源檔 本機來源影片（不公開）（內容是影片 44）。重製：ffmpeg -ss 74.5 -t 3.0 -i reel47.mp4 -vf \"crop=1080:860:0:0,fps=10,scale=500:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\" v44-creatorverse-network.gif"
+ },
+ {
+  "file": "v46-gbrain-network.gif",
+  "video_number": "影片 46",
+  "entry_name": "gbrain：YC CEO Garry Tan 開源的 agent 第二大腦",
+  "reel_url": "https://x.com/imryven/status/2119433356584604119",
+  "segment_start": 0.0,
+  "duration": 2.5,
+  "what_it_shows": "動態設計：GBRAIN／GARRY TAN 字樣與發光節點網路動畫（非真實錄屏）",
+  "size_bytes": 978308,
+  "rebuild_note": "來源 本機來源影片（不公開）。ffmpeg -ss 0 -t 2.5 -i … -vf \"fps=8,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\""
+ },
+ {
+  "file": "v47-altair-skill-board.gif",
+  "video_number": "影片 47",
+  "entry_name": "Altair AI：五個公開 agent skill／設定清單",
+  "reel_url": "https://www.facebook.com/reel/1815732602882824",
+  "segment_start": 0.0,
+  "duration": 2.0,
+  "what_it_shows": "動態設計 skill 看板：列出 mattpocock/skills、addyosmani/agent-skills 等 repo 與星數（非真實錄屏）",
+  "size_bytes": 755194,
+  "rebuild_note": "來源 本機來源影片（不公開）。ffmpeg -ss 0 -t 2.0 -i … -vf \"fps=7,scale=420:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\""
+ },
+ {
+  "file": "v50-altair-obsidian-open-source.gif",
+  "video_number": "影片 50",
+  "entry_name": "Altair AI：Obsidian CEO 開源的 Claude＋Obsidian 工具清單",
+  "reel_url": "https://www.facebook.com/reel/1895633831459873",
+  "segment_start": 1.0,
+  "duration": 2.5,
+  "what_it_shows": "動態設計 OPEN SOURCE 面板：列出 obsidian-skills、defuddle、obsidian-clipper、obsidian-help、obsidian-importer 與星數（非真實錄屏）",
+  "size_bytes": 663435,
+  "rebuild_note": "來源 本機來源影片（不公開）。ffmpeg -ss 1 -t 2.5 -i … -vf \"fps=7,scale=420:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\""
+ },
+ {
+  "file": "v51-altair-plain-md-second-brain.gif",
+  "video_number": "影片 51",
+  "entry_name": "Altair AI：Claude＋Obsidian Second Brain 十個 repo 清單（純 Markdown 變體）",
+  "reel_url": "https://www.facebook.com/reel/2062559707739569",
+  "segment_start": 3.0,
+  "duration": 3.0,
+  "what_it_shows": "動態設計模擬儀表板：純 .md 第二大腦（無 Obsidian／Notion），顯示檔案數等 UI 計數（非真實操作、CLAUDE.md 內容未展示）",
+  "size_bytes": 932451,
+  "rebuild_note": "來源 本機來源影片（不公開）。ffmpeg -ss 3 -t 3 -i … -vf \"fps=8,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\""
+ },
+ {
+  "file": "v52-altair-multi-model-claude-code.gif",
+  "video_number": "影片 52",
+  "entry_name": "Altair AI：Claude Code 一場 session 三模型分工（Sonnet／Haiku／Opus）",
+  "reel_url": "https://www.facebook.com/reel/2504853660346325",
+  "segment_start": 5.0,
+  "duration": 3.0,
+  "what_it_shows": "動態設計：Sonnet／Haiku／Opus 三角色編排示意與模擬儀表板數字（非真實錄屏）",
+  "size_bytes": 471066,
+  "rebuild_note": "來源 本機來源影片（不公開）。ffmpeg -ss 5 -t 3 -i … -vf \"fps=8,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\""
+ },
+ {
+  "file": "v53-cangjie-skill-distill.gif",
+  "video_number": "影片 53",
+  "entry_name": "倉頡 SKILL 2.0（cangjie-skill）：長內容蒸餾成 Agent Skills",
+  "reel_url": "https://www.facebook.com/reel/1308612614774010",
+  "segment_start": 33.0,
+  "duration": 5,
+  "size_bytes": 2115626,
+  "what_it_shows": "倉頡／cangjie-skill 流程示意：影片連結→下載→抽音訊→語音轉文字→把文字蒸餾成可重用 Agent Skills（步驟／框架／安全邊界）；畫面為演示素材非實測數字"
+ },
+ {
+  "file": "v54-hacking-practice-sites.gif",
+  "video_number": "影片 54",
+  "entry_name": "四個合法資安練習平台（Hack The Box／TryHackMe／PortSwigger Academy／VulnHub）",
+  "reel_url": "https://www.facebook.com/reel/1445350007024379",
+  "segment_start": 4.0,
+  "duration": 10,
+  "size_bytes": 345498,
+  "what_it_shows": "黑底輪播四個平台 logo 與名稱：Hack The Box、TryHackMe、PortSwigger、VulnHub；無旁白"
+ },
+ {
+  "file": "v55-hallmark-design-skill.gif",
+  "video_number": "影片 55",
+  "entry_name": "Hallmark：Together AI 的反 AI 味設計 skill",
+  "reel_url": "https://www.facebook.com/reel/1745279943247041",
+  "segment_start": 22.0,
+  "duration": 10,
+  "size_bytes": 3810808,
+  "what_it_shows": "簡報式畫面介紹 Hallmark 50 種主題（紙張／字型／配色／元件／質感），並稱每套都有完成頁面當參考；非真實操作錄屏"
+ },
+ {
+  "file": "v56-osiris-osint.gif",
+  "video_number": "影片 56",
+  "entry_name": "OSIRIS：開源 OSINT 儀表板（osirisai.live）",
+  "reel_url": "https://www.facebook.com/reel/847344248401222",
+  "segment_start": 3.0,
+  "duration": 10,
+  "size_bytes": 1976677,
+  "what_it_shows": "OSIRIS 風格地圖儀表板：船隻／航班等圖層；此片段需與條目警告一併看（影片另有 Liveuamap 與代幣圖表誤用）"
+ },
+ {
+  "file": "v57-higgsfield-fable-game.gif",
+  "video_number": "影片 57",
+  "entry_name": "Higgsfield＋Fable 5.2：宣稱 3.5 小時做出射擊遊戲模型",
+  "reel_url": "https://www.facebook.com/reel/1610065000234607",
+  "segment_start": 2.0,
+  "duration": 10,
+  "size_bytes": 2446886,
+  "what_it_shows": "上半帶 HIGGSFIELD／FABLE 5.2 浮水印的第一人稱射擊畫面；下半標 Blender，介面靜止、模型在變形"
+ },
+ {
+  "file": "v58-text-to-cad.gif",
+  "video_number": "影片 58",
+  "entry_name": "text-to-cad：用文字讓 agent 做 3D／CAD 模型",
+  "reel_url": "https://www.facebook.com/reel/1051298501315719",
+  "segment_start": 8.0,
+  "duration": 10,
+  "size_bytes": 2218614,
+  "what_it_shows": "text-to-cad 畫面展示 3D 零件／折疊機構模型（非完整實測流程）"
+ },
+ {
+  "file": "v59-water-keeps.gif",
+  "video_number": "影片 59",
+  "entry_name": "What the water keeps：繪本風泛舟網頁",
+  "reel_url": "https://www.facebook.com/reel/1465699568821932",
+  "segment_start": 21.0,
+  "duration": 10,
+  "size_bytes": 2612767,
+  "what_it_shows": "循環的變形划船／水面動畫，無操作介面或提示詞"
+ },
+ {
+  "file": "v60-claude-scorpion-binders.gif",
+  "video_number": "影片 62",
+  "entry_name": "Claude Science：蠍毒蛋白結合劑設計",
+  "reel_url": "https://www.facebook.com/reel/1119597340441398",
+  "segment_start": 23.0,
+  "duration": 10,
+  "size_bytes": 251596,
+  "what_it_shows": "小礦工解說 Anthropic 蠍毒結合劑實驗數據的簡報畫面"
+ },
+ {
+  "file": "v61-broch-10-skills.gif",
+  "video_number": "影片 63",
+  "entry_name": "Broch Builds：10 個新 Claude Code／Codex skill",
+  "reel_url": "https://www.facebook.com/reel/1439815074924674",
+  "segment_start": 0.0,
+  "duration": 10,
+  "size_bytes": 2568370,
+  "what_it_shows": "技能清單／repo 看板輪播（片尾有留言換清單）"
+ },
+ {
+  "file": "v62-agent-team-repos.gif",
+  "video_number": "影片 64",
+  "entry_name": "15 個 AI agent team GitHub repo",
+  "reel_url": "https://www.facebook.com/reel/1827893618429238",
+  "segment_start": 5.0,
+  "duration": 10,
+  "size_bytes": 1732199,
+  "what_it_shows": "模擬 Grok Bot Teams 儀表板概念動畫"
+ },
+ {
+  "file": "v63-fable-ceo-audit.gif",
+  "video_number": "影片 65",
+  "entry_name": "Fable 5.2 當 CEO 過夜對帳",
+  "reel_url": "https://www.facebook.com/reel/1071773105932698",
+  "segment_start": 15.0,
+  "duration": 10,
+  "size_bytes": 3011506,
+  "what_it_shows": "模擬 CLAUDE CODE／FABLE 5.2 動態儀表板，數字未實測"
+ },
+ {
+  "file": "v64-higgsfield-x-fable.gif",
+  "video_number": "影片 66",
+  "entry_name": "Higgsfield X Fable 剪輯廣告",
+  "reel_url": "https://www.facebook.com/reel/1461806646088320",
+  "segment_start": 2.0,
+  "duration": 10,
+  "size_bytes": 1605569,
+  "what_it_shows": "筆電上的剪輯軟體擺拍，無操作步驟；畫面有 Comment SHORTS"
+ },
+ {
+  "file": "v65-astra-architecture.gif",
+  "video_number": "影片 67",
+  "entry_name": "Claude＋ChatGPT Astra 6 互動建築簡報",
+  "reel_url": "https://www.facebook.com/reel/1485883914602760",
+  "segment_start": 9.0,
+  "duration": 10,
+  "size_bytes": 1879874,
+  "what_it_shows": "完成的互動 3D 建築網頁（Verdant Residences），無 AI 操作畫面"
+ },
+ {
+  "file": "v66-10-ai-employees.gif",
+  "video_number": "影片 68",
+  "entry_name": "每間公司該建的 10 種 AI Employees",
+  "reel_url": "https://www.facebook.com/reel/2226812394848085",
+  "segment_start": 0.0,
+  "duration": 10,
+  "size_bytes": 2198740,
+  "what_it_shows": "素材片上疊模擬角色卡片，無真實軟體"
+ },
+ {
+  "file": "v67-ui-details-beat-slop.gif",
+  "video_number": "影片 69",
+  "entry_name": "9 個打敗 AI slop 的 UI 細節",
+  "reel_url": "https://www.facebook.com/reel/1690133082855724",
+  "segment_start": 0.0,
+  "duration": 9,
+  "size_bytes": 1508087,
+  "what_it_shows": "AI Slop→Premium 前後對照清單動畫"
+ },
+ {
+  "file": "v68-light-and-line.gif",
+  "video_number": "影片 70",
+  "entry_name": "光與線：視覺構成短片（設計靈感）",
+  "reel_url": "https://www.facebook.com/reel/1782325196375171",
+  "segment_start": 2.0,
+  "duration": 10,
+  "size_bytes": 1262506,
+  "what_it_shows": "極簡線條與光的動態構成（複製、位移成錐位線／柱廊）"
+ },
+ {
+  "file": "v69-skilltree-council.gif",
+  "video_number": "影片 72",
+  "entry_name": "SkillTree：宣稱 47 個 agent 跑一家公司（Ask the Council）",
+  "reel_url": "https://www.facebook.com/reel/1329619602540541",
+  "segment_start": 27.0,
+  "duration": 10,
+  "size_bytes": 2905470,
+  "what_it_shows": "Slack 機器人 Atlas、模型選擇器與 Ask the Council 辯論畫面"
+ },
+ {
+  "file": "v70-gilt-foundry-comic.gif",
+  "video_number": "影片 73",
+  "entry_name": "Gilt Foundry：互動漫畫網站（只展示完成品）",
+  "reel_url": "https://www.facebook.com/reel/1436171255368046",
+  "segment_start": 0.0,
+  "duration": 10,
+  "size_bytes": 3364420,
+  "what_it_shows": "MacBook 上操作黑白點綴色彩的卷軸互動漫畫網站，疊 GPT-6.1 Terra 文案"
+ },
+ {
+  "file": "v71-herdr-pi-panes.gif",
+  "video_number": "影片 74",
+  "entry_name": "Claude Code（Fable 5.2）＋Herdr：四個本機 Pi agent 並行分窗",
+  "reel_url": "https://www.facebook.com/reel/1609258920348255",
+  "segment_start": 7.0,
+  "duration": 10,
+  "size_bytes": 293931,
+  "what_it_shows": "Herdr 裡 1＋4 分窗：主窗 Claude Code 監看，四個本機 Pi pane（frontend／backend／database／review）並行"
+ },
+ {
+  "file": "v72-jev-engineering-fui.gif",
+  "video_number": "影片 75",
+  "entry_name": "JEV Engineering：多 agent 管線監控的科幻 FUI 儀表板（概念動畫，非產品錄屏）",
+  "reel_url": "https://www.facebook.com/reel/1773060590589981",
+  "segment_start": 8.0,
+  "duration": 5,
+  "size_bytes": 1913988,
+  "what_it_shows": "暗色科幻 FUI 儀表板 JEV ENGINEERING：多 agent 管線面板、機械水母與跳動的示範成本數字"
+ },
+ {
+  "file": "v73-fable-laptop-verdict.gif",
+  "video_number": "影片 76",
+  "entry_name": "Altair AI：Fable 5.2 讀完筆電，告訴我為什麼專案都開了不完（概念動畫）",
+  "reel_url": "https://www.facebook.com/reel/1980204536698183",
+  "segment_start": 3.0,
+  "duration": 5,
+  "size_bytes": 2026346,
+  "what_it_shows": "風格化 3D HUD：Fable 5.2 讀筆電的模擬儀表板、專案開始／交貨數字與 VERDICT"
+ },
+ {
+  "file": "v74-altair-overnight-brain-sort.gif",
+  "video_number": "影片 77",
+  "entry_name": "Altair AI：隔夜一指令整理筆記進第二大腦（併入 SEQ 0095）",
+  "reel_url": "https://www.facebook.com/reel/1473932208004781",
+  "segment_start": 24.0,
+  "duration": 5,
+  "size_bytes": 594611,
+  "what_it_shows": "概念示範收尾：143 files、37 cited、0 guesses，地圖在 session 開始時載入"
+ },
+ {
+  "file": "v75-karpathy-six-repos.gif",
+  "video_number": "影片 78",
+  "entry_name": "Altair AI：Karpathy 的六個免費 GitHub 專案（含 LLM Wiki gist）",
+  "reel_url": "https://www.facebook.com/reel/1655634979372088",
+  "segment_start": 10.0,
+  "duration": 5,
+  "size_bytes": 2881780,
+  "what_it_shows": "Karpathy／REPO SWARM 風格化儀表板，可見 LLM Wiki gist 等專案卡片"
+ },
+ {
+  "file": "v76-spacetime-curve.gif",
+  "video_number": "影片 79",
+  "entry_name": "Code with Bhurtel：Space-Time Curve（JavaScript 軟化重力網格動畫，非 AI 工具）",
+  "reel_url": "https://www.facebook.com/reel/1140316585123225",
+  "segment_start": 8.0,
+  "duration": 5,
+  "size_bytes": 2194698,
+  "what_it_shows": "黑洞已吞沒恆星與行星，發光線框網格深陷，底部靜態 gravityAt 片段仍在"
+ },
+ {
+  "file": "v77-small-specialist-models.gif",
+  "video_number": "影片 80",
+  "entry_name": "一人公司研究所：10 款專精小模型與三個挑選原則",
+  "reel_url": "https://www.facebook.com/reel/1761537521611500",
+  "segment_start": 138.0,
+  "duration": 5,
+  "size_bytes": 171324,
+  "what_it_shows": "插畫卡片「挑小模型三個原則」：夠專精、授權能商用、電腦跑得動"
+ },
+ {
+  "file": "v78-fable-social-hq.gif",
+  "video_number": "影片 81",
+  "entry_name": "Altair AI：Fable 5.2 用五個 agent 管社群（概念動畫，非產品錄屏）",
+  "reel_url": "https://www.facebook.com/reel/40885633571023865",
+  "segment_start": 16.0,
+  "duration": 5,
+  "size_bytes": 692471,
+  "what_it_shows": "概念儀表板從觸及 +212% 轉到 2 hrs saved / day、184K reach 與週報收尾"
+ },
+ {
+  "file": "v79-pixel-plays.gif",
+  "video_number": "影片 82",
+  "entry_name": "產品經理的背後靈 Philo：Pixel Plays（Amir Mushich 的五款零圖片像素網頁遊戲）",
+  "reel_url": "https://www.facebook.com/reel/1927405395307821",
+  "segment_start": 50.0,
+  "duration": 5,
+  "size_bytes": 422263,
+  "what_it_shows": "Balote 等角像素球場，疊「第二條 畫布 360×280」解說字"
+ },
+ {
+  "file": "v80-shibuya-fable.gif",
+  "video_number": "影片 83",
+  "entry_name": "Ming Cheng Ho（indiehack in）：Fable 5.2 寫程式蓋出渋谷 3D（製程尚未公開）",
+  "reel_url": "https://www.facebook.com/reel/2190397408553774",
+  "segment_start": 3.0,
+  "duration": 5,
+  "size_bytes": 2639919,
+  "what_it_shows": "風格化渋谷交叉口 3D，鏡頭從較平的視角推進出現深度，疊「2° 長焦把它壓平」字卡"
+ },
+ {
+  "file": "v81-ha-bridge.gif",
+  "video_number": "影片 84",
+  "entry_name": "HA Bridge：可視化畫 3D 戶型並綁定 Home Assistant 實體（官方付費中控）",
+  "reel_url": "https://www.facebook.com/reel/1885203799120310",
+  "segment_start": 8.0,
+  "duration": 5,
+  "size_bytes": 48679,
+  "what_it_shows": "裁掉含內網中控位址的頂欄後，等角 3D 戶型儀表盤上的燈光被點亮"
+ },
+ {
+  "file": "v82-live-threat-maps.gif",
+  "video_number": "影片 87",
+  "entry_name": "Hacking Tutorials Daily：三個免費網路威脅即時地圖（Kaspersky／Check Point／NETSCOUT）",
+  "reel_url": "https://www.facebook.com/reel/29346549524942796",
+  "segment_start": 4.0,
+  "duration": 5,
+  "size_bytes": 1581657,
+  "what_it_shows": "Kaspersky Cyberthreat Live Map 的旋轉地球，疊「is a spinning globe」字卡；右側可見 DEMO ON 控件"
+ },
+ {
+  "file": "v83-harness-engineering.gif",
+  "video_number": "影片 88",
+  "entry_name": "Machine Learning & AI：所謂 Google 9 頁 Agent Harness Engineering 文件（並非官方 Google PDF）",
+  "reel_url": "https://www.facebook.com/reel/1669067301263733",
+  "segment_start": 3.0,
+  "duration": 5,
+  "size_bytes": 390756,
+  "what_it_shows": "獨立六層 Harness Engineering 筆記第 1 頁，圖層依序亮起"
+ },
+ {
+  "file": "v84-legal-plugins.gif",
+  "video_number": "影片 89",
+  "entry_name": "AI懶人報：Anthropic 官方法務外掛（triage-nda／review-contract／legal-risk-assessment／claude-for-legal）",
+  "reel_url": "https://www.facebook.com/reel/2280311616036852",
+  "segment_start": 18.0,
+  "duration": 5,
+  "size_bytes": 334157,
+  "what_it_shows": "NDA 檢查表與綠燈／黃燈說明（畫面來源標示 Liam Barnes）"
+ },
+ {
+  "file": "v85-company-folder-autopilot.gif",
+  "video_number": "影片 90",
+  "entry_name": "Altair AI：Claude Code 空資料夾建六部門公司（概念動畫；說明文來自 @birmeya）",
+  "reel_url": "https://www.facebook.com/reel/1152801101050169",
+  "segment_start": 16.0,
+  "duration": 7,
+  "size_bytes": 652328,
+  "what_it_shows": "第 6 步 Make→Gmail→sheet 轉入第 7 步 Autopilot 與 8:00 Telegram 核准卡"
+ },
+ {
+  "file": "v86-four-models-one-brain.gif",
+  "video_number": "影片 91",
+  "entry_name": "Altair AI：Fable 5.2 四模型一腦任務分流（概念動畫；說明文與畫面不符）",
+  "reel_url": "https://www.facebook.com/reel/3438861689623518",
+  "segment_start": 18.0,
+  "duration": 7,
+  "size_bytes": 1728310,
+  "what_it_shows": "四模型分流球體把多個任務路由到 Fable／Opus／Sonnet／Haiku 車道"
+ },
+ {
+  "file": "v87-jev-agent-router.gif",
+  "video_number": "影片 92",
+  "entry_name": "DeepResource.ai：JEV agent-router 四路研究寫作分流（概念圖；說明文來自 @Flandermaxx）",
+  "reel_url": "https://www.facebook.com/reel/1513020620686286",
+  "segment_start": 12.0,
+  "duration": 6,
+  "size_bytes": 2134336,
+  "what_it_shows": "jev-agent-router 節點圖：jev-1.13.0 回答 Choice／Score／Noul，閘門 hold 或派遣到四路佇列"
+ },
+ {
+  "file": "v88-saga-pattern.gif",
+  "video_number": "影片 93",
+  "entry_name": "Know Your System：Saga pattern（跨服務補償交易：編排 vs 事件協同）",
+  "reel_url": "https://www.facebook.com/reel/2222208475400708",
+  "segment_start": 9.0,
+  "duration": 6,
+  "size_bytes": 497036,
+  "what_it_shows": "Saga 圖卡 2/6–3/6：本地步驟與補償（Refund, not rollback；Consistent）再接到事件協同"
+ },
+ {
+  "file": "v89-algory-ui.gif",
+  "video_number": "影片 94",
+  "entry_name": "ALGORY：「打造自動化避險基金第 289 天」",
+  "reel_url": "https://www.facebook.com/reel/1127435123333312",
+  "segment_start": 20.2,
+  "duration": 6.2,
+  "size_bytes": 2102991,
+  "what_it_shows": "紅色 Algory 介面 0:20–0:26：generation 環、權益曲線與策略點圖；已避開前半段 HUD 美元數字與截斷錢包"
+ },
+ {
+  "file": "v90-claude-code-subagent-tip.gif",
+  "video_number": "影片 95",
+  "entry_name": "DeepResource.ai：Claude Code Subagent Tip（Sonnet 寫碼／Haiku swarm／Opus advisor／JEV fork）",
+  "reel_url": "https://www.facebook.com/reel/1122824923965641",
+  "segment_start": 8.0,
+  "duration": 6.2,
+  "size_bytes": 2053418,
+  "what_it_shows": "CLAUDE CODE SUBAGENT TIP 看板 0:08–0:14：節點圖、htop、router.jsonl 與計數器在跳動"
+ },
+ {
+  "file": "v91-design-studio-repos.gif",
+  "video_number": "影片 97",
+  "entry_name": "Altair AI：10 個 repo 組成產品設計工作室",
+  "reel_url": "https://www.facebook.com/reel/1459698966355266",
+  "segment_start": 15.0,
+  "duration": 8.0,
+  "size_bytes": 2494414,
+  "what_it_shows": "DESIGN STUDIO 概念看板 0:15–0:23：從 09/10 走到 10/10、畫面合計 577.7K；已裁掉底部 Follow Altair AI 橫幅"
+ },
+ {
+  "file": "v92-meta-ads-agent-pipeline.gif",
+  "video_number": "影片 98",
+  "entry_name": "Andrey Superior（@andreysuperior）：Fable 5.2 團隊 agent 在 Meta Ads Manager 建立並發布活動（宣稱；Facebook 轉發）",
+  "reel_url": "https://www.facebook.com/reel/1111517925213954",
+  "segment_start": 12.0,
+  "duration": 7.0,
+  "size_bytes": 1127256,
+  "what_it_shows": "Ads Manager 錄影 0:12–0:19：文案預覽、Draft ready for review、Publishing your campaign 到 Campaign published；已裁到筆電螢幕，並遮去帳號數字、付款列與既有花費欄"
+ },
+ {
+  "file": "v93-gods-eye-view.gif",
+  "video_number": "影片 99",
+  "entry_name": "David Ooi：God's Eye View 開源 3D 地球 OSINT 儀表板（bilawalsidhu/gods-eye-view）",
+  "reel_url": "https://www.facebook.com/reel/1123871826917666/",
+  "segment_start": 3.0,
+  "duration": 8.0,
+  "size_bytes": 2728977,
+  "what_it_shows": "0:03–0:06 地球、0:07–0:09 Starlink 飛過 KL、0:24–0:25 NIFC 火場範圍、0:40–0:42 GitHub 頁；已略過 TfL 監視器特寫"
+ },
+ {
+  "file": "v94-poteto-trust-pyramid.gif",
+  "video_number": "影片 100",
+  "entry_name": "Lauren Tan（poteto）：All Code Is Slop (Except Mine)（AI Engineer CODE 2026）",
+  "reel_url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+  "segment_start": 28.0,
+  "duration": 14.0,
+  "size_bytes": 165642,
+  "what_it_shows": "0:28–0:32 標題、0:02:06–0:02:11 金字塔、0:13:34–0:13:39 團隊 PR 圖；已裁到投影片區，不含講者姓名條"
+ },
+ {
+  "file": "v95-motion-studio-repos.gif",
+  "video_number": "影片 101",
+  "entry_name": "Altair AI：14 個免費 repo 組成動態影像工作室（概念動畫）",
+  "reel_url": "https://www.facebook.com/reel/1129832049651368/",
+  "segment_start": 1.2,
+  "duration": 10.6,
+  "size_bytes": 3140313,
+  "what_it_shows": "1.2–4.5 Helix 的 anime.js 卡、13.0–16.5 Stack 的 TRELLIS 3D 檢視、27.8–31.6 片尾 14 張 Grid；已裁掉底部 Follow 橫幅"
+ },
+ {
+  "file": "v96-vfx-pipeline-hud.gif",
+  "video_number": "影片 106",
+  "entry_name": "Altair AI：Fable 5.2 八 repo VFX 管線概念儀表板（12 鏡，非實作錄屏）",
+  "reel_url": "https://www.facebook.com/reel/1487099606683340/",
+  "segment_start": 1.5,
+  "duration": 5.5,
+  "size_bytes": 2661165,
+  "what_it_shows": "約 1.5–7.0 秒，SAM 2 到 ProPainter 的高亮與關係圖；已裁掉底部 Follow 橫幅"
+ },
+ {
+  "file": "v97-saas-landing-friday.gif",
+  "video_number": "影片 107",
+  "entry_name": "DeepResource.ai：Fable 5.2 八 repo 概念 HUD 做 SaaS 登陸頁（說明文來自 @Flandermaxx）",
+  "reel_url": "https://www.facebook.com/reel/1122956367317954/",
+  "segment_start": 6.5,
+  "duration": 6.0,
+  "size_bytes": 2075443,
+  "what_it_shows": "約 6.5–12.5 秒，Radix／Lucide／Astro 到 Flowbite 的過場"
+ },
+ {
+  "file": "v98-abyssal-garden.gif",
+  "video_number": "影片 109",
+  "entry_name": "AI郵報：Noniv 的 Abyssal Garden（單一 HTML、WebGPU 水下世界；Fable 5.2 為轉述）",
+  "reel_url": "https://www.facebook.com/reel/1453889810227728",
+  "segment_start": 12.5,
+  "duration": 6.0,
+  "size_bytes": 2429072,
+  "what_it_shows": "約 12.5–18.5 秒的水下光柱與氣泡；已裁掉上方出處條與下方字幕"
+ },
+ {
+  "file": "v99-anthropic-academy-path.gif",
+  "video_number": "影片 110",
+  "entry_name": "Altair AI：Anthropic Academy 七堂免費課學習路徑（概念動畫，非上課錄屏）",
+  "reel_url": "https://www.facebook.com/reel/2207522713309878",
+  "segment_start": 19.0,
+  "duration": 6.5,
+  "size_bytes": 1651372,
+  "what_it_shows": "約 19–25.5 秒，課程從 2／7 走到 3／7、劇院扇形繼續填色；已裁掉底部 Follow 橫幅"
+ },
+ {
+  "file": "v100-leon-cook-loop.gif",
+  "video_number": "影片 111",
+  "entry_name": "AI懶人報：Leon Lin 的 Cook（對參考圖設數字門檻的視覺迴圈 skill）",
+  "reel_url": "https://www.facebook.com/reel/1877078416807783",
+  "segment_start": 8.9,
+  "duration": 5.1,
+  "size_bytes": 122116,
+  "what_it_shows": "約 8.9–14.0 秒，從「你叫 AI 做畫面」走到「能跑 ≠ 做完／開源成 Cook」；只有講解字卡與標了「示意」的線稿，沒有 Athenaion 或 Shanshui 畫面。無底部追蹤橫幅，未裁切"
+ },
+ {
+  "file": "v101-multi-agent-research-parts.gif",
+  "video_number": "影片 112",
+  "entry_name": "0xwhrrari：Anthropic 多代理研究系統六要點（講解卡，附作者自己的 Claude Code 提示）",
+  "reel_url": "https://x.com/0xwhrrari/status/2125973796079218926",
+  "segment_start": 7.0,
+  "duration": 6.5,
+  "size_bytes": 124909,
+  "what_it_shows": "約 7.0–13.5 秒，講解卡上六塊圖依序被框起；已裁掉下方 20 行提示，避免整段重製作者提示。無追蹤橫幅"
+ },
+ {
+  "file": "v102-concat-editor-facts.gif",
+  "video_number": "影片 113",
+  "entry_name": "AI郵報：Concat 開源剪輯軟體（本機字幕／去背／TTS 與 MCP；最新版安裝檔沒有 iOS）",
+  "reel_url": "https://www.facebook.com/reel/1696357232275399",
+  "segment_start": 16.0,
+  "duration": 6.5,
+  "size_bytes": 440276,
+  "what_it_shows": "約 16.0–22.5 秒，講解卡從「iOS 能裝嗎？」走到「版本 0.2／AGPL／商用要注意」；未收入 GitHub 專案頁上的編輯器宣傳截圖，也未收入片尾追蹤卡。無私人資料"
+ },
+ {
+  "file": "v103-nine-official-skill-repos.gif",
+  "video_number": "影片 114",
+  "entry_name": "Altair AI：九個官方／實驗室 agent skill 倉庫概念儀表板（說明文是另一則 Obsidian 六 repo 清單）",
+  "reel_url": "https://www.facebook.com/reel/2358156251641958",
+  "segment_start": 14.5,
+  "duration": 5.4,
+  "size_bytes": 578054,
+  "what_it_shows": "約 14.5–19.9 秒四張關鍵畫面：Microsoft 175 skills 卡 → AWS CLI Agent Orchestrator → 片尾「9 repos → 1,200+ skills」；已裁掉底部 Follow 橫幅"
+ },
+ {
+  "file": "v104-fatihmakes-gesture-print.gif",
+  "video_number": "影片 115",
+  "entry_name": "Fatih Makes：用手勢把模型送到 3D 列印機（Jarvis／Holo Desk 示範；Mark 59 在付費 Academy）",
+  "reel_url": "https://www.instagram.com/reel/DgDDsvoi_Rf/",
+  "segment_start": 1.8,
+  "duration": 6.25,
+  "size_bytes": 555451,
+  "what_it_shows": "八張關鍵畫面，取自約 1.8、3.5、14.5、17.2、19.2、22.2、24.4、25.0 秒：J.A.R.V.I.S 開機與 home、Activate、手勢操作 Holo Desk、I got that 與模型卡、Understood sir、capable hands、以及片尾 4 hours／20 minutes 字卡。已裁掉上方層架，不特寫架上紙物。無帳號數字 ID、也沒有可讀住址"
+ },
+ {
+  "file": "v105-openworker-desktop-facts.gif",
+  "video_number": "影片 116",
+  "entry_name": "Altair AI：Andrew Ng 的 OpenWorker 桌面助手概念儀表板（andrewyng/openworker；4,000 美元月薪是說明文宣稱）",
+  "reel_url": "https://www.facebook.com/reel/1156537100691883",
+  "segment_start": 3.0,
+  "duration": 3.5,
+  "size_bytes": 341319,
+  "what_it_shows": "四張關鍵畫面，取自約 3、7、15、20 秒：工作漏斗、即時任務與 NVIDIA OpenShell 面板；已裁掉底部 Follow 橫幅，保留 SAVE IT。無私人資料"
+ },
+ {
+  "file": "v106-tencentdb-agent-memory.gif",
+  "video_number": "影片 117",
+  "entry_name": "小礦工挖挖礦：TencentDB Agent Memory 團隊記憶中心（⚠️ 留言「團隊記憶」換連結）",
+  "reel_url": "https://www.facebook.com/reel/3051734151847922",
+  "segment_start": 5.0,
+  "duration": 5.0,
+  "size_bytes": 182488,
+  "what_it_shows": "五張字卡，取自約 5、10、20、63、78 秒：31.2K 星、四種記憶資產、L0 到 L3、預設私有字卡，以及 PersonaMem 48 到 76；已略過片尾留言換連結卡。無私人資料"
+ },
+ {
+  "file": "v107-aipost-five-skill-repos.gif",
+  "video_number": "影片 118",
+  "entry_name": "AI郵報：五個公開 agent skill 倉庫與 Skill Shot 29（⚠️ 留言「Skill」換課程連結）",
+  "reel_url": "https://www.facebook.com/reel/1149756874361724",
+  "segment_start": 5.0,
+  "duration": 4.0,
+  "size_bytes": 280331,
+  "what_it_shows": "四張字卡，取自約 5、8、10、14 秒：先寫測試、五庫 54 萬星、最大 31 萬星，以及 11/29 整理影片字卡；已略過課程海報與留言換連結卡。無私人資料"
+ },
+ {
+  "file": "v108-nedo-web-sim.gif",
+  "video_number": "影片 119",
+  "entry_name": "Aifocus：NVIDIA 與大連理工的 NeDO 神經變形求解器（scottstts/NeDO-Web-Sim）",
+  "reel_url": "https://www.facebook.com/reel/2992795477779743",
+  "segment_start": 6.0,
+  "duration": 4.0,
+  "size_bytes": 324226,
+  "what_it_shows": "四格：約 6、14 秒的人台條紋上衣布料，以及約 33、38 秒的 Gelée 軟體托盤。上下固定字卡與底部來源列仍在畫面上。無私人資料"
+ },
+ {
+  "file": "v109-well-kept-secrets.gif",
+  "video_number": "影片 120",
+  "entry_name": "Glacier AI Tech：Well-Kept Secrets 互動動畫講解網路、加密與比特幣（21 種語言）",
+  "reel_url": "https://www.facebook.com/reel/1251389210721125",
+  "segment_start": 3.0,
+  "duration": 4.0,
+  "size_bytes": 430437,
+  "what_it_shows": "四格：約 3 秒 RSA Step by Step、約 9 秒橢圓曲線與 14 單元側欄、約 18 秒 From Caesar to Enigma 回顧、約 23 秒 21 種語言選單。無私人資料"
+ },
+ {
+  "file": "v110-icm-architect.gif",
+  "video_number": "影片 121",
+  "entry_name": "Pinoyfreecoder：icm-architect 用資料夾結構當 agent 架構（RinDig/icm-architect）",
+  "reel_url": "https://www.facebook.com/reel/1155388507376191",
+  "segment_start": 1.0,
+  "duration": 3.0,
+  "size_bytes": 451571,
+  "what_it_shows": "三格：約 1 秒 README 開頭與頂部倉庫網址、約 25 秒捲到 Install 與五種 forms、約 29 秒回到 What it does。底部是一般 Follow，不是留言換連結。無私人資料"
+ },
+ {
+  "file": "v111-seven-claude-animation-skills.gif",
+  "video_number": "影片 122",
+  "entry_name": "Artem Novitckii：七個 Claude 動畫 skill（teardown、anatomy、factory-skill、TinyCharts、SeeCode、anima、machine-skill；⚠️ 留言「ANIMATE」換連結）",
+  "reel_url": "https://www.facebook.com/reel/3319980734862320",
+  "segment_start": 8.0,
+  "duration": 4.0,
+  "size_bytes": 429029,
+  "what_it_shows": "四格：約 8 秒 teardown、約 16 秒 anatomy、約 28 秒 factory-skill、約 38 秒 TinyCharts；已略過片尾留言 ANIMATE 卡。無私人資料"
+ },
+ {
+  "file": "v112-magnitude-local-inference.gif",
+  "video_number": "影片 123",
+  "entry_name": "Nick Saraev：Magnitude 在一般電腦跑大型 AI 模型（開源推論引擎；⚠️ 留言「LOCAL」換連結）",
+  "reel_url": "https://www.facebook.com/reel/1166808946278895",
+  "segment_start": 5.0,
+  "duration": 4.0,
+  "size_bytes": 403392,
+  "what_it_shows": "四格：約 5 秒載入 Qwen3.6 35B-A3B、約 14 秒星數 10,455 與 Crossed 9,000、約 25 秒 5% of the model, per word、約 37 秒 Claude Code／Codex／Cline 連到 Magnitude；已略過片尾留言 Local 卡。無私人資料"
+ },
+ {
+  "file": "v113-harness2-recursive-harness.gif",
+  "video_number": "影片 124",
+  "entry_name": "hayderdotdev：Harness² 讓 AI agent 遞迴改進自己的執行設定（google-research/harness2；⚠️ 留言「HARNESS」換設定指南）",
+  "reel_url": "https://www.facebook.com/reel/1010563482130010",
+  "segment_start": 6.0,
+  "duration": 4.0,
+  "size_bytes": 515739,
+  "what_it_shows": "四格：約 6 秒 It's called Harness²、約 16 秒 Its memory、約 30 秒 a better setup、約 40 秒 +11.5 pts 成績畫面；已略過片尾留言 harness 卡。無私人資料"
+ },
+ {
+  "file": "v114-blender-neon-alley-layers.gif",
+  "video_number": "影片 125",
+  "entry_name": "Do Agenticly：Claude 用純 Python 分八層在 Blender 蓋出雨夜霓虹巷（⚠️ 留言「SYSTEM」換八層指南；未找到公開來源）",
+  "reel_url": "https://www.facebook.com/reel/1466015249062188",
+  "segment_start": 4.0,
+  "duration": 4.0,
+  "size_bytes": 613759,
+  "what_it_shows": "四格：約 4 秒 blockout、約 9 秒 color、約 17 秒 neon、約 24 秒 air；已略過片尾留言 SYSTEM 卡。無私人資料"
+ },
+ {
+  "file": "v115-x-cnemalek-seven-repos.gif",
+  "video_number": "影片 126",
+  "entry_name": "@cnemalek：Anthropic「第二大腦」七個 GitHub repo 清單（附的影片是無關的公司資料夾概念動畫）",
+  "reel_url": "https://x.com/cnemalek/status/2131004272460382438",
+  "segment_start": 1.0,
+  "duration": 4.0,
+  "size_bytes": 397718,
+  "what_it_shows": "四格：約 1 秒 1/7 安裝、約 8 秒 3/7 六部門、約 16 秒 6/7 Make MCP、約 23 秒 7/7 Autopilot；是貼文附的概念動畫，不是倉庫畫面。無私人資料"
+ },
+ {
+  "file": "v116-david-ooi-magnitude-66gb.gif",
+  "video_number": "影片 127",
+  "entry_name": "David Ooi：24GB 顯示卡跑 66GB 模型的 Magnitude（開源推論引擎；⚠️ 留言「RUN」換連結與硬體清單）",
+  "reel_url": "https://www.facebook.com/reel/1895563678374223",
+  "segment_start": 6.8,
+  "duration": 4.0,
+  "size_bytes": 214912,
+  "what_it_shows": "四格：約 7 秒 GitHub About、約 17 秒 README 專家圖卡、約 29 秒 The Neuron 的 66 GB／41 tokens 報導、約 36 秒 decode 數字但書；已略過片尾留言 RUN 字幕。無私人資料"
+ },
+ {
+  "file": "v117-claude-larping-hud.gif",
+  "video_number": "影片 128",
+  "entry_name": "Artem Novitckii：「the art of claude larping」九個誇張的 Claude 儀表板（搞笑概念動畫，不是實作）",
+  "reel_url": "https://www.facebook.com/reel/28962781493400358",
+  "segment_start": 0.5,
+  "duration": 5.0,
+  "size_bytes": 470292,
+  "what_it_shows": "五格：約 0.5 秒 Master Control、約 2.5 秒 Inbox War Room、約 4.5 秒 Playlist Memory Graph、約 6.5 秒 Text Back 決策樹、約 8.5 秒 Grocery Trading Floor；無片尾字卡或促銷海報。無私人資料"
+ },
+ {
+  "file": "v118-mcpmarket-agent-skills.gif",
+  "video_number": "影片 129",
+  "entry_name": "Tech by aly：MCP Market 的 Agent Skills 目錄（可逛、可裝、可賣 Claude／Codex 技能的市集）",
+  "reel_url": "https://www.facebook.com/reel/1472989091460832",
+  "segment_start": 1.0,
+  "duration": 4.0,
+  "size_bytes": 300091,
+  "what_it_shows": "四格：約 1 秒首頁、約 4 秒技能卡片牆、約 8 秒搜尋 agent skill、約 12.5 秒 Background Coding Agent 頁面；已略過片尾吉祥物 FOLLOW FOR MORE 字卡。無私人資料"
+ },
+ {
+  "file": "v119-aitmpl-claude-code-templates.gif",
+  "video_number": "影片 130",
+  "entry_name": "UTech：AITMPL（Claude Code Templates）一千多個可直接裝的 skills、agents、hooks、MCP 元件（⚠️ 留言「temp」換連結）",
+  "reel_url": "https://www.facebook.com/reel/2443501919517274",
+  "segment_start": 2.0,
+  "duration": 4.0,
+  "size_bytes": 204693,
+  "what_it_shows": "四格：約 2 秒首頁與統計、約 6 秒搜尋 frontend、約 16 秒 Frontend Design 頁、約 22 秒 Mods 頁；已略過片尾 Follow For More 字卡。無私人資料"
+ },
+ {
+  "file": "v120-azaris-jarvis-model-agnostic.gif",
+  "video_number": "影片 131",
+  "entry_name": "Luke Builds AI：Azaris（Jarvis 背後的託管式多模型 agent 平台）一鍵換模型、記憶跟著走（⚠️ 留言「Azaris」換連結）",
+  "reel_url": "https://www.facebook.com/reel/1782242676390235",
+  "segment_start": 13.0,
+  "duration": 5.0,
+  "size_bytes": 352610,
+  "what_it_shows": "五格：約 13 秒輸入框的 GPT-6.1 Sol、約 19.5 秒模型清單、約 31 秒通道選單、約 47 秒整合視窗、約 59 秒全螢幕語音 HUD；影片沒有片尾字卡。無私人資料"
+ },
+ {
+  "file": "v121-augur-github-weekly-top5.gif",
+  "video_number": "影片 132",
+  "entry_name": "奧微軟體（augur｜奧微軟體）：GitHub 本週最紅的 5 個 AI 開源專案（12/13）：Orca、Strata、Magnitude、DESIGN.md 選集、OpenUI",
+  "reel_url": "https://www.facebook.com/reel/1467938371629098",
+  "segment_start": 2.0,
+  "duration": 6.0,
+  "size_bytes": 358175,
+  "what_it_shows": "六格：片頭、OpenUI、DESIGN.md 選集、Magnitude、Strata、Orca；已略過片尾前五名回顧與訂閱字卡。無私人資料"
+ },
+ {
+  "file": "v122-software-factory-101.gif",
+  "video_number": "影片 133",
+  "entry_name": "ai.native.founder（Christian A）：Software Factory 101，會自我學習與自我修復的軟體工廠（⚠️ 留言「factory」換完整指南）",
+  "reel_url": "https://www.instagram.com/reel/Dgt5pjzNSI4/",
+  "segment_start": 2.0,
+  "duration": 6.0,
+  "size_bytes": 583692,
+  "what_it_shows": "六格：約 2 秒整個工廠圖、約 10 秒工作佇列與 review gate、約 20 秒 company brain、約 29 秒 harness、約 36 秒 harness 組成、約 46 秒定義文字頁；影片沒有片尾字卡。無私人資料"
+ },
+ {
+  "file": "v123-control-ai-policy-dashboard.gif",
+  "video_number": "影片 134",
+  "entry_name": "Coding Withme：Control AI Policy Platform 的星座式法規網絡儀表板（設計展示；⚠️ 留言「code」換連結）",
+  "reel_url": "https://www.facebook.com/reel/2111180039596891",
+  "segment_start": 0.2,
+  "duration": 5.0,
+  "size_bytes": 334165,
+  "what_it_shows": "五格：約 0.2 秒法令關聯扇形與詳情卡、約 1.5 秒星座圖全景、約 3.2 秒 Constitution 中心、約 4.3 秒 BI ANALYSIS 分析卡、約 6.2 秒 Federal Decree-Law 節點；影片沒有片尾字卡。無私人資料"
+ },
+ {
+  "file": "v124-vigil-soc-overview.gif",
+  "video_number": "影片 135",
+  "entry_name": "Saroch Klongchu：Vigil SOC 開源 agentic AI 資安營運中心（告警流向總覽畫面）",
+  "reel_url": "https://www.facebook.com/watch/?v=1129064753518783",
+  "segment_start": 0.2,
+  "duration": 5.0,
+  "size_bytes": 427705,
+  "what_it_shows": "五格：約 0.2 秒 Overview 全景、約 3 秒拉近流向圖、約 6.5 秒流向圖特寫、約 11 秒流向圖與結果端、約 14.8 秒回到全景；影片沒有片尾字卡。無私人資料"
+ },
+ {
+  "file": "v125-voicestudio-local-voice.gif",
+  "video_number": "影片 136",
+  "entry_name": "10xboost AndyLin：VoiceStudio 全本機開源語音工作室（ElevenLabs 替代、聲音複製、配音與 MCP）",
+  "reel_url": "https://www.facebook.com/reel/2274788176777149",
+  "segment_start": 1.0,
+  "duration": 6.0,
+  "size_bytes": 267311,
+  "what_it_shows": "六格：約 1 秒 GitHub 專案頁、約 15 秒「雲端配音又貴又上雲」字卡、約 33 秒影片配音介面、約 52 秒內建 MCP 串接開發工具字卡、約 80 秒全平台免費下載安裝字卡、約 86 秒硬體與系統限制 10 GB 字卡；片尾互動字卡未收錄。無私人資料"
+ },
+ {
+  "file": "v126-obsidian-larp-monitors.gif",
+  "video_number": "影片 137",
+  "entry_name": "Ali Harman：Obsidian larp 多螢幕知識圖譜桌面（搞笑氛圍影片，非工具介紹）",
+  "reel_url": "https://www.facebook.com/reel/1478399864367647",
+  "segment_start": 0.5,
+  "duration": 5.0,
+  "size_bytes": 527207,
+  "what_it_shows": "五格：約 0.5 秒、6 秒、12 秒、20 秒、27 秒的多螢幕桌面，上方為彩色節點關係圖與研究規劃表，下方為標註頁面與 Claude 對話面板；影片沒有片尾字卡。無私人資料"
+ },
+ {
+  "file": "v127-phoenix-option-radar.gif",
+  "video_number": "影片 138",
+  "entry_name": "Finance With Prabhu：Phoenix Screener 的 Option Buyer & Seller Radar（印度 F&O 選擇權買方／賣方雷達）",
+  "reel_url": "https://www.facebook.com/reel/3555672711308076",
+  "segment_start": 0.5,
+  "duration": 6.0,
+  "size_bytes": 458106,
+  "what_it_shows": "六格：約 0.5 秒、3 秒、7 秒、12 秒、18 秒、20 秒的螢幕實拍，依序為 Today's flow 路徑圖、紅綠色格子牆、格子牆與 TradingView 多格 K 線、Money Flow 資金流向、Follow the Money 產業分支；影片疊有 Link in BIO 字樣，沒有片尾字卡。無私人資料"
+ },
+ {
+  "file": "v128-apex-tree-feature-map.gif",
+  "video_number": "影片 139",
+  "entry_name": "Reznikov Engineering：The APEX tree，把功能分配到 Apex Core 0、Apex Lite、Apex Pro 三個版本的功能地圖",
+  "reel_url": "https://www.facebook.com/reel/1874032257343066",
+  "segment_start": 0.5,
+  "duration": 7.0,
+  "size_bytes": 453307,
+  "what_it_shows": "七格：約 0.5 秒、4 秒、10 秒、14 秒、16 秒、18 秒、21 秒對桌上螢幕的實拍，螢幕上是 The APEX tree 節點圖，APEX Core 0、APEX Lite、APEX Pro 三個主節點往下連出功能節點，鏡頭平移縮放後停在 APEX Core 0 那一支；影片沒有片尾字卡。無私人資料"
+ },
+ {
+  "file": "v129-polymarket-quant-volatility-dashboard.gif",
+  "video_number": "影片 140",
+  "entry_name": "Dhar Lucero：用 Claude Fable 5.1 打造的 Quant Volatility Stack 交易系統（Polymarket 加密貨幣漲跌盤儀表板）",
+  "reel_url": "https://www.facebook.com/reel/1729447455204177",
+  "segment_start": 0.5,
+  "duration": 6.0,
+  "size_bytes": 1024026,
+  "what_it_shows": "六格：約 0.5 秒、5 秒、10 秒、15 秒、20 秒、25 秒的 antsaslyku // POLYMARKET BOT 儀表板，含錢包累計損益、旋轉的粒子環面、即時交易列表與決策紀錄；影片沒有片尾字卡。錢包地址只露出縮寫，無其他私人資料"
+ }
 ]

@@ -1,552 +1,582 @@
 [
-  {
-    "id": "chart-replay",
-    "title": "K 線回放圖表演示",
-    "desc": "用 canvas 重現 TradingView 的 Bar Replay，疊上 Premium／Discount 分區、成交量分布、Buy/Sell 與 TP 標籤。價格是模擬的示範資料。",
-    "category": "金融圖表",
-    "path": "chart-replay/",
-    "source": "影片 3",
-    "sourceUrl": "https://www.facebook.com/reel/1632204671708366",
-    "added": "2026-10-31"
-  },
-  {
-    "id": "bfs",
-    "title": "BFS 六度分隔：找到暗戀對象",
-    "desc": "用廣度優先搜尋一圈一圈往外找，Python 程式碼逐行同步高亮、FIFO 佇列即時顯示，最後以金色路徑標出「4 次握手」。附原片漏掉的 came = {} 修正。",
-    "category": "演算法",
-    "path": "bfs/",
-    "source": "影片 30",
-    "sourceUrl": "https://www.facebook.com/reel/1108544155324652",
-    "added": "2026-10-31"
-  },
-  {
-    "id": "prim",
-    "title": "Prim 最小生成樹動畫",
-    "desc": "7 個節點、12 條邊，用最小堆逐步挑出最便宜的邊；跳過會成環的邊，堆、MST 清單與總重同步更新，最後總重 16。可單步、播放與調速。",
-    "category": "演算法",
-    "path": "prim/",
-    "source": "影片 31",
-    "sourceUrl": "https://www.facebook.com/reel/2132850694107274",
-    "added": "2026-10-31"
-  },
-  {
-    "id": "charts",
-    "title": "六種圖表，什麼時候用",
-    "desc": "長條圖、圓餅圖、折線圖、散佈圖、直方圖、盒鬚圖六張動態 SVG，掃描線 10 秒循環即時讀數；直方圖與盒鬚圖用同一組 90 筆種子資料。",
-    "category": "資料視覺化",
-    "path": "charts/",
-    "source": "影片 36",
-    "sourceUrl": "https://www.facebook.com/reel/1742098810210214",
-    "added": "2026-10-31"
-  },
-  {
-    "id": "portfolio-scroll",
-    "title": "2026 作品集自動捲動頁",
-    "desc": "黑金配色的平面設計作品集範本：8 個作品區塊（Logo、縮圖、社群、包裝、圍籬廣告…）自動往下捲，滑過卡片暫停，到底自動回頂循環。",
-    "category": "網頁設計",
-    "path": "portfolio-scroll/",
-    "source": "影片 35",
-    "sourceUrl": "https://www.facebook.com/reel/1670796030659910",
-    "added": "2026-10-31"
-  },
-  {
-    "id": "view-transition-dashboard",
-    "title": "Kinlo 後台儀表板（View Transitions 圓形轉場）",
-    "desc": "電影院後台儀表板：點側欄、分頁或主題鈕，畫面從點擊處以圓形擴散切換（document.startViewTransition + clip-path）。含漸層 KPI 數字跳動、10 月行事曆、場次座位圖，可展開 setTheme() 原始碼。",
-    "category": "網頁設計",
-    "path": "view-transition-dashboard/",
-    "source": "影片 37",
-    "sourceUrl": "https://www.facebook.com/reel/1473800611304190",
-    "added": "2026-10-31"
-  },
-  {
-    "id": "photo-sort-fly",
-    "title": "照片自動分類：縮圖飛進分類框",
-    "desc": "按「開始整理」，中間一團 180 個彩色縮圖（150 張照片、30 支影片）依序飛進網頁截圖、旅行與景點、生活日常、工作日常、迷因圖、純文字等分類框，計數即時跳動；「重設」可重來。色塊代替照片，分類是隨機假資料，不讀取任何檔案。",
-    "category": "網頁設計",
-    "path": "photo-sort-fly/",
-    "source": "影片 41",
-    "sourceUrl": "https://www.instagram.com/reel/DfKEVgNSL3l/",
-    "added": "2026-11-01"
-  },
-  {
-    "id": "creatorverse-network",
-    "title": "Creatorverse：發光的創作者節點網路",
-    "desc": "重製影片 44 FounderOS／Content Lab 的 Creatorverse 分頁：44 個脈動的創作者節點、轉動的軌道環，可拖曳平移、滾輪縮放、滑過看鄰居、點節點開側欄看假數據。帳號與數字全是隨機假資料，不爬取、不連任何外部服務。",
-    "category": "資料視覺化",
-    "path": "creatorverse-network/",
-    "source": "影片 44",
-    "sourceUrl": "https://www.facebook.com/reel/1423421943269401",
-    "added": "2026-11-02"
-  },
-  {
-    "id": "company-folder-autopilot",
-    "title": "空資料夾六部門公司：一步步走到 8:00 核准",
-    "desc": "依說明文的 7 步，從空資料夾走到六個部門、三個 agent、Make→Gmail→試算表鏈，以及早上 8:00 的 Telegram 核准卡（Approve／Armed／Sent）。名單與信件都是虛構示範資料，不會真的連網或寄出。",
-    "category": "Agent 系統",
-    "path": "company-folder-autopilot/",
-    "source": "影片 90",
-    "sourceUrl": "https://www.facebook.com/reel/1152801101050169",
-    "added": "2026-11-13"
-  },
-  {
-    "id": "four-models-one-brain",
-    "title": "四模型一腦：把任務分到四條車道",
-    "desc": "把任務點一下或拖到 Fable、Opus、Sonnet、Haiku 四條車道；Prompt Doctor 可標記刪除、改寫或保留；另有夜間時程與虛構花費長條。全部是示範資料，不會連網。",
-    "category": "Agent 系統",
-    "path": "four-models-one-brain/",
-    "source": "影片 91",
-    "sourceUrl": "https://www.facebook.com/reel/3438861689623518",
-    "added": "2026-11-14"
-  },
-  {
-    "id": "jev-agent-router",
-    "title": "JEV agent-router：信心門檻與四路分流",
-    "desc": "送出一篇示範稿件狀態，調整信心門檻，看 Choice／Score／Noul 三個答案，以及閘門要 hold 到 review 還是派遣到 research／write／revise／review。花費與延遲都標成示範數字，不會連網。",
-    "category": "Agent 系統",
-    "path": "jev-agent-router/",
-    "source": "影片 92",
-    "sourceUrl": "https://www.facebook.com/reel/1513020620686286",
-    "added": "2026-11-14"
-  },
-  {
-    "id": "saga-pattern",
-    "title": "Saga pattern：編排 vs 事件協同",
-    "desc": "四個服務的虛構結帳板。開始一筆訂單，切換庫存有貨或缺貨，再一步步走補償；也可在事件匯流排（choreography）與中央編排（orchestration）之間切換。一致性標成最終一致，不會連網。",
-    "category": "系統設計",
-    "path": "saga-pattern/",
-    "source": "影片 93",
-    "sourceUrl": "https://www.facebook.com/reel/2222208475400708",
-    "added": "2026-11-14"
-  },
-  {
-    "id": "trading-hud-ui",
-    "title": "Trading HUD UI：直式科幻交易儀表板（設計參考）",
-    "desc": "依 SEQ 0049 影片的直式 9:16 科幻交易儀表板逐畫面重製：可切換九種虛構面板，Neural Shell（琥珀綠神經殼球體）、Global Mesh（深藍點陣地球與路由弧線）、Sigma Core（青色吸引子龍捲）、Surface Grid（紫綠 3D 波動曲面）、Liquidity Core（青色流動性漩渦與頻譜瀑布）、Depth Book（橘黃 3D 深度城市）、Policy Net（洋紅策略網路）、Chaos Engine（混沌吸引子）與紅色 Evo Protocol。全部都會動，數字為隨機示範。橫幅寫「UI 設計參考，非交易工具，數字為隨機示範」。沒有錢包位址，不含金額符號，不會連網。",
-    "category": "前端與 UI",
-    "path": "trading-hud-ui/",
-    "source": "影片 94（併入 SEQ 0049）",
-    "sourceUrl": "https://www.facebook.com/reel/1127435123333312",
-    "added": "2026-11-14"
-  },
-  {
-    "id": "claude-code-subagent-tip",
-    "title": "Claude Code Subagent Tip：三模型分工與 JEV fork",
-    "desc": "依影片 95 重製的可點看板：Sonnet 主 session、Haiku swarm（search／grep／audit）、Opus 關卡顧問、JEV fork 卡、SPLIT（same error x2）、htop 與 router.jsonl。橫幅寫明這是介面重製，不是真實的 Claude Code 工作階段。畫面的 claude --swarm 旁標了官方對等寫法。數字為隨機示範，不會連網。",
-    "category": "Agent 系統",
-    "path": "claude-code-subagent-tip/",
-    "source": "影片 95",
-    "sourceUrl": "https://www.facebook.com/reel/1122824923965641",
-    "added": "2026-11-15"
-  },
-  {
-    "id": "ml-algorithms-cheatsheet",
-    "title": "經典機器學習問題怎麼分？八類分流",
-    "desc": "自製的互動分流：先選你要解決的問題類型（文字、二分類、多分類、迴歸、異常、分群、影像、推薦），再看簡短說明與常見做法。版面與用詞都另外寫過，不是 Microsoft 2021 Azure ML designer 演算法表的複製。本頁也列出 XGBoost、LightGBM、DBSCAN 等該表沒有的較新方法，並把 One-vs-Rest／One-vs-One 標成策略。頁尾連回 2021 年官方表。不會連網。",
-    "category": "系統設計",
-    "path": "ml-algorithms-cheatsheet/",
-    "source": "影片 96",
-    "sourceUrl": "https://www.facebook.com/reel/1502253031965145",
-    "added": "2026-11-15"
-  },
-  {
-    "id": "design-studio-repos",
-    "title": "10 個 repo 的產品設計管線",
-    "desc": "依影片 97 重製的五階段管線（style→design→system→build→review）與十張可點的 repo 卡。橫幅寫明星數與授權都是快照（畫面合計 577.7K；查證授權為 8/10 MIT 或 Apache-2.0），不是即時數字，不會連網。",
-    "category": "前端與 UI",
-    "path": "design-studio-repos/",
-    "source": "影片 97",
-    "sourceUrl": "https://www.facebook.com/reel/1459698966355266",
-    "added": "2026-11-15"
-  },
-  {
-    "id": "meta-ads-agent-pipeline",
-    "title": "虛構六步廣告活動管線",
-    "desc": "依影片 98 重製的六步管線（目標→預算／受眾→文案→素材→預覽→發布）。這不是 Meta 的介面，也沒有真實診所。發布前要人工核准，可打開預算上限；頁面不會連網或刊登廣告。",
-    "category": "自動化工作流",
-    "path": "meta-ads-agent-pipeline/",
-    "source": "影片 98",
-    "sourceUrl": "https://www.facebook.com/reel/1111517925213954",
-    "added": "2026-11-15"
-  },
-  {
-    "id": "poteto-trust-pyramid",
-    "title": "the poteto pyramid：五層信任金字塔",
-    "desc": "依影片 100 演講投影片重製的倒金字塔（codebase → static analysis → verification → prose → human review），左邊有朝下的 cost 箭頭，可點每一層看演講裡的例子。這不是產品，也不會連網。",
-    "category": "演講與 Talk",
-    "path": "poteto-trust-pyramid/",
-    "source": "影片 100",
-    "sourceUrl": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
-    "added": "2026-11-16"
-  },
-  {
-    "id": "motion-studio-repos",
-    "title": "14 個 repo 的動態影像工作室",
-    "desc": "依影片 101 概念 HUD 重製：Helix／Stack／Grid 檢視 14 張 repo 卡，可依 Motion／Physics／Data／2D／3D／AI video／Sound 篩選，並標出授權與限制。這不是 Adobe 或 Fable 產品，星數是快照，也不會執行生成模型。",
-    "category": "3D／動畫與 DCC",
-    "path": "motion-studio-repos/",
-    "source": "影片 101",
-    "sourceUrl": "https://www.facebook.com/reel/1129832049651368/",
-    "added": "2026-11-16"
-  },
-  {
-    "id": "agent-framework-differentiators",
-    "title": "四種 AI agent 框架的架構差異（更正版）",
-    "desc": "依影片 102 比較圖重製的四張卡片：LangGraph 是循環的有狀態圖（不是 DAG），CrewAI 有順序與層級兩種編排，AutoGen 已封存、後繼是 Agent Framework，LlamaIndex 偏資料與 RAG。這不是原海報複製，星數是快照。",
-    "category": "Agent 系統與編排",
-    "path": "agent-framework-differentiators/",
-    "source": "影片 102",
-    "sourceUrl": "https://www.facebook.com/reel/1798828088038729",
-    "added": "2026-11-16"
-  },
-  {
-    "id": "api-design-best-practices",
-    "title": "API 設計八則（含實務補充）",
-    "desc": "依影片 103 的八則圖卡重製：命名、冪等、分頁、篩選排序、資源路徑、限流、版本、安全性。可操作冪等 key 重試、offset 與 cursor 在列表變動時的差異、限流額度與 401。這不是原圖翻製，資料為虛構。",
-    "category": "系統設計與工程基礎",
-    "path": "api-design-best-practices/",
-    "source": "影片 103",
-    "sourceUrl": "https://www.facebook.com/reel/3974601762681447",
-    "added": "2026-11-16"
-  },
-  {
-    "id": "data-pipeline-architecture",
-    "title": "端到端資料管線架構（含實務補充）",
-    "desc": "依影片 104 的八層圖卡重製：來源、擷取、資料湖（Bronze／Silver／Gold）、處理、服務、使用者，以及編排與監控。可送出虛構訂單事件看它沿管線前進。這不是原圖翻製，資料為虛構。",
-    "category": "系統設計與工程基礎",
-    "path": "data-pipeline-architecture/",
-    "source": "影片 104",
-    "sourceUrl": "https://www.facebook.com/reel/1117905587594958",
-    "added": "2026-11-16"
-  },
-  {
-    "id": "trust-ladder-loops",
-    "title": "信任階梯與內外圈（影片 105 重製）",
-    "desc": "依 Matt Pocock 與 Lauren Tan 的直播對談重製：可點的信任階梯、Michelin 廚房隱喻，以及外圈把虛構議題送進內圈協調者的示意。可切換立刻派修與先寫進緩衝文件。這不是產品，資料為虛構，頁面不會連網。",
-    "category": "演講與 Talk",
-    "path": "trust-ladder-loops/",
-    "source": "影片 105",
-    "sourceUrl": "https://www.facebook.com/reel/4411053492371686",
-    "added": "2026-11-16"
-  },
-  {
-    "id": "vfx-pipeline-hud",
-    "title": "VFX 管線概念儀表板（影片 106 重製）",
-    "desc": "依 Altair AI 的 12 鏡 VFX 概念儀表板重製：可點左側八個 repo 或播放示意流程，中央是簡化關係圖。報價與倍數都是示意數字。這不是產品，不會連網或執行那些模型。",
-    "category": "前端與 UI 設計",
-    "path": "vfx-pipeline-hud/",
-    "source": "影片 106",
-    "sourceUrl": "https://www.facebook.com/reel/1487099606683340/",
-    "added": "2026-11-17"
-  },
-  {
-    "id": "saas-landing-friday",
-    "title": "SaaS 登陸頁工具牆（影片 107 重製）",
-    "desc": "依 DeepResource.ai 的 Fable 5.2 登陸頁概念 HUD 重製：八個前端 repo 加 Launch 卡可點或自動播放。報價、工時與註冊數都是示意數字。這不是接案紀錄，不會連網或部署。",
-    "category": "前端與 UI 設計",
-    "path": "saas-landing-friday/",
-    "source": "影片 107",
-    "sourceUrl": "https://www.facebook.com/reel/1122956367317954/",
-    "added": "2026-11-17"
-  },
-  {
-    "id": "jev-coding-loop",
-    "title": "Jev 編碼迴圈：五個型別決策（影片 108 重製）",
-    "desc": "依 irongiantXBT 影片重製：把編碼迴圈裡五個型別決策（Score／Choice／Noul）和一次寫碼分開走。Table I 的單價、倍數與每月 $51 是 2026 年 11 月工作筆記自己的算法；官方 Jev 價目為每百萬輸入 token $0.042。不是原頁翻製，不會連網。",
-    "category": "Agent 系統與編排",
-    "path": "jev-coding-loop/",
-    "source": "影片 108",
-    "sourceUrl": "https://x.com/irongiantXBT/status/2122433777943396737",
-    "added": "2026-11-17"
-  },
-  {
-    "id": "abyssal-garden-spec",
-    "title": "Abyssal Garden 規格書：prompt 怎麼寫（影片 109 重製）",
-    "desc": "依 AI郵報的查核片與作者公開的 prompt.txt 重製：可逐步或自動走完規格書七個章節，左側是本頁自己的 2D 示意畫布。這不是 Noniv 的 WebGPU 畫面或 97 KB 檔案的翻製，約 180 FPS 為作者自報。Fable 5.2 是貼文與媒體的說法。不會連網。",
-    "category": "前端與 UI 設計",
-    "path": "abyssal-garden-spec/",
-    "source": "影片 109",
-    "sourceUrl": "https://www.facebook.com/reel/1453889810227728",
-    "added": "2026-11-22"
-  },
-  {
-    "id": "anthropic-academy-path",
-    "title": "Anthropic Academy 七堂課路徑（影片 110 重製）",
-    "desc": "依 Altair AI 的概念儀表板重製：可逐步或自動走完七堂 Anthropic 官方課的建議順序，並連到課程頁。這不是上課錄屏，也不是官方完整目錄。進度為示意，本頁不會代為註冊。畫面另引 2025-05-28 Axios 對 Amodei 的訪問，屬引述而非查核過的預測。",
-    "category": "Skills／MCP／工具",
-    "path": "anthropic-academy-path/",
-    "source": "影片 110",
-    "sourceUrl": "https://www.facebook.com/reel/2207522713309878",
-    "added": "2026-11-23"
-  },
-  {
-    "id": "cook-loop",
-    "title": "Cook Loop：參考圖門檻與過夜迭代（影片 111 重製）",
-    "desc": "依 AI懶人報的講解卡重製：可逐步或自動走完 Cook 的目標用圖、數字門檻、估分校正與過夜迭代。這不是 Athenaion 或 Shanshui 畫面的翻製，也不是實際跑 skill。99.9% 與 −25 校正是官方例子，分數為示意。Athenaion 的 45 小時等數字為作者自報。本頁不會代為安裝。",
-    "category": "Skills／MCP／工具",
-    "path": "cook-loop/",
-    "source": "影片 111",
-    "sourceUrl": "https://www.facebook.com/reel/1877078416807783",
-    "added": "2026-11-25"
-  },
-  {
-    "id": "multi-agent-research-parts",
-    "title": "多代理研究的六個要點（影片 112 重製）",
-    "desc": "依 0xwhrrari 的講解卡重製：可逐步走完 Anthropic 多代理研究文的六個要點。這不是官方海報翻製，也不是實際跑研究系統。「研究時間最多少 90%」與「內部評測高出 90.2%」是原文兩個不同數字。片中 20 行提示是作者濃縮版，本頁不整段抄寫。",
-    "category": "Agent 系統與編排",
-    "path": "multi-agent-research-parts/",
-    "source": "影片 112",
-    "sourceUrl": "https://x.com/0xwhrrari/status/2125973796079218926",
-    "added": "2026-11-27"
-  },
-  {
-    "id": "concat-editor-facts",
-    "title": "Concat 開源剪輯查核卡（影片 113 重製）",
-    "desc": "依 AI郵報的講解卡重製：可逐步核對 Concat 的平台、三個沒有、本機功能、內建 MCP、iOS 安裝檔與 AGPL。這不是軟體本身。官方最新版 v0.2.13 已不再提供 iOS／iPadOS 安裝檔；沒有浮水印、不用帳號、最高 4K 是官方 README 的寫法，本頁未重測。",
-    "category": "生產力與開源工具",
-    "path": "concat-editor-facts/",
-    "source": "影片 113",
-    "sourceUrl": "https://www.facebook.com/reel/1696357232275399",
-    "added": "2026-11-30"
-  },
-  {
-    "id": "nine-official-skill-repos",
-    "title": "九個官方／實驗室 skill 倉庫查核卡（影片 114 重製）",
-    "desc": "依 Altair AI 的概念儀表板重製：九張可點的官方或實驗室 agent skill／plugin 倉庫卡，對照畫面星數與 2026-12-01 的 API 快照與授權。這不是真實工作台，也不會代為安裝。Facebook 說明文是另一則 Obsidian 六 repo 清單，與畫面不符。",
-    "category": "Skills／MCP／工具",
-    "path": "nine-official-skill-repos/",
-    "source": "影片 114",
-    "sourceUrl": "https://www.facebook.com/reel/2358156251641958",
-    "added": "2026-12-01"
-  },
-  {
-    "id": "fatihmakes-gesture-print",
-    "title": "Fatih Makes 手勢列印查核卡（影片 115 重製）",
-    "desc": "依 Fatih Makes 的實機示範重製：對照拍掌喚醒、手勢把模型送到 3D 列印機、公開的 Mark 57 倉庫、付費 Academy 的 Mark 59，以及到 2026-12-02 尚未找到的公開 Mark 58 發行。這不是 Jarvis 本體，也不會代為安裝或連到列印機。畫面「約 4 小時 20 分鐘」是字幕，本頁未計時重測。",
-    "category": "實體 AI 與硬體",
-    "path": "fatihmakes-gesture-print/",
-    "source": "影片 115",
-    "sourceUrl": "https://www.instagram.com/reel/DgDDsvoi_Rf/",
-    "added": "2026-12-02"
-  },
-  {
-    "id": "openworker-desktop-facts",
-    "title": "OpenWorker 桌面助手查核卡（影片 116 重製）",
-    "desc": "依 Altair AI 的概念儀表板重製：對照 Andrew Ng 的公開倉庫 andrewyng/openworker、說明文的 4,000 美元月薪宣稱、核准閘門與 NVIDIA OpenShell，以及 npx 安裝指令。這不是官方產品本體，也不會代為安裝或連到 Slack、日曆。畫面 19.7K 星在 2026-12-04 已略舊。",
-    "category": "Agent 系統與編排",
-    "path": "openworker-desktop-facts/",
-    "source": "影片 116",
-    "sourceUrl": "https://www.facebook.com/reel/1156537100691883",
-    "added": "2026-12-04"
-  },
-  {
-    "id": "tencentdb-agent-memory",
-    "title": "TencentDB Agent Memory 查核卡（影片 117 重製）",
-    "desc": "依小礦工挖挖礦的字卡講解重製：對照騰訊開源倉庫 TencentCloud/TencentDB-Agent-Memory、留言「團隊記憶」引流、PersonaMem 官方基準表，以及「新記憶預設私有」和文件的落差。這不是官方產品本體，也不會代為安裝。畫面 31.2K 星在 2026-12-04 已略舊。",
-    "category": "記憶與上下文",
-    "path": "tencentdb-agent-memory/",
-    "source": "影片 117",
-    "sourceUrl": "https://www.facebook.com/reel/3051734151847922",
-    "added": "2026-12-04"
-  },
-  {
-    "id": "aipost-five-skill-repos",
-    "title": "五個公開 agent skill 倉庫查核卡（影片 118 重製）",
-    "desc": "依 AI郵報的字卡講解重製：對照與 SEQ 0094 相同的五個公開倉庫、已過時的 54 萬／31 萬星數字、留言「Skill」引流，以及 Skill Shot 29 的公開課程頁。這不是官方產品本體，也不會代為報名。「11/29 三十萬觀看」未核對。",
-    "category": "Skills／MCP／工具",
-    "path": "aipost-five-skill-repos/",
-    "source": "影片 118",
-    "sourceUrl": "https://www.facebook.com/reel/1149756874361724",
-    "added": "2026-12-07"
-  },
-  {
-    "id": "nedo-web-sim-facts",
-    "title": "NeDO 查核卡（影片 119 重製）",
-    "desc": "依 Aifocus 的畫面講解重製：對照 NeDO Web Sim 的布料與軟體示範、訓練資料 15／56 與約 11 萬參數，以及論文／項目頁的 98 分鐘和 README 更正的 48 分 47 秒。「快上百倍」是簡化。大一微積分與 iPhone 16 未驗證。",
-    "category": "3D／動畫與 DCC",
-    "path": "nedo-web-sim-facts/",
-    "source": "影片 119",
-    "sourceUrl": "https://www.facebook.com/reel/2992795477779743",
-    "added": "2026-12-09"
-  },
-  {
-    "id": "well-kept-secrets-facts",
-    "title": "Well-Kept Secrets 查核卡（影片 120 重製）",
-    "desc": "依 Glacier AI Tech 的螢幕錄影重製：對照 Well-Kept Secrets 的 14 個單元、分母加總 80 課，以及語言選單目視 21 種。公開網站可直接開啟。沒有找到官方原始碼倉庫。",
-    "category": "安全與治理",
-    "path": "well-kept-secrets-facts/",
-    "source": "影片 120",
-    "sourceUrl": "https://www.facebook.com/reel/1251389210721125",
-    "added": "2026-12-09"
-  },
-  {
-    "id": "icm-architect-facts",
-    "title": "icm-architect 查核卡（影片 121 重製）",
-    "desc": "依 Pinoyfreecoder 的 README 捲動重製：對照 Build／Restructure 兩個模式、MIT，以及說明文「六種工作區模式」與倉庫五種 forms 的差異。公開 GitHub 網址已在畫面上。",
-    "category": "Skills／MCP／工具",
-    "path": "icm-architect-facts/",
-    "source": "影片 121",
-    "sourceUrl": "https://www.facebook.com/reel/1155388507376191",
-    "added": "2026-12-10"
-  },
-  {
-    "id": "seven-claude-animation-skills-facts",
-    "title": "七個 Claude 動畫 skill 查核卡（影片 122 重製）",
-    "desc": "依 Artem Novitckii 的影片重製：對照七個 Claude 動畫 skill、公開資源頁，以及留言「ANIMATE」引流。不會代為留言。",
-    "category": "Skills／MCP／工具",
-    "path": "seven-claude-animation-skills-facts/",
-    "source": "影片 122",
-    "sourceUrl": "https://www.facebook.com/reel/3319980734862320",
-    "added": "2026-12-11"
-  },
-  {
-    "id": "magnitude-local-inference-facts",
-    "title": "Magnitude 本地推論查核卡（影片 123 重製）",
-    "desc": "依 Nick Saraev 的影片重製：對照開源推論引擎 Magnitude 的星數、約 5% 專家、16 GB RAM 跑 35B 的宣稱，以及留言「LOCAL」引流。不會代為留言。",
-    "category": "實體 AI 與硬體",
-    "path": "magnitude-local-inference-facts/",
-    "source": "影片 123",
-    "sourceUrl": "https://www.facebook.com/reel/1166808946278895",
-    "added": "2026-12-11"
-  },
-  {
-    "id": "harness2-recursive-harness-facts",
-    "title": "Harness² 遞迴改進設定查核卡（影片 124 重製）",
-    "desc": "依 hayderdotdev 的影片重製：對照 Harness² 的星數、作者單位、模型不變而改進外圍設定，以及留言「HARNESS」引流。不會代為留言。",
-    "category": "Agent 系統與編排",
-    "path": "harness2-recursive-harness-facts/",
-    "source": "影片 124",
-    "sourceUrl": "https://www.facebook.com/reel/1010563482130010",
-    "added": "2026-12-11"
-  },
-  {
-    "id": "blender-neon-alley-layers-facts",
-    "title": "雨夜霓虹巷八層查核卡（影片 125 重製）",
-    "desc": "依 Do Agenticly 的影片重製：列出 Claude 用 Python 在 Blender 分八層蓋出雨夜霓虹巷的畫面統計與查證狀態，以及留言「SYSTEM」引流。不會代為留言。",
-    "category": "3D／動畫與 DCC",
-    "path": "blender-neon-alley-layers-facts/",
-    "source": "影片 125",
-    "sourceUrl": "https://www.facebook.com/reel/1466015249062188",
-    "added": "2026-12-11"
-  },
-  {
-    "id": "seven-repos-claim-check",
-    "title": "七個 repo 清單查核卡（影片 126 重製）",
-    "desc": "依 @cnemalek 的 X 貼文重製：列出七個 GitHub 倉庫的星數與授權，以及「子代理預設平行」「20 多個 MCP 伺服器」等宣稱的查證狀態，並指出貼文附的影片與清單無關。不會安裝或 clone 任何東西。",
-    "category": "Agent 系統與編排",
-    "path": "seven-repos-claim-check/",
-    "source": "影片 126",
-    "sourceUrl": "https://x.com/cnemalek/status/2131004272460382438",
-    "added": "2026-12-11"
-  },
-  {
-    "id": "magnitude-66gb-claims-check",
-    "title": "Magnitude 66GB 說法查核卡（影片 127 重製）",
-    "desc": "依 David Ooi 的影片重製：列出「24GB 顯卡跑 66GB 模型」「GPU、RAM、SSD 三層」「這是他們自己的測算」等說法與查證狀態，以及留言「RUN」引流。不會下載模型或代為留言。",
-    "category": "實體 AI 與硬體",
-    "path": "magnitude-66gb-claims-check/",
-    "source": "影片 127",
-    "sourceUrl": "https://www.facebook.com/reel/1895563678374223",
-    "added": "2026-12-11"
-  },
-  {
-    "id": "claude-larping-hud-scenes",
-    "title": "Claude larping 九個儀表板小清單（影片 128 重製）",
-    "desc": "依 Artem Novitckii 的搞笑短片重製：列出九個把生活瑣事做成 Claude 任務控制台的場景，各自的虛構指標與笑點。不是真的 agent，也不會控制任何東西。",
-    "category": "搞笑與迷因",
-    "path": "claude-larping-hud-scenes/",
-    "source": "影片 128",
-    "sourceUrl": "https://www.facebook.com/reel/28962781493400358",
-    "added": "2026-12-12"
-  },
-  {
-    "id": "mcpmarket-skills-claims-check",
-    "title": "MCP Market 技能市集查核卡（影片 129 重製）",
-    "desc": "依 Tech by aly 的影片重製：列出 MCP Market 技能目錄的介紹、卡片上 388k 星數的真正意思、價格與安全性的查證狀態。不會連到市集，也不會安裝任何技能。",
-    "category": "Skills／MCP／工具",
-    "path": "mcpmarket-skills-claims-check/",
-    "source": "影片 129",
-    "sourceUrl": "https://www.facebook.com/reel/1472989091460832",
-    "added": "2026-12-12"
-  },
-  {
-    "id": "aitmpl-claude-code-templates-facts",
-    "title": "AITMPL 元件目錄查核卡（影片 130 重製）",
-    "desc": "依 UTech 的影片重製：列出 AITMPL（Claude Code Templates）「1,000+ 元件」「複製 CLI 指令」與畫面計數的查證狀態，以及留言「temp」引流。不會安裝元件或代為留言。",
-    "category": "Skills／MCP／工具",
-    "path": "aitmpl-claude-code-templates-facts/",
-    "source": "影片 130",
-    "sourceUrl": "https://www.facebook.com/reel/2443501919517274",
-    "added": "2026-12-12"
-  },
-  {
-    "id": "azaris-jarvis-claims-check",
-    "title": "Azaris／Jarvis 平台查核卡（影片 131 重製）",
-    "desc": "依 Luke Builds AI 的影片重製：列出 Azaris「不綁模型」「一鍵換模型記憶跟著走」「電話與通道」「1,000+ 工具」「免費」的查證狀態，以及留言「Azaris」引流。不會連到 Azaris 或代為留言。",
-    "category": "Agent 系統與編排",
-    "path": "azaris-jarvis-claims-check/",
-    "source": "影片 131",
-    "sourceUrl": "https://www.facebook.com/reel/1782242676390235",
-    "added": "2026-12-13"
-  },
-  {
-    "id": "github-weekly-top5-stars-check",
-    "title": "GitHub 本週熱門前五名星數查核卡（影片 132 重製）",
-    "desc": "依奧微軟體的週榜影片重製，回答「他們有什麼功能所以多了很多星？」：列出 Orca、Strata、Magnitude、DESIGN.md 選集、OpenUI 的本週新增星數、功能與星數走勢，並區分已查證、影片說法與推測。不會安裝或 clone 任何東西。",
-    "category": "程式開發與品質",
-    "path": "github-weekly-top5-stars-check/",
-    "source": "影片 132",
-    "sourceUrl": "https://www.facebook.com/reel/1467938371629098",
-    "added": "2026-12-13"
-  },
-  {
-    "id": "software-factory-101-layers",
-    "title": "Software Factory 101 四層說明卡（影片 133 重製）",
-    "desc": "依 ai.native.founder 的影片重製：依序介紹 loop、harness、factory、learning loop 四層，並列出查證狀態與留言「factory」引流。不會連到外部服務或代為留言。",
-    "category": "Agent 系統與編排",
-    "path": "software-factory-101-layers/",
-    "source": "影片 133",
-    "sourceUrl": "https://www.instagram.com/reel/Dgt5pjzNSI4/",
-    "added": "2026-12-21"
-  },
-  {
-    "id": "control-ai-policy-dashboard-facts",
-    "title": "Control AI 法規儀表板查核卡（影片 134 重製）",
-    "desc": "依 Coding Withme 的影片重製：列出畫面上的 Control AI Policy Platform 儀表板、公開設計案例、下方程式碼與儀表板不符的查證狀態，以及留言「code」引流。不會連到外部服務或代為留言。",
-    "category": "前端與 UI 設計",
-    "path": "control-ai-policy-dashboard-facts/",
-    "source": "影片 134",
-    "sourceUrl": "https://www.facebook.com/reel/2111180039596891",
-    "added": "2026-12-21"
-  },
-  {
-    "id": "vigil-soc-overview-facts",
-    "title": "Vigil SOC 總覽畫面查核卡（影片 135 重製）",
-    "desc": "依 Saroch Klongchu 的影片重製：對照說明文列出的 Vigil SOC 功能與公開倉庫的原始碼、agent 定義、整合清單，並標出「能自行」處理的人為把關與側欄差異。不會連到外部服務或執行任何資安操作。",
-    "category": "安全與治理",
-    "path": "vigil-soc-overview-facts/",
-    "source": "影片 135",
-    "sourceUrl": "https://www.facebook.com/watch/?v=1129064753518783",
-    "added": "2026-12-21"
-  },
-  {
-    "id": "voicestudio-local-voice-facts",
-    "title": "VoiceStudio 本機語音工作室查核卡（影片 136 重製）",
-    "desc": "依 10xboost AndyLin 的 Reel 重製：對照說明文各項說法與 VoiceStudio 的 README、文件、發布頁和 Trendshift，包括星數、「單日新增 656 顆星」、功能、平台與授權限制。不會連到外部服務或生成、複製任何聲音。",
-    "category": "生產力與開源工具",
-    "path": "voicestudio-local-voice-facts/",
-    "source": "影片 136",
-    "sourceUrl": "https://www.facebook.com/reel/2274788176777149",
-    "added": "2026-12-21"
-  },
-  {
-    "id": "obsidian-larp-monitors-facts",
-    "title": "Obsidian larp 多螢幕桌面查核卡（影片 137 重製）",
-    "desc": "依 Ali Harman 的 Reel 重製：列出畫面上各螢幕的內容、Obsidian 是否可確認，以及沒有公開來源的狀態。不會連到外部服務。",
-    "category": "搞笑與迷因",
-    "path": "obsidian-larp-monitors-facts/",
-    "source": "影片 137",
-    "sourceUrl": "https://www.facebook.com/reel/1478399864367647",
-    "added": "2026-12-23"
-  }
+ {
+  "id": "chart-replay",
+  "title": "K 線回放圖表演示",
+  "desc": "用 canvas 重現 TradingView 的 Bar Replay，疊上 Premium／Discount 分區、成交量分布、Buy/Sell 與 TP 標籤。價格是模擬的示範資料。",
+  "category": "金融圖表",
+  "path": "chart-replay/",
+  "source": "影片 3",
+  "sourceUrl": "https://www.facebook.com/reel/1632204671708366",
+  "added": "2026-10-31"
+ },
+ {
+  "id": "bfs",
+  "title": "BFS 六度分隔：找到暗戀對象",
+  "desc": "用廣度優先搜尋一圈一圈往外找，Python 程式碼逐行同步高亮、FIFO 佇列即時顯示，最後以金色路徑標出「4 次握手」。附原片漏掉的 came = {} 修正。",
+  "category": "演算法",
+  "path": "bfs/",
+  "source": "影片 30",
+  "sourceUrl": "https://www.facebook.com/reel/1108544155324652",
+  "added": "2026-10-31"
+ },
+ {
+  "id": "prim",
+  "title": "Prim 最小生成樹動畫",
+  "desc": "7 個節點、12 條邊，用最小堆逐步挑出最便宜的邊；跳過會成環的邊，堆、MST 清單與總重同步更新，最後總重 16。可單步、播放與調速。",
+  "category": "演算法",
+  "path": "prim/",
+  "source": "影片 31",
+  "sourceUrl": "https://www.facebook.com/reel/2132850694107274",
+  "added": "2026-10-31"
+ },
+ {
+  "id": "charts",
+  "title": "六種圖表，什麼時候用",
+  "desc": "長條圖、圓餅圖、折線圖、散佈圖、直方圖、盒鬚圖六張動態 SVG，掃描線 10 秒循環即時讀數；直方圖與盒鬚圖用同一組 90 筆種子資料。",
+  "category": "資料視覺化",
+  "path": "charts/",
+  "source": "影片 36",
+  "sourceUrl": "https://www.facebook.com/reel/1742098810210214",
+  "added": "2026-10-31"
+ },
+ {
+  "id": "portfolio-scroll",
+  "title": "2026 作品集自動捲動頁",
+  "desc": "黑金配色的平面設計作品集範本：8 個作品區塊（Logo、縮圖、社群、包裝、圍籬廣告…）自動往下捲，滑過卡片暫停，到底自動回頂循環。",
+  "category": "網頁設計",
+  "path": "portfolio-scroll/",
+  "source": "影片 35",
+  "sourceUrl": "https://www.facebook.com/reel/1670796030659910",
+  "added": "2026-10-31"
+ },
+ {
+  "id": "view-transition-dashboard",
+  "title": "Kinlo 後台儀表板（View Transitions 圓形轉場）",
+  "desc": "電影院後台儀表板：點側欄、分頁或主題鈕，畫面從點擊處以圓形擴散切換（document.startViewTransition + clip-path）。含漸層 KPI 數字跳動、10 月行事曆、場次座位圖，可展開 setTheme() 原始碼。",
+  "category": "網頁設計",
+  "path": "view-transition-dashboard/",
+  "source": "影片 37",
+  "sourceUrl": "https://www.facebook.com/reel/1473800611304190",
+  "added": "2026-10-31"
+ },
+ {
+  "id": "photo-sort-fly",
+  "title": "照片自動分類：縮圖飛進分類框",
+  "desc": "按「開始整理」，中間一團 180 個彩色縮圖（150 張照片、30 支影片）依序飛進網頁截圖、旅行與景點、生活日常、工作日常、迷因圖、純文字等分類框，計數即時跳動；「重設」可重來。色塊代替照片，分類是隨機假資料，不讀取任何檔案。",
+  "category": "網頁設計",
+  "path": "photo-sort-fly/",
+  "source": "影片 41",
+  "sourceUrl": "https://www.instagram.com/reel/DfKEVgNSL3l/",
+  "added": "2026-11-01"
+ },
+ {
+  "id": "creatorverse-network",
+  "title": "Creatorverse：發光的創作者節點網路",
+  "desc": "重製影片 44 FounderOS／Content Lab 的 Creatorverse 分頁：44 個脈動的創作者節點、轉動的軌道環，可拖曳平移、滾輪縮放、滑過看鄰居、點節點開側欄看假數據。帳號與數字全是隨機假資料，不爬取、不連任何外部服務。",
+  "category": "資料視覺化",
+  "path": "creatorverse-network/",
+  "source": "影片 44",
+  "sourceUrl": "https://www.facebook.com/reel/1423421943269401",
+  "added": "2026-11-02"
+ },
+ {
+  "id": "company-folder-autopilot",
+  "title": "空資料夾六部門公司：一步步走到 8:00 核准",
+  "desc": "依說明文的 7 步，從空資料夾走到六個部門、三個 agent、Make→Gmail→試算表鏈，以及早上 8:00 的 Telegram 核准卡（Approve／Armed／Sent）。名單與信件都是虛構示範資料，不會真的連網或寄出。",
+  "category": "Agent 系統",
+  "path": "company-folder-autopilot/",
+  "source": "影片 90",
+  "sourceUrl": "https://www.facebook.com/reel/1152801101050169",
+  "added": "2026-11-13"
+ },
+ {
+  "id": "four-models-one-brain",
+  "title": "四模型一腦：把任務分到四條車道",
+  "desc": "把任務點一下或拖到 Fable、Opus、Sonnet、Haiku 四條車道；Prompt Doctor 可標記刪除、改寫或保留；另有夜間時程與虛構花費長條。全部是示範資料，不會連網。",
+  "category": "Agent 系統",
+  "path": "four-models-one-brain/",
+  "source": "影片 91",
+  "sourceUrl": "https://www.facebook.com/reel/3438861689623518",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "jev-agent-router",
+  "title": "JEV agent-router：信心門檻與四路分流",
+  "desc": "送出一篇示範稿件狀態，調整信心門檻，看 Choice／Score／Noul 三個答案，以及閘門要 hold 到 review 還是派遣到 research／write／revise／review。花費與延遲都標成示範數字，不會連網。",
+  "category": "Agent 系統",
+  "path": "jev-agent-router/",
+  "source": "影片 92",
+  "sourceUrl": "https://www.facebook.com/reel/1513020620686286",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "saga-pattern",
+  "title": "Saga pattern：編排 vs 事件協同",
+  "desc": "四個服務的虛構結帳板。開始一筆訂單，切換庫存有貨或缺貨，再一步步走補償；也可在事件匯流排（choreography）與中央編排（orchestration）之間切換。一致性標成最終一致，不會連網。",
+  "category": "系統設計",
+  "path": "saga-pattern/",
+  "source": "影片 93",
+  "sourceUrl": "https://www.facebook.com/reel/2222208475400708",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "trading-hud-ui",
+  "title": "Trading HUD UI：直式科幻交易儀表板（設計參考）",
+  "desc": "依 SEQ 0049 影片的直式 9:16 科幻交易儀表板逐畫面重製：可切換九種虛構面板，Neural Shell（琥珀綠神經殼球體）、Global Mesh（深藍點陣地球與路由弧線）、Sigma Core（青色吸引子龍捲）、Surface Grid（紫綠 3D 波動曲面）、Liquidity Core（青色流動性漩渦與頻譜瀑布）、Depth Book（橘黃 3D 深度城市）、Policy Net（洋紅策略網路）、Chaos Engine（混沌吸引子）與紅色 Evo Protocol。全部都會動，數字為隨機示範。橫幅寫「UI 設計參考，非交易工具，數字為隨機示範」。沒有錢包位址，不含金額符號，不會連網。",
+  "category": "前端與 UI",
+  "path": "trading-hud-ui/",
+  "source": "影片 94（併入 SEQ 0049）",
+  "sourceUrl": "https://www.facebook.com/reel/1127435123333312",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "claude-code-subagent-tip",
+  "title": "Claude Code Subagent Tip：三模型分工與 JEV fork",
+  "desc": "依影片 95 重製的可點看板：Sonnet 主 session、Haiku swarm（search／grep／audit）、Opus 關卡顧問、JEV fork 卡、SPLIT（same error x2）、htop 與 router.jsonl。橫幅寫明這是介面重製，不是真實的 Claude Code 工作階段。畫面的 claude --swarm 旁標了官方對等寫法。數字為隨機示範，不會連網。",
+  "category": "Agent 系統",
+  "path": "claude-code-subagent-tip/",
+  "source": "影片 95",
+  "sourceUrl": "https://www.facebook.com/reel/1122824923965641",
+  "added": "2026-11-15"
+ },
+ {
+  "id": "ml-algorithms-cheatsheet",
+  "title": "經典機器學習問題怎麼分？八類分流",
+  "desc": "自製的互動分流：先選你要解決的問題類型（文字、二分類、多分類、迴歸、異常、分群、影像、推薦），再看簡短說明與常見做法。版面與用詞都另外寫過，不是 Microsoft 2021 Azure ML designer 演算法表的複製。本頁也列出 XGBoost、LightGBM、DBSCAN 等該表沒有的較新方法，並把 One-vs-Rest／One-vs-One 標成策略。頁尾連回 2021 年官方表。不會連網。",
+  "category": "系統設計",
+  "path": "ml-algorithms-cheatsheet/",
+  "source": "影片 96",
+  "sourceUrl": "https://www.facebook.com/reel/1502253031965145",
+  "added": "2026-11-15"
+ },
+ {
+  "id": "design-studio-repos",
+  "title": "10 個 repo 的產品設計管線",
+  "desc": "依影片 97 重製的五階段管線（style→design→system→build→review）與十張可點的 repo 卡。橫幅寫明星數與授權都是快照（畫面合計 577.7K；查證授權為 8/10 MIT 或 Apache-2.0），不是即時數字，不會連網。",
+  "category": "前端與 UI",
+  "path": "design-studio-repos/",
+  "source": "影片 97",
+  "sourceUrl": "https://www.facebook.com/reel/1459698966355266",
+  "added": "2026-11-15"
+ },
+ {
+  "id": "meta-ads-agent-pipeline",
+  "title": "虛構六步廣告活動管線",
+  "desc": "依影片 98 重製的六步管線（目標→預算／受眾→文案→素材→預覽→發布）。這不是 Meta 的介面，也沒有真實診所。發布前要人工核准，可打開預算上限；頁面不會連網或刊登廣告。",
+  "category": "自動化工作流",
+  "path": "meta-ads-agent-pipeline/",
+  "source": "影片 98",
+  "sourceUrl": "https://www.facebook.com/reel/1111517925213954",
+  "added": "2026-11-15"
+ },
+ {
+  "id": "poteto-trust-pyramid",
+  "title": "the poteto pyramid：五層信任金字塔",
+  "desc": "依影片 100 演講投影片重製的倒金字塔（codebase → static analysis → verification → prose → human review），左邊有朝下的 cost 箭頭，可點每一層看演講裡的例子。這不是產品，也不會連網。",
+  "category": "演講與 Talk",
+  "path": "poteto-trust-pyramid/",
+  "source": "影片 100",
+  "sourceUrl": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+  "added": "2026-11-16"
+ },
+ {
+  "id": "motion-studio-repos",
+  "title": "14 個 repo 的動態影像工作室",
+  "desc": "依影片 101 概念 HUD 重製：Helix／Stack／Grid 檢視 14 張 repo 卡，可依 Motion／Physics／Data／2D／3D／AI video／Sound 篩選，並標出授權與限制。這不是 Adobe 或 Fable 產品，星數是快照，也不會執行生成模型。",
+  "category": "3D／動畫與 DCC",
+  "path": "motion-studio-repos/",
+  "source": "影片 101",
+  "sourceUrl": "https://www.facebook.com/reel/1129832049651368/",
+  "added": "2026-11-16"
+ },
+ {
+  "id": "agent-framework-differentiators",
+  "title": "四種 AI agent 框架的架構差異（更正版）",
+  "desc": "依影片 102 比較圖重製的四張卡片：LangGraph 是循環的有狀態圖（不是 DAG），CrewAI 有順序與層級兩種編排，AutoGen 已封存、後繼是 Agent Framework，LlamaIndex 偏資料與 RAG。這不是原海報複製，星數是快照。",
+  "category": "Agent 系統與編排",
+  "path": "agent-framework-differentiators/",
+  "source": "影片 102",
+  "sourceUrl": "https://www.facebook.com/reel/1798828088038729",
+  "added": "2026-11-16"
+ },
+ {
+  "id": "api-design-best-practices",
+  "title": "API 設計八則（含實務補充）",
+  "desc": "依影片 103 的八則圖卡重製：命名、冪等、分頁、篩選排序、資源路徑、限流、版本、安全性。可操作冪等 key 重試、offset 與 cursor 在列表變動時的差異、限流額度與 401。這不是原圖翻製，資料為虛構。",
+  "category": "系統設計與工程基礎",
+  "path": "api-design-best-practices/",
+  "source": "影片 103",
+  "sourceUrl": "https://www.facebook.com/reel/3974601762681447",
+  "added": "2026-11-16"
+ },
+ {
+  "id": "data-pipeline-architecture",
+  "title": "端到端資料管線架構（含實務補充）",
+  "desc": "依影片 104 的八層圖卡重製：來源、擷取、資料湖（Bronze／Silver／Gold）、處理、服務、使用者，以及編排與監控。可送出虛構訂單事件看它沿管線前進。這不是原圖翻製，資料為虛構。",
+  "category": "系統設計與工程基礎",
+  "path": "data-pipeline-architecture/",
+  "source": "影片 104",
+  "sourceUrl": "https://www.facebook.com/reel/1117905587594958",
+  "added": "2026-11-16"
+ },
+ {
+  "id": "trust-ladder-loops",
+  "title": "信任階梯與內外圈（影片 105 重製）",
+  "desc": "依 Matt Pocock 與 Lauren Tan 的直播對談重製：可點的信任階梯、Michelin 廚房隱喻，以及外圈把虛構議題送進內圈協調者的示意。可切換立刻派修與先寫進緩衝文件。這不是產品，資料為虛構，頁面不會連網。",
+  "category": "演講與 Talk",
+  "path": "trust-ladder-loops/",
+  "source": "影片 105",
+  "sourceUrl": "https://www.facebook.com/reel/4411053492371686",
+  "added": "2026-11-16"
+ },
+ {
+  "id": "vfx-pipeline-hud",
+  "title": "VFX 管線概念儀表板（影片 106 重製）",
+  "desc": "依 Altair AI 的 12 鏡 VFX 概念儀表板重製：可點左側八個 repo 或播放示意流程，中央是簡化關係圖。報價與倍數都是示意數字。這不是產品，不會連網或執行那些模型。",
+  "category": "前端與 UI 設計",
+  "path": "vfx-pipeline-hud/",
+  "source": "影片 106",
+  "sourceUrl": "https://www.facebook.com/reel/1487099606683340/",
+  "added": "2026-11-17"
+ },
+ {
+  "id": "saas-landing-friday",
+  "title": "SaaS 登陸頁工具牆（影片 107 重製）",
+  "desc": "依 DeepResource.ai 的 Fable 5.2 登陸頁概念 HUD 重製：八個前端 repo 加 Launch 卡可點或自動播放。報價、工時與註冊數都是示意數字。這不是接案紀錄，不會連網或部署。",
+  "category": "前端與 UI 設計",
+  "path": "saas-landing-friday/",
+  "source": "影片 107",
+  "sourceUrl": "https://www.facebook.com/reel/1122956367317954/",
+  "added": "2026-11-17"
+ },
+ {
+  "id": "jev-coding-loop",
+  "title": "Jev 編碼迴圈：五個型別決策（影片 108 重製）",
+  "desc": "依 irongiantXBT 影片重製：把編碼迴圈裡五個型別決策（Score／Choice／Noul）和一次寫碼分開走。Table I 的單價、倍數與每月 $51 是 2026 年 11 月工作筆記自己的算法；官方 Jev 價目為每百萬輸入 token $0.042。不是原頁翻製，不會連網。",
+  "category": "Agent 系統與編排",
+  "path": "jev-coding-loop/",
+  "source": "影片 108",
+  "sourceUrl": "https://x.com/irongiantXBT/status/2122433777943396737",
+  "added": "2026-11-17"
+ },
+ {
+  "id": "abyssal-garden-spec",
+  "title": "Abyssal Garden 規格書：prompt 怎麼寫（影片 109 重製）",
+  "desc": "依 AI郵報的查核片與作者公開的 prompt.txt 重製：可逐步或自動走完規格書七個章節，左側是本頁自己的 2D 示意畫布。這不是 Noniv 的 WebGPU 畫面或 97 KB 檔案的翻製，約 180 FPS 為作者自報。Fable 5.2 是貼文與媒體的說法。不會連網。",
+  "category": "前端與 UI 設計",
+  "path": "abyssal-garden-spec/",
+  "source": "影片 109",
+  "sourceUrl": "https://www.facebook.com/reel/1453889810227728",
+  "added": "2026-11-22"
+ },
+ {
+  "id": "anthropic-academy-path",
+  "title": "Anthropic Academy 七堂課路徑（影片 110 重製）",
+  "desc": "依 Altair AI 的概念儀表板重製：可逐步或自動走完七堂 Anthropic 官方課的建議順序，並連到課程頁。這不是上課錄屏，也不是官方完整目錄。進度為示意，本頁不會代為註冊。畫面另引 2025-05-28 Axios 對 Amodei 的訪問，屬引述而非查核過的預測。",
+  "category": "Skills／MCP／工具",
+  "path": "anthropic-academy-path/",
+  "source": "影片 110",
+  "sourceUrl": "https://www.facebook.com/reel/2207522713309878",
+  "added": "2026-11-23"
+ },
+ {
+  "id": "cook-loop",
+  "title": "Cook Loop：參考圖門檻與過夜迭代（影片 111 重製）",
+  "desc": "依 AI懶人報的講解卡重製：可逐步或自動走完 Cook 的目標用圖、數字門檻、估分校正與過夜迭代。這不是 Athenaion 或 Shanshui 畫面的翻製，也不是實際跑 skill。99.9% 與 −25 校正是官方例子，分數為示意。Athenaion 的 45 小時等數字為作者自報。本頁不會代為安裝。",
+  "category": "Skills／MCP／工具",
+  "path": "cook-loop/",
+  "source": "影片 111",
+  "sourceUrl": "https://www.facebook.com/reel/1877078416807783",
+  "added": "2026-11-25"
+ },
+ {
+  "id": "multi-agent-research-parts",
+  "title": "多代理研究的六個要點（影片 112 重製）",
+  "desc": "依 0xwhrrari 的講解卡重製：可逐步走完 Anthropic 多代理研究文的六個要點。這不是官方海報翻製，也不是實際跑研究系統。「研究時間最多少 90%」與「內部評測高出 90.2%」是原文兩個不同數字。片中 20 行提示是作者濃縮版，本頁不整段抄寫。",
+  "category": "Agent 系統與編排",
+  "path": "multi-agent-research-parts/",
+  "source": "影片 112",
+  "sourceUrl": "https://x.com/0xwhrrari/status/2125973796079218926",
+  "added": "2026-11-27"
+ },
+ {
+  "id": "concat-editor-facts",
+  "title": "Concat 開源剪輯查核卡（影片 113 重製）",
+  "desc": "依 AI郵報的講解卡重製：可逐步核對 Concat 的平台、三個沒有、本機功能、內建 MCP、iOS 安裝檔與 AGPL。這不是軟體本身。官方最新版 v0.2.13 已不再提供 iOS／iPadOS 安裝檔；沒有浮水印、不用帳號、最高 4K 是官方 README 的寫法，本頁未重測。",
+  "category": "生產力與開源工具",
+  "path": "concat-editor-facts/",
+  "source": "影片 113",
+  "sourceUrl": "https://www.facebook.com/reel/1696357232275399",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "nine-official-skill-repos",
+  "title": "九個官方／實驗室 skill 倉庫查核卡（影片 114 重製）",
+  "desc": "依 Altair AI 的概念儀表板重製：九張可點的官方或實驗室 agent skill／plugin 倉庫卡，對照畫面星數與 2026-12-01 的 API 快照與授權。這不是真實工作台，也不會代為安裝。Facebook 說明文是另一則 Obsidian 六 repo 清單，與畫面不符。",
+  "category": "Skills／MCP／工具",
+  "path": "nine-official-skill-repos/",
+  "source": "影片 114",
+  "sourceUrl": "https://www.facebook.com/reel/2358156251641958",
+  "added": "2026-12-01"
+ },
+ {
+  "id": "fatihmakes-gesture-print",
+  "title": "Fatih Makes 手勢列印查核卡（影片 115 重製）",
+  "desc": "依 Fatih Makes 的實機示範重製：對照拍掌喚醒、手勢把模型送到 3D 列印機、公開的 Mark 57 倉庫、付費 Academy 的 Mark 59，以及到 2026-12-02 尚未找到的公開 Mark 58 發行。這不是 Jarvis 本體，也不會代為安裝或連到列印機。畫面「約 4 小時 20 分鐘」是字幕，本頁未計時重測。",
+  "category": "實體 AI 與硬體",
+  "path": "fatihmakes-gesture-print/",
+  "source": "影片 115",
+  "sourceUrl": "https://www.instagram.com/reel/DgDDsvoi_Rf/",
+  "added": "2026-12-02"
+ },
+ {
+  "id": "openworker-desktop-facts",
+  "title": "OpenWorker 桌面助手查核卡（影片 116 重製）",
+  "desc": "依 Altair AI 的概念儀表板重製：對照 Andrew Ng 的公開倉庫 andrewyng/openworker、說明文的 4,000 美元月薪宣稱、核准閘門與 NVIDIA OpenShell，以及 npx 安裝指令。這不是官方產品本體，也不會代為安裝或連到 Slack、日曆。畫面 19.7K 星在 2026-12-04 已略舊。",
+  "category": "Agent 系統與編排",
+  "path": "openworker-desktop-facts/",
+  "source": "影片 116",
+  "sourceUrl": "https://www.facebook.com/reel/1156537100691883",
+  "added": "2026-12-04"
+ },
+ {
+  "id": "tencentdb-agent-memory",
+  "title": "TencentDB Agent Memory 查核卡（影片 117 重製）",
+  "desc": "依小礦工挖挖礦的字卡講解重製：對照騰訊開源倉庫 TencentCloud/TencentDB-Agent-Memory、留言「團隊記憶」引流、PersonaMem 官方基準表，以及「新記憶預設私有」和文件的落差。這不是官方產品本體，也不會代為安裝。畫面 31.2K 星在 2026-12-04 已略舊。",
+  "category": "記憶與上下文",
+  "path": "tencentdb-agent-memory/",
+  "source": "影片 117",
+  "sourceUrl": "https://www.facebook.com/reel/3051734151847922",
+  "added": "2026-12-04"
+ },
+ {
+  "id": "aipost-five-skill-repos",
+  "title": "五個公開 agent skill 倉庫查核卡（影片 118 重製）",
+  "desc": "依 AI郵報的字卡講解重製：對照與 SEQ 0094 相同的五個公開倉庫、已過時的 54 萬／31 萬星數字、留言「Skill」引流，以及 Skill Shot 29 的公開課程頁。這不是官方產品本體，也不會代為報名。「11/29 三十萬觀看」未核對。",
+  "category": "Skills／MCP／工具",
+  "path": "aipost-five-skill-repos/",
+  "source": "影片 118",
+  "sourceUrl": "https://www.facebook.com/reel/1149756874361724",
+  "added": "2026-12-07"
+ },
+ {
+  "id": "nedo-web-sim-facts",
+  "title": "NeDO 查核卡（影片 119 重製）",
+  "desc": "依 Aifocus 的畫面講解重製：對照 NeDO Web Sim 的布料與軟體示範、訓練資料 15／56 與約 11 萬參數，以及論文／項目頁的 98 分鐘和 README 更正的 48 分 47 秒。「快上百倍」是簡化。大一微積分與 iPhone 16 未驗證。",
+  "category": "3D／動畫與 DCC",
+  "path": "nedo-web-sim-facts/",
+  "source": "影片 119",
+  "sourceUrl": "https://www.facebook.com/reel/2992795477779743",
+  "added": "2026-12-09"
+ },
+ {
+  "id": "well-kept-secrets-facts",
+  "title": "Well-Kept Secrets 查核卡（影片 120 重製）",
+  "desc": "依 Glacier AI Tech 的螢幕錄影重製：對照 Well-Kept Secrets 的 14 個單元、分母加總 80 課，以及語言選單目視 21 種。公開網站可直接開啟。沒有找到官方原始碼倉庫。",
+  "category": "安全與治理",
+  "path": "well-kept-secrets-facts/",
+  "source": "影片 120",
+  "sourceUrl": "https://www.facebook.com/reel/1251389210721125",
+  "added": "2026-12-09"
+ },
+ {
+  "id": "icm-architect-facts",
+  "title": "icm-architect 查核卡（影片 121 重製）",
+  "desc": "依 Pinoyfreecoder 的 README 捲動重製：對照 Build／Restructure 兩個模式、MIT，以及說明文「六種工作區模式」與倉庫五種 forms 的差異。公開 GitHub 網址已在畫面上。",
+  "category": "Skills／MCP／工具",
+  "path": "icm-architect-facts/",
+  "source": "影片 121",
+  "sourceUrl": "https://www.facebook.com/reel/1155388507376191",
+  "added": "2026-12-10"
+ },
+ {
+  "id": "seven-claude-animation-skills-facts",
+  "title": "七個 Claude 動畫 skill 查核卡（影片 122 重製）",
+  "desc": "依 Artem Novitckii 的影片重製：對照七個 Claude 動畫 skill、公開資源頁，以及留言「ANIMATE」引流。不會代為留言。",
+  "category": "Skills／MCP／工具",
+  "path": "seven-claude-animation-skills-facts/",
+  "source": "影片 122",
+  "sourceUrl": "https://www.facebook.com/reel/3319980734862320",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "magnitude-local-inference-facts",
+  "title": "Magnitude 本地推論查核卡（影片 123 重製）",
+  "desc": "依 Nick Saraev 的影片重製：對照開源推論引擎 Magnitude 的星數、約 5% 專家、16 GB RAM 跑 35B 的宣稱，以及留言「LOCAL」引流。不會代為留言。",
+  "category": "實體 AI 與硬體",
+  "path": "magnitude-local-inference-facts/",
+  "source": "影片 123",
+  "sourceUrl": "https://www.facebook.com/reel/1166808946278895",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "harness2-recursive-harness-facts",
+  "title": "Harness² 遞迴改進設定查核卡（影片 124 重製）",
+  "desc": "依 hayderdotdev 的影片重製：對照 Harness² 的星數、作者單位、模型不變而改進外圍設定，以及留言「HARNESS」引流。不會代為留言。",
+  "category": "Agent 系統與編排",
+  "path": "harness2-recursive-harness-facts/",
+  "source": "影片 124",
+  "sourceUrl": "https://www.facebook.com/reel/1010563482130010",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "blender-neon-alley-layers-facts",
+  "title": "雨夜霓虹巷八層查核卡（影片 125 重製）",
+  "desc": "依 Do Agenticly 的影片重製：列出 Claude 用 Python 在 Blender 分八層蓋出雨夜霓虹巷的畫面統計與查證狀態，以及留言「SYSTEM」引流。不會代為留言。",
+  "category": "3D／動畫與 DCC",
+  "path": "blender-neon-alley-layers-facts/",
+  "source": "影片 125",
+  "sourceUrl": "https://www.facebook.com/reel/1466015249062188",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "seven-repos-claim-check",
+  "title": "七個 repo 清單查核卡（影片 126 重製）",
+  "desc": "依 @cnemalek 的 X 貼文重製：列出七個 GitHub 倉庫的星數與授權，以及「子代理預設平行」「20 多個 MCP 伺服器」等宣稱的查證狀態，並指出貼文附的影片與清單無關。不會安裝或 clone 任何東西。",
+  "category": "Agent 系統與編排",
+  "path": "seven-repos-claim-check/",
+  "source": "影片 126",
+  "sourceUrl": "https://x.com/cnemalek/status/2131004272460382438",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "magnitude-66gb-claims-check",
+  "title": "Magnitude 66GB 說法查核卡（影片 127 重製）",
+  "desc": "依 David Ooi 的影片重製：列出「24GB 顯卡跑 66GB 模型」「GPU、RAM、SSD 三層」「這是他們自己的測算」等說法與查證狀態，以及留言「RUN」引流。不會下載模型或代為留言。",
+  "category": "實體 AI 與硬體",
+  "path": "magnitude-66gb-claims-check/",
+  "source": "影片 127",
+  "sourceUrl": "https://www.facebook.com/reel/1895563678374223",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "claude-larping-hud-scenes",
+  "title": "Claude larping 九個儀表板小清單（影片 128 重製）",
+  "desc": "依 Artem Novitckii 的搞笑短片重製：列出九個把生活瑣事做成 Claude 任務控制台的場景，各自的虛構指標與笑點。不是真的 agent，也不會控制任何東西。",
+  "category": "搞笑與迷因",
+  "path": "claude-larping-hud-scenes/",
+  "source": "影片 128",
+  "sourceUrl": "https://www.facebook.com/reel/28962781493400358",
+  "added": "2026-12-12"
+ },
+ {
+  "id": "mcpmarket-skills-claims-check",
+  "title": "MCP Market 技能市集查核卡（影片 129 重製）",
+  "desc": "依 Tech by aly 的影片重製：列出 MCP Market 技能目錄的介紹、卡片上 388k 星數的真正意思、價格與安全性的查證狀態。不會連到市集，也不會安裝任何技能。",
+  "category": "Skills／MCP／工具",
+  "path": "mcpmarket-skills-claims-check/",
+  "source": "影片 129",
+  "sourceUrl": "https://www.facebook.com/reel/1472989091460832",
+  "added": "2026-12-12"
+ },
+ {
+  "id": "aitmpl-claude-code-templates-facts",
+  "title": "AITMPL 元件目錄查核卡（影片 130 重製）",
+  "desc": "依 UTech 的影片重製：列出 AITMPL（Claude Code Templates）「1,000+ 元件」「複製 CLI 指令」與畫面計數的查證狀態，以及留言「temp」引流。不會安裝元件或代為留言。",
+  "category": "Skills／MCP／工具",
+  "path": "aitmpl-claude-code-templates-facts/",
+  "source": "影片 130",
+  "sourceUrl": "https://www.facebook.com/reel/2443501919517274",
+  "added": "2026-12-12"
+ },
+ {
+  "id": "azaris-jarvis-claims-check",
+  "title": "Azaris／Jarvis 平台查核卡（影片 131 重製）",
+  "desc": "依 Luke Builds AI 的影片重製：列出 Azaris「不綁模型」「一鍵換模型記憶跟著走」「電話與通道」「1,000+ 工具」「免費」的查證狀態，以及留言「Azaris」引流。不會連到 Azaris 或代為留言。",
+  "category": "Agent 系統與編排",
+  "path": "azaris-jarvis-claims-check/",
+  "source": "影片 131",
+  "sourceUrl": "https://www.facebook.com/reel/1782242676390235",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "github-weekly-top5-stars-check",
+  "title": "GitHub 本週熱門前五名星數查核卡（影片 132 重製）",
+  "desc": "依奧微軟體的週榜影片重製，回答「他們有什麼功能所以多了很多星？」：列出 Orca、Strata、Magnitude、DESIGN.md 選集、OpenUI 的本週新增星數、功能與星數走勢，並區分已查證、影片說法與推測。不會安裝或 clone 任何東西。",
+  "category": "程式開發與品質",
+  "path": "github-weekly-top5-stars-check/",
+  "source": "影片 132",
+  "sourceUrl": "https://www.facebook.com/reel/1467938371629098",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "software-factory-101-layers",
+  "title": "Software Factory 101 四層說明卡（影片 133 重製）",
+  "desc": "依 ai.native.founder 的影片重製：依序介紹 loop、harness、factory、learning loop 四層，並列出查證狀態與留言「factory」引流。不會連到外部服務或代為留言。",
+  "category": "Agent 系統與編排",
+  "path": "software-factory-101-layers/",
+  "source": "影片 133",
+  "sourceUrl": "https://www.instagram.com/reel/Dgt5pjzNSI4/",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "control-ai-policy-dashboard-facts",
+  "title": "Control AI 法規儀表板查核卡（影片 134 重製）",
+  "desc": "依 Coding Withme 的影片重製：列出畫面上的 Control AI Policy Platform 儀表板、公開設計案例、下方程式碼與儀表板不符的查證狀態，以及留言「code」引流。不會連到外部服務或代為留言。",
+  "category": "前端與 UI 設計",
+  "path": "control-ai-policy-dashboard-facts/",
+  "source": "影片 134",
+  "sourceUrl": "https://www.facebook.com/reel/2111180039596891",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "vigil-soc-overview-facts",
+  "title": "Vigil SOC 總覽畫面查核卡（影片 135 重製）",
+  "desc": "依 Saroch Klongchu 的影片重製：對照說明文列出的 Vigil SOC 功能與公開倉庫的原始碼、agent 定義、整合清單，並標出「能自行」處理的人為把關與側欄差異。不會連到外部服務或執行任何資安操作。",
+  "category": "安全與治理",
+  "path": "vigil-soc-overview-facts/",
+  "source": "影片 135",
+  "sourceUrl": "https://www.facebook.com/watch/?v=1129064753518783",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "voicestudio-local-voice-facts",
+  "title": "VoiceStudio 本機語音工作室查核卡（影片 136 重製）",
+  "desc": "依 10xboost AndyLin 的 Reel 重製：對照說明文各項說法與 VoiceStudio 的 README、文件、發布頁和 Trendshift，包括星數、「單日新增 656 顆星」、功能、平台與授權限制。不會連到外部服務或生成、複製任何聲音。",
+  "category": "生產力與開源工具",
+  "path": "voicestudio-local-voice-facts/",
+  "source": "影片 136",
+  "sourceUrl": "https://www.facebook.com/reel/2274788176777149",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "obsidian-larp-monitors-facts",
+  "title": "Obsidian larp 多螢幕桌面查核卡（影片 137 重製）",
+  "desc": "依 Ali Harman 的 Reel 重製：列出畫面上各螢幕的內容、Obsidian 是否可確認，以及沒有公開來源的狀態。不會連到外部服務。",
+  "category": "搞笑與迷因",
+  "path": "obsidian-larp-monitors-facts/",
+  "source": "影片 137",
+  "sourceUrl": "https://www.facebook.com/reel/1478399864367647",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "phoenix-option-radar-facts",
+  "title": "Phoenix Screener Option Buyer & Seller Radar 查核卡（影片 138 重製）",
+  "desc": "依 Finance With Prabhu 的 Reel 重製：列出說明文各項主張與 Phoenix Screener 官網的對照結果，以及影片畫面看得到什麼。不會連到外部服務。",
+  "category": "金融與交易",
+  "path": "phoenix-option-radar-facts/",
+  "source": "影片 138",
+  "sourceUrl": "https://www.facebook.com/reel/3555672711308076",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "apex-tree-feature-map-facts",
+  "title": "The APEX tree 功能地圖查核卡（影片 139 重製）",
+  "desc": "依 Reznikov Engineering 的 Reel 重製：列出說明文各項主張、畫面內容，以及和 APEX-UI（SEQ 0041）與作者其他公開貼文的對照結果。不會連到外部服務。",
+  "category": "前端與 UI 設計",
+  "path": "apex-tree-feature-map-facts/",
+  "source": "影片 139",
+  "sourceUrl": "https://www.facebook.com/reel/1874032257343066",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "polymarket-quant-volatility-dashboard-facts",
+  "title": "Polymarket Quant Volatility Stack 儀表板查核卡（影片 140 重製）",
+  "desc": "依 Dhar Lucero 的影片重製：列出說明文各項主張、畫面數字，以及和 Polymarket @antsaslyku 公開資料與第三方追蹤站的對照結果。不會連到外部服務。",
+  "category": "金融與交易",
+  "path": "polymarket-quant-volatility-dashboard-facts/",
+  "source": "影片 140",
+  "sourceUrl": "https://www.facebook.com/reel/1729447455204177",
+  "added": "2026-12-24"
+ }
 ]

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The APEX tree 功能地圖查核卡（影片 139 重製）</title>
+<style>
+  :root {
+    --bg: #f3f1ea; --card: #fffcf6; --line: #d8d3c6; --text: #22201b;
+    --muted: #6f6a60; --bright: #111; --accent: #2c2b25; --done: #1f6b4a;
+    --warn: #8a4b12; --ok: #1f6b4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: #163f8a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; color: var(--bright); }
+  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .banner {
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 12px 0 16px;
+    background: #efe8d8; border: 1px solid #d3c7a8;
+  }
+  button {
+    font: inherit; background: #fff; color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step.done { border-color: var(--done); }
+  .step .k { font-size: 11px; color: var(--muted); }
+  .step .t { font-weight: 600; }
+  .explain { min-height: 8em; font-size: 14px; margin: 0; }
+  .explain .tag { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line); }
+  .tag.ok { color: var(--ok); border-color: #b7d4c4; background: #eef6f1; }
+  .tag.warn { color: var(--warn); border-color: #e2c4a4; background: #f8efe4; }
+  .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+  <h1>The APEX tree 功能地圖查核卡（影片 139 重製）<small>依影片 139 重製，不是 The APEX tree 本體，也不會連到外部服務</small></h1>
+  <div class="banner">查核時間是 2026-12-24 台北時間。依影片畫面、說明文、作者其他公開貼文與 GitHub。說明文沒有連結，也沒有留言換連結。</div>
+  <div class="row">
+    <button class="primary" id="play" type="button">播放一輪</button>
+    <button id="step" type="button">下一則</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>查核步驟（示意）</h2><div class="steps" id="steps"></div></div>
+    <div class="card"><h2>這一則</h2><p class="explain" id="explain"></p></div>
+  </div>
+  <p class="foot">來源：影片 139。<a href="https://www.facebook.com/reel/1874032257343066">Facebook Reel</a>。相關公開來源：<a href="https://github.com/RubenM1990/APEX-UI">RubenM1990/APEX-UI</a>（SEQ 0041）。</p>
+</div>
+<script>
+const stepsEl = document.getElementById("steps");
+const explainEl = document.getElementById("explain");
+let i = 0;
+let timer = null;
+const STEPS = [
+  {k:"01", t:"說明文：規劃三個接下來的版本", tag:"ok", tagText:"有說明", html:"說明文說作者想讓三個接下來的版本做得又快又有效率，所以正在把每個功能畫成地圖，決定哪個功能放進哪個版本。"},
+  {k:"02", t:"三個版本名稱", tag:"ok", tagText:"畫面對得上", html:"說明文列出 Apex Core 0、Apex Lite、Apex Pro；畫面上的三個主節點是 APEX Core 0、APEX Lite、APEX Pro。"},
+  {k:"03", t:"沒有連結，也沒有留言換連結", tag:"ok", tagText:"不標 ⚠️", html:"說明文沒有連結，也沒有留言關鍵字，所以不標 ⚠️。"},
+  {k:"04", t:"作者與 Apex 專案", tag:"ok", tagText:"已查證", html:"站內 SEQ 0041 記錄 Reznikov Engineering 的 Apex。公開倉庫 RubenM1990/APEX-UI 仍在，2026-12-24 查詢為 201 星、MIT。"},
+  {k:"05", t:"Core 0、Lite、Pro 是三個版本", tag:"warn", tagText:"部分可查證", html:"作者其他公開貼文寫 Apex 從零重建成三個商業版本：Core 0 免費、source available、可自行架設；Lite 與 Pro 由官方代管。"},
+  {k:"06", t:"畫面是功能地圖", tag:"ok", tagText:"看得到", html:"螢幕標題是 The APEX tree，是節點圖編輯器，三個主節點往下連出許多功能節點，並有顏色圖例。"},
+  {k:"07", t:"沿用、新做或升級的決定", tag:"warn", tagText:"無法逐一確認", html:"圖例有區分升級或沿用等狀態，但節點文字太小，也沒有公開的地圖可以比對。"},
+  {k:"08", t:"節點圖編輯器是什麼工具", tag:"warn", tagText:"無法確認", html:"畫面沒有顯示工具名稱或網址。"},
+  {k:"09", t:"Core 0 原始碼是否公開", tag:"warn", tagText:"未查到", html:"GitHub 上沒有找到 Reznikov Engineering 的 Core 0 或 Kalmex 公開倉庫。"},
+  {k:"10", t:"與 SEQ 0041 的關係", tag:"ok", tagText:"分開收錄", html:"SEQ 0041 是同一作者的 APEX-UI 介面截圖；這支是後來規劃三個版本的功能地圖影片，畫面不同，互相參照。"}
+];
+
+function paint(active) {
+  stepsEl.innerHTML = STEPS.map((s, n) => {
+    const cls = n === active ? 'step on' : (n < active ? 'step done' : 'step');
+    return `<button class="${cls}" type="button" data-i="${n}"><div class="k">${s.k}</div><div class="t">${s.t}</div></button>`;
+  }).join('');
+  const s = STEPS[active];
+  explainEl.innerHTML = `<span class="tag ${s.tag}">${s.tagText}</span>${s.html}`;
+  i = active;
+}
+function play() {
+  stop();
+  paint(0);
+  let n = 0;
+  timer = setInterval(() => {
+    n += 1;
+    if (n >= STEPS.length) { stop(); return; }
+    paint(n);
+  }, 2200);
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function next() { stop(); paint((i + 1) % STEPS.length); }
+function reset() { stop(); paint(0); }
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('step').addEventListener('click', next);
+document.getElementById('reset').addEventListener('click', reset);
+stepsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  stop();
+  paint(Number(b.dataset.i));
+});
+paint(0);
+</script>
+</body>
+</html>
+
