@@ -444,3 +444,39 @@ SkillSpector：沒有執行。沒有找到這個儀表板的公開倉庫或 skil
 互動重現：[control-ai-policy-dashboard-facts](https://wiki.singularityengine.dev/demos/control-ai-policy-dashboard-facts/)（查核卡，列出畫面上的儀表板、公開設計案例與程式碼不符的查證狀態，以及留言「code」引流；不會連到外部服務，也不會代為留言）。GIF：約 0.2 秒開場的法令關聯扇形與詳情卡、約 1.5 秒星座圖全景、約 3.2 秒 Constitution 中心、約 4.3 秒 BI ANALYSIS 分析卡、約 6.2 秒 Federal Decree-Law 節點；影片沒有片尾字卡。token 用量未提供。
 
 ![Control AI Policy Platform 儀表板：法令關聯扇形、星座圖、分析卡與法令節點](../assets/gifs/v123-control-ai-policy-dashboard.gif)
+
+### 0183　[Reznikov Engineering：The APEX tree，把功能分配到 Apex Core 0、Apex Lite、Apex Pro 三個版本的功能地圖](https://www.facebook.com/reel/1874032257343066)
+
+Reznikov Engineering 的約 21 秒直式 Reel。說明文說作者想讓接下來三個版本（Apex Core 0、Apex Lite、Apex Pro）做得又快又有效率，所以正在把每個功能畫成地圖，決定哪個功能放進哪個版本、哪些可以沿用目前的 Apex、哪些要重新做或升級。畫面是對著桌上螢幕拍的實拍：螢幕上是一個叫「The APEX tree」的節點圖編輯器，上方橫排 APEX Core 0、APEX Lite、APEX Pro 三個主節點，各自往下連出許多功能節點，節點之間有大量曲線連線。鏡頭在圖上平移、縮放，最後停在 APEX Core 0 那一支。說明文沒有連結，也沒有留言換連結，不標 ⚠️。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 開發過程紀錄・部分可查證（同一作者 Reznikov Engineering 確實在做 Apex，公開的 APEX-UI 介面倉庫仍在；作者其他貼文把 Core 0、Lite、Pro 描述成三個版本，Core 0 是免費、source available、可自行架設的版本；這張功能地圖本身沒有公開，節點文字太小無法逐一核對） | APEX-UI 201（2026-12-24 查詢；0041 收錄時為 158） | [影片 139](https://www.facebook.com/reel/1874032257343066) |
+
+Reznikov Engineering 上傳的約 21.4 秒直式 Facebook Reel（1440×2560、AV1；info.json 的 timestamp 為 1791491132，即 2026-10-09 04:25:32 Asia/Taipei；upload_date 欄為 20261008；擷取時顯示約 2,723 次觀看，標題欄寫 6.4K views · 62 reactions）。Brian 在 2026-12-24 11:28 從手機傳來分享連結 https://www.facebook.com/share/r/1EHy1TiMtT/，沒有經 LINE；解析後的 Reel id 為 1874032257343066。有音訊（積分響度 −14.1 LUFS），是背景音樂；用箱子上的 faster-whisper（small）聽寫沒有得到任何語音，沒有旁白。這不是演講。Facebook 頁面標題為「The APEX Tree: Mapping Features for APEX Core 0, Lite, and Pro Build」。
+
+說明文：I want the build of the 3 upcoming versions to be quick and efficient, so i am mapping every feature, deciding which goes where, what can i use from my current Apex and what needs a new build or an upgrade. Apex Core 0 / Apex Lite / Apex Pro ⏳ #aiassistant #buildinpublic #jarvis #aidevelopment #automation。沒有連結、沒有留言關鍵字。
+
+畫面：
+- 螢幕頂端標題「The APEX tree」，副標大意是核心分支往下定義每個版本的功能，旁邊有 Lite experience、Code routines、Feature checklist 等分頁，以及版本下拉選單（顯示 All）。
+- 標題下方有一行圖例，用顏色區分版本分支、升級或沿用、建置依賴、範圍核准等狀態；另有一行說明拖曳節點、連接埠拉線、多選等操作方式。
+- 約 0–12 秒：三個主節點 APEX Core 0、APEX Lite、APEX Pro 橫排在上方，APEX Core 0 在左、APEX Lite 在中、APEX Pro 在右，底下掛著許多功能節點，連線密集。
+- 約 14–18 秒：鏡頭平移、縮放，圖的不同區域輪流出現在畫面中央。
+- 約 19–21 秒：停在 APEX Core 0 那一支，底下可看到 Coordinate tasks and specialists、Approximate personalisation 之類的節點，但多數節點文字太小，無法逐一辨識。
+- 影片沒有片尾字卡。
+
+查證（2026-12-24 台北時間）：
+- 「Apex」與作者：已查證。站內 SEQ 0041 記錄 Reznikov Engineering（Ruben Mouradian）的 Apex，是 JARVIS 風格的 AI 幕僚長；公開倉庫 https://github.com/RubenM1990/APEX-UI 仍在，GitHub API 顯示 201 星、84 個 fork、MIT，最後推送 2026-09-11。官網 https://apex-eng.ai/ 也介紹 Apex 為 autonomous AI chief of staff。
+- 「3 個接下來的版本：Apex Core 0、Apex Lite、Apex Pro」：部分可查證。作者其他公開貼文寫，Apex 在五個月開發後從零重建成三個商業版本：Core 0 免費、開源（另一則寫 source available），給技術使用者；Lite 由官方代管，一個使用者、一間公司；Pro 由官方代管，2 間公司、每間最多 5 個使用者，並有 Builder。畫面上的三個主節點名稱與說明文一致。
+- 「mapping every feature」：畫面可看出是功能地圖，但內容無法逐一核對。螢幕上確實是節點圖編輯器，節點是功能，但文字太小，也沒有公開的地圖可以比對。
+- 「哪些沿用目前的 Apex、哪些要新做或升級」：畫面有圖例區分升級或沿用等狀態，但無法確認每個節點的決定。
+- 這個節點圖編輯器是什麼工具：無法確認。畫面沒有顯示工具名稱或網址。
+- Core 0 是否已公開原始碼：未查到。GitHub 上沒有找到 Reznikov Engineering 的 Core 0 或 Kalmex 公開倉庫；作者頁面簡介寫 Built Apex | Building Kalmex，較晚的貼文把這個產品稱為 Kalmex。
+
+SkillSpector：沒有執行。這支 Reel 沒有連結倉庫；相關的 APEX-UI 倉庫屬於 SEQ 0041。
+
+相近條目：SEQ 0041「Apex：JARVIS 風 AI 幕僚長介面」（前端與 UI 設計）是同一作者、同一個 Apex 專案，但來源是截圖，內容是公開的 APEX-UI 介面原始碼；這支是後來規劃三個版本的功能地圖影片，畫面不同，所以分開收錄，互相參照。
+
+互動重現：[apex-tree-feature-map-facts](https://wiki.singularityengine.dev/demos/apex-tree-feature-map-facts/)（查核卡，列出說明文各項主張、畫面內容與查證結果；不會連到外部服務）。GIF：約 0.5 秒、4 秒、10 秒、14 秒、16 秒、18 秒、21 秒的螢幕實拍；影片沒有片尾字卡。token 用量未提供。
+
+![The APEX tree：螢幕上的節點圖，APEX Core 0、APEX Lite、APEX Pro 三個主節點往下連出功能節點](../assets/gifs/v128-apex-tree-feature-map.gif)
