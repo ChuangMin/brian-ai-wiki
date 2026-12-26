@@ -6,7 +6,7 @@
 
 [Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (524 nodes, 1122 edges).
 
-[Games](../games/index.html) — interactive web mini-games (Motion Ski, etc.).
+[Games](../games/index.html) — interactive web mini-games (Motion Ski, Motion Surf, etc.).
 
 Brian's public wiki. It collects AI tools and viewpoints from Facebook videos, screenshots, and recommendation lists, files them by topic, and marks credibility such as engagement bait and concept animation. New videos keep getting added.
 
