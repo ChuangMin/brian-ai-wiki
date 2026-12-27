@@ -117,6 +117,10 @@ button:focus-visible{outline:.7vh solid #ff7a5c;outline-offset:.5vh}
 #set label input:checked+span small{color:#33506a}
 #set small{display:block}
 [hidden]{display:none!important}
+#pauseBtn{position:fixed;right:5vw;bottom:4.5vh;z-index:4;margin:0;padding:1.1vh 2vh;font:inherit;font-size:2.7vh;font-weight:700;color:#fff;background:linear-gradient(90deg,#c98a00 calc(var(--p,0)*100%),#16302fd9 0);border:.3vh solid #ffffff66;border-radius:1.2vh;cursor:pointer}
+#resume{position:fixed;inset:0;z-index:6;display:grid;place-items:center;font-size:34vh;font-weight:900;color:#fff;text-shadow:0 1vh 3vh #000a;background:#0004}
+#pauseBtn[hidden],#resume[hidden]{display:none}
+body.halt #hud,body.halt #cls,body.halt #beat,body.halt #bars,body.halt #fix,body.halt #msg,body.halt .pop,body.halt #dist{visibility:hidden}
 </style>
 </head>
 <body>
@@ -127,6 +131,7 @@ button:focus-visible{outline:.7vh solid #ff7a5c;outline-offset:.5vh}
 <canvas id="cam" width="320" height="240"></canvas>
 <div id="dist" hidden><div id="distBar"><i id="dm0"></i><i id="dm1"></i></div><div id="distText"></div></div>
 <div id="msg" role="status"></div>
+<button id="pauseBtn" hidden><span>暫停（P）</span></button><div id="resume" hidden></div>
 <div id="song"></div>
 <div id="cue0" class="cue"></div><div id="cue1" class="cue"></div>
 <div id="m0" class="pop"></div><div id="m1" class="pop"></div>
@@ -160,7 +165,7 @@ button:focus-visible{outline:.7vh solid #ff7a5c;outline-offset:.5vh}
       <label><input type="radio" name="mins" value="3"><span>3 分鐘</span></label></fieldset>
   </div>
   <div id="buttons"><button id="camBtn">用攝影機玩</button><button id="keyBtn" class="alt">用鍵盤試玩</button><button id="qBtn" class="alt">畫質：自動</button></div>
-<div id="ver">桌球第 3 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
+<div id="ver">桌球第 4 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
   <div id="tabs"><button data-tab="moves">動作</button><button data-tab="foes">對手</button><button data-tab="board">排行榜</button><button data-tab="log">紀錄</button><button data-tab="set">設定</button></div>
   <div id="moves"></div><div id="foes" hidden><div class="q" id="foeList"></div></div><div id="board" hidden></div><div id="log" hidden></div>
   <div id="set" hidden><h2>畫質</h2><div class="q">
@@ -268,7 +273,7 @@ $('moves').innerHTML = '<table>' + [
 
 /* ===== 聲音 ===== */
 let ac;
-function initAudio(){ try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); startMusic(); } catch {} }
+function initAudio(){ try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running' && !halt) ac.resume(); startMusic(); } catch {} }
 function beep(f, d=0.12, type='sine', to=f){
   if (!ac) return;
   const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime;
@@ -332,7 +337,7 @@ setMusic(musicOn); $('music').onchange = e => { initAudio(); setMusic(e.target.c
 for (const ev of ['pointerdown','keydown']) addEventListener(ev, initAudio);     // 瀏覽器規定：按過一次才能出聲
 let hiddenTimer = 0;
 document.addEventListener('visibilitychange', () => {
-  if (ac) document.hidden ? ac.suspend() : ac.resume();
+  if (ac) document.hidden ? ac.suspend() : halt || ac.resume();
   clearTimeout(hiddenTimer); if (document.hidden) hiddenTimer = setTimeout(() => { if (video.srcObject) toMenu(); }, 120000);   // 視窗藏起來兩分鐘就關攝影機
 });
 
@@ -347,6 +352,7 @@ addEventListener('keydown', e => {
     const x = (keys[l[1]]?1:0)-(keys[l[0]]?1:0); swing(p, 6.5, x*.8, k === ' ' ? .3 : up ? .6 : -.6); if (!x) p.swDx = -1;
   }
   keys[k] = true;
+  if (!e.repeat && k === 'p' && state === 'play') togglePause();                 // P：暫停、繼續
   if (e.key === 'Escape') toMenu();
   if (k === 'm') setMusic(!musicOn);
   if (k === 'g') { cycleQuality(); toast(qLabel()); }   // 切換畫質
@@ -693,7 +699,7 @@ function updatePick(dt, now){
 }
 
 /* ===== 流程 ===== */
-function setState(s){ if (s !== 'play') heat = .3; state = s; stateT = 0; handsT = 0; armed0 = false; }
+function setState(s){ dropHalt(); if (s !== 'play') heat = .3; state = s; stateT = 0; handsT = 0; armed0 = false; }
 let armed0 = false;                                             // 進入準備畫面後，手要先放下過一次
 const handOf = [1,1];                                           // 每個人用哪隻手：0 左手、1 右手
 function panel(title, html, buttons){
@@ -709,8 +715,8 @@ function toMenu(){
 }
 function toReady(){
   hidePick(); if (!duo()) unlock(); rkRef = [null,null]; rkTry = [null,null]; setState('ready'); $('split').hidden = true; cam.style.display = 'block';
-  duo() ? panel('兩個人並排站好', '面對電視，左邊的人看左半邊畫面，右邊的人看右半邊。<br><b>中間隔兩大步</b>，手伸直也碰不到對方。<br>想用哪隻手打，就把<b>那隻手舉高</b>，兩個人一起舉。<br><span id="rkTip"></span><br><b id="same" style="color:#ffc83d"></b>', false)
-        : panel('站到畫面中間', '往後退，讓右上角看得到你的上半身和雙手。<br>左右各留一大步，手伸直不會打到東西。<br>想用哪隻手打，就把<b>那隻手舉高</b>，舉手的人就是玩家。<br>旁邊可以有人看，但不要擋在你前面。<br><span id="rkTip"></span>', false);
+  duo() ? panel('兩個人並排站好', '面對電視，左邊的人看左半邊畫面，右邊的人看右半邊。<br><b>中間隔兩大步</b>，手伸直也碰不到對方。<br>想用哪隻手打，就把<b>那隻手舉高</b>，兩個人一起舉。<br>要暫停：<b>雙手抱胸</b>，停一秒。<br><span id="rkTip"></span><br><b id="same" style="color:#ffc83d"></b>', false)
+        : panel('站到畫面中間', '往後退，讓右上角看得到你的上半身和雙手。<br>左右各留一大步，手伸直不會打到東西。<br>想用哪隻手打，就把<b>那隻手舉高</b>，舉手的人就是玩家。<br>旁邊可以有人看，但不要擋在你前面。<br>要暫停：<b>雙手抱胸</b>，停一秒。<br><span id="rkTip"></span>', false);
 }
 function toCount(){
   hidePick();
@@ -804,7 +810,7 @@ function feel(i, b, now, rk){
   const a = vh/CONFIG.swingAt, c = vr/CONFIG.racketAt, tr = c > a ? p.trR : p.trH, k = Math.max(a,c), v = k*CONFIG.swingAt; if (k <= 1) return; const l = Math.hypot(...tr.v)||1;
   if (now > p.swCd && state === 'play') { p.swCd = now+320; swing(p, v, tr.v[0]/l, tr.v[1]/l); } else if (p.swing && v > p.swing.v) Object.assign(p.swing, {v, dx:tr.v[0]/l, dy:tr.v[1]/l});
 }
-function swing(p, v, dx, dy){ p.swing = {v, dx, dy}; p.sw = 1; p.swDx = dx; if (state === 'play') beep(180,.09,'sine',90); }
+function swing(p, v, dx, dy){ if (halt) return; p.swing = {v, dx, dy}; p.sw = 1; p.swDx = dx; if (state === 'play') beep(180,.09,'sine',90); }
 // 每一格更新球拍的位置
 function move(p, dt){
   const old = p.bx; let tx, ty = 1.08;
@@ -979,7 +985,7 @@ function watchSpeed(ms, active){
 }
 // 省資源：比賽和選擇時最多約 60 張，選單 30 張；太久沒人動就休息
 let lastUse = 0, asleep = false;
-const wake = () => { lastUse = performance.now(); if (asleep) { asleep = false; if (!document.hidden) ac?.resume(); } };
+const wake = () => { lastUse = performance.now(); if (asleep) { asleep = false; if (!document.hidden && !halt) ac?.resume(); } };
 for (const ev of ['pointermove','pointerdown','keydown']) addEventListener(ev, wake, {passive:true});
 function rest(now){
   const busy = state === 'play' || state === 'count';
@@ -987,12 +993,30 @@ function rest(now){
   if (state !== 'menu' && !busy && mode === 'cam' && now - lastUse > 180000) { toMenu(); toast('三分鐘沒有人，已經關閉攝影機'); }
   if (!asleep && !busy && now - lastUse > 300000) { asleep = true; ac?.suspend(); }
 }
+/* ===== 暫停 =====
+   三種方法：按畫面上的「暫停」、按  P 、或在鏡頭前雙手抱胸（手放到對側肩膀）停一秒。繼續前倒數三秒 */
+let halt = false, resumeT = 0, haltT = 0, crossT = 0;
+function dropHalt(){ if (!halt) return; halt = false; resumeT = 0; hidePick(); document.body.classList.remove('halt'); $('resume').hidden = true; if (!document.hidden) ac?.resume(); }
+function pauseGame(){ if (state !== 'play' || halt) return; halt = true; resumeT = haltT = crossT = 0; for (const k in keys) keys[k] = false; ac?.suspend(); document.body.classList.add('halt'); showPause(); }
+function showPause(){ $('resume').hidden = true; showPick('暫停中', mode === 'cam' ? '舉起一隻手，移到選項上停一下，也可以按 P 繼續' : '點選項，或按 P 繼續', [{label:'繼續', sub:'倒數三秒後開始', fn:resumeGame}, {label:'重新開始', sub:'這一局重來', fn:toCount}, {label:'回主選單', sub:'這一局不算分', fn:toMenu}], [musicItem()]); armed = false; stuck = 0; anchor = null; }
+function resumeGame(){ if (!halt || resumeT > 0) return; resumeT = 3; hidePick(); $('resume').hidden = false; ac?.resume(); }
+function togglePause(){ if (!halt) pauseGame(); else if (resumeT > 0) { resumeT = 0; ac?.suspend(); showPause(); } else resumeGame(); }
+// 雙手抱胸：左右手腕交叉，高度在肩膀附近
+const crossed = b => { const a = b.wr, d = b.wr[0].x-b.wr[1].x, up = w => w.ok && w.y > b.y-b.w*.35 && w.y < b.y+b.w*.8; return up(a[0]) && up(a[1]) && Math.sign(d) !== (b.lm[11].x < b.lm[12].x ? 1 : -1) && Math.abs(d) > b.w*.4; };
+function pauseTick(dt, now){
+  const btn = $('pauseBtn'), show = state === 'play' && !halt; if (btn.hidden === show) btn.hidden = !show;
+  if (state !== 'play') { crossT = 0; return false; }
+  if (!halt) { const yes = mode === 'cam' && !(false) && PS.some(p => inView(p.i,now) && crossed(bodies[p.i])); crossT = yes ? crossT+dt : Math.max(0,crossT-dt*2); btn.style.setProperty('--p', Math.min(1,crossT)); if (crossT >= 1) { beep(520,.15,'triangle',390); pauseGame(); } return halt; }
+  haltT += dt; if (resumeT > 0) { resumeT -= dt; const t = String(Math.max(1,Math.ceil(resumeT))); if ($('resume').textContent !== t) { $('resume').textContent = t; beep(440); } if (resumeT <= 0) { dropHalt(); return false; } return true; }
+  if (mode === 'cam') updatePick(dt, now); if (haltT > 600) toMenu(); return true;      // 暫停超過十分鐘就結束，關掉攝影機
+}
+$('pauseBtn').onclick = e => { e.currentTarget.blur(); pauseGame(); };
 function loop(now){
-  const active = state === 'play' || state === 'count' || state === 'pick' || !$('set').hidden, gap = asleep ? 200 : active ? 12 : 29;
+  const active = state === 'play' || state === 'count' || state === 'pick' || !$('set').hidden, gap = asleep ? 200 : halt && !resumeT ? 45 : active ? 12 : 29;
   if (now - last < gap) { requestAnimationFrame(loop); return; }
-  rest(now); watchSpeed(now - last, active);
+  rest(now); watchSpeed(now - last, active && !halt);
   const dt = Math.max(.001, Math.min(.08, (now - last)/1000)); last = now;
-  try { if (mode === 'cam' && video.srcObject) readPose(now); showDist(dt, now); update(dt, now); view && qNow !== 'simple' ? view.render(dt) : draw(dt); } catch (e) { console.error(e); }
+  try { if (mode === 'cam' && video.srcObject) readPose(now); showDist(dt, now); const held = pauseTick(dt, now); if (!held) update(dt, now); const rd = held ? 1e-4 : dt; view && qNow !== 'simple' ? view.render(rd) : draw(rd); } catch (e) { console.error(e); }
   requestAnimationFrame(loop);
 }
 /* ===== 3D 畫面（three.js）。載入失敗時自動改用上面的平面畫面 ===== */

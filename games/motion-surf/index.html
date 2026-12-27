@@ -14,6 +14,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0c3042;color:#fff;fon
 #hud b{display:block;font-size:6vh;line-height:1.05;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
 #hud .sc b{color:#12304a}
 #cam{position:fixed;right:5vw;top:5vh;width:20vw;border-radius:1.4vh;border:.5vh solid #fff;background:#12304a;display:none;z-index:2}
+#dist{position:fixed;right:5vw;width:20vw;z-index:2;margin-top:1vh;text-align:center;color:#fff}
+#distBar{position:relative;height:2vh;border-radius:1vh;border:.3vh solid #fff}
+#distBar i{position:absolute;top:-1vh;width:1.4vh;height:3.6vh;margin-left:-.7vh;border-radius:.7vh;background:#fff;border:.35vh solid #12304a}
+#dm1{background:#7cc4ff!important}
+#distText{display:inline-block;margin-top:1.4vh;padding:.5vh 1.6vh;border-radius:1vh;background:#12304a;font-size:2.9vh;font-weight:700}
+#dist.ok #distText{background:#1f8a4c}
+#dist.bad #distText{background:#d6331f;font-size:4.6vh;font-weight:900;white-space:nowrap}
 #msg{position:fixed;left:0;right:0;top:23vh;text-align:center;font-size:9.5vh;font-weight:900;color:#ffd23d;-webkit-text-stroke:1.8vh #12304a;paint-order:stroke fill;pointer-events:none}
 #song{position:fixed;left:5vw;bottom:5vh;padding:1.2vh 2.4vh;border-radius:1.2vh;background:#0c3042;color:#fff;font-size:3vh;font-weight:700;opacity:0;transition:opacity .4s;pointer-events:none}
 #song.on{opacity:1}
@@ -97,6 +104,10 @@ button:focus-visible{outline:.7vh solid #ff7a5c;outline-offset:.5vh}
 #set label input:checked+span small{color:#33506a}
 #set small{display:block}
 [hidden]{display:none!important}
+#pauseBtn{position:fixed;right:5vw;bottom:4.5vh;z-index:4;margin:0;padding:1.1vh 2vh;font:inherit;font-size:2.7vh;font-weight:700;color:#fff;background:linear-gradient(90deg,#c98a00 calc(var(--p,0)*100%),#16302fd9 0);border:.3vh solid #ffffff66;border-radius:1.2vh;cursor:pointer}
+#resume{position:fixed;inset:0;z-index:6;display:grid;place-items:center;font-size:34vh;font-weight:900;color:#fff;text-shadow:0 1vh 3vh #000a;background:#0004}
+#pauseBtn[hidden],#resume[hidden]{display:none}
+body.halt #hud,body.halt #cls,body.halt #beat,body.halt #bars,body.halt #fix,body.halt #msg,body.halt .pop,body.halt #dist{visibility:hidden}
 </style>
 </head>
 <body>
@@ -104,7 +115,9 @@ button:focus-visible{outline:.7vh solid #ff7a5c;outline-offset:.5vh}
 <canvas id="gl" hidden></canvas>
 <div id="hud" hidden><div class="sc"><span id="who0">分數</span><b id="score">0</b></div><div class="sc p2" id="hud2" hidden><span id="who1"></span><b id="score2">0</b></div><div>剩餘秒數<b id="time">60</b></div><div id="speedBox">時速<b id="speed">0</b></div><div>浪高<b id="slope">0 m</b></div><div id="comboBox">連續成功<b id="combo">0</b></div></div>
 <canvas id="cam" width="320" height="240"></canvas>
+<div id="dist" hidden><div id="distBar"><i id="dm0"></i><i id="dm1"></i></div><div id="distText"></div></div>
 <div id="msg" role="status"></div>
+<button id="pauseBtn" hidden><span>暫停（P）</span></button><div id="resume" hidden></div>
 <div id="song"></div>
 <div id="cue"></div>
 <div id="m0" class="pop"></div><div id="m1" class="pop"></div>
@@ -134,7 +147,7 @@ button:focus-visible{outline:.7vh solid #ff7a5c;outline-offset:.5vh}
       <label><input type="radio" name="mins" value="3"><span>3 分鐘</span></label></fieldset>
   </div>
   <div id="buttons"><button id="camBtn">用攝影機玩</button><button id="keyBtn" class="alt">用鍵盤試玩</button><button id="qBtn" class="alt">畫質：自動</button></div>
-<div id="ver">衝浪第 1 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
+<div id="ver">衝浪第 4 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
   <div id="tabs"><button data-tab="moves">動作</button><button data-tab="board">排行榜</button><button data-tab="log">紀錄</button><button data-tab="set">設定</button></div>
   <div id="moves"></div><div id="board" hidden></div><div id="log" hidden></div>
   <div id="set" hidden><h2>畫質</h2><div class="q">
@@ -229,7 +242,7 @@ $('moves').innerHTML = '<table>' + [
 
 /* ===== 聲音 ===== */
 let ac;
-function initAudio(){ try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); startMusic(); } catch {} }
+function initAudio(){ try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running' && !halt) ac.resume(); startMusic(); } catch {} }
 function beep(f, d=0.12, type='sine', to=f){
   if (!ac) return;
   const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime;
@@ -293,7 +306,7 @@ setMusic(musicOn); $('music').onchange = e => { initAudio(); setMusic(e.target.c
 for (const ev of ['pointerdown','keydown']) addEventListener(ev, initAudio);     // 瀏覽器規定：按過一次才能出聲
 let hiddenTimer = 0;
 document.addEventListener('visibilitychange', () => {
-  if (ac) document.hidden ? ac.suspend() : ac.resume();
+  if (ac) document.hidden ? ac.suspend() : halt || ac.resume();
   clearTimeout(hiddenTimer); if (document.hidden) hiddenTimer = setTimeout(() => { if (video.srcObject) toMenu(); }, 120000);   // 視窗藏起來兩分鐘就關攝影機
 });
 
@@ -303,10 +316,11 @@ addEventListener('keydown', e => {
   if (e.target.type === 'text') return;
   if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key) && (state === 'play' || state === 'count')) e.preventDefault();
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-  if (!e.repeat && (k === 'ArrowUp' || (k === ' ' && PS.length < 2))) PS[PS.length-1].jumpQ = true;
+  if (!e.repeat && !halt && (k === 'ArrowUp' || (k === ' ' && PS.length < 2))) PS[PS.length-1].jumpQ = true;
   if (!e.repeat && k === 'w' && PS.length > 1) PS[0].jumpQ = true;
-  if (!e.repeat && state === 'play' && introT > 0) for (const p of PS) { const l = PS.length < 2 || p.i ? 'ArrowLeft' : 'a', q = PS.length < 2 || p.i ? 'ArrowRight' : 'd'; if (k === l || k === q) stroke(p, k === l ? 1 : -1); }
+  if (!e.repeat && !halt && state === 'play' && introT > 0) for (const p of PS) { const l = PS.length < 2 || p.i ? 'ArrowLeft' : 'a', q = PS.length < 2 || p.i ? 'ArrowRight' : 'd'; if (k === l || k === q) stroke(p, k === l ? 1 : -1); }
   keys[k] = true;
+  if (!e.repeat && k === 'p' && state === 'play') togglePause();                 // P：暫停、繼續
   if (e.key === 'Escape') toMenu();
   if (k === 'm') setMusic(!musicOn);
   if (k === 'g') { cycleQuality(); toast(qLabel()); }   // 切換畫質
@@ -318,13 +332,33 @@ addEventListener('keyup', e => { keys[e.key.length === 1 ? e.key.toLowerCase() :
 
 /* ===== 攝影機與姿勢 ===== */
 let landmarker, lastVideo = -1, bodies = [null,null], seen = [0,0], poseAt = 0, poseCost = 0, poses = 1, posesBusy = false, handsT = 0;
+// 距離：用身體在畫面裡的大小來判斷。near、far 是可以玩的範圍（肩寬佔畫面高度的比例）
+const RANGE = () => duo() ? {near:.215, far:.075} : {near:.27, far:.085};
+function distOf(b){ const q = RANGE(), nose = b.lm[0].y, hip = (b.lm[23].y+b.lm[24].y)/2; return b.w > q.near || nose < .06 || hip > 1.02 ? 1 : b.w < q.far ? -1 : 0; }      // 1 太近、-1 太遠、0 剛好
+const DTEXT = {'1':'太近了，往後退', '-1':'太遠了，往前走', '0':'距離剛好'};
+let waitT = 0, distBad = 0, lastDist = 0;
+function showDist(dt, now){                                       // 小畫面下方的距離指示；不對超過一秒就放大提醒
+  const el = $('dist'), on = mode === 'cam' && ['pick','ready','count','play'].includes(state) && cam.style.display !== 'none'; el.hidden = !on; if (!on) return;
+  const n = duo() ? 2 : 1, who = state === 'pick' ? (ptr && now-peopleT < 700 ? [ptr] : []) : [0,1].slice(0,n).filter(i => inView(i,now)).map(i => bodies[i]);
+  el.style.top = cam.getBoundingClientRect().bottom + 'px'; const q = RANGE(), lo = Math.log(q.far*.55), hi = Math.log(q.near*1.5), at = v => clamp((hi-Math.log(v))/(hi-lo),.02,.98)*100;
+  $('distBar').style.background = `linear-gradient(90deg,#e2452f 0 ${at(q.near)}%,#35c46a ${at(q.near)}% ${at(q.far)}%,#f0a52b ${at(q.far)}% 100%)`;
+  [0,1].forEach(k => { const m = $('dm'+k), b = who[k]; m.hidden = !b; if (b) m.style.left = at(b.w) + '%'; });
+  const bad = who.map(distOf).find(v => v) || 0; if (who.length) lastDist = bad; distBad = bad ? distBad+dt : 0; const t = who.length ? DTEXT[bad] : lastDist === 1 ? DTEXT[1] : '還沒看到人';
+  if ($('distText').textContent !== t) $('distText').textContent = t; el.classList.toggle('bad', distBad > 1 || (!who.length && lastDist === 1)); el.classList.toggle('ok', !!who.length && !bad);
+}
+// 開始後往前或往後走，基準跟著換算：離鏡頭越近，身體越大，離畫面中心也越遠
+function fit(p, b, dt){
+  p.fr = (p.fr || 1) + (clamp(b.w/p.base.w,.55,1.8) - (p.fr || 1))*Math.min(1,dt*1.8); const c = cam.width/cam.height/2, f = p.fr;
+  return {x:c+(p.base.x-c)*f, y:.5+(p.base.y-.5)*f, w:p.base.w*f};
+}
 const inView = (i, now) => !!bodies[i] && now - seen[i] < 700;
-// 單人只找一個人（比較快），雙人找兩個人
+// 選單時多找幾個人，才知道誰在舉手；比賽時只找玩家，旁邊有人時多找一個來比對
+const wantPoses = () => { const n = duo() ? 2 : 1, now = performance.now(); const lostOne = state === 'play' && PS.some(p => !inView(p.i,now)); return (state === 'play' || state === 'count') && !lostOne ? n + (now - crowdT < 15000 ? 1 : 0) : n + 2; };
 async function setPoses(){
-  const n = duo() ? 2 : 1; if (!landmarker || n === poses || posesBusy) return;
+  const n = wantPoses(); if (!landmarker || n === poses || posesBusy) return;
   posesBusy = true;
   try { await landmarker.setOptions({numPoses:n}); poses = n; } catch (e) { console.error(e); }
-  posesBusy = false; if ((duo() ? 2 : 1) !== poses) setPoses();
+  posesBusy = false;
 }
 async function startCamera(){
   initAudio();
@@ -391,51 +425,72 @@ function learn(i, b){
   const q = refs[i] ||= {n:0}; q.n++;
   for (const k of ['top','leg']) if (b[k]) q[k] = q[k] ? q[k].map((v,j) => v + (b[k][j]-v)/Math.min(q.n,30)) : b[k].slice();
 }
-// 決定這一格畫面裡誰是誰
+// 決定這一格畫面裡誰是玩家、誰是旁邊的人
+let people = [], peopleT = 0, crowdT = -1e9, ptr = null;           // people：畫面裡所有人；crowdT：上次看到多餘的人是什麼時候；ptr：正在用手選選單的人
+const raisedOf = b => b.wr.reduce((m,w) => Math.max(m, w.ok ? (b.y - w.y) / b.w : -9), -9);
+function free(found, now, asp, put){                              // 還沒開始：舉手的人優先，其次是離鏡頭近、站中間的人
+  const n = duo() ? 2 : 1, score = b => (b.hands ? 20 : b.arms ? 14 : 0) + b.w*10 - Math.abs(b.x/asp-.5)*1.2 + (bodies.some((o,i) => i < n && o && now-seen[i] < 900 && Math.abs(o.x-b.x) < b.w*.7) ? 1.2 : 0);
+  found.sort((a,b) => score(b)-score(a)).slice(0,n).sort((a,b) => a.x-b.x).forEach((b,i,l) => {
+    if (n === 2 && l.length === 1) { const d = k => bodies[k] ? Math.abs(b.x-bodies[k].x) : 9; i = bodies[0] || bodies[1] ? (d(0) <= d(1) ? 0 : 1) : b.x < asp/2 ? 0 : 1; } put(i,b); });
+}
+// 這個人像不像第 i 位玩家：位置接不接得上、衣服顏色、大小。數字越小越像，9 代表不是他
+function apart(i, b, now){
+  const o = bodies[i], r = refs[i]; if (!o) return r ? 1 + unlike(r,b)*3 : 1;
+  const age = (now-seen[i])/1000, uc = r && r.n > 6 ? unlike(r,b) : .12, w = Math.max(o.w,b.w), far = Math.abs(o.x + (o.vx||0)*Math.min(.4,age) - b.x) / w;
+  if (age < 1.2) { const c = far + uc*3 + Math.abs(Math.log(b.w/o.w))*.35; return far > .9+age*3.5 || c > 2+age*1.3 ? 9 : c; }
+  return uc < .3 ? 1 + uc*3 + Math.min(1,far*.12) : b.arms ? 1.9 : 9;     // 離開一陣子再回來：衣服要對，或是舉手表示「我是玩家」
+}
 function assign(found, now, asp, put){
-  if (!locked) {                                            // 還沒開始：畫面左邊的人是左邊玩家
-    if (found.length > 1) found.sort((a,b) => a.x-b.x).slice(0,2).forEach((b,i) => put(i,b));
-    else { const b = found[0], d = i => bodies[i] ? Math.abs(b.x-bodies[i].x) : 9; put(bodies[0] || bodies[1] ? (d(0) <= d(1) ? 0 : 1) : b.x < asp/2 ? 0 : 1, b); }
-    return;
-  }
-  const far = (i,b) => { const o = bodies[i]; return o ? Math.min(3, Math.abs(o.x + (o.vx||0)*Math.min(.4,(now-seen[i])/1000) - b.x) / b.w) : 1.5; };
-  const clear = unlike(refs[0],refs[1]) > .22;              // 兩個人的衣服分得出來
-  if (found.length > 1) {
-    let [a,b] = found; if (far(0,a)+far(1,b) > far(0,b)+far(1,a)) [a,b] = [b,a];    // 先用位置和移動方向猜
-    const apart = Math.abs(a.x-b.x) > .9*Math.max(a.w,b.w);
+  if (!locked) return free(found, now, asp, put);
+  if (!duo()) { let best = null, bc = 9; for (const b of found) { const c = apart(0,b,now); if (c < bc) { bc = c; best = b; } } if (best) put(0,best); return; }
+  let pick2 = [null,null], bc = 1e9; const list = [null,...found];
+  for (const a of list) for (const b of list) { if (a && a === b) continue; const c = (a ? apart(0,a,now) : 2.6) + (b ? apart(1,b,now) : 2.6); if ((a && apart(0,a,now) >= 9) || (b && apart(1,b,now) >= 9)) continue; if (c < bc) { bc = c; pick2 = [a,b]; } }
+  let [a,b] = pick2;
+  if (a && b) {
     const wrong = unlike(refs[0],a)+unlike(refs[1],b) - unlike(refs[0],b)-unlike(refs[1],a);
-    if (clear && apart) swapN = wrong > .16 ? swapN+1 : 0;  // 再用顏色確認，連續幾格都不對才換過來
+    if (unlike(refs[0],refs[1]) > .22 && Math.abs(a.x-b.x) > .9*Math.max(a.w,b.w)) swapN = wrong > .16 ? swapN+1 : 0;   // 用顏色確認，連續幾格都不對才換過來
     if (swapN >= 4) { [a,b] = [b,a]; swapN = 0; bodies = [null,null]; }
-    put(0,a); put(1,b);
-  } else {
-    const b = found[0], d = unlike(refs[0],b) - unlike(refs[1],b);
-    put(clear && Math.abs(d) > .12 ? (d < 0 ? 0 : 1) : far(0,b) <= far(1,b) ? 0 : 1, b);
   }
+  if (a) put(0,a); if (b) put(1,b);
+}
+// 比賽時只把玩家附近的畫面交給辨識，其他地方遮掉，旁邊的人就不會被抓進來
+const maskC = document.createElement('canvas'), mg = maskC.getContext('2d'); let zones = null;
+function zonesNow(now, asp){
+  if (!locked || (state !== 'play' && state !== 'count')) return null;
+  const n = duo() ? 2 : 1, out = []; for (let i=0;i<n;i++) { const o = bodies[i], age = (now-seen[i])/1000; if (!o || age > .8) return null; const h = o.w*(2.5+age*2.5), x = o.x + (o.vx||0)*Math.min(.3,age); out.push([Math.max(0,(x-h)/asp), Math.min(1,(x+h)/asp)]); } return out;
+}
+function lookAt(now){
+  const vw = video.videoWidth, vh = video.videoHeight; zones = zonesNow(now, vw/vh); if (!zones) return video;
+  if (maskC.width !== vw || maskC.height !== vh) { maskC.width = vw; maskC.height = vh; }
+  mg.fillStyle = '#808080'; mg.fillRect(0,0,vw,vh); mg.save(); mg.beginPath(); for (const [a,b] of zones) mg.rect((1-b)*vw,0,(b-a)*vw,vh); mg.clip(); mg.drawImage(video,0,0,vw,vh); mg.restore(); return maskC;
 }
 function readPose(now){
   if (!landmarker || posesBusy || video.readyState < 2 || video.currentTime === lastVideo || now - poseAt < Math.max(QUALITY[qNow].pose, poseCost*1.6, state === 'play' || state === 'count' ? 0 : 60)) return;   // 選單時少辨識幾次
   lastVideo = video.currentTime; poseAt = now;
-  const t0 = performance.now(), list = landmarker.detectForVideo(video, now).landmarks || [];
+  const t0 = performance.now(), list = landmarker.detectForVideo(lookAt(now), now).landmarks || [];
   poseCost += (Math.min(150, performance.now()-t0) - poseCost) * .1;                       // 辨識越花時間，就隔越久才做一次，把時間留給畫面
   const cw = cam.width, ch = cam.height, asp = cw / ch;
   cg.save(); cg.translate(cw, 0); cg.scale(-1, 1); cg.drawImage(video, 0, 0, cw, ch); cg.restore();
-  const img = duo() && list.length ? cg.getImageData(0,0,cw,ch) : null;
+  if (zones) { cg.fillStyle = '#10263f99'; let x = 0; for (const [a,b] of zones.slice().sort((p,q) => p[0]-q[0])) { if (a > x) cg.fillRect(x*cw,0,(a-x)*cw,ch); x = Math.max(x,b); } if (x < 1) cg.fillRect(x*cw,0,(1-x)*cw,ch); }   // 小畫面把忽略的地方變暗
+  const img = list.length ? cg.getImageData(0,0,cw,ch) : null;
   let found = [];
   for (const lm of list) {
     if (lm[11].visibility < 0.5 || lm[12].visibility < 0.5) continue;
     const X = i => (1 - lm[i].x) * asp;
-    const raw = {lm, x:(X(11)+X(12))/2, y:(lm[11].y+lm[12].y)/2, w:Math.max(.02, Math.hypot(X(11)-X(12), lm[11].y-lm[12].y))};
+    const raw = {lm, x:(X(11)+X(12))/2, y:(lm[11].y+lm[12].y)/2, w:Math.max(.02, Math.hypot(X(11)-X(12), lm[11].y-lm[12].y), lm[23].visibility > .5 && lm[24].visibility > .5 ? ((lm[23].y+lm[24].y)-(lm[11].y+lm[12].y))/2/1.42 : 0)};   // 身體大小：側身時肩膀變窄，就改看軀幹長度
     raw.arms = [15,16].filter(i => lm[i].y < lm[0].y && lm[i].visibility > .4).length;
     raw.hands = raw.arms === 2;
     raw.wr = [15,16].map(i => ({x:X(i), y:lm[i].y, ok:lm[i].visibility > .4}));
     if (!found.some(o => Math.abs(o.x-raw.x) < .5*Math.max(o.w,raw.w))) { if (img) look(raw,img); found.push(raw); }   // 同一個人被抓到兩次時只留一個
   }
   const put = (i, b) => {
-    const o = bodies[i], t = (now-seen[i])/1000; b.vx = o && t < .5 && t > 0 ? (o.vx||0)*.6 + (b.x-o.x)/t*.4 : 0;
-    bodies[i] = b; seen[i] = now; if (state === 'count') { PS[i]?.samples.push(b); if (duo() && found.length > 1) learn(i,b); }
+    const o = bodies[i], t = (now-seen[i])/1000; if (o && t < .5) b.w = o.w*.8 + b.w*.2; b.vx = o && t < .5 && t > 0 ? (o.vx||0)*.6 + (b.x-o.x)/t*.4 : 0;
+    bodies[i] = b; seen[i] = now; if (state === 'count') { PS[i]?.samples.push(b); if (!duo() || found.length > 1) learn(i,b); }
   };
-  if (!duo()) { if (found.length) { const o = inView(0,now) ? bodies[0] : null; put(0, found.sort((a,b) => o ? Math.abs(a.x-o.x) - Math.abs(b.x-o.x) : b.w - a.w)[0]); } }
-  else if (found.length) assign(found, now, asp, put);
+  people = found; if (found.length) peopleT = now; if (found.length > (duo() ? 2 : 1)) crowdT = now;
+  if (found.length) assign(found, now, asp, put);
+  if (state === 'play' ? poses < wantPoses() && PS.some(p => !inView(p.i,now)) : state !== 'count' && poses !== wantPoses()) setPoses();
+  for (const o of found) if (!bodies.includes(o)) { cg.strokeStyle = '#9aa7b3'; cg.lineWidth = 3; for (const [a,b] of [[11,12],[11,23],[12,24],[23,24]]) { cg.beginPath(); cg.moveTo((1-o.lm[a].x)*cw,o.lm[a].y*ch); cg.lineTo((1-o.lm[b].x)*cw,o.lm[b].y*ch); cg.stroke(); } }   // 旁邊的人：灰色
   cg.lineWidth = 5; cg.lineCap = 'round';
   bodies.forEach((o, i) => { if (!o || seen[i] !== now) return; const lm = o.lm; cg.strokeStyle = o.hands ? '#4dff88' : i ? '#4db0ff' : '#ffc83d';   // 雙手舉起時變綠色
     for (const [a,b] of [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24]]) {
@@ -450,11 +505,11 @@ function control(dt){
     const d = (keys[k[1]]?1:0) - (keys[k[0]]?1:0), j = P.jumpQ; P.jumpQ = false;
     return {target: clamp(P.x + d * 3.2, -HALF+.6, HALF-.6), jump:j, crouch:!!keys[k[2]], arms: keys[k[4]] ? 2 : keys[k[3]] ? 1 : 0};
   }
-  const body = bodies[P.i], base = P.base, dx = (body.x - base.x) / base.w, up = (base.y - body.y) / base.w;
+  const body = bodies[P.i], base = fit(P, body, dt), dx = (body.x - base.x) / base.w, up = (base.y - body.y) / base.w;
   const isUp = up > CONFIG.jumpAt, jump = isUp && !P.wasUp;
   if (isUp) P.wasUp = true; else if (up < CONFIG.jumpAt * .5) P.wasUp = false;
   // 慢慢修正基準，避免玩家前後走動後一直被當成蹲下或跳起
-  if (Math.abs(up) < .2) base.y += (body.y - base.y) * dt * .1;
+  if (Math.abs(up) < .2) P.base.y += (body.y - base.y) * dt * .1 / P.fr;
   // 雙人時兩個人站得比較近，左右靈敏度調高一點
   return {target: clamp(P.home + dx * (PS.length > 1 ? 4.8 : 3.6) * CONFIG.steerGain, -HALF+.6, HALF-.6), jump, crouch: up < -CONFIG.crouchAt, arms: body.arms};
 }
@@ -524,7 +579,7 @@ $('opts').addEventListener('change', e => { if (e.target.type === 'radio') { sid
 function numChanged(){ setPoses(); if (state === 'menu' || state === 'pick') reset(); }
 
 /* ===== 用手選擇：手的位置就是游標，停在選項上一下就選定 ===== */
-let items = [], flow = [], step = 0, cur = null, hot = null, hold = 0, armed = true, anchor = null, stuck = 0, handI = 1, who = 0, pickHint = '';
+let items = [], flow = [], step = 0, cur = null, hot = null, hold = 0, armed = true, anchor = null, stuck = 0, handI = 1, pickHint = '';
 const LEAD = {
   num:{q:'幾個人玩？'}, name:{q:'誰要玩？'}, name2:{q:'右邊的人是誰？'}, scene:{q:'選浪點'}, level:{q:'選海浪'}, mins:{q:'玩多久？'}
 };
@@ -570,10 +625,10 @@ const skip = () => flow[step] === 'name2' && !duo();
 function next(){ do step++; while (skip()); if (step < flow.length) showStep(); else toReady(); }
 function updatePick(dt, now){
   if (!items.length) return;
-  // 雙人時，誰的手舉得比較高就由誰選
-  const lift = i => inView(i,now) ? Math.max(...bodies[i].wr.map(w => w.ok ? (bodies[i].y - w.y) / bodies[i].w : -9)) : -99;
-  if (lift(1-who) > lift(who) + .5) who = 1-who;
-  const isSeen = inView(who,now), body = bodies[who], c = $('cursor');
+  // 誰舉手就由誰選；選到一半不會被別人搶走
+  const here = now - peopleT < 700 ? people : [], mine = ptr && here.filter(b => Math.abs(b.x-ptr.x) < b.w).sort((a,b) => Math.abs(a.x-ptr.x)-Math.abs(b.x-ptr.x))[0];
+  if (here.length) ptr = mine && raisedOf(mine) > -.95 ? mine : here.slice().sort((a,b) => (raisedOf(b) > -.95 ? 5 : 0)+b.w*8 - (raisedOf(a) > -.95 ? 5 : 0)-a.w*8)[0];
+  const isSeen = here.length > 0, body = ptr, c = $('cursor');
   let tip = pickHint, target = null;
   if (!isSeen) tip = '看不到你，請站到鏡頭前，讓上半身入鏡';
   else {
@@ -598,7 +653,7 @@ function updatePick(dt, now){
 }
 
 /* ===== 流程 ===== */
-function setState(s){ if (s !== 'play') wind(0); state = s; stateT = 0; handsT = 0; }
+function setState(s){ dropHalt(); if (s !== 'play') wind(0); state = s; stateT = 0; handsT = 0; }
 function panel(title, html, buttons){
   $('panel').hidden = false; $('panel').className = buttons ? 'info' : ''; $('opts').hidden = !buttons; $('card').hidden = !buttons; if (buttons) side(); $('title').textContent = title; $('text').innerHTML = html; $('buttons').hidden = !buttons;
 }
@@ -607,19 +662,20 @@ function toMenu(){
   $('m0').textContent = $('m1').textContent = $('msg').textContent = '';
   hidePick();
   setState('menu'); tab = 'moves'; $('hud').hidden = true; reset(); cam.style.display = 'none';
-  video.srcObject?.getTracks().forEach(t => t.stop()); video.srcObject = null; bodies = [null,null]; unlock();
+  video.srcObject?.getTracks().forEach(t => t.stop()); video.srcObject = null; bodies = [null,null]; people = []; ptr = null; unlock();
   panel('體感衝浪', '用身體駕馭海浪，鑽管浪、從浪頂起飛。<br>往左衝上浪頂，往右滑下浪面。', true); $('camBtn').focus();
 }
-function toReady(){ hidePick(); setState('ready'); cam.style.display = 'block'; duo() ? panel('兩個人並排站好', '面對電視，左邊的人控制左邊的衝浪者。<br>中間隔一大步，往後退到右上角看得到兩個人。<br>衣服顏色差越多，換位置時越不容易認錯。<br>準備好就<b>兩個人一起舉起雙手</b>，線條會變綠色。<br><b id="same" style="color:#ffc83d"></b>', false) : panel('站到畫面中間', '往後退，讓右上角看得到你的上半身和雙手。<br>左右各留一步的空間。<br>準備好就<b>舉起雙手</b>開始。', false); }
+function toReady(){ hidePick(); if (!duo()) unlock(); setState('ready'); cam.style.display = 'block'; duo() ? panel('兩個人並排站好', '面對電視，左邊的人控制左邊的衝浪者。<br>中間隔一大步，往後退到右上角看得到兩個人。<br>衣服顏色差越多，換位置時越不容易認錯。<br>準備好就<b>兩個人一起舉起雙手</b>，線條會變綠色。<br>要暫停：<b>雙手抱胸</b>，停一秒。<br><b id="same" style="color:#ffc83d"></b>', false) : panel('站到畫面中間', '往後退，讓右上角看得到你的上半身和雙手。<br>左右各留一步的空間。<br>準備好就<b>舉起雙手</b>開始，舉手的人就是玩家。<br>旁邊可以有人看，但不要擋在你前面。<br>要暫停：<b>雙手抱胸</b>，停一秒。', false); }
 function toCount(){
   hidePick();
   for (const n of [$('name2').value.trim(), $('name').value.trim()].slice(duo() ? 0 : 1)) if (n) players = [n, ...players.filter(q => q !== n)].slice(0,6);
   try { localStorage.setItem('ski-players', JSON.stringify(players)); } catch {}
-  saveOpts(); const two = duo(); reset(); setPoses();
+  saveOpts(); const two = duo(), again = state === 'over'; reset();
+  if (!two && mode === 'cam') { if (again && ptr) { bodies[0] = ptr; seen[0] = performance.now(); } refs = [null,null]; locked = !!bodies[0]; }     // 單人：舉手開始的這個人就是玩家，之後只跟著他
   if (two && mode === 'cam' && bodies[0] && bodies[1]) {
     if (!locked) { refs = [null,null]; locked = true; }
     else if (bodies[0].x > bodies[1].x) for (const p of PS) { p.x *= -1; p.home *= -1; }      // 上一局換過位置：從現在站的那一邊出發
-  } if (mode === 'cam') cam.style.display = 'block'; setState('count'); $('panel').hidden = true;
+  } if (mode === 'cam') cam.style.display = 'block'; setState('count'); setPoses(); $('panel').hidden = true;
   $('hud').hidden = false; $('hud').className = two ? 'duo' : ''; $('hud2').hidden = !two; $('comboBox').hidden = $('speedBox').hidden = two; $('m0').textContent = $('m1').textContent = $('msg').textContent = ''; $('who0').textContent = two ? nameOf(0) : '分數'; $('who1').textContent = nameOf(1); $('score').textContent = $('score2').textContent = 0; $('time').textContent = total; $('slope').textContent = waveTop(0).toFixed(1) + ' m'; $('speed').textContent = 0; $('combo').textContent = 0;
 }
 function toPlay(){
@@ -696,10 +752,11 @@ function update(dt, now){
     if (state === 'ready') {
       if (duo() && $('same')) $('same').textContent = need.every(i => inView(i,now)) && (bodies[0].top && bodies[1].top) && unlike(bodies[0],bodies[1]) < .25 ? '兩個人的衣服顏色很像，建議其中一人換件外套。' : '';
       handsT = need.every(i => inView(i,now) && bodies[i].hands) ? handsT + dt : 0;
+      const okDist = need.every(i => inView(i,now) && !distOf(bodies[i])); waitT = handsT > 0 ? waitT+dt : 0; if (!okDist && waitT < 5) handsT = Math.min(handsT, .3);      // 距離不對先不開始；一直舉著 5 秒還是可以開始
       if (handsT > .6) { beep(660); toCount(); return; }
     }
     const gone = state === 'play' && PS.find(p => !inView(p.i,now));
-    if (gone) { $('msg').textContent = PS.length > 1 ? '看不到' + nameOf(gone.i) + '，請站回畫面' : '看不到你，請站回畫面'; wind(0); return; }
+    if (gone) { $('msg').textContent = PS.length > 1 ? '看不到' + nameOf(gone.i) + '，請站回畫面' : (people.length && now - peopleT < 700 ? '找不到玩家，請站回來並舉手' : lastDist === 1 ? '太近了，往後退一步' : '看不到你，請站回畫面'); wind(0); return; }
   }
   if (state === 'count') {
     const n = 4 - Math.floor(stateT), t = n > 0 ? (n > 3 ? '雙手放下，站直' : String(n)) : '';
@@ -913,20 +970,38 @@ function watchSpeed(ms, active){
 }
 // 省資源：比賽和選擇時最多約 60 張，選單 30 張；太久沒人動就休息
 let lastUse = 0, asleep = false;
-const wake = () => { lastUse = performance.now(); if (asleep) { asleep = false; if (!document.hidden) ac?.resume(); } };
+const wake = () => { lastUse = performance.now(); if (asleep) { asleep = false; if (!document.hidden && !halt) ac?.resume(); } };
 for (const ev of ['pointermove','pointerdown','keydown']) addEventListener(ev, wake, {passive:true});
 function rest(now){
   const busy = state === 'play' || state === 'count';
-  if (busy || (mode === 'cam' && state !== 'menu' && (inView(0,now) || inView(1,now)))) lastUse = now;
+  if (busy || (mode === 'cam' && state !== 'menu' && now - peopleT < 700)) lastUse = now;
   if (state !== 'menu' && !busy && mode === 'cam' && now - lastUse > 180000) { toMenu(); toast('三分鐘沒有人，已經關閉攝影機'); }
   if (!asleep && !busy && now - lastUse > 300000) { asleep = true; ac?.suspend(); }
 }
+/* ===== 暫停 =====
+   三種方法：按畫面上的「暫停」、按  P 、或在鏡頭前雙手抱胸（手放到對側肩膀）停一秒。繼續前倒數三秒 */
+let halt = false, resumeT = 0, haltT = 0, crossT = 0;
+function dropHalt(){ if (!halt) return; halt = false; resumeT = 0; hidePick(); document.body.classList.remove('halt'); $('resume').hidden = true; if (!document.hidden) ac?.resume(); }
+function pauseGame(){ if (state !== 'play' || halt) return; halt = true; resumeT = haltT = crossT = 0; for (const k in keys) keys[k] = false; ac?.suspend(); document.body.classList.add('halt'); showPause(); }
+function showPause(){ $('resume').hidden = true; showPick('暫停中', mode === 'cam' ? '舉起一隻手，移到選項上停一下，也可以按 P 繼續' : '點選項，或按 P 繼續', [{label:'繼續', sub:'倒數三秒後開始', fn:resumeGame}, {label:'重新開始', sub:'這一局重來', fn:toCount}, {label:'回主選單', sub:'這一局不算分', fn:toMenu}], [musicItem()]); armed = false; stuck = 0; anchor = null; }
+function resumeGame(){ if (!halt || resumeT > 0) return; resumeT = 3; hidePick(); $('resume').hidden = false; ac?.resume(); }
+function togglePause(){ if (!halt) pauseGame(); else if (resumeT > 0) { resumeT = 0; ac?.suspend(); showPause(); } else resumeGame(); }
+// 雙手抱胸：左右手腕交叉，高度在肩膀附近
+const crossed = b => { const a = b.wr, d = b.wr[0].x-b.wr[1].x, up = w => w.ok && w.y > b.y-b.w*.35 && w.y < b.y+b.w*.8; return up(a[0]) && up(a[1]) && Math.sign(d) !== (b.lm[11].x < b.lm[12].x ? 1 : -1) && Math.abs(d) > b.w*.4; };
+function pauseTick(dt, now){
+  const btn = $('pauseBtn'), show = state === 'play' && !halt; if (btn.hidden === show) btn.hidden = !show;
+  if (state !== 'play') { crossT = 0; return false; }
+  if (!halt) { const yes = mode === 'cam' && !(false) && PS.some(p => inView(p.i,now) && crossed(bodies[p.i])); crossT = yes ? crossT+dt : Math.max(0,crossT-dt*2); btn.style.setProperty('--p', Math.min(1,crossT)); if (crossT >= 1) { beep(520,.15,'triangle',390); pauseGame(); } return halt; }
+  haltT += dt; if (resumeT > 0) { resumeT -= dt; const t = String(Math.max(1,Math.ceil(resumeT))); if ($('resume').textContent !== t) { $('resume').textContent = t; beep(440); } if (resumeT <= 0) { dropHalt(); return false; } return true; }
+  if (mode === 'cam') updatePick(dt, now); if (haltT > 600) toMenu(); return true;      // 暫停超過十分鐘就結束，關掉攝影機
+}
+$('pauseBtn').onclick = e => { e.currentTarget.blur(); pauseGame(); };
 function loop(now){
-  const active = state === 'play' || state === 'count' || state === 'pick' || !$('set').hidden, gap = asleep ? 200 : active ? 12 : 29;
+  const active = state === 'play' || state === 'count' || state === 'pick' || !$('set').hidden, gap = asleep ? 200 : halt && !resumeT ? 45 : active ? 12 : 29;
   if (now - last < gap) { requestAnimationFrame(loop); return; }
-  rest(now); watchSpeed(now - last, active);
+  rest(now); watchSpeed(now - last, active && !halt);
   const dt = Math.max(.001, Math.min(.08, (now - last)/1000)); last = now;
-  try { if (mode === 'cam' && video.srcObject) readPose(now); update(dt, now); view && qNow !== 'simple' ? view.render(dt) : draw(dt); } catch (e) { console.error(e); }
+  try { if (mode === 'cam' && video.srcObject) readPose(now); showDist(dt, now); const held = pauseTick(dt, now); if (!held) update(dt, now); const rd = held ? 1e-4 : dt; view && qNow !== 'simple' ? view.render(rd) : draw(rd); } catch (e) { console.error(e); }
   requestAnimationFrame(loop);
 }
 /* ===== 3D 畫面（three.js）。載入失敗時自動改用上面的簡易畫面 ===== */
