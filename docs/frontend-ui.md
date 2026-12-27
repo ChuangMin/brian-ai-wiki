@@ -480,3 +480,40 @@ SkillSpector：沒有執行。這支 Reel 沒有連結倉庫；相關的 APEX-UI
 互動重現：[apex-tree-feature-map-facts](https://wiki.singularityengine.dev/demos/apex-tree-feature-map-facts/)（查核卡，列出說明文各項主張、畫面內容與查證結果；不會連到外部服務）。GIF：約 0.5 秒、4 秒、10 秒、14 秒、16 秒、18 秒、21 秒的螢幕實拍；影片沒有片尾字卡。token 用量未提供。
 
 ![The APEX tree：螢幕上的節點圖，APEX Core 0、APEX Lite、APEX Pro 三個主節點往下連出功能節點](../assets/gifs/v128-apex-tree-feature-map.gif)
+
+### 0185　⚠️ [Calvin Moses：36 Ways to Change a Number，36 種數字變化動效樣本（⚠️ 留言「NUMBER」換資源）](https://www.facebook.com/reel/1598898125592786) ⚠️
+
+Calvin Moses 的約 12 秒影片（分享連結是 /v/ 形式，解析後是 Reel）。說明文寫「Your numbers don't have to be boring.」，列出 36 種讓數字動起來的方式，從簡單的計數器到數字翻轉動畫，並說有 8 個開源函式庫可以做出這些互動；接著寫 Comment "NUMBER" and I'll send you the resources.，留言關鍵字換資源，所以標 ⚠️。畫面是一張米白色的「36 Ways to Change a Number」樣本表，副標「NUMBER MOTION SPECIMEN / VOL. 05 / BY @AWE0_IO」，36 格排成 6 欄 6 列，每格示範一種數字變化動效並附名稱，例如 Count Up、Odometer、Flip Card、Slot Machine、Digit Roll、Scramble、Particles。整支影片格子裡的數字持續變化，沒有片尾字卡。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・設計展示（畫面確實是 36 格數字動效樣本，格數與說明文一致；樣本表署名 @awe0_io，上傳者 Calvin Moses 與署名不同；說明文提到的 8 個開源函式庫沒有列出名稱，也沒有公開連結，無法查證） | 不適用（沒有連結倉庫） | [影片 141](https://www.facebook.com/reel/1598898125592786) |
+
+Calvin Moses 上傳的約 12.1 秒 Facebook 影片（1080×1350、AV1；info.json 的 timestamp 為 1798353006，即 2026-12-27 14:30:06 Asia/Taipei；upload_date 欄為 20261227；擷取時顯示約 4,230 次觀看，標題欄寫 2.7K views · 170 reactions）。Brian 在 2026-12-27 從手機傳來分享連結 https://www.facebook.com/share/v/1ChaMZw9Y2/，並寫「to wiki」，沒有經 LINE；解析後是 Reel 1598898125592786。有音訊（積分響度 −14.1 LUFS），是一段英文饒舌歌曲；用箱子上的 faster-whisper（small）聽寫只得到歌詞，沒有旁白。這不是演講。
+
+說明文：Your numbers don't have to be boring. ⚡ / 36 ways to animate a number — from simple counters to satisfying digit transitions. / 8 open-source libraries to bring these interactions to life. / Comment "NUMBER" and I'll send you the resources. / Save this for your next project. / #builtbyzeroth #uidesign #creativecoding #vibecoding #motiondesign。沒有連結。
+
+畫面（36 格，依編號）：
+
+- 01–06：Count Up、Odometer、Flip Card、Slot Machine、Digit Roll、Scramble。
+- 07–12：Motion Blur、Push Up、Pop、Retype、Stagger、Dot Matrix。
+- 13–18：7-Segment、Countdown、Progress、Ring、Gauge、Stopwatch。
+- 19–24：Price Drop、Delta Badge、Bar Labels、Sparkline、Big Count、Stepper。
+- 25–30：Like +1、Badge、Rating、Dice、Abacus、Tally。
+- 31–36：Scoreboard、Calendar、Elevator、Dial、Ruler、Particles。
+- 右上角寫「one value / 36 motions」，底部寫「Every cell: a number changes, shown a different way.」與 @awe0_io。
+
+查證（2026-12-27 台北時間）：
+
+- 「36 ways」：已查證（畫面）。樣本表確實有 36 格，每格一種數字變化動效。
+- 原作者：部分可查證。樣本表副標與右下角署名 @awe0_io；X 上的 @awe0_io（阿零）曾在 2026-12-27 公開表示自己 12 月 24 日發布的影片被他人重新上傳並換掉浮水印，但那則貼文談的是另一支「10 個開源倉庫」影片，無法確認這張 36 格樣本表的原始發布時間與出處。上傳者 Calvin Moses 與畫面署名不同，說明文的標籤 #builtbyzeroth 也與兩者不同。
+- 「8 open-source libraries」：無法查證。說明文沒有列出函式庫名稱，影片畫面也沒有出現函式庫名稱；留言換到的資源無法公開查看。
+- 留言「NUMBER」換資源：說明文確實這樣寫，屬留言關鍵字換連結，標 ⚠️。
+
+SkillSpector：沒有執行。沒有連結的倉庫或 skill 包。
+
+相近條目：前端與 UI 設計分類有多則 UI 動效與設計展示條目，例如 SEQ 0178 Control AI Policy Platform 儀表板；站內沒有其他數字動效樣本條目，也沒有其他 Calvin Moses 或 @awe0_io 的條目，不合併。
+
+互動重現：[thirty-six-number-motions-facts](https://wiki.singularityengine.dev/demos/thirty-six-number-motions-facts/)（查核卡，列出 36 格名稱、說明文主張與查證結果；不會連到外部服務）。GIF：約 0.3 秒、2.5 秒、5 秒、7.5 秒、10 秒、11.8 秒的樣本表；影片沒有片尾字卡。token 用量未提供。
+
+![36 Ways to Change a Number：6×6 的數字動效樣本表，每格示範一種數字變化方式](../assets/gifs/v130-36-ways-change-number.gif)

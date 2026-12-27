@@ -476,3 +476,40 @@ Related entries: SEQ 0041, “Apex: a JARVIS-style AI chief-of-staff interface�
 Interactive recreation: [apex-tree-feature-map-facts](https://wiki.singularityengine.dev/demos/apex-tree-feature-map-facts/) (a fact card listing the caption’s claims, what the screen shows, and the check results; it connects to no external service). GIF: the filmed monitor at about 0.5 s, 4 s, 10 s, 14 s, 16 s, 18 s, and 21 s; there is no end card. Token usage was not provided.
 
 ![The APEX tree: a node graph on a monitor, with the main nodes APEX Core 0, APEX Lite, and APEX Pro linking down to feature nodes](../../assets/gifs/v128-apex-tree-feature-map.gif)
+
+### 0185　⚠️ [Calvin Moses: 36 Ways to Change a Number, a specimen of 36 number-change animations (⚠️ comment “NUMBER” for the resources)](https://www.facebook.com/reel/1598898125592786) ⚠️
+
+A video of about 12 seconds from Calvin Moses (the share link is a /v/ link that resolves to a reel). The caption says “Your numbers don't have to be boring.”, lists 36 ways to animate a number, from simple counters to digit transitions, and says 8 open-source libraries can bring these interactions to life; it then says “Comment "NUMBER" and I'll send you the resources.”, a comment keyword in exchange for resources, so it is marked ⚠️. The footage is an off-white “36 Ways to Change a Number” specimen sheet subtitled “NUMBER MOTION SPECIMEN / VOL. 05 / BY @AWE0_IO”, with 36 cells in 6 columns and 6 rows, each showing one number-change animation with its name, such as Count Up, Odometer, Flip Card, Slot Machine, Digit Roll, Scramble, and Particles. The numbers in the cells keep changing throughout, and there is no end card.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ engagement bait · design showcase (the screen is indeed a 36-cell specimen of number animations, matching the caption’s count; the sheet is credited to @awe0_io, which differs from the uploader Calvin Moses; the 8 open-source libraries in the caption are not named and have no public link, so they cannot be verified) | n/a (no linked repo) | [Video 141](https://www.facebook.com/reel/1598898125592786) |
+
+Calvin Moses uploaded this Facebook video of about 12.1 seconds (1080×1350, AV1; info.json timestamp 1798353006, which is 2026-12-27 14:30:06 Asia/Taipei; upload_date 20261227; about 4,230 views when fetched, while the title field says 2.7K views · 170 reactions). Brian sent the share link https://www.facebook.com/share/v/1ChaMZw9Y2/ from his phone on 2026-12-27 with the note “to wiki”, not through LINE; it resolves to reel 1598898125592786. It has audio (integrated loudness −14.1 LUFS), an English rap song; transcribing it on the box with faster-whisper (small) returned only lyrics and no narration. It is not a talk.
+
+Caption: “Your numbers don't have to be boring. ⚡ / 36 ways to animate a number — from simple counters to satisfying digit transitions. / 8 open-source libraries to bring these interactions to life. / Comment "NUMBER" and I'll send you the resources. / Save this for your next project. / #builtbyzeroth #uidesign #creativecoding #vibecoding #motiondesign”. No link.
+
+On screen (36 cells, by number):
+
+- 01–06: Count Up, Odometer, Flip Card, Slot Machine, Digit Roll, Scramble.
+- 07–12: Motion Blur, Push Up, Pop, Retype, Stagger, Dot Matrix.
+- 13–18: 7-Segment, Countdown, Progress, Ring, Gauge, Stopwatch.
+- 19–24: Price Drop, Delta Badge, Bar Labels, Sparkline, Big Count, Stepper.
+- 25–30: Like +1, Badge, Rating, Dice, Abacus, Tally.
+- 31–36: Scoreboard, Calendar, Elevator, Dial, Ruler, Particles.
+- The top right reads “one value / 36 motions”, and the bottom reads “Every cell: a number changes, shown a different way.” with @awe0_io.
+
+Checked on 2026-12-27, Taipei time:
+
+- “36 ways”: verified (on screen). The specimen sheet does have 36 cells, each a different number-change animation.
+- Original creator: partly verifiable. The sheet’s subtitle and bottom-right corner credit @awe0_io; on X, @awe0_io (阿零) publicly said on 2026-12-27 that a video they posted on December 24 had been re-uploaded by someone else with the watermark replaced, but that post was about a different “10 open-source repos” video, so the original posting date and source of this 36-cell sheet cannot be confirmed. The uploader Calvin Moses differs from the on-screen credit, and the caption’s #builtbyzeroth tag differs from both.
+- “8 open-source libraries”: cannot be verified. The caption does not name the libraries, the footage shows no library names, and the resources sent in exchange for a comment cannot be viewed publicly.
+- Comment “NUMBER” for the resources: the caption does say this, a comment keyword in exchange for a link, so it is marked ⚠️.
+
+SkillSpector: not run. There is no linked repo or skill package.
+
+Related entries: the Frontend and UI design category has several UI animation and design-showcase entries, such as SEQ 0178, the Control AI Policy Platform dashboard; the wiki has no other number-animation specimen entry and no other entry from Calvin Moses or @awe0_io, so nothing is merged.
+
+Interactive recreation: [thirty-six-number-motions-facts](https://wiki.singularityengine.dev/demos/thirty-six-number-motions-facts/) (a fact card listing the 36 cell names, the caption’s claims, and the check results; it connects to no external service). GIF: the specimen sheet at about 0.3 s, 2.5 s, 5 s, 7.5 s, 10 s, and 11.8 s; there is no end card. Token usage was not provided.
+
+![36 Ways to Change a Number: a 6×6 specimen sheet of number animations, each cell showing a different way a number changes](../../assets/gifs/v130-36-ways-change-number.gif)
