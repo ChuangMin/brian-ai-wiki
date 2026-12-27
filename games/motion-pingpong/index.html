@@ -120,7 +120,7 @@ button:focus-visible{outline:.7vh solid #ff7a5c;outline-offset:.5vh}
 #pauseBtn{position:fixed;right:5vw;bottom:4.5vh;z-index:4;margin:0;padding:1.1vh 2vh;font:inherit;font-size:2.7vh;font-weight:700;color:#fff;background:linear-gradient(90deg,#c98a00 calc(var(--p,0)*100%),#16302fd9 0);border:.3vh solid #ffffff66;border-radius:1.2vh;cursor:pointer}
 #resume{position:fixed;inset:0;z-index:6;display:grid;place-items:center;font-size:34vh;font-weight:900;color:#fff;text-shadow:0 1vh 3vh #000a;background:#0004}
 #pauseBtn[hidden],#resume[hidden]{display:none}
-body.halt #hud,body.halt #cls,body.halt #beat,body.halt #bars,body.halt #fix,body.halt #msg,body.halt .pop,body.halt #dist{visibility:hidden}
+body.halt #hud,body.halt #cls,body.halt #beat,body.halt #bars,body.halt #fix,body.halt #msg,body.halt .pop,body.halt .cue,body.halt #dist{visibility:hidden}
 </style>
 </head>
 <body>
@@ -165,7 +165,7 @@ body.halt #hud,body.halt #cls,body.halt #beat,body.halt #bars,body.halt #fix,bod
       <label><input type="radio" name="mins" value="3"><span>3 分鐘</span></label></fieldset>
   </div>
   <div id="buttons"><button id="camBtn">用攝影機玩</button><button id="keyBtn" class="alt">用鍵盤試玩</button><button id="qBtn" class="alt">畫質：自動</button></div>
-<div id="ver">桌球第 4 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
+<div id="ver">桌球第 5 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
   <div id="tabs"><button data-tab="moves">動作</button><button data-tab="foes">對手</button><button data-tab="board">排行榜</button><button data-tab="log">紀錄</button><button data-tab="set">設定</button></div>
   <div id="moves"></div><div id="foes" hidden><div class="q" id="foeList"></div></div><div id="board" hidden></div><div id="log" hidden></div>
   <div id="set" hidden><h2>畫質</h2><div class="q">
