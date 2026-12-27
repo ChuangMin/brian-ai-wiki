@@ -37,6 +37,14 @@
   .lang a:hover { color: var(--accent); }
   h1 { margin: 14px 0 8px; font-size: 32px; letter-spacing: 0.02em; color: var(--bright); }
   .lead { margin: 0 0 22px; color: var(--muted); max-width: 42em; }
+  .group { margin: 0 0 28px; }
+  .group h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -52,7 +60,7 @@
     gap: 8px;
     min-height: 100%;
   }
-  h2 { margin: 0; font-size: 18px; color: var(--bright); }
+  .card h3 { margin: 0; font-size: 18px; color: var(--bright); }
   .desc { margin: 0; color: var(--text); flex: 1; }
   .open {
     align-self: flex-start;
@@ -79,33 +87,66 @@
   <span class="lang"><a href="/">中文</a> | <a href="/en/">English</a></span>
   <h1>遊戲區 / Games</h1>
   <p class="lead">可在瀏覽器打開的互動網頁小遊戲。</p>
-  <div class="grid">
-    <article class="card">
-      <h2>體感滑雪</h2>
-      <p class="desc">支援鏡頭體感與單／雙人遊玩的 3D 滑雪小遊戲</p>
-      <a class="open" href="./motion-ski/">開始玩</a>
-    </article>
-    <article class="card">
-      <h2>體感衝浪</h2>
-      <p class="desc">支援鏡頭體感與單／雙人遊玩的 3D 衝浪小遊戲</p>
-      <a class="open" href="./motion-surf/">開始玩</a>
-    </article>
-    <article class="card">
-      <h2>體感桌球</h2>
-      <p class="desc">支援鏡頭體感與單／雙人遊玩的 3D 桌球小遊戲</p>
-      <a class="open" href="./motion-pingpong/">開始玩</a>
-    </article>
-    <article class="card">
-      <h2>體感健身課</h2>
-      <p class="desc">支援鏡頭體感互動的 3D 健身小遊戲</p>
-      <a class="open" href="./motion-fitness/">開始玩</a>
-    </article>
-    <article class="card">
-      <h2>體感羽毛球</h2>
-      <p class="desc">支援鏡頭體感與單／雙人遊玩的 3D 羽毛球小遊戲</p>
-      <a class="open" href="./motion-badminton/">開始玩</a>
-    </article>
-  </div>
+  <section class="group">
+    <h2>體感運動</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>體感滑雪</h3>
+        <p class="desc">支援鏡頭體感與單／雙人遊玩的 3D 滑雪小遊戲</p>
+        <a class="open" href="./motion-ski/">開始玩</a>
+      </article>
+      <article class="card">
+        <h3>體感衝浪</h3>
+        <p class="desc">支援鏡頭體感與單／雙人遊玩的 3D 衝浪小遊戲</p>
+        <a class="open" href="./motion-surf/">開始玩</a>
+      </article>
+      <article class="card">
+        <h3>體感桌球</h3>
+        <p class="desc">支援鏡頭體感與單／雙人遊玩的 3D 桌球小遊戲</p>
+        <a class="open" href="./motion-pingpong/">開始玩</a>
+      </article>
+      <article class="card">
+        <h3>體感羽毛球</h3>
+        <p class="desc">支援鏡頭體感與單／雙人遊玩的 3D 羽毛球小遊戲</p>
+        <a class="open" href="./motion-badminton/">開始玩</a>
+      </article>
+    </div>
+  </section>
+  <section class="group">
+    <h2>體感健身系列</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>體感重訓</h3>
+        <p class="desc">支援鏡頭體感互動的 3D 重訓課程</p>
+        <a class="open" href="./motion-strength/">開始</a>
+      </article>
+      <article class="card">
+        <h3>體感有氧</h3>
+        <p class="desc">支援鏡頭體感互動的 3D 有氧課程</p>
+        <a class="open" href="./motion-cardio/">開始</a>
+      </article>
+      <article class="card">
+        <h3>體感 Tabata</h3>
+        <p class="desc">支援鏡頭體感互動的 3D Tabata 課程</p>
+        <a class="open" href="./motion-tabata/">開始</a>
+      </article>
+      <article class="card">
+        <h3>體感伸展</h3>
+        <p class="desc">支援鏡頭體感互動的 3D 伸展課程</p>
+        <a class="open" href="./motion-stretch/">開始</a>
+      </article>
+      <article class="card">
+        <h3>體感皮拉提斯</h3>
+        <p class="desc">支援鏡頭體感互動的 3D 皮拉提斯課程</p>
+        <a class="open" href="./motion-pilates/">開始</a>
+      </article>
+      <article class="card">
+        <h3>兒童長高操</h3>
+        <p class="desc">支援鏡頭體感互動的兒童長高操</p>
+        <a class="open" href="./kids-growth/">開始</a>
+      </article>
+    </div>
+  </section>
 </div>
 </body>
 </html>
