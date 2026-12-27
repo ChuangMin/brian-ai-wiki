@@ -578,5 +578,15 @@
   "source": "影片 140",
   "sourceUrl": "https://www.facebook.com/reel/1729447455204177",
   "added": "2026-12-24"
+ },
+ {
+  "id": "thirty-six-number-motions-facts",
+  "title": "36 Ways to Change a Number 查核卡（影片 141 重製）",
+  "desc": "依 Calvin Moses 的影片重製：列出樣本表 36 格的名稱、說明文各項主張與查證結果。說明文要求留言「NUMBER」換資源，所以標 ⚠️。不會連到外部服務。",
+  "category": "前端與 UI 設計",
+  "path": "thirty-six-number-motions-facts/",
+  "source": "影片 141",
+  "sourceUrl": "https://www.facebook.com/reel/1598898125592786",
+  "added": "2026-12-27"
  }
 ]
