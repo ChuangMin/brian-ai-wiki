@@ -630,3 +630,55 @@ Related entries: SEQ 0154 (the Anthropic learning path), SEQ 0173 (the MCP Marke
 Interactive recreation: [aitmpl-claude-code-templates-facts](https://wiki.singularityengine.dev/demos/aitmpl-claude-code-templates-facts/) (a fact card listing the video’s claims and their verification status; it installs no component and posts no comment). GIF: about 2 s the home page and stats, about 6 s the “frontend” search results, about 16 s the Frontend Design page, and about 22 s the Mods page; the closing “Follow For More” card was skipped. Token usage was not provided.
 
 ![The AITMPL home page, the frontend search, the Frontend Design skill page, and the Mods page](../../assets/gifs/v119-aitmpl-claude-code-templates.gif)
+
+### 0187　[Jonny (@Jonnyhlkw): Grok University, the catalog of free SpaceXSI courses, articles, and recorded webinars at learn.grok.com (22 items)](https://learn.grok.com/)
+
+A long X post by Jonny（X最真诚的人, @Jonnyhlkw） with 4 screenshots. The post says Musk’s team has opened a free AI university called Grok University, quietly launched by the SpaceXSI team in December, with 22 official AI agent resources that need no tuition and no student ID and can be opened right away, split into 3 paths: AI Fluency with 3 items, Grok Bot with 12, and Grok Build with 7. It lists the names, short descriptions, and links of 9 of them and points to the full catalog at learn.grok.com for the rest. The post links public pages directly, with no comment-for-link request, so it is not marked ⚠️.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| course catalog roundup · credibility high (the site name, SpaceXSI, the free wording, the 22 items and the 3/12/7 split, the listed course names, and the badges all match learn.grok.com; “quietly launched in December” matches third-party accounts of a beta launch on December 7; “open and start learning” is mostly true, but course pages say you must sign in to save progress, and third-party reports say some webinar recordings require registration) | n/a (no linked repo) | [X post](https://x.com/Jonnyhlkw/status/2137556680930201984) |
+
+An X post by Jonny (@Jonnyhlkw), posted 2026-12-28 14:30 UTC, which is 2026-12-28 22:30 Taipei time; about 75,382 views, 1,574 likes, and 1,928 bookmarks when fetched. Brian pasted this text directly in chat at 2026-12-29 08:15 Taipei time, without a link and not through LINE; an X search found the original, whose text matches what Brian pasted, and the original carries the full URLs. The post has 4 screenshots and no video, so no GIF was made. It is not a talk.
+
+Items listed in the post, with resolved links:
+
+- AI Fluency: [AI Foundations](https://learn.grok.com/courses/ai-foundations) (eLearning), [AI Adoption Maturity Model](https://learn.grok.com/courses/ai-adoption-maturity-model) (Article), [AI Durable Skills Framework](https://learn.grok.com/courses/ai-durable-skills-framework) (Article).
+- Grok Bot: [Introduction to Grok Bot](https://learn.grok.com/courses/introduction-to-grok-bot) (eLearning, badge), [Grok Bot for Marketing](https://learn.grok.com/courses/grok-bot-for-marketing) (eLearning, badge), [Grok Bot Best Practices](https://learn.grok.com/learn/article/grok-bot-best-practices) (Article), [Getting Started With Grok Bot in 5 Steps](https://learn.grok.com/learn/article/getting-started-with-grok-bot-in-5-steps) (Article), [Meet Grok Bot: Your Team of AI Agents](https://learn.grok.com/courses/meet-grok-bot-your-team-of-ai-agents) (Recorded webinar).
+- Grok Build: [Getting Started With Grok Build](https://learn.grok.com/courses/getting-started-with-grok-build) (eLearning, badge), [Coding Agents](https://learn.grok.com/courses/coding-agents) (eLearning), [Directing Agents](https://learn.grok.com/courses/directing-agents) (eLearning, badge), [Rules, Skills, and MCPs](https://learn.grok.com/courses/rules-skills-and-mcps) (Recorded webinar), [Model Selection and Token Efficiency](https://learn.grok.com/courses/model-selection-token-efficiency) (Recorded webinar).
+
+The 22 items in the full catalog [learn.grok.com/catalog](https://learn.grok.com/catalog) (2026-12-29, Taipei time):
+
+| Path | Items | Titles |
+| --- | --- | --- |
+| AI Fluency | 3 | AI Foundations, AI Adoption Maturity Model, AI Durable Skills Framework |
+| Grok Bot | 12 | Introduction to Grok Bot, Grok Bot for Marketing, Grok Bot Best Practices, Getting Started With Grok Bot in 5 Steps, Meet Grok Bot: Your Team of AI Agents, Grok Bot for Admins, Grok Bot for Customer Support, Grok Bot for Enterprise Teams, Grok Bot for Financial Services, Grok Bot for GTM, Ship Code at Scale with Grok Bot and Cursor, SpaceXSI for Higher Education |
+| Grok Build | 7 | Getting Started With Grok Build, Coding Agents, Directing Agents, Rules, Skills, and MCPs, Model Selection and Token Efficiency, Cloud Agents and Automations, Grok Build for Admins |
+
+Checked on 2026-12-29, Taipei time (the learn.grok.com home page, catalog, and item pages):
+
+- “Called Grok University”: verified. The home page heading reads “Welcome to Grok University”, and the navigation bar also says Grok University.
+
+- “Launched by the SpaceXSI team”: verified. The home page says “Free courses, articles, and webinars on Grok Bot and Grok Build, from the SpaceXSI team.”, and the footer says © 2026 SpaceX Super Intelligence LLC.
+
+- “Musk’s team”: partly verifiable. The site is under the Grok brand, but the operator named on the pages is SpaceXSI, and the post gives no other basis.
+
+- “Quietly launched in December”: verified (third party). A third-party write-up notes that @agrimsingh posted on 2026-12-07 “we quietly launched Grok University in beta”, with a link to learn.grok.com; another report says the catalog had 21 items on December 7 and was updated to 22 by December 28.
+
+- “22 items” and the 3 paths 3/12/7: verified. The catalog shows 22 Items, and the filters read AI Fluency (3), Grok Bot (12), and Grok Build (7).
+
+- “No tuition”: verified. The home page says Free courses, articles, and webinars; the item pages checked show no price.
+
+- “No student ID, open and start learning”: partly verifiable. The home page, catalog, and item pages open without signing in, and article pages can be read directly; but course pages say “Sign in to save your progress”, and third-party reports say some webinar recordings require registration. The site does not mention student IDs.
+
+- “Interactive courses with official badges”: verified. The pages for Introduction to Grok Bot, Grok Bot for Marketing, Getting Started With Grok Build, and Directing Agents say “Earns the course badge … Pass the quiz to earn it.”; AI Foundations and Coding Agents do not have this line.
+
+- Item descriptions: verified. AI Foundations covers how a model produces a response, hallucinations, token costs, and context; AI Adoption Maturity Model says “5 levels of working with AI”; Grok Bot Best Practices says “20 practical tips”; Getting Started With Grok Bot in 5 Steps lists 5 steps. All match the post’s descriptions.
+
+- The post’s article links use the /learn/article/ path, while the catalog uses /courses/; both paths open.
+
+SkillSpector: not run. There is no linked repo or skill package.
+
+Related entries: SEQ 0154, “Altair AI: Anthropic Academy’s seven free courses learning path”, is also a free-course roundup, but the platform and content differ, so nothing is merged. The wiki has no other learn.grok.com or Grok University entry.
+
+Interactive recreation: [grok-university-catalog-facts](https://wiki.singularityengine.dev/demos/grok-university-catalog-facts/) (a fact card that lets you browse the 22-item catalog by path and lists the post’s claims and the check results; it connects to no external service). GIF: none; the post has only text and screenshots, no video. Token usage was not provided.

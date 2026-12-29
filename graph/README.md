@@ -1,9 +1,9 @@
 # AI 影片收藏 Wiki 關聯圖 / Relationship graph
 
 - 頁面 / Page: [graph/index.html](index.html) · [English](index.html?lang=en)
-- 產生時間 / Generated: 2026-12-27 18:30 (UTC+8)
+- 產生時間 / Generated: 2026-12-29 08:37 (UTC+8)
 - 來源 commit / Source commit: `f20b30ffc9541611b921552cb2569c0d070f18e9` (ChuangMin/brian-ai-wiki, main)
-- 規模 / Size: 527 nodes · 1128 edges · 66 communities · 194 entries · index.html 683980 bytes
+- 規模 / Size: 534 nodes · 1144 edges · 69 communities · 196 entries · index.html 698620 bytes
 
 ## 怎麼產生的 / How it is built
 

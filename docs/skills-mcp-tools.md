@@ -630,3 +630,55 @@ SkillSpector 2.12.0，`scan --no-llm`（2026-12-12 台北時間；倉庫 commit 
 互動重現：[aitmpl-claude-code-templates-facts](https://wiki.singularityengine.dev/demos/aitmpl-claude-code-templates-facts/)（查核卡，列出影片的說法與查證狀態；不會安裝任何元件，也不會代為留言）。GIF：約 2 秒首頁與統計、約 6 秒搜尋 frontend 的結果、約 16 秒 Frontend Design 頁、約 22 秒 Mods 頁；已略過片尾 Follow For More 字卡。token 用量未提供。
 
 ![AITMPL 首頁、搜尋 frontend、Frontend Design 技能頁與 Mods 頁](../assets/gifs/v119-aitmpl-claude-code-templates.gif)
+
+### 0187　[Jonny（@Jonnyhlkw）：Grok University，learn.grok.com 上 SpaceXSI 的免費課程、文章與錄播會目錄（22 項）](https://learn.grok.com/)
+
+Jonny（X最真诚的人，@Jonnyhlkw）在 X 上的長文貼文，附 4 張截圖。貼文說馬斯克團隊開了一所免費 AI 大學，叫 Grok University，由 SpaceXSI 團隊在 12 月悄悄上線，共有 22 份官方 AI 智能體內容，不要學費、不要學生證，點開就能學，並分成 3 條路徑：AI Fluency 3 項、Grok Bot 12 項、Grok Build 7 項。貼文列出其中 9 項的名稱、簡介與連結，其餘指向總目錄 learn.grok.com。貼文直接附上公開連結，沒有留言換連結，不標 ⚠️。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 課程目錄整理・可信度高（站名、SpaceXSI、免費說明、22 項與 3／12／7 的分法、列出的課程名稱與徽章都對得上 learn.grok.com；「12 月悄悄上線」對得上第三方整理的 12 月 7 日 beta 上線；「點開就能學」大致成立，但課程頁寫要登入才能保存進度，第三方報導說部分錄播會需要註冊） | 不適用（沒有連結倉庫） | [X 貼文](https://x.com/Jonnyhlkw/status/2137556680930201984) |
+
+Jonny（@Jonnyhlkw）發布的 X 貼文，時間為 2026-12-28 14:30 UTC，即 2026-12-28 22:30（台北時間）；擷取時約 75,382 次觀看、1,574 個讚、1,928 個收藏。Brian 在 2026-12-29 08:15（台北時間）直接在對話貼上這段文字，沒有附連結，也沒有經 LINE；用 X 搜尋找到原文，文字與 Brian 貼上的內容一致，原文附的連結是完整網址。貼文附 4 張截圖，沒有影片，所以沒有做 GIF。這不是演講。
+
+貼文列出的項目與解析後的連結：
+
+- AI Fluency：[AI Foundations](https://learn.grok.com/courses/ai-foundations)（eLearning）、[AI Adoption Maturity Model](https://learn.grok.com/courses/ai-adoption-maturity-model)（Article）、[AI Durable Skills Framework](https://learn.grok.com/courses/ai-durable-skills-framework)（Article）。
+- Grok Bot：[Introduction to Grok Bot](https://learn.grok.com/courses/introduction-to-grok-bot)（eLearning，有徽章）、[Grok Bot for Marketing](https://learn.grok.com/courses/grok-bot-for-marketing)（eLearning，有徽章）、[Grok Bot Best Practices](https://learn.grok.com/learn/article/grok-bot-best-practices)（Article）、[Getting Started With Grok Bot in 5 Steps](https://learn.grok.com/learn/article/getting-started-with-grok-bot-in-5-steps)（Article）、[Meet Grok Bot: Your Team of AI Agents](https://learn.grok.com/courses/meet-grok-bot-your-team-of-ai-agents)（Recorded webinar）。
+- Grok Build：[Getting Started With Grok Build](https://learn.grok.com/courses/getting-started-with-grok-build)（eLearning，有徽章）、[Coding Agents](https://learn.grok.com/courses/coding-agents)（eLearning）、[Directing Agents](https://learn.grok.com/courses/directing-agents)（eLearning，有徽章）、[Rules, Skills, and MCPs](https://learn.grok.com/courses/rules-skills-and-mcps)（Recorded webinar）、[Model Selection and Token Efficiency](https://learn.grok.com/courses/model-selection-token-efficiency)（Recorded webinar）。
+
+總目錄 [learn.grok.com/catalog](https://learn.grok.com/catalog) 的 22 項（2026-12-29 台北時間）：
+
+| 路徑 | 項目數 | 項目 |
+| --- | --- | --- |
+| AI Fluency | 3 | AI Foundations、AI Adoption Maturity Model、AI Durable Skills Framework |
+| Grok Bot | 12 | Introduction to Grok Bot、Grok Bot for Marketing、Grok Bot Best Practices、Getting Started With Grok Bot in 5 Steps、Meet Grok Bot: Your Team of AI Agents、Grok Bot for Admins、Grok Bot for Customer Support、Grok Bot for Enterprise Teams、Grok Bot for Financial Services、Grok Bot for GTM、Ship Code at Scale with Grok Bot and Cursor、SpaceXSI for Higher Education |
+| Grok Build | 7 | Getting Started With Grok Build、Coding Agents、Directing Agents、Rules, Skills, and MCPs、Model Selection and Token Efficiency、Cloud Agents and Automations、Grok Build for Admins |
+
+查證（2026-12-29 台北時間，learn.grok.com 首頁、總目錄與各項目頁）：
+
+- 「叫 Grok University」：已查證。首頁標題區寫「Welcome to Grok University」，導覽列也寫 Grok University。
+
+- 「由 SpaceXSI 團隊上線」：已查證。首頁寫「Free courses, articles, and webinars on Grok Bot and Grok Build, from the SpaceXSI team.」，頁尾寫 © 2026 SpaceX Super Intelligence LLC。
+
+- 「馬斯克團隊」：部分可查證。網站屬於 Grok 品牌，但頁面上的營運者名稱是 SpaceXSI，貼文沒有提供其他依據。
+
+- 「12 月悄悄上線」：已查證（第三方）。第三方整理指出 @agrimsingh 在 2026-12-07 發文說「we quietly launched Grok University in beta」，連結指向 learn.grok.com；另一篇報導說 12 月 7 日目錄有 21 項，12 月 28 日更新為 22 項。
+
+- 「22 份」與 3 條路徑 3／12／7：已查證。總目錄顯示 22 Items，篩選欄寫 AI Fluency (3)、Grok Bot (12)、Grok Build (7)。
+
+- 「不要學費」：已查證。首頁寫 Free courses, articles, and webinars；查看的項目頁沒有顯示價格。
+
+- 「不要學生證，點開就能學」：部分可查證。未登入就能打開首頁、總目錄與項目頁，文章頁可直接閱讀；但課程頁寫「Sign in to save your progress」，第三方報導也說部分錄播會需要註冊。網站沒有提到學生證。
+
+- 「交互課帶官方徽章」：已查證。Introduction to Grok Bot、Grok Bot for Marketing、Getting Started With Grok Build、Directing Agents 四門課的頁面寫「Earns the course badge … Pass the quiz to earn it.」；AI Foundations 與 Coding Agents 沒有這行。
+
+- 各項簡介：已查證。AI Foundations 講模型怎麼產生回答、幻覺、token 成本與上下文；AI Adoption Maturity Model 寫「5 levels of working with AI」；Grok Bot Best Practices 寫「20 practical tips」；Getting Started With Grok Bot in 5 Steps 列出 5 個步驟。都與貼文描述相符。
+
+- 貼文中的文章連結用 /learn/article/ 路徑，總目錄用 /courses/ 路徑；兩個路徑都能開啟。
+
+SkillSpector：沒有執行。沒有連結的倉庫或 skill 包。
+
+相近條目：SEQ 0154「Altair AI：Anthropic Academy 七堂免費課學習路徑」同屬免費課程整理，但平台與內容不同，不合併。站內沒有其他 learn.grok.com 或 Grok University 條目。
+
+互動重現：[grok-university-catalog-facts](https://wiki.singularityengine.dev/demos/grok-university-catalog-facts/)（查核卡，可依路徑瀏覽 22 項目錄，並列出貼文各項主張與查證結果；不會連到外部服務）。GIF：沒有做，貼文只有文字與截圖，沒有影片。token 用量未提供。

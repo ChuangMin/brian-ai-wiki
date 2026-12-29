@@ -4,7 +4,7 @@
 
 [每日新聞](news/index.md) — 每天早上的新聞簡報。
 
-[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（527 個節點、1128 條連線）。
+[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（534 個節點、1144 條連線）。
 
 [遊戲區](games/index.html) — 互動網頁小遊戲（體感滑雪、體感衝浪、體感桌球、體感羽毛球與 6 款體感健身系列）。
 
@@ -16,15 +16,15 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 
 標了引流的條目，連結和說明裡的網址旁邊都會加上 ⚠️。
 
-共 185 則。
+共 187 則。
 
 從既有條目歸納的分工類型見 [Agent 分工模式](docs/agent-patterns.md)。
 
 ## 分類
 
-- [Agent 系統與編排](docs/agent-orchestration.md)（33）— 多 agent 指揮、swarm、中斷續跑、商用 agent OS 與 agent 平台全景
+- [Agent 系統與編排](docs/agent-orchestration.md)（34）— 多 agent 指揮、swarm、中斷續跑、商用 agent OS 與 agent 平台全景
 - [記憶與上下文](docs/memory-context.md)（11）— 知識圖譜、程式碼圖譜、長期記憶、跨 agent 交接
-- [Skills／MCP／工具](docs/skills-mcp-tools.md)（29）— 通用的 agent 能力元件：MCP、skill、開發方法論 skill、語音、抽取模型
+- [Skills／MCP／工具](docs/skills-mcp-tools.md)（30）— 通用的 agent 能力元件：MCP、skill、開發方法論 skill、語音、抽取模型
 - [程式開發與品質](docs/dev-quality.md)（6）— 版控、過程重播、瀏覽器自我驗收、verify＋gate 流程
 - [前端與 UI 設計](docs/frontend-ui.md)（29）— 設計系統、UI linter、設計 skill、介面模板與概念介面
 - [3D／動畫與 DCC](docs/dcc-animation.md)（13）— Blender 等 DCC 外掛、運鏡、程序化動畫、遊戲生成
@@ -125,6 +125,8 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 | 影片 139 | Reznikov Engineering：The APEX tree，把功能分配到 Apex Core 0、Apex Lite、Apex Pro 三個版本的功能地圖 | [reel/1874032257343066](https://www.facebook.com/reel/1874032257343066) | 2026-12-24 |
 | 影片 140 | Dhar Lucero：用 Claude Fable 5.1 打造的 Quant Volatility Stack 交易系統（Polymarket 加密貨幣漲跌盤儀表板） | [reel/1729447455204177](https://www.facebook.com/reel/1729447455204177) | 2026-12-24 |
 | 影片 141 | ⚠️ Calvin Moses：36 Ways to Change a Number，36 種數字變化動效樣本（⚠️ 留言「NUMBER」換資源） | [reel/1598898125592786](https://www.facebook.com/reel/1598898125592786) | 2026-12-27 |
+| 影片 142 | 搬砖阿灿（@Linwzot）：Google Research 的 Harness²，讓 AI agent 遞迴改進自己的執行架構（google-research/harness2） | [status/2137341509334646796](https://x.com/Linwzot/status/2137341509334646796) | 2026-12-28 |
+| 影片 143 | Jonny（@Jonnyhlkw）：Grok University，learn.grok.com 上 SpaceXSI 的免費課程、文章與錄播會目錄（22 項） | [status/2137556680930201984](https://x.com/Jonnyhlkw/status/2137556680930201984) | 2026-12-29 |
 | Facebook 貼文（2026-11-15） | Isaac Wong（@isaac.startup）：7 個 Claude Code 每日指令（/grill-me 等；留言 Claude 加社群） | ⚠️ [社團貼文](https://www.facebook.com/groups/1317626560441303/posts/1436491405221484/) | 2026-11-15 |
 | Facebook 貼文（MIT PE，2026-11-15） | MIT Professional Education：Applied Agentic AI for Organizational Transformation（8 週線上課） | [官方課程頁](https://professional.mit.edu/course-catalog/applied-agentic-ai-organizational-transformation)／[粉專貼文](https://www.facebook.com/MITProfessionalEducation/posts/gain-insights-to-move-from-ai-experimentation-to-scalable-implementation-across-/1601396092028738/) | 2026-11-15 |
 | GitHub | labring/sealos-skills：在 Sealos Cloud 部署應用、資料庫與物件儲存的 agent skill 包 | [labring/sealos-skills](https://github.com/labring/sealos-skills) | 2026-11-14 |

@@ -588,5 +588,25 @@
   "source": "影片 141",
   "sourceUrl": "https://www.facebook.com/reel/1598898125592786",
   "added": "2026-12-27"
+ },
+ {
+  "id": "harness2-x-linwzot-facts",
+  "title": "Harness² 查核卡（影片 142 重製）",
+  "desc": "依 @Linwzot 的 X 貼文重製：列出貼文各項主張，以及和 google-research/harness2 與論文的對照結果，包括星數「33.5 万」與實際 33,789 不符。不會連到外部服務。",
+  "category": "Agent 系統與編排",
+  "path": "harness2-x-linwzot-facts/",
+  "source": "影片 142",
+  "sourceUrl": "https://x.com/Linwzot/status/2137341509334646796",
+  "added": "2026-12-28"
+ },
+ {
+  "id": "grok-university-catalog-facts",
+  "title": "Grok University 目錄查核卡（影片 143 重製）",
+  "desc": "依 @Jonnyhlkw 的 X 貼文與 learn.grok.com 總目錄重製：可依 AI Fluency、Grok Bot、Grok Build 三條路徑瀏覽 22 項課程、文章與錄播會，並列出貼文各項主張與查證結果。不會連到外部服務。",
+  "category": "Skills／MCP／工具",
+  "path": "grok-university-catalog-facts/",
+  "source": "影片 143",
+  "sourceUrl": "https://x.com/Jonnyhlkw/status/2137556680930201984",
+  "added": "2026-12-29"
  }
 ]
