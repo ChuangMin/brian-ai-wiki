@@ -1138,5 +1138,15 @@
   "duration": 6.0,
   "size_bytes": 534985,
   "what_it_shows": "六格：約 0.3 秒、2.5 秒、5 秒、7.5 秒、10 秒、11.8 秒的「36 Ways to Change a Number」6×6 樣本表，每格示範一種數字變化動效；影片沒有片尾字卡。無私人資料"
+ },
+ {
+  "file": "v131-harness2-project-site.gif",
+  "video_number": "影片 142",
+  "entry_name": "搬砖阿灿（@Linwzot）：Google Research 的 Harness²，讓 AI agent 遞迴改進自己的執行架構（google-research/harness2）",
+  "reel_url": "https://x.com/Linwzot/status/2137341509334646796",
+  "segment_start": 1.0,
+  "duration": 8.0,
+  "size_bytes": 316475,
+  "what_it_shows": "八格：約 1 秒、5 秒、9 秒、17 秒、25 秒、33 秒、37 秒、41 秒的 harness2.github.io 動畫簡報，含三個領域的成績、八個元件、Propose–Probe–Compose、兩種遞迴與 +11.5、+4.5、+11.8 成績；已略過片尾的專案標誌畫面。無私人資料"
  }
 ]

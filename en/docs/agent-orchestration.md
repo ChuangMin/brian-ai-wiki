@@ -625,3 +625,60 @@ Related entries: SEQ 0117 (SkillTree, a shared Company Brain), SEQ 0168 (Harness
 Interactive recreation: [software-factory-101-layers](https://wiki.singularityengine.dev/demos/software-factory-101-layers/) (a four-layer card: loop, harness, factory, learning loop, listing the verification status and the “factory” comment bait; it connects to no external service and posts no comment). GIF: about 2 s the whole factory diagram, about 10 s the work queue and review gate, about 20 s the company brain, about 29 s the harness, about 36 s the harness parts, and about 46 s the definition page; there is no end card. Token usage was not provided.
 
 ![The Software Factory 101 factory diagram, harness, and definition page](../../assets/gifs/v122-software-factory-101.gif)
+
+### 0186　[搬砖阿灿 (@Linwzot): Google Research’s Harness², which lets an AI agent recursively improve its own execution harness (google-research/harness2)](https://github.com/google-research/harness2)
+
+A long X post by 搬砖阿灿 (@Linwzot) with an attached video of about 47 seconds and no audio. The post says Google Research has open-sourced Harness²: the model itself is left unchanged, and the agent repeatedly optimizes its own execution harness based on run results, adjusting eight parts — system prompt, guardrails, memory, tool guidance, subagents, skills, scripts, and plugins. The process runs as two levels of recursion, one improving the current task and one accumulating experience for later tasks. The post also gives the official test gains and says Codex and OpenCode can both be connected and the project is Apache 2.0 open source, and it ends by noting this is a research framework and the gains come from the authors’ own experiments. The post links the GitHub repo and the paper directly, with no comment-for-link request, so it is not marked ⚠️. The video is a recording of the animated presentation on the project site harness2.github.io.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| project introduction · credibility medium-high (the repo, Apache-2.0, the eight components, the two recursion levels, Codex/OpenCode, and the +11.5 points and +11.8 percentage points all match the README and the paper; “GitHub 星数达到 33.5 万” does not match the actual star count) | 33,789 (2026-12-28; 27,918 when SEQ 0168 was filed) | [X post](https://x.com/Linwzot/status/2137341509334646796) |
+
+An X post by 搬砖阿灿 (@Linwzot), posted 2026-12-28 00:15 UTC, which is 2026-12-28 08:15 Taipei time; about 2,611 views and 21 likes when fetched. Brian sent this link from his phone on 2026-12-28, not through LINE. The attached video is about 47 seconds, 1920×1080, H.264, and has no audio track, so no transcription was made. It is not a talk. The post is a single long post; its conversation_id is the post itself.
+
+Post highlights:
+
+- It opens with “谷歌这次是让 AI Agent 学会自我进化了？”, says Google Research has open-sourced Harness², and writes “GitHub 星数达到 33.5 万”.
+- The core idea is that the model stays unchanged and the agent repeatedly optimizes its own execution harness; an ordinary agent can only start over after a failure, while Harness² uses the run results to adjust eight components.
+- Two levels of recursion: one makes the current task go better, and one accumulates experience so later tasks go more smoothly.
+- Official test data: up to 11.5 points on WorkBuddy-Bench, and up to 11.8 percentage points on the LAB partial pass rate.
+- Codex and OpenCode can both be connected, and the project is Apache 2.0 open source. It links [google-research/harness2](https://github.com/google-research/harness2) and the [paper arXiv:2610.14224](https://arxiv.org/abs/2610.14224).
+- It ends by saying this is a research framework, not a ready-to-use personal assistant, and the gains come from the authors’ experiments and may not carry over to other tasks.
+
+On screen (the animated presentation on the project site harness2.github.io):
+
+- Header: the Google logo, harness2.github.io, the title “Harness²: Recursive Agent Harnessing for an Open World”, and an author line listing Northwestern University and Google Cloud AI Research.
+- “Recursive self-improvement in an open world.”: a Stronger across three domains bar chart (Code, Web, Office, comparing Base harness, Meta-Harness, and Harness²), and a Scale task-level recursion line chart.
+- “New tasks. New demands.”: Code, Web, and Office tasks feed an agent made of a Model and a Harness.
+- “Eight components. One harness.”: System prompt, Guardrails, Memory, Tool guidance, Subagents, Skills, Scripts, Plugin.
+- “Harness the agent.”: the three steps Propose, Probe, Compose.
+- “Two ways to recurse.”: Parallel and Sequential task-level recursion.
+- “Then harness its self-improvement.”: the improvement harness is updated from adopted harnesses, supported lessons, and the next task.
+- “One step. Consistent gains.”: WorkBuddy-Bench +11.5, JobBench +4.5, LAB +11.8.
+- End card: “Harness the agent. Then harness its self-improvement.” with a harness2.github.io button; small print at the bottom says “This work was done while Ruiyao interned at Google Cloud AI Research.”
+
+Checked on 2026-12-28, Taipei time (GitHub API, README, arXiv, and the project site):
+
+- [google-research/harness2](https://github.com/google-research/harness2) exists and is not archived, licensed Apache-2.0, with 33,789 stars and 3,309 forks. Open source and Apache 2.0: matches.
+
+- “GitHub 星数达到 33.5 万”: does not match. 33.5 万 is 335,000; the actual count is 33,789 stars, about 3.4 万.
+
+- “Open-sourced by Google Research”: roughly true, with a caveat. The repo is under the google-research organization; the paper’s author affiliations are Northwestern University and Google Cloud AI Research; the README disclaimer says “This is not an officially supported Google product.”
+
+- Model unchanged, harness improved, eight components: the README says Harness² runs two levels of recursion while keeping model weights fixed, and the editable components are system prompt, guardrails, memory, tool guidance, subagents, skills, scripts, and plugins. Matches.
+
+- Two levels of recursion: the paper abstract says task-level recursion refines the current task’s harness with Propose–Probe–Compose, and harnessing-level recursion updates a continual improvement harness from these edits. Matches, and the video shows both levels.
+
+- +11.5 points and +11.8 percentage points: the README and the paper abstract both say a single step improves results by up to 11.5 points on WorkBuddy-Bench, 4.5 points on JobBench, and 11.8 percentage points on LAB. Matches. These are author-reported results and were not rerun here. A reply to the post points out that in Table 1 of the paper, GLM-5 with OpenCode goes from 64.2 to 75.7 on WorkBuddy-Bench, which matches the paper.
+
+- Codex and OpenCode supported: the README says it supports OpenCode and Codex executors. Matches. The README also warns that executor network access is unrestricted and Codex runs with its sandbox disabled.
+
+- The project site [harness2.github.io](https://harness2.github.io/) opens, and the video is the animated presentation on that site.
+
+SkillSpector 2.12.0, `scan --no-llm` (2026-12-28, Taipei time), scanning the whole repo (commit 6868817, 140 files): score 100, CRITICAL, DO_NOT_INSTALL; 123 issues (CRITICAL 4, HIGH 39, MEDIUM 59, LOW 21); coverage 97.0% (130 of 134 components complete). All 4 CRITICAL findings are AST8, in test files under tests/. 46 findings are in third_party/. The result is the same as when SEQ 0168 was filed. These are rule and pattern hits; DO_NOT_INSTALL is not proof of malware.
+
+Related entries: SEQ 0168, “hayderdotdev: Harness² lets an AI agent recursively improve its own setup”, covers the same google-research/harness2 project, but its source is hayderdotdev’s Facebook reel (a 3D robot animation, comment “HARNESS” for the guide, marked ⚠️). This one is @Linwzot’s X post, and its video is the project site’s animated presentation, so it is filed separately and the two cross-reference each other.
+
+Interactive recreation: [harness2-x-linwzot-facts](https://wiki.singularityengine.dev/demos/harness2-x-linwzot-facts/) (a fact card listing the post’s claims and the check results; it connects to no external service). GIF: the project site’s animated presentation at about 1 s, 5 s, 9 s, 17 s, 25 s, 33 s, 37 s, and 41 s; the closing project logo screen is left out. Token usage was not provided.
+
+![Harness² project-site animated presentation: results across three domains, eight components, Propose–Probe–Compose, two recursion modes, and the +11.5, +4.5, +11.8 gains](../../assets/gifs/v131-harness2-project-site.gif)

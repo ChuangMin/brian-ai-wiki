@@ -4,7 +4,7 @@
 
 [Daily news](../news/index.md) — morning briefings (Chinese).
 
-[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (527 nodes, 1128 edges).
+[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (534 nodes, 1144 edges).
 
 [Games](../games/index.html) — interactive web mini-games (Motion Ski, Motion Surf, Motion Ping-Pong, Motion Badminton, and 6 Motion Fitness workouts).
 
@@ -16,15 +16,15 @@ Credibility tags are separate from categories: ⚠️ engagement bait (traffic f
 
 Entries tagged engagement bait put ⚠️ beside the link and beside URLs in the description.
 
-185 entries.
+187 entries.
 
 Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patterns](docs/agent-patterns.md).
 
 ## Categories
 
-- [Agent systems and orchestration](docs/agent-orchestration.md) (33) — multi-agent command, swarms, resume-after-interrupt, commercial agent OSes, and the agent-platform landscape
+- [Agent systems and orchestration](docs/agent-orchestration.md) (34) — multi-agent command, swarms, resume-after-interrupt, commercial agent OSes, and the agent-platform landscape
 - [Memory and context](docs/memory-context.md) (11) — knowledge graphs, code graphs, long-term memory, handoff across agents
-- [Skills / MCP / tools](docs/skills-mcp-tools.md) (29) — shared agent building blocks: MCP, skills, methodology skills, speech, extraction models
+- [Skills / MCP / tools](docs/skills-mcp-tools.md) (30) — shared agent building blocks: MCP, skills, methodology skills, speech, extraction models
 - [Software development and quality](docs/dev-quality.md) (6) — version control, process replay, browser self-check, verify-then-gate
 - [Frontend and UI design](docs/frontend-ui.md) (29) — design systems, UI linters, design skills, interface templates, and concept interfaces
 - [3D / animation and DCC](docs/dcc-animation.md) (13) — Blender and other DCC add-ons, camera moves, procedural animation, game generation
@@ -189,6 +189,8 @@ Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patte
 | Video 139 | Reznikov Engineering: The APEX tree, a feature map assigning features to Apex Core 0, Apex Lite, and Apex Pro | [reel/1874032257343066](https://www.facebook.com/reel/1874032257343066) | 2026-12-24 |
 | Video 140 | Dhar Lucero: the Quant Volatility Stack trading system built with Claude Fable 5.1 (a Polymarket crypto up/down dashboard) | [reel/1729447455204177](https://www.facebook.com/reel/1729447455204177) | 2026-12-24 |
 | Video 141 | ⚠️ Calvin Moses: 36 Ways to Change a Number, a specimen of 36 number-change animations (⚠️ comment “NUMBER” for the resources) | [reel/1598898125592786](https://www.facebook.com/reel/1598898125592786) | 2026-12-27 |
+| Video 142 | 搬砖阿灿 (@Linwzot): Google Research’s Harness², which lets an AI agent recursively improve its own execution harness (google-research/harness2) | [status/2137341509334646796](https://x.com/Linwzot/status/2137341509334646796) | 2026-12-28 |
+| Video 143 | Jonny (@Jonnyhlkw): Grok University, the catalog of free SpaceXSI courses, articles, and recorded webinars at learn.grok.com (22 items) | [status/2137556680930201984](https://x.com/Jonnyhlkw/status/2137556680930201984) | 2026-12-29 |
 | Facebook post (2026-11-15) | Isaac Wong (@isaac.startup): 7 daily Claude Code commands (/grill-me and others; comment Claude to join the community) | ⚠️ [group post](https://www.facebook.com/groups/1317626560441303/posts/1436491405221484/) | 2026-11-15 |
 | Facebook post (MIT PE, 2026-11-15) | MIT Professional Education: Applied Agentic AI for Organizational Transformation (8-week online course) | [official course page](https://professional.mit.edu/course-catalog/applied-agentic-ai-organizational-transformation) / [page post](https://www.facebook.com/MITProfessionalEducation/posts/gain-insights-to-move-from-ai-experimentation-to-scalable-implementation-across-/1601396092028738/) | 2026-11-15 |
 | GitHub | labring/sealos-skills: agent skills for deploying apps, databases, and object storage on Sealos Cloud | [labring/sealos-skills](https://github.com/labring/sealos-skills) | 2026-11-14 |

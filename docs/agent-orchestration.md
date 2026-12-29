@@ -624,3 +624,60 @@ SkillSpector：沒有執行。這是概念圖解與網頁說明，沒有公開�
 互動重現：[software-factory-101-layers](https://wiki.singularityengine.dev/demos/software-factory-101-layers/)（四層說明卡：loop、harness、factory、learning loop，並列出查證狀態與留言「factory」引流；不會連到外部服務，也不會代為留言）。GIF：約 2 秒整個工廠圖、約 10 秒工作佇列與 review gate、約 20 秒 company brain、約 29 秒 harness、約 36 秒 harness 的組成、約 46 秒定義文字頁；影片沒有片尾字卡。token 用量未提供。
 
 ![Software Factory 101 的工廠圖、harness 與定義文字頁](../assets/gifs/v122-software-factory-101.gif)
+
+### 0186　[搬砖阿灿（@Linwzot）：Google Research 的 Harness²，讓 AI agent 遞迴改進自己的執行架構（google-research/harness2）](https://github.com/google-research/harness2)
+
+搬砖阿灿（@Linwzot）在 X 上的長文貼文，附一段約 47 秒、沒有音訊的影片。貼文說 Google Research 已將 Harness² 開源，模型本身一字不改，只讓 agent 依執行結果反覆優化自身的執行架構（harness），可調整系統提示詞、安全規則、記憶系統、工具呼叫策略、子智能體、Skills、Scripts、Plugins 八個部分；流程分兩層遞迴，一層改進目前這次任務，另一層把經驗累積下來給之後的任務。貼文也列出官方測試的提升數字，並說 Codex 與 OpenCode 都能接入、以 Apache 2.0 開源，最後提醒這是研究型框架，提升數字出自官方實驗。貼文直接附上 GitHub 與論文連結，沒有留言換連結，不標 ⚠️。影片是專案網站 harness2.github.io 的動畫簡報錄影。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 專案介紹・可信度中高（倉庫、Apache-2.0、八個元件、兩層遞迴、Codex／OpenCode 與 +11.5 分、+11.8 個百分點都對得上 README／論文；「GitHub 星數達到 33.5 万」與實際星數不符） | 33,789（2026-12-28；SEQ 0168 收錄時為 27,918） | [X 貼文](https://x.com/Linwzot/status/2137341509334646796) |
+
+搬砖阿灿（@Linwzot）發布的 X 貼文，時間為 2026-12-28 00:15 UTC，即 2026-12-28 08:15（台北時間）；擷取時約 2,611 次觀看、21 個讚。Brian 在 2026-12-28 從手機傳來這個連結，沒有經 LINE。附帶影片約 47 秒、1920×1080、H.264，沒有音訊軌，所以沒有逐字聽寫。這不是演講。貼文是單則長文，conversation_id 就是這則貼文本身。
+
+貼文重點：
+
+- 開頭問「谷歌这次是让 AI Agent 学会自我进化了？」，說 Google Research 已將 Harness² 開源，並寫「GitHub 星数达到 33.5 万」。
+- 核心理念是模型本身一字不改，只讓 agent 反覆優化自身的執行架構；普通 agent 任務失敗後只能重來，Harness² 則依執行結果回頭調整八個組成部分。
+- 兩層遞迴：一層把目前這次任務做得更好，另一層把經驗累積下來，讓後續任務更順。
+- 官方測試數據：WorkBuddy-Bench 最多提升 11.5 分，LAB 部分通過率最多提升 11.8 個百分點。
+- Codex 與 OpenCode 都能接入，專案以 Apache 2.0 開源。附 [google-research/harness2](https://github.com/google-research/harness2) 與 [論文 arXiv:2610.14224](https://arxiv.org/abs/2610.14224)。
+- 結尾說這是研究型框架，不是拿來就能用的個人助手，提升出自官方實驗，換成其他任務未必有同樣結果。
+
+畫面（專案網站 harness2.github.io 的動畫簡報）：
+
+- 頁首：Google 標誌、harness2.github.io、標題「Harness²: Recursive Agent Harnessing for an Open World」，作者列 Northwestern University 與 Google Cloud AI Research。
+- 「Recursive self-improvement in an open world.」：Stronger across three domains 長條圖（Code、Web、Office，比較 Base harness、Meta-Harness、Harness²），以及 Scale task-level recursion 折線圖。
+- 「New tasks. New demands.」：Code、Web、Office 任務接到 Model 與 Harness 組成的 agent。
+- 「Eight components. One harness.」：System prompt、Guardrails、Memory、Tool guidance、Subagents、Skills、Scripts、Plugin。
+- 「Harness the agent.」：Propose、Probe、Compose 三步。
+- 「Two ways to recurse.」：Parallel 與 Sequential 兩種任務層遞迴。
+- 「Then harness its self-improvement.」：improvement harness 依採用的 harness、支持的經驗與下一項任務更新。
+- 「One step. Consistent gains.」：WorkBuddy-Bench +11.5、JobBench +4.5、LAB +11.8。
+- 片尾：「Harness the agent. Then harness its self-improvement.」與 harness2.github.io 按鈕；底部小字寫 This work was done while Ruiyao interned at Google Cloud AI Research.
+
+查證（2026-12-28 台北時間，GitHub API、README、arXiv 與專案網站）：
+
+- [google-research/harness2](https://github.com/google-research/harness2) 存在、未封存，授權 Apache-2.0，33,789 星、3,309 個 fork。開源與 Apache 2.0：對得上。
+
+- 「GitHub 星數達到 33.5 万」：不符。33.5 万是 335,000；實際是 33,789 星，約 3.4 万。
+
+- 「Google Research 開源」：大致成立，但要加註。倉庫在 google-research 組織下；論文作者單位是 Northwestern University 與 Google Cloud AI Research；README 的 Disclaimer 寫 This is not an officially supported Google product.
+
+- 模型不變、改進執行架構與八個元件：README 寫 Harness² 在模型權重不變下做兩層遞迴，可編輯的元件有 system prompt、guardrails、memory、tool guidance、subagents、skills、scripts、plugins。對得上。
+
+- 兩層遞迴：論文摘要寫任務層遞迴用 Propose–Probe–Compose 改進目前任務的 harness，harnessing 層遞迴把經驗更新到持續的 improvement harness。對得上，影片畫面也有這兩層。
+
+- +11.5 分與 +11.8 個百分點：README 與論文摘要都寫單一步驟最多在 WorkBuddy-Bench 提升 11.5 分、JobBench 4.5 分、LAB 部分通過率 11.8 個百分點。對得上。這是作者自報的結果，本則沒有重跑。貼文回覆中有人指出論文表 1 裡 GLM-5 配 OpenCode 在 WorkBuddy-Bench 從 64.2 到 75.7，與論文內容相符。
+
+- Codex 與 OpenCode 可接入：README 寫支援 OpenCode 與 Codex executor。對得上。README 也提醒 executor 的網路存取沒有限制，Codex 以關閉 sandbox 的方式執行。
+
+- 專案網站 [harness2.github.io](https://harness2.github.io/) 可以開啟，影片內容就是這個網站的動畫簡報。
+
+SkillSpector 2.12.0，`scan --no-llm`（2026-12-28 台北時間），掃整份倉庫（commit 6868817，140 個檔）：score 100、CRITICAL、DO_NOT_INSTALL；issues 123（CRITICAL 4、HIGH 39、MEDIUM 59、LOW 21）；覆蓋率 97.0%（134 個元件中 130 個完整）。4 則 CRITICAL 都是 AST8，位於 tests/ 底下的測試檔。46 則命中在 third_party/。結果與 SEQ 0168 收錄時相同。這是規則與模式命中，DO_NOT_INSTALL 不是惡意程式的證明。
+
+相近條目：SEQ 0168「hayderdotdev：Harness² 讓 AI agent 遞迴改進自己的執行設定」是同一個 google-research/harness2 專案，但來源是 hayderdotdev 的 Facebook Reel（3D 機器人動畫，留言「HARNESS」換指南，標 ⚠️）；這則是 @Linwzot 的 X 貼文，影片是專案網站的動畫簡報，來源不同，所以分開收錄，互相參照。
+
+互動重現：[harness2-x-linwzot-facts](https://wiki.singularityengine.dev/demos/harness2-x-linwzot-facts/)（查核卡，列出貼文各項主張與查證結果；不會連到外部服務）。GIF：約 1 秒、5 秒、9 秒、17 秒、25 秒、33 秒、37 秒、41 秒的專案網站動畫簡報；已略過片尾的專案標誌畫面。token 用量未提供。
+
+![Harness² 專案網站動畫簡報：三個領域的成績、八個元件、Propose–Probe–Compose、兩種遞迴與 +11.5、+4.5、+11.8 成績](../assets/gifs/v131-harness2-project-site.gif)
