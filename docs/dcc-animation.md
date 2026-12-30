@@ -248,3 +248,265 @@ Do Agenticly 上傳的約 29.6 秒直式 Facebook 影片（1080×1920、30 fps�
 互動重現：[blender-neon-alley-layers-facts](https://wiki.singularityengine.dev/demos/blender-neon-alley-layers-facts/)（八層查核卡，只列畫面統計與查證狀態；不會算圖，也不會代為留言）。GIF：約 4 秒 blockout、約 9 秒 color、約 17 秒 neon、約 24 秒 air；已略過片尾留言 SYSTEM 卡。token 用量未提供。
 
 ![blockout、color、neon 與 air 四層的畫面](../assets/gifs/v114-blender-neon-alley-layers.gif)
+
+### 0188　[Lê Quốc Nghĩa：Opus 5.6 3D Studio 的 12 個寫實 3D repo（原作者 Alex @de1lymoon）](https://www.facebook.com/reel/3003842646638885)
+
+Lê Quốc Nghĩa 轉貼的 30 秒 Facebook Reel，原作者是 X 上的 Alex（@de1lymoon）。影片以「Opus 5.6 3D Studio」概念介面展示 6 個場景，並把 12 個 3D repo 分成 MODEL、WORLD、MATERIAL、RENDER 四層。越南文說明文整理各工具用途、硬體與授權限制，以及挑選方式。12 個 repo 的連結直接附在 X 原帖；說明文只寫範例提示和連結在留言，沒有要求留言關鍵字才給，不標 ⚠️。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 轉貼・概念動畫・可信度高（12 個 repo 都存在，功能、TRELLIS 硬體需求與兩項授權限制都對得上 README／LICENSE；六個場景是示範畫面，實際製作過程未驗證） | 見下方各 repo | [影片 144](https://www.facebook.com/reel/3003842646638885)・原始來源 [Alex（@de1lymoon）](https://x.com/de1lymoon/status/2136946797524169040) |
+
+Lê Quốc Nghĩa 上傳的 30 秒 Facebook [影片 144](https://www.facebook.com/reel/3003842646638885)（1080×1350、30 fps、AV1），發布時間 2026-12-29 11:15（台北時間）；下載時 yt-dlp 記錄 13,658 次觀看。Brian 在 2026-12-30 09:38（台北時間）直接在對話傳來，沒有經 LINE。原始來源是 [Alex（@de1lymoon）的 X 貼文](https://x.com/de1lymoon/status/2136946797524169040)，發布於 2026-12-27 06:06（台北時間）。畫面上方與底部都署名 @dellymoon，底部寫「links in the post」；比對兩邊影片，五個時間點的畫面幾乎相同。配樂：有聲音，faster-whisper 沒有辨識出正常旁白，曲名未標。這不是演講。
+
+畫面（每個場景約 5 秒）：
+
+- 0–5 秒，Ridge Line：單車沿著綠色山脊下坡，提示是 build a bike descent on a grass ridge above sea cliffs。
+- 5–10 秒，Thin Air：無人機飛越雪山，畫面字幕寫 Now the drone. Cold battery, thin air. 52 minutes, if you're gentle.
+- 10–15 秒，Cathedral of Light：有彩繪玻璃的教堂，陽光透進來，提示是 build a stained glass cathedral, sun rays, wet stone。
+- 15–20 秒，Forest Rally：在潮濕森林裡騎拉力賽越野車的第一人稱畫面。
+- 20–25 秒，Mountain Mesh：先顯示山的線框，再顯示照片般的俯視地形。
+- 25–30 秒，Giant Steps：一雙巨大的腳走過城市，揚起塵土；最後顯示 RENDERED 與 12/12 repos。
+
+畫面下方的分層：01 MODEL 是 blender-mcp、TRELLIS、Hunyuan3D-2；02 WORLD 是 infinigen、nerfstudio、gaussian-splatting；03 MATERIAL 是 MaterialX、three-geospatial、filament；04 RENDER 是 three-gpu-pathtracer、mitsuba3、oidn。
+
+12 個 repo 的公開連結（2026-12-30 台北時間，GitHub 頁面的星數與各倉庫的授權檔）：
+
+| 分層 | Repo | 功能 | 授權 | 星數 | 注意事項 |
+| --- | --- | --- | --- | --- | --- |
+| MODEL | [Blender MCP](https://github.com/ahujasid/mcp-for-blender)（ahujasid/mcp-for-blender） | 用 AI 控制 Blender | GPL-3.0-or-later | 42,440 | 已由 ahujasid/blender-mcp 改名；2.3.4（含）以前的版本是 MIT。第三方整合，不是 Blender 官方專案。 |
+| MODEL | [TRELLIS](https://github.com/microsoft/TRELLIS)（microsoft/TRELLIS） | 從文字或單張圖片生成 3D 模型 | MIT | 14,750 | 原版需要至少 16 GB 記憶體的 NVIDIA GPU；官方只在 Linux 上測試過。 |
+| MODEL | [Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2)（Tencent-Hunyuan/Hunyuan3D-2） | 從圖片生成有貼圖的 3D 網格 | Tencent Hunyuan 3D 2.0 Community License Agreement | 16,239 | 自訂授權，不適用於歐盟、英國與南韓。 |
+| WORLD | [Infinigen](https://github.com/princeton-vl/infinigen)（princeton-vl/infinigen） | 程序化生成自然場景 | BSD-3-Clause | 7,861 | 說明文建議只在做自然場景影片時使用。 |
+| WORLD | [Nerfstudio](https://github.com/nerfstudio-project/nerfstudio)（nerfstudio-project/nerfstudio） | 從實拍影像重建 3D 場景（NeRF） | Apache-2.0 | 12,426 | 需要實拍素材，不是從文字憑空生成。 |
+| WORLD | [Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting)（graphdeco-inria/gaussian-splatting） | 即時觀看重建的真實場景 | Gaussian-Splatting License | 24,851 | 原版限非商業使用，商用前要另看授權。 |
+| MATERIAL | [MaterialX](https://github.com/AcademySoftwareFoundation/MaterialX)（AcademySoftwareFoundation/MaterialX） | 跨 3D 軟體與算圖器交換的材質標準 | Apache-2.0 | 2,365 | 是材質描述與交換標準，本身不是算圖器。 |
+| MATERIAL | [Three Geospatial](https://github.com/takram-design-engineering/three-geospatial)（takram-design-engineering/three-geospatial） | Three.js 的天空、體積雲與大氣 | MIT | 1,882 | README 把 atmosphere、clouds 標為 Beta，core 標為 Alpha。 |
+| MATERIAL | [Filament](https://github.com/google/filament)（google/filament） | 即時物理渲染引擎 | Apache-2.0 | 21,466 | 影片列在材質層；說明文歸在燈光與算圖，並建議做網頁 3D 時參考。 |
+| RENDER | [Three GPU Pathtracer](https://github.com/gkjohnson/three-gpu-pathtracer)（gkjohnson/three-gpu-pathtracer） | 在瀏覽器中用 three.js 做路徑追蹤 | MIT | 2,252 | README 提醒 WebGPU 路徑追蹤仍不穩定。 |
+| RENDER | [Mitsuba 3](https://github.com/mitsuba-renderer/mitsuba3)（mitsuba-renderer/mitsuba3） | 精確的光照模擬算圖器 | BSD-3-Clause | 3,126 | 與即時算圖的 Filament 用途不同。 |
+| RENDER | [Open Image Denoise](https://github.com/RenderKit/oidn)（RenderKit/oidn） | 去除算圖噪點 | Apache-2.0 | 2,280 | Intel 的降噪函式庫，只處理算圖結果的噪點。 |
+
+查證（2026-12-30 台北時間）：
+
+- 12 個公開 repo：已查證。Alex 原帖附的 12 個連結都能開到對應的 GitHub 倉庫，各倉庫的功能說明與越南文說明文大致一致。Blender MCP 的原網址會轉到改名後的 ahujasid/mcp-for-blender。不過不是 12 個都能自由商用：Gaussian Splatting 限非商業使用，Hunyuan3D-2 用的是有地區限制的自訂授權，不能把整個清單當成無限制的開源工具。
+- TRELLIS 原版需要 16 GB 以上的 NVIDIA 顯示卡，建議用 Linux：已查證。README 寫程式目前只在 Linux 測試，Windows 設定未完整測試；需要至少 16GB 記憶體的 NVIDIA GPU。
+- Gaussian Splatting 原版不能商用：已查證。graphdeco-inria/gaussian-splatting 的 LICENSE.md 寫軟體用於非商業用途，使用者不得將軟體用於商業目的。這指的是原始倉庫，不是 Gaussian Splatting 這項技術本身。
+- Hunyuan3D-2 授權排除歐盟、英國與南韓：已查證。LICENSE 開頭寫明不適用於 European Union、United Kingdom and South Korea。
+- AI 3D 場景像塑膠，通常缺材質、燈光，以及讓 AI 自己檢查算圖的步驟：部分對得上。這是上傳者的看法。12 個 repo 涵蓋材質、燈光與算圖，但沒有任何一個專門讓 AI 檢查自己的算圖；畫面也沒有展示 AI 檢查並修正的過程。
+- 起步建議：兩個來源說法不同。Alex 的 X 原帖寫「start with 3: Blender MCP, TRELLIS, Infinigen」，建議從這三個開始，也可把整份清單交給 Opus 5.6。越南文說明文則說不要 12 個全裝，新手從 Blender MCP 開始，有強顯示卡再加 TRELLIS，做自然場景影片才需要 Infinigen，做網頁 3D 可看 Filament 或 Three GPU Pathtracer。兩者都是建議，不是客觀規定。
+- 六個場景：已查證。畫面依序是單車下坡、雪山無人機、彩繪玻璃教堂、森林拉力賽、地形網格與城市裡的巨人，和說明文描述一致。說明文自己也說這些是示意 demo，不要期待裝好就得到一樣的結果。影片沒有提供製作檔案，無法驗證這些場景是用 Claude Opus 5.6 和這 12 個 repo 做出來的；畫面上的取樣數與進度應視為介面動畫。
+- 連結位置：說明文最後寫「Đề mẫu và đủ 12 link ở bình luận.」，意思是範例提示和全部 12 個連結在留言。它沒有要求觀看者留言特定關鍵字，所以不標 ⚠️。這次沒有取得 Facebook 留言內容，範例提示未核到；12 個 repo 的公開連結可直接從 X 原帖取得。
+
+SkillSpector 2.12.0 以 scan --no-llm 掃描 12 個倉庫（不含 .git，2026-12-30 台北時間）：下面只是規則與模式命中，沒有逐筆人工確認，不能據此認定倉庫有惡意或安全。每個完成的掃描都回報為部分完成，有些檔案沒有完整分析。這些都是完整的程式庫，不是單一 skill 包。
+
+| Repo | Commit | SkillSpector 結果 |
+| --- | --- | --- |
+| Blender MCP | b4b723b | risk 100, CRITICAL, DO_NOT_INSTALL; 527 筆（CRITICAL 89、HIGH 76、MEDIUM 295、LOW 67） |
+| TRELLIS | 193e050 | risk 100, CRITICAL, DO_NOT_INSTALL; 87 筆（CRITICAL 0、HIGH 35、MEDIUM 18、LOW 34） |
+| Hunyuan3D-2 | f8db630 | risk 100, CRITICAL, DO_NOT_INSTALL; 165 筆（CRITICAL 0、HIGH 143、MEDIUM 14、LOW 8） |
+| Infinigen | 3a33ea7 | risk 100, CRITICAL, DO_NOT_INSTALL; 1398 筆（CRITICAL 1、HIGH 1322、MEDIUM 47、LOW 28） |
+| Nerfstudio | 50e0e3c | SkillSpector：掃描未完成 |
+| Gaussian Splatting | 54c035f | risk 100, CRITICAL, DO_NOT_INSTALL; 29 筆（CRITICAL 0、HIGH 27、MEDIUM 1、LOW 1） |
+| MaterialX | 174e43a | SkillSpector：掃描未完成 |
+| Three Geospatial | b012ad0 | risk 100, CRITICAL, DO_NOT_INSTALL; 369 筆（CRITICAL 2、HIGH 24、MEDIUM 227、LOW 116） |
+| Filament | 4ba9a347 | SkillSpector：掃描未完成 |
+| Three GPU Pathtracer | f94c27e | risk 100, CRITICAL, DO_NOT_INSTALL; 45 筆（CRITICAL 1、HIGH 7、MEDIUM 5、LOW 32） |
+| Mitsuba 3 | a000d03 | risk 100, CRITICAL, DO_NOT_INSTALL; 84 筆（CRITICAL 0、HIGH 14、MEDIUM 35、LOW 35） |
+| Open Image Denoise | 6602ee2 | risk 100, CRITICAL, DO_NOT_INSTALL; 87 筆（CRITICAL 0、HIGH 18、MEDIUM 39、LOW 30） |
+
+相近條目：SEQ 0145「Altair AI：14 個免費 repo 組成動態影像工作室（概念動畫）」同樣用概念介面把多個 repo 分層展示，畫面也出現過 TRELLIS，但來源與內容不同，不合併。
+
+互動重現：[opus56-3d-studio-12-repos-facts](https://wiki.singularityengine.dev/demos/opus56-3d-studio-12-repos-facts/)（四層查核卡，可依 MODEL、WORLD、MATERIAL、RENDER 篩選 12 個 repo，查看授權與注意事項；不會安裝工具或算圖）。GIF：約 3.5、8.5、13.5、18.5、22、28.5 秒，各取一個場景；影片沒有片尾引流字卡。token 用量未提供。
+
+![Opus 5.6 3D Studio 的六個場景與四層 repo 示意](../assets/gifs/v133-opus56-3d-studio-12-repos.gif)
+
+### 0189　[Chetan Ankola：Thunder Passage 暴風海面預告（Three.js WebGPU、GPT 6.3 Astra）](https://3ditions.com/notify/thunder-passage/)
+
+Chetan Ankola 的 9 秒方形 Facebook 影片，展示遊戲 Thunder Passage 中一艘船在暴風海面航行、穿過海崖並遇到閃電。說明文標示 Threejs WebGPU 與 GPT 6.3 Astra，宣稱遊戲會比 DREDGE 更好，並直接附上加入願望清單的網址。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 遊戲預告・可信度中（官方頁面確認 Three.js WebGPU 與相同的預告畫面；使用 GPT 6.3 Astra 是作者自述；FPS 與「比 DREDGE 更好」的說法尚未能驗證） | 不適用（沒有連結倉庫） | [影片 145](https://www.facebook.com/reel/1019526201239514)・[官方頁面](https://3ditions.com/notify/thunder-passage/) |
+
+Chetan Ankola 上傳的 9 秒方形 Facebook [影片 145](https://www.facebook.com/reel/1019526201239514)（1440×1440、30 fps、AV1），發布時間 2026-12-24 16:10（台北時間）；下載時記錄 443,846 次觀看。Brian 在 2026-12-30 15:18（台北時間）直接在對話傳來。[官方 Thunder Passage 頁面](https://3ditions.com/notify/thunder-passage/) 的結構化資料把 Chetan Ankola 列為創作者，頁面上的預告片與這支影片畫面相同，所以這是作者本人發布的影片，沒有找到更早的第三方原帖。配樂：有聲音，faster-whisper 沒有辨識出旁白，曲名未標。
+
+畫面：
+
+- 約 0–2 秒：船在陰暗多雲的海面上前進，船頭燈光掃過浪面，接著穿過陡峭的海崖之間。
+- 約 3–5 秒：浪花濺起，海上有綠色標記，畫面中可見滑鼠游標。
+- 約 6 秒：一道閃電打向船旁的海面。
+- 約 7–9 秒：船繼續在大浪中航行；片尾沒有字卡。
+
+查證（2026-12-30 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| 使用 Three.js WebGPU | 已查證 | 官方頁面寫明 Thunder Passage 以 Three.js WebGPU 結合 FFT 海洋、浪花、閃電與電影式鏡頭；頁面上的預告片與 Facebook 影片內容一致。 |
+| 使用 GPT 6.3 Astra | 作者自述 | 官方頁面沒有提到模型。作者在 [2026-12-30 04:47（台北時間）的 X 貼文](https://x.com/chetanankola/status/2138014044674273380) 與 [2026-12-27 10:06 的 X 貼文](https://x.com/chetanankola/status/2137007145292050566) 也說用了 GPT 6.3 Astra，後者另提到 Fable 5.2。本次沒有取得遊戲原始碼，無法獨立確認。 |
+| 畫質很高時仍有極佳的 FPS | 無法驗證 | 影片本身是 30 fps 的檔案，畫面沒有 FPS 計數器，也沒有硬體資訊。官方頁面寫可玩的 demo 即將推出，因此無法實測。 |
+| 會比 DREDGE 更好、體驗前所未見 | 無法驗證 | 這是作者對未完成遊戲的宣傳性預測，影片只有海面場景，沒有顯示完整玩法。 |
+| 可從 thunder.3ditions.com 加入願望清單 | 已查證 | 該網址會轉到 [3ditions 的 Thunder Passage 頁面](https://3ditions.com/notify/thunder-passage/)，目前開放願望清單，並寫明可玩 demo 即將推出。頁面把遊戲描述為用船與潛水艇在暴風海面上下打撈反應爐核心；列出的內容包含可直接執行與託管的完整瀏覽器體驗、可編輯的 Three.js 原始碼、建置提示與筆記，以及一份商業專案授權，不是公開的開源倉庫。 |
+
+這支影片與說明文沒有要求留言特定關鍵字才提供連結，不標 ⚠️。
+
+SkillSpector：沒有執行。遊戲原始碼沒有公開在 GitHub，本則沒有連結 GitHub 倉庫。
+
+相近條目：SEQ 0190 是同一作者三天後發布的 Thunder Passage 玩法介紹，畫面不同，兩則互相參照。SEQ 0153「AI郵報：Noniv 的 Abyssal Garden」同樣是瀏覽器 WebGPU 水景，但那是開源的單一 HTML 水下世界。SEQ 0188 介紹了多個寫實 3D 工具。
+
+互動重現：[thunder-passage-storm-preview-facts](https://wiki.singularityengine.dev/demos/thunder-passage-storm-preview-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原遊戲或下載資料）。GIF：約 0.5、1.5、4.5、6.5、8.5 秒，共 5 格。token 用量未提供。
+
+![Chetan Ankola：Thunder Passage 暴風海面預告（Three.js WebGPU、GPT 6.3 Astra）](../assets/gifs/v134-thunder-passage-storm-sea.gif)
+
+### 0190　[Chetan Ankola：Thunder Passage 開放世界海洋遊戲，涵蓋海面與水下探索（即將登上 Mac）](https://3ditions.com/notify/thunder-passage/)
+
+Chetan Ankola 的約 25 秒 Facebook 影片，介紹即將登上 Mac 的開放世界海洋遊戲 Thunder Passage，前段是在暴風海面駕船，後段潛入黑暗的水下。說明文提到尋找反應爐核心、升級船隻、解鎖潛水艇，並直接附上願望清單網址。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 遊戲預告・可信度中高（水面與水下、反應爐核心、即將推出對得上畫面與官方頁面；M4 Mac mini 上運行順暢屬作者自述） | 不適用（沒有連結倉庫） | [影片 146](https://www.facebook.com/reel/4535219856700989)・[官方頁面](https://3ditions.com/notify/thunder-passage/) |
+
+Chetan Ankola 上傳的約 25.0 秒 Facebook [影片 146](https://www.facebook.com/reel/4535219856700989)（1772×1440、30 fps、AV1），發布時間 2026-12-27 07:56（台北時間）；下載時記錄 65,333 次觀看。Brian 在 2026-12-30 15:19（台北時間）直接在對話傳來。畫面右下角有 3ditions 標誌、@chetanankola 與 thunder.3ditions.com，官方頁面也列 Chetan Ankola 為創作者，因此是作者本人的作品；沒有找到同一段影片的更早貼文。配樂：faster-whisper 只辨識到音樂，沒有旁白，曲名未標。
+
+畫面：
+
+- 開頭到約 10 秒：一艘後方有紅色推進器光的船在夜間或陰暗的暴風海面快速前進，經過巨大海崖，附近有綠色標記。
+- 約 10–18 秒：鏡頭移向海崖下翻湧的浪，之後出現水下的紅色發光物體。
+- 約 19–25 秒：進入黑暗的水下，畫面出現發光的潛航器與上升的氣泡。片尾仍是水下畫面，沒有結束字卡。
+
+查證（2026-12-30 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| 即將登上 Mac 的開放世界海洋遊戲 | 已查證 | [官方頁面](https://3ditions.com/notify/thunder-passage/) 標示 Thunder Passage 為即將推出的遊戲，分享圖片的替代文字稱它為 3ditions 上的 Mac 遊戲。可玩 demo 尚未推出。開放世界的範圍無法從這支影片確認。 |
+| 在水面上下尋找反應爐核心 | 大致相符 | 官方頁面寫玩家用船與潛水艇，在暴風海面上下打撈反應爐核心。影片有海面與水下畫面，但沒有展示收集核心的操作。 |
+| 升級船隻、解鎖潛水艇、接任務或自由漂流 | 部分相符 | 影片後段可見潛航器，官方介紹也提到潛水艇；升級系統、任務與自由探索只出現在說明文。 |
+| 在 M4 Mac mini 上運行非常順暢 | 作者自述 | 這支影片沒有 FPS 計數器。作者在 [較晚的 X 貼文](https://x.com/chetanankola/status/2138014044674273380) 說另一段影片是用 M4 Pro Mac mini 搭配 27 吋 Retina 螢幕拍攝，也說不少人不相信這是真的；他估計完整發行還要 2–4 週，遊戲長度約 4 小時，或可能更快。這些都無法實測。 |
+
+這支影片與說明文沒有要求留言特定關鍵字才提供連結，不標 ⚠️。
+
+SkillSpector：沒有執行。遊戲原始碼沒有公開在 GitHub，本則沒有連結 GitHub 倉庫。
+
+相近條目：SEQ 0189 是同一作者、同一款 Thunder Passage 在 2026-12-24 發布的 9 秒海面預告，強調技術與畫質；本則是不同日期、不同畫面的玩法介紹，所以另立條目並互相參照。
+
+互動重現：[thunder-passage-surface-underwater-facts](https://wiki.singularityengine.dev/demos/thunder-passage-surface-underwater-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原遊戲或下載資料）。GIF：約 1、5、8.4、15、19、23 秒，共 6 格。token 用量未提供。
+
+![Chetan Ankola：Thunder Passage 開放世界海洋遊戲，涵蓋海面與水下探索（即將登上 Mac）](../assets/gifs/v135-thunder-passage-boat-submarine.gif)
+
+### 0191　[10xboost AndyLin：NVIDIA SimReady Assets，3,285 個含物理屬性的 OpenUSD 3D 模型](https://huggingface.co/datasets/nvidia/simready-assets)
+
+10xboost AndyLin 的約 2 分 25 秒直式解說影片，介紹 NVIDIA 在 Hugging Face 公開的 SimReady Assets：3,285 個 OpenUSD 3D 模型，含物理與語意資料，核心資料集採 CC BY 4.0 授權。說明文直接附上原始貼文、官方資料集與搜尋工具。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 資料集解說・可信度高（模型總數、分類數量、台灣炭火爐的物理與語意資料、蛋糕大小與授權都對得上官方資料集；總容量 506 GB 未重新計算） | 不適用（沒有連結倉庫） | [影片 147](https://www.facebook.com/reel/3383394145381873)・[Hugging Face 資料集](https://huggingface.co/datasets/nvidia/simready-assets) |
+
+10xboost AndyLin 上傳的約 145.5 秒直式 Facebook [影片 147](https://www.facebook.com/reel/3383394145381873)（1080×1920、24 fps、AV1），發布時間 2026-12-29 18:00（台北時間）；下載時記錄 7,339 次觀看。Brian 在 2026-12-30 15:19（台北時間）直接在對話傳來。說明文註明畫面取自原始貼文、Hugging Face 資料集與輝達官方文件。原始貼文是 [夏木GROW（@Tanghulu188）的 X 貼文](https://x.com/Tanghulu188/status/2137394357275676761)，發布於 2026-12-28 11:45（台北時間）。配樂：未標曲名，以中文旁白為主，搭配字卡。
+
+畫面：
+
+- 開頭：顯示 @Tanghulu188 的原始貼文與 4,389 次收藏。
+- 01：介紹 3,285 個 OpenUSD 模型，展示台灣炭火爐等模型與累計下載數。
+- 02：展示台灣炭火爐的物理數值，並顯示較早的 @byteonai 貼文。
+- 03：展示 SimReady Central 搜尋畫面與蛋糕模型，說明可單獨下載。
+- 04：說明核心資料集為 CC BY 4.0，外部投稿的授權可能不同。
+- 片尾：約 126 秒起是詢問觀眾用途的結束畫面，並推薦 10倍學院。
+
+查證（2026-12-30 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| 3,285 個 OpenUSD 模型，核心資料集為 CC BY 4.0 | 已查證 | [官方資料集](https://huggingface.co/datasets/nvidia/simready-assets) 不需登入即可讀取，根目錄剛好有 3,285 個資產資料夾，加上 README.md 與 .gitattributes；資料集授權標示 cc-by-4.0，所抽查的台灣炭火爐資料夾內也附 CC BY 4.0 授權檔。 |
+| 總容量 506 GB | 未重新計算 | 506 GB 與原始貼文一致。Hugging Face API 的 usedStorage 欄位回報約 107 GB，但這兩個數字的計算方式不明，不能直接視為矛盾。較早的 @byteonai 貼文寫 2,900 多件、518 GB。 |
+| 567 件食物、180 件廚具、154 個紙箱、97 種手工具 | 已查證 | 依資料夾名稱前綴計算，food、kitchenware、box、handTool 分別剛好是 567、180、154、97；也有 warehouse 與 Xray_machine 類資料夾，以及 appliance_charcoalStove_taiwanese_a01。 |
+| 原帖超過 4,300 次收藏；累計下載超過 526 萬次 | 已查證 | 查證時原帖有 5,282 次收藏，影片畫面顯示 4,389 次。Hugging Face API 回報資料集累計下載 5,577,044 次、近 30 天下載 3,394,316 次。數字會隨時間變動。 |
+| 內建物理參數，支援 MuJoCo、Newton、PhysX；炭火爐約 36.9 公斤、4 個剛體 | 已查證 | 台灣炭火爐檔案有 MuJoCo、Newton、PhysX 三種物理變體，4 個部件標為剛體；4 個質量數值相加為 36.8855 公斤。檔案也有重心與靜摩擦、動摩擦係數 0.3。這是抽查一個資產的結果。 |
+| 用維基數據 Q-Code 寫入語意標籤 | 已查證 | 同一個炭火爐檔案有 wikidata_class「brazier」與 wikidata_qcode「Q1409660」，檔案內也有 Blender 相關資訊。 |
+| 可單獨下載；蛋糕模型約 9.7 MB | 已查證 | [SimReady Central](https://huggingface.co/spaces/nvidia/simready-central) 與 [官方文件](https://docs.omniverse.nvidia.com/simready/latest/simready-central.html) 都能開啟。官方文件寫可用 Hugging Face API 下載，並提到供 agent 使用的 SimReady Central Endpoint 與 simready-search。food_prepared_cake_h01 整個資料夾約 9.72 MB；其他抽查的蛋糕約 6.2–18 MB。沒有實際把模型匯入 Blender、Unreal Engine 或 Isaac Sim。 |
+| 外部廠商投稿的授權各異 | 已查證 | 官方文件寫明投稿者可以使用自己的授權，包括不可商用的授權；外部的 simready-central-library 資料集本身受限，但官方文件說讀取已登錄的資料集清單不需要該存取權。CC BY 4.0 需要保留署名。大型資產接近 1 GB 的說法沒有逐一檢查。 |
+
+片尾與說明文只是問觀眾想拿這些模型做什麼，連結已直接列在說明文；不是留言換連結，不標 ⚠️。說明文中的警示字樣是提醒使用前確認授權。
+
+SkillSpector：沒有執行。本則沒有連結 GitHub 倉庫。
+
+相近條目：SEQ 0180 是同一上傳者 10xboost AndyLin 介紹 VoiceStudio 的影片，主題不同。SEQ 0188 的 3D 工具清單可搭配這些資產使用。站內沒有其他 NVIDIA SimReady Assets 條目。
+
+互動重現：[nvidia-simready-assets-facts](https://wiki.singularityengine.dev/demos/nvidia-simready-assets-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原遊戲或下載資料）。GIF：約 35、60、90、122 秒，共 4 格；已略過片尾問答與推薦 10倍學院的畫面。token 用量未提供。
+
+![10xboost AndyLin：NVIDIA SimReady Assets，3,285 個含物理屬性的 OpenUSD 3D 模型](../assets/gifs/v136-nvidia-simready-assets.gif)
+
+### 0192　[AI Alchemists：Foldline，Oguz（@oguzsai）用 Codex 與 Three.js 做的單一 HTML 離線下山單車遊戲](https://x.com/oguzsai/status/2136822754552811543)
+
+AI Alchemists 的 32 秒直式 Facebook Reel，轉述 Oguz（@oguzsai）用 Codex 與 Three.js 做的下山單車遊戲 Foldline：在森林小徑追逐另一名騎士，衝上木製斜坡飛過樹林，再選擇穿過哪個拱門。作者稱遊戲是單一 11 MB HTML 檔，可離線遊玩。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 轉述・遊戲展示・可信度中（畫面與原始 X 貼文的描述一致；原始 X 貼文沒有附下載連結，未找到可下載的 HTML 檔，11 MB 與離線遊玩無法實測） | 不適用（沒有連結倉庫） | [影片 148](https://www.facebook.com/reel/1155127360784853)・[Oguz 的原始 X 貼文](https://x.com/oguzsai/status/2136822754552811543) |
+
+AI Alchemists 上傳的 32 秒直式 Facebook [影片 148](https://www.facebook.com/reel/1155127360784853)（1080×1920、30 fps、AV1），發布時間 2026-12-29 05:32（台北時間）；下載時記錄 25,706 次觀看。Brian 在 2026-12-30 15:20（台北時間）直接在對話傳來。這是轉述影片，畫面下方標示 Video: @oguzsai on X。原始來源是 [Oguz（@oguzsai）的 X 貼文](https://x.com/oguzsai/status/2136822754552811543)，發布於 2026-12-26 21:53（台北時間），原帖附的是 61 秒影片，有標籤 #Gemini4 與 #Astra63。音訊：faster-whisper 沒有辨識出旁白，曲名未標。
+
+畫面：
+
+- 整支影片上方是 AI Alchemists 的帳號標頭與英文說明，中間嵌入直式遊戲畫面。
+- 約 0–18 秒：第一人稱視角沿森林小徑追逐穿紅衣的騎士，畫面顯示約 46–59 km/h 的速度、高處的鋼架與觸控按鈕。
+- 約 19–26 秒：玩家衝上木製斜坡，騰空越過樹林。
+- 約 27–32 秒：落地後朝巨大鐘樓下方的拱門前進。
+
+查證（2026-12-30 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| 遊戲內容是追逐騎士、飛越樹林、選擇拱門 | 已查證 | 畫面依序可見追逐、木製斜坡、騰空與大鐘下的拱門。 |
+| Oguz 用 Codex 與 Three.js 製作 | 作者自述 | [原始 X 貼文](https://x.com/oguzsai/status/2136822754552811543) 寫「Codex + Three.js」。作者在回覆中說，影片中的版本約花 3.5 小時，包含物理、環境與音效設計。這同樣是作者自述。 |
+| 單一 11 MB HTML 檔即可離線遊玩 | 無法驗證 | 原始 X 貼文寫 Foldline 可在單一 11 MB HTML 檔中離線執行，單車物理為 120 Hz。該貼文本身沒有檔案或下載連結；作者曾回覆說之後會貼下載連結。本次搜尋沒有找到公開的遊戲檔或 GitHub 倉庫，因此沒有實測。 |
+
+這支影片與說明文沒有要求留言特定關鍵字才提供連結，不標 ⚠️。
+
+SkillSpector：沒有執行。本則沒有連結 GitHub 倉庫。
+
+相近條目：SEQ 0025「video-to-game」與 SEQ 0188 都和 Three.js 或 AI 生成遊戲、3D 場景有關，來源與作品不同。SEQ 0189、0190 是另一位作者的 Three.js 遊戲。
+
+互動重現：[foldline-offline-bike-game-facts](https://wiki.singularityengine.dev/demos/foldline-offline-bike-game-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原遊戲或下載資料）。GIF：約 1、8、14、22、24、30 秒，共 6 格。token 用量未提供。
+
+![AI Alchemists：Foldline，Oguz（@oguzsai）用 Codex 與 Three.js 做的單一 HTML 離線下山單車遊戲](../assets/gifs/v137-foldline-downhill-bike-demo.gif)
+
+### 0194　[Chetan Ankola：Moonlit Swamp 沼澤場景，一艘小船在日夜與天氣變化中航行（GPT 6.3 Astra）](https://3ditions.com/watch/stillwater/)
+
+Chetan Ankola 的約 48.5 秒 Facebook 影片，一艘編號 86 的小船在長滿柏樹的沼澤水道中航行，畫面從白天、紫色晚霞、夜晚、日出到藍天，夜晚船上亮著燈，水面上有倒影與霧氣。說明文說 GPT 6.3 Astra 改善了沼澤的效能，並標示 threejs、WebGPU、blender，直接附上 swamp.3ditions.com。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 場景展示・可信度中（連結頁面確認是作者本人的 Three.js 沼澤場景 Moonlit Swamp，並附 Blender 檔；使用 WebGPU 與 GPT 6.3 Astra 改善效能是作者自述，影片沒有效能數據） | 不適用（沒有連結倉庫） | [影片 150](https://www.facebook.com/reel/1967722557731250)・[Moonlit Swamp 頁面](https://3ditions.com/watch/stillwater/) |
+
+Chetan Ankola 上傳的約 48.5 秒 Facebook [影片 150](https://www.facebook.com/reel/1967722557731250)（1340×1080、30 fps、VP9），發布時間 2026-12-17 15:01（台北時間）；下載時記錄 14,850 次觀看，標題欄寫 6.9K views · 262 reactions。Brian 在 2026-12-30 16:12（台北時間）直接在對話傳來分享連結 https://www.facebook.com/share/v/1AD5MupNUW/。說明文中的 swamp.3ditions.com 會轉到 [3ditions 的 Moonlit Swamp 頁面](https://3ditions.com/watch/stillwater/)，頁面的結構化資料把創作者列為 Chetan Ankola，所以這是作者本人發布的影片。頁面上的 48 秒影片是可拖曳瀏覽的錄製場景，帶有網站介面，和這支 Facebook 影片的運鏡不同。音訊：音量很低（平均約 −52 dB），faster-whisper 沒有辨識出旁白。
+
+說明文：GPT 6.3 Astra has improved the swamp performance ! - will likely let it do more | threejs | WebGPU | blender Link -> swamp.3ditions.com
+
+畫面：
+
+- 約 0–10 秒：白天，小船在綠色的沼澤水面航行，兩側是高大的柏樹，水面有倒影，船身側面可見編號 86。
+- 約 11–16 秒：鏡頭靠近船身側面，再拉遠。
+- 約 22–24 秒：天空變成紫色與橘色的晚霞，船尾亮起紅燈。
+- 約 26 秒：夜晚，紫色天空下有螢火蟲般的光點，岸邊有火光。
+- 約 28–32 秒：日出或低角度陽光，鏡頭從高處俯瞰，也有接近垂直的俯拍。
+- 約 34–40 秒：藍天白雲下，船在水道中前進，遠處可見木屋。
+- 約 42–47 秒：傍晚與夜晚，船尾紅燈亮著，最後在月光下結束；沒有片尾字卡。
+
+查證（2026-12-30 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| GPT 6.3 Astra 改善了沼澤的效能 | 作者自述 | 這是說明文的說法。影片沒有 FPS 計數器或前後比較，連結頁面也沒有提到模型或效能數據。 |
+| 使用 Three.js、WebGPU 與 Blender | 作者自述 | [Moonlit Swamp 頁面](https://3ditions.com/watch/stillwater/) 把場景描述為可編輯的 Three.js 沼澤環境，並說下載內容包含三個 Blender 專案（小屋、樹木與鱷魚），Three.js 與 Blender 對得上。頁面沒有提到 WebGPU；套件需求寫的是支援 WebGL 2 的桌面瀏覽器，但這是下載套件的需求，不能證明影片中的場景沒有用 WebGPU。 |
+| 連結 swamp.3ditions.com | 已查證 | 該網址會轉到 [3ditions 的 Moonlit Swamp 頁面](https://3ditions.com/watch/stillwater/)，頁面介紹作者的 Three.js 沼澤場景，並販售包含可駕駛小船、鱷魚與柏樹小屋的套件（特價 19.99 美元）。 |
+| 之後可能會讓它做更多事 | 作者自述 | 這是作者對後續開發的預期，影片沒有顯示其他玩法。 |
+
+這支影片與說明文沒有要求留言特定關鍵字才提供連結，不標 ⚠️。
+
+SkillSpector：沒有執行。本則沒有連結 GitHub 倉庫。
+
+相近條目：SEQ 0189、0190 是同一作者的 Three.js 遊戲 Thunder Passage，都標示 GPT 6.3 Astra，場景不同，互相參照。SEQ 0153「AI郵報：Noniv 的 Abyssal Garden」同樣是瀏覽器水景。
+
+互動重現：[moonlit-swamp-performance-facts](https://wiki.singularityengine.dev/demos/moonlit-swamp-performance-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原場景或下載資料）。GIF：約 1、11、22、26、32、38、42、46 秒，共 8 格，涵蓋白天、晚霞、夜晚、日出、藍天與月光下的沼澤。token 用量未提供。
+
+![Chetan Ankola：Moonlit Swamp 沼澤場景，一艘小船在日夜與天氣變化中航行（GPT 6.3 Astra）](../assets/gifs/v139-moonlit-swamp-boat-day-night.gif)

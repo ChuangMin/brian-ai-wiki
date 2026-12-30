@@ -513,3 +513,53 @@ Related entries: the Frontend and UI design category has several UI animation an
 Interactive recreation: [thirty-six-number-motions-facts](https://wiki.singularityengine.dev/demos/thirty-six-number-motions-facts/) (a fact card listing the 36 cell names, the caption’s claims, and the check results; it connects to no external service). GIF: the specimen sheet at about 0.3 s, 2.5 s, 5 s, 7.5 s, 10 s, and 11.8 s; there is no end card. Token usage was not provided.
 
 ![36 Ways to Change a Number: a 6×6 specimen sheet of number animations, each cell showing a different way a number changes](../../assets/gifs/v130-36-ways-change-number.gif)
+
+### 0193　[謝冠天: a one-person, three-computer AI workflow, with particle clouds, glowing hub-and-spoke links and dashboard animations on the screens](https://www.facebook.com/reel/1516986739864319)
+
+A vertical Facebook Reel of about 94 seconds uploaded by 謝冠天, filming the screens of three computers in an office while the narration describes an AI workflow in which “one person with three computers is a department”. Brian specifically asked about the animations on the screens: they cycle through a magenta particle cloud with curved light trails, green and cyan glowing hub-and-spoke links, a particle sphere, candlestick and bar charts, ring gauges and more. No readable repository, prompt or tool name appears on the screens.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| concept showcase · mid credibility (the screen animations are clearly present in the video; the techniques behind them can only be inferred from the filmed screens; the narration’s claims about AI employees, one person as a department and publishing to 20+ platforms cannot be verified; the original source could not be confirmed) | Not applicable (no linked repository) | [Video 149](https://www.facebook.com/reel/1516986739864319) |
+
+A vertical Facebook video of about 93.6 seconds, [Video 149](https://www.facebook.com/reel/1516986739864319) (1152×2048, AV1), uploaded by 謝冠天 on 2026-12-30 00:08 Taipei time; 2,696 views were recorded at download, and the title field reads 7.6K views · 43 reactions. The caption is empty. Brian sent the share link https://www.facebook.com/share/v/1GyKMBcHmP/ directly in chat on 2026-12-30 15:58 Taipei time, with the note 「看他們螢幕的動畫」 (“look at the animations on their screens”). The narration is in Mandarin and was transcribed with faster-whisper. This Reel is recorded as the source; the narration looks like a repost, but the original source could not be confirmed.
+
+Narration:
+
+Narration in brief: it says half of the roles have been replaced by AI employees, and that one person with three computers is a department. The first machine is an AI laptop with a Qualcomm Snapdragon X2; the narration names “GPT 6.3” and another name that is hard to make out as its models. It acts as an intelligence officer that collects AI projects and skills on GitHub every day, checks them and writes a Chinese proposal for the second computer. The second is a top-spec RTX 6000 machine with a 32-inch monitor; the narration says it uses “Claude” and “DeepSeek V4 Pro” internally to turn the proposal into simple demos such as browser mini-programs, skills or bots, for example tax and finance tools, invoice OCR or AI teaching assistants for schools, and then writes usage instructions. The third is a 256 Mac mini M5 for marketing and operations; after reading the instructions it produces promotional images and voice-over scripts for different platforms, a person only needs to record, and it then edits automatically and publishes to 20+ domestic platforms, with feedback deciding whether a demo becomes a commercial project. It ends by inviting viewers to discuss in the comments.
+
+Screen animations (by time):
+
+- All technique judgments below are inferred from the filmed screens; the video shows no source code, and no repository, prompt or tool name is readable on the screens.
+- About 0–2 s: the left screen shows a magenta and blue particle cloud, with particles gathered in clumps and thin light streaks passing through; the laptop beside it shows a blue interface. Likely Canvas 2D or WebGL particles.
+- About 6 s: the centre screen shows a green glowing hub, with a bright centre radiating thin lines to small nodes and lists around it. Likely Canvas 2D or SVG lines with a glow filter.
+- About 7–20 s: the laptop and screens show blue lists, tables and flow panels whose content slowly scrolls or switches. Likely an ordinary web interface with CSS transitions.
+- About 22–24 s: the top of the wide screen shows a row of small candlestick and bar charts with alternating red and green blocks, and below them a blue globe or map and data panels. Likely a chart library or SVG; the globe may be Canvas or WebGL.
+- About 23–25 s: a sphere made of magenta and blue particles, slowly rotating. Likely WebGL or Canvas 2D particles.
+- About 26–28 s: cyan hub-and-spoke links, with the centre node joined to surrounding nodes by arcs along which bright dots travel, and a ring gauge on the right. Likely SVG paths with stroke-dashoffset or Canvas lines, plus glow.
+- About 31 s: a red-toned dashboard with tables, lists, small robot icons and ring gauges. Likely a web dashboard with SVG ring progress.
+- About 34–36 s: a hub in a magenta glow connected to several surrounding nodes, with robot icons and a ring gauge beside it. Likely SVG or Canvas with glow.
+- About 39–42 s: a magenta particle cloud with white and pale purple curved light trails sweeping across. Likely Canvas 2D or WebGL particles with stroked curves and glow.
+- About 42–45 s: a green radial dashboard with rings and radial lines at the centre. Likely SVG or Canvas.
+- About 56–75 s: the third computer shows the timeline and preview of video-editing software; this is an editing interface, not a dashboard animation.
+- About 86–91 s: a blue dashboard with a wavy area chart, lists and a ring gauge. Likely a chart library or SVG.
+
+Verification (2026-12-30 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| Half of the roles have been replaced by AI employees, and one person with three computers is a department | unverified | This is the narration’s statement. The video only films the three screens and the operating hand, and shows no actual work output or figures. |
+| Hardware and models of the three computers: a Snapdragon X2 laptop using GPT 6.3 and others; an RTX 6000 machine using Claude and DeepSeek V4 Pro; a 256 Mac mini M5 | as stated in the narration | Recorded from the narration and transcript; some names are hard to make out. The models in use cannot be seen on the screens, and this was not checked in depth. |
+| Automatically edits and publishes to 20+ domestic platforms and tracks the data | unverified | The third computer shows a video-editing interface, but the video does not show publishing to multiple platforms or tracking data. |
+| Original source | unconfirmed | This Reel was uploaded by 謝冠天. The narration looks like a repost, but the original source could not be confirmed, so this Reel is recorded as the source. |
+| The screens show several kinds of animated dashboard | visible on screen | Frame-by-frame comparison shows particle clouds, glowing hub-and-spoke links, a particle sphere, candlestick and bar charts and ring gauges changing over time. The techniques can only be inferred. |
+
+The video and narration only invite viewers to discuss in the comments and do not require commenting with a specific keyword to receive a link, so no warning is applied.
+
+SkillSpector: not run. This entry links no GitHub repository, and none is readable on the screens.
+
+Related entries: SEQ 0150, Altair AI’s VFX-pipeline concept dashboard, and SEQ 0178, the constellation-style network dashboard of the Control AI Policy Platform (Frontend and UI design), as well as SEQ 0172, the nine exaggerated Claude dashboards in “the art of claude larping” (Fun and memes), are all animated dashboard or HUD-style screens that can be compared with the screen animations in this entry.
+
+Interactive recreation: [screen-hub-particle-cloud](https://wiki.singularityengine.dev/demos/screen-hub-particle-cloud/) (illustrative animations redrawn with Canvas 2D; you can switch between the glowing hub-and-spoke links and the magenta particle cloud, and it lists the screen animations in the video with inferred techniques; it is not the original screen’s code). GIF: cropped to the screens, 8 frames at about 1, 6, 24, 27, 31, 35, 41 and 88 seconds: a magenta particle cloud, a green glowing hub, candlestick and bar charts, cyan hub-and-spoke links with a ring gauge, a red dashboard, magenta hub-and-spoke links, a magenta particle cloud with curved light trails, and a blue dashboard. Token usage not provided.
+
+![謝冠天: a one-person, three-computer AI workflow, with particle clouds, glowing hub-and-spoke links and dashboard animations on the screens](../../assets/gifs/v138-three-computer-screen-animations.gif)

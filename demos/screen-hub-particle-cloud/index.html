@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>螢幕動畫重現：發光中樞連線與洋紅粒子雲（影片 149 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070914;color:#e6e9f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+a{color:#8fc4ff}.home,.foot{color:#8b92ad;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:22px 0 10px}
+.banner{background:#121733;border:1px solid #2a3260;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+button{font:inherit;background:#141a36;color:#e6e9f5;border:1px solid #343d6e;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#e6e9f5;color:#0b0e1e;border-color:#e6e9f5}
+button:focus-visible{outline:2px solid #8fc4ff;outline-offset:2px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2a3260;background:#05060f}
+.caption{font-size:13px;color:#b9c0da;margin:8px 0 0}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#0f1328;border:1px solid #2a3260;border-radius:10px;padding:12px;font-size:14px}
+.card h3{margin:0 0 4px;font-size:15px}.card p{margin:4px 0}
+@media(max-width:720px){.facts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>螢幕動畫重現：發光中樞連線與洋紅粒子雲（影片 149 重製）</h1>
+<div class="banner">這是依影片 149 拍到的螢幕畫面，用 Canvas 2D 自行重畫的示意動畫，不是原畫面的程式，也不代表原畫面使用的技術。原畫面的實作方式只能從拍攝畫面推測。</div>
+<div class="controls" role="group" aria-label="切換動畫">
+<button type="button" id="btn-hub" data-mode="hub" class="on" aria-pressed="true">發光中樞連線</button>
+<button type="button" id="btn-cloud" data-mode="cloud" aria-pressed="false">洋紅粒子雲</button>
+<button type="button" id="btn-pause" aria-pressed="false">暫停</button>
+</div>
+<canvas id="stage" width="960" height="480" role="img" aria-label="重現的螢幕動畫"></canvas>
+<p class="caption" id="caption" aria-live="polite"></p>
+<h2>影片中的螢幕動畫（推測）</h2>
+<div class="facts" id="facts"></div>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/1516986739864319">影片 149</a>（謝冠天的 Reel）。</p>
+</div>
+<script>
+"use strict";
+const canvas = document.getElementById("stage");
+const ctx = canvas.getContext("2d");
+const captionEl = document.getElementById("caption");
+const pauseBtn = document.getElementById("btn-pause");
+const modeButtons = Array.from(document.querySelectorAll("button[data-mode]"));
+const W = canvas.width;
+const H = canvas.height;
+const CAPTIONS = {
+  hub: "發光中樞連線：中央節點向外連到多個小節點，亮點沿著弧線移動，外圈有緩慢轉動的刻度環。",
+  cloud: "洋紅粒子雲：大量洋紅粒子聚成雲團並緩慢飄動，幾條彎曲的光帶掃過畫面。"
+};
+const FACTS = [
+  ["約 6 秒：綠色發光中樞", "中央亮點向四周放射細線與小節點。推測是 Canvas 2D 或 SVG 線條加上發光濾鏡。"],
+  ["約 24 秒：粒子球", "洋紅與藍色粒子組成球體。推測是 WebGL 或 Canvas 2D 粒子。"],
+  ["約 26–28 秒：青色中樞連線", "青色節點以弧線相連，線上有亮點流動。推測是 SVG 路徑搭配 stroke-dashoffset 或 Canvas 線條。"],
+  ["約 34–36 秒：洋紅中樞與機器人圖示", "洋紅光暈中的中樞連到周圍節點，旁邊有機器人圖示。推測是 SVG 或 Canvas 加上發光效果。"],
+  ["約 39–42 秒：洋紅粒子雲與彎曲光帶", "洋紅粒子雲上有白色弧形光帶掃過。推測是 Canvas 2D 或 WebGL 粒子加上曲線描邊。"],
+  ["約 22–24 秒、88 秒：K 線、長條與環形儀表", "上方一排小型 K 線與長條圖，右側有環形進度。推測是圖表函式庫或 SVG。"]
+];
+let mode = "hub";
+let paused = false;
+let clock = 0;
+let last = 0;
+let seed = 7;
+function rand() {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+}
+const hubNodes = [];
+for (let i = 0; i < 9; i++) {
+  const a = (i / 9) * Math.PI * 2 + rand() * 0.4;
+  const r = 120 + rand() * 90;
+  hubNodes.push({ x: W / 2 + Math.cos(a) * r * 1.6, y: H / 2 + Math.sin(a) * r, phase: rand(), size: 5 + rand() * 5 });
+}
+const cloud = [];
+for (let i = 0; i < 900; i++) {
+  const a = rand() * Math.PI * 2;
+  const r = Math.pow(rand(), 0.6);
+  cloud.push({ a: a, r: r, s: 0.6 + rand() * 1.8, tw: rand() * Math.PI * 2 });
+}
+function glowDot(x, y, r, color, blur) {
+  ctx.save();
+  ctx.shadowColor = color;
+  ctx.shadowBlur = blur;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+function curvePoint(p0, p1, p2, t) {
+  const u = 1 - t;
+  return { x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y };
+}
+function drawHub(t) {
+  const cx = W / 2;
+  const cy = H / 2;
+  ctx.fillStyle = "#05060f";
+  ctx.fillRect(0, 0, W, H);
+  const bg = ctx.createRadialGradient(cx, cy, 10, cx, cy, 320);
+  bg.addColorStop(0, "rgba(20,120,140,0.35)");
+  bg.addColorStop(1, "rgba(5,6,15,0)");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(t * 0.15);
+  ctx.strokeStyle = "rgba(90,220,240,0.35)";
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 72; i++) {
+    const a = (i / 72) * Math.PI * 2;
+    const r1 = i % 6 === 0 ? 196 : 204;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+    ctx.lineTo(Math.cos(a) * 212, Math.sin(a) * 212);
+    ctx.stroke();
+  }
+  ctx.restore();
+  for (const n of hubNodes) {
+    const mx = (cx + n.x) / 2 + (n.y - cy) * 0.25;
+    const my = (cy + n.y) / 2 - (n.x - cx) * 0.25;
+    const p0 = { x: cx, y: cy };
+    const p1 = { x: mx, y: my };
+    const p2 = { x: n.x, y: n.y };
+    ctx.strokeStyle = "rgba(80,220,245,0.55)";
+    ctx.lineWidth = 1.5;
+    ctx.shadowColor = "#3fd8f0";
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    const f = (t * 0.35 + n.phase) % 1;
+    const q = curvePoint(p0, p1, p2, f);
+    glowDot(q.x, q.y, 3, "#c8fbff", 14);
+    glowDot(n.x, n.y, n.size, "#4fe3ff", 16);
+    ctx.fillStyle = "#06202a";
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.size * 0.45, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const pulse = 1 + Math.sin(t * 2.2) * 0.08;
+  glowDot(cx, cy, 26 * pulse, "#7ff4ff", 40);
+  ctx.fillStyle = "#eaffff";
+  ctx.beginPath();
+  ctx.arc(cx, cy, 12 * pulse, 0, Math.PI * 2);
+  ctx.fill();
+}
+function drawCloud(t) {
+  ctx.fillStyle = "#06030c";
+  ctx.fillRect(0, 0, W, H);
+  const cx = W * 0.42;
+  const cy = H * 0.5;
+  ctx.globalCompositeOperation = "lighter";
+  for (const p of cloud) {
+    const a = p.a + t * 0.08;
+    const wob = 1 + Math.sin(t * 0.9 + p.tw) * 0.06;
+    const x = cx + Math.cos(a) * p.r * 230 * wob + Math.sin(t * 0.5 + p.tw) * 8;
+    const y = cy + Math.sin(a) * p.r * 170 * wob + Math.cos(t * 0.4 + p.tw) * 6;
+    const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.6 + p.tw));
+    ctx.fillStyle = "rgba(" + (230 + Math.round(25 * p.r)) + "," + Math.round(40 + 80 * (1 - p.r)) + "," + Math.round(170 + 60 * p.r) + "," + alpha.toFixed(3) + ")";
+    ctx.fillRect(x, y, p.s, p.s);
+  }
+  for (let k = 0; k < 3; k++) {
+    const sweep = ((t * 0.12 + k / 3) % 1);
+    const off = (sweep - 0.5) * 700;
+    ctx.strokeStyle = "rgba(255,235,255," + (0.25 + 0.6 * Math.sin(sweep * Math.PI)).toFixed(3) + ")";
+    ctx.lineWidth = 2 + k;
+    ctx.shadowColor = "#ff8cf0";
+    ctx.shadowBlur = 18;
+    ctx.beginPath();
+    ctx.moveTo(cx - 380 + off, cy + 200 - k * 30);
+    ctx.bezierCurveTo(cx - 120 + off, cy - 260 + k * 40, cx + 160 + off, cy + 240 - k * 20, cx + 420 + off, cy - 180 + k * 50);
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
+  ctx.globalCompositeOperation = "source-over";
+}
+function frame(now) {
+  const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+  last = now;
+  if (!paused) clock += dt;
+  if (mode === "hub") drawHub(clock); else drawCloud(clock);
+  requestAnimationFrame(frame);
+}
+function setMode(next) {
+  mode = next;
+  for (const b of modeButtons) {
+    const on = b.dataset.mode === mode;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+  }
+  captionEl.textContent = CAPTIONS[mode];
+}
+for (const b of modeButtons) {
+  b.addEventListener("click", function () { setMode(b.dataset.mode); });
+}
+pauseBtn.addEventListener("click", function () {
+  paused = !paused;
+  pauseBtn.textContent = paused ? "繼續" : "暫停";
+  pauseBtn.setAttribute("aria-pressed", String(paused));
+});
+const factsEl = document.getElementById("facts");
+for (const f of FACTS) {
+  const card = document.createElement("article");
+  card.className = "card";
+  const h = document.createElement("h3");
+  h.textContent = f[0];
+  const p = document.createElement("p");
+  p.textContent = f[1];
+  card.appendChild(h);
+  card.appendChild(p);
+  factsEl.appendChild(card);
+}
+setMode("hub");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

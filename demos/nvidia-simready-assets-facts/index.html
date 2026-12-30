@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA SimReady Assets查核卡（影片 147 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>NVIDIA SimReady Assets查核卡（影片 147 重製）</h1>
+<div class="banner">查核時間為 2026-12-30（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原遊戲或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/3383394145381873">影片 147</a>。<a href="https://huggingface.co/datasets/nvidia/simready-assets">Hugging Face 資料集</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "3,285 個 OpenUSD 模型，核心資料集為 CC BY 4.0", "status": "已查證", "detail": "官方資料集 不需登入即可讀取，根目錄剛好有 3,285 個資產資料夾，加上 README.md 與 .gitattributes；資料集授權標示 cc-by-4.0，所抽查的台灣炭火爐資料夾內也附 CC BY 4.0 授權檔。"}, {"claim": "總容量 506 GB", "status": "未重新計算", "detail": "506 GB 與原始貼文一致。Hugging Face API 的 usedStorage 欄位回報約 107 GB，但這兩個數字的計算方式不明，不能直接視為矛盾。較早的 @byteonai 貼文寫 2,900 多件、518 GB。"}, {"claim": "567 件食物、180 件廚具、154 個紙箱、97 種手工具", "status": "已查證", "detail": "依資料夾名稱前綴計算，food、kitchenware、box、handTool 分別剛好是 567、180、154、97；也有 warehouse 與 Xray_machine 類資料夾，以及 appliance_charcoalStove_taiwanese_a01。"}, {"claim": "原帖超過 4,300 次收藏；累計下載超過 526 萬次", "status": "已查證", "detail": "查證時原帖有 5,282 次收藏，影片畫面顯示 4,389 次。Hugging Face API 回報資料集累計下載 5,577,044 次、近 30 天下載 3,394,316 次。數字會隨時間變動。"}, {"claim": "內建物理參數，支援 MuJoCo、Newton、PhysX；炭火爐約 36.9 公斤、4 個剛體", "status": "已查證", "detail": "台灣炭火爐檔案有 MuJoCo、Newton、PhysX 三種物理變體，4 個部件標為剛體；4 個質量數值相加為 36.8855 公斤。檔案也有重心與靜摩擦、動摩擦係數 0.3。這是抽查一個資產的結果。"}, {"claim": "用維基數據 Q-Code 寫入語意標籤", "status": "已查證", "detail": "同一個炭火爐檔案有 wikidata_class「brazier」與 wikidata_qcode「Q1409660」，檔案內也有 Blender 相關資訊。"}, {"claim": "可單獨下載；蛋糕模型約 9.7 MB", "status": "已查證", "detail": "SimReady Central 與 官方文件 都能開啟。官方文件寫可用 Hugging Face API 下載，並提到供 agent 使用的 SimReady Central Endpoint 與 simready-search。food_prepared_cake_h01 整個資料夾約 9.72 MB；其他抽查的蛋糕約 6.2–18 MB。沒有實際把模型匯入 Blender、Unreal Engine 或 Isaac Sim。"}, {"claim": "外部廠商投稿的授權各異", "status": "已查證", "detail": "官方文件寫明投稿者可以使用自己的授權，包括不可商用的授權；外部的 simready-central-library 資料集本身受限，但官方文件說讀取已登錄的資料集清單不需要該存取權。CC BY 4.0 需要保留署名。大型資產接近 1 GB 的說法沒有逐一檢查。"}];
+const SCENES = ["開頭：顯示 @Tanghulu188 的原始貼文與 4,389 次收藏。", "01：介紹 3,285 個 OpenUSD 模型，展示台灣炭火爐等模型與累計下載數。", "02：展示台灣炭火爐的物理數值，並顯示較早的 @byteonai 貼文。", "03：展示 SimReady Central 搜尋畫面與蛋糕模型，說明可單獨下載。", "04：說明核心資料集為 CC BY 4.0，外部投稿的授權可能不同。", "片尾：約 126 秒起是詢問觀眾用途的結束畫面，並推薦 10倍學院。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

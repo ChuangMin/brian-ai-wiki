@@ -681,3 +681,68 @@ SkillSpector 2.12.0，`scan --no-llm`（2026-12-28 台北時間），掃整份�
 互動重現：[harness2-x-linwzot-facts](https://wiki.singularityengine.dev/demos/harness2-x-linwzot-facts/)（查核卡，列出貼文各項主張與查證結果；不會連到外部服務）。GIF：約 1 秒、5 秒、9 秒、17 秒、25 秒、33 秒、37 秒、41 秒的專案網站動畫簡報；已略過片尾的專案標誌畫面。token 用量未提供。
 
 ![Harness² 專案網站動畫簡報：三個領域的成績、八個元件、Propose–Probe–Compose、兩種遞迴與 +11.5、+4.5、+11.8 成績](../assets/gifs/v131-harness2-project-site.gif)
+
+### 0195　[急急国王（@libhhv）轉述：Lauren Tan（poteto）的七步驟軟體工廠與七個開源倉庫](https://x.com/0xCodez/status/2137619388945604997)
+
+X 帳號急急国王（@libhhv）的約 28 秒影片與長文，轉述 Codez（@0xCodez）整理的 Lauren Tan（@poteto）軟體工廠做法：找出瓶頸、由不寫程式的主管 Bot 分工、安裝 pstack 技能包、合併前驗證、把錯誤變成規則、夜間自動執行，以及查看成效。影片本身標明畫面是非官方概念，Bot 的分工、任務與畫面上的數量都是範例。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 轉述・概念展示・可信度中高（pstack 的 60 個技能、22 套工作流程與夜間指令對得上公開倉庫；多個連結被截斷，其中 Verific 不是獨立工具；團隊數字是講者自述；影片是非官方概念） | 多個倉庫，見下方清單 | [影片 151](https://x.com/libhhv/status/2137916304212574469)・[Codez 的原文](https://x.com/0xCodez/status/2137619388945604997) |
+
+急急国王（@libhhv）上傳的約 28.1 秒 X 影片與長文 [影片 151](https://x.com/libhhv/status/2137916304212574469)（1920×1200、60 fps、H.264），發布時間 2026-12-29 22:19（台北時間）；擷取時約 321,820 次瀏覽，該帳號約 2,773 位追蹤者，簡介寫理性發聲、AI、金融等。Brian 在 2026-12-30 直接在對話傳來這則貼文的影片連結。貼文結尾的「原帖完整配置」連結是截斷的 http://x.com/0xCodez/status；對照內容，這則長文基本上是 [Codez 在 2026-12-29 02:39（台北時間）發布的七步驟英文貼文](https://x.com/0xCodez/status/2137619388945604997) 的中文改寫，兩支影片長度相同，都是 28.08 秒。Codez 的貼文開頭說有 10 個 GitHub 倉庫，中文貼文則說 7 個。音訊：faster-whisper 只辨識出音樂，沒有旁白。
+
+貼文重點：一個不寫程式的主管 Bot（Matcha）負責派工，其他 Bot 分別處理使用者回饋、開發、驗證與清理；工作分為待規劃、開發中、驗證中、等待審批、已合併；合併前要有錄影證明；修復錯誤後刪除錯誤範例並寫成規則。夜間執行的前提是登入與付款功能須經人工批准、一個錯誤只提交一個 PR、沒有錄影驗證不能合併。結尾建議先收藏這 7 個倉庫。
+
+畫面：
+
+- 約 0–2 秒：「Lauren Tan Software Factory」總覽，顯示 10,926 個 10 月合併的 PR、6 月至 10 月的長條圖，以及 Daifuku、Crumb、Matcha、Gyoza、Katsu 五個主管 Bot；下方列出 pstack 等倉庫。
+- 約 2–8 秒：進入 Build loop，看板分為 Planned、Building、Proving、Needs you、Merged，下方顯示各 agent 的電腦畫面。
+- 約 9–15 秒：建立新工廠，輸入 /poteto-mode 的夜間指令，再顯示目標、角色、工作流程、檢查規則與 pstack，按下 Start the factory。
+- 約 15–23 秒：Night shift 看板，agent 自動修正錯誤、錄製證明並合併任務。
+- 約 24–28 秒：回到總覽。整支影片底部都標示 Unofficial concept，表示這是非官方概念，畫面上的 Bot 分工、任務與數量是範例。
+
+查證（2026-12-30 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| pstack 包含 60 個免費技能，poteto-mode 有 22 套工作流程 | 已查證 | [cursor/plugins 的 pstack](https://github.com/cursor/plugins/tree/main/pstack) 是 MIT 授權；skills/ 底下有 60 個 SKILL.md，另有 3 個自動化用技能。poteto-mode/playbooks/ 正好有 22 個檔案。setup-pstack 用來選模型與預算，make-bot-ui 用來製作可喚醒 Grok Bot 的按鈕介面。 |
+| 夜間指令 /poteto-mode i'm going to bed. … | 已查證 | [pstack README](https://github.com/cursor/plugins/tree/main/pstack#readme) 收錄了同一句指令。Codez 的貼文也說明這句話來自她自己的 README。 |
+| 貼文列出 7 個開源倉庫的連結 | 部分有誤 | [Codez 的原文](https://x.com/0xCodez/status/2137619388945604997) 保留了完整網址：pstack 是 cursor/plugins/tree/main/pstack，驗證工具是 poteto/verification-skill-example，另有 microsoft/playwright、antithesishq/bombadil、poteto/brainmaxxing。中文貼文把這些網址截斷後直接存成連結，截斷的 github.com/poteto/verific、microsoft/play、antithesishq/b、poteto/brainma 都回傳不存在；「Verific」是把截斷的網址誤當成工具名稱，實際是一個虛構應用的驗證技能範例。pstack 的截斷連結仍會開到父倉庫 cursor/plugins。 |
+| noodle 可在終端機調度 agent；how 解釋舊程式碼；brainmaxxing 保存經驗 | 已查證 | [poteto/noodle](https://github.com/poteto/noodle) 是用 Go 寫的技能式 agent 編排工具；[poteto/how](https://github.com/poteto/how) 解釋程式碼庫架構，pstack 內也有 how 技能；[poteto/brainmaxxing](https://github.com/poteto/brainmaxxing) 是給 Claude Code 用的 Markdown 持久記憶。 |
+| 6 月到 10 月，月合併 PR 從 809 增至 10,926，開發人數從 15 人增至 227 人 | 講者自述 | SEQ 0144 記錄 Lauren Tan 在 AI Engineer CODE 2026 的投影片寫 10 月合併 10,926 個 PR，10 月約 227 人至少貢獻一個 PR。這些是講者自述，沒有獨立查核。 |
+| 個人月合併 PR 從 685 增至 3,127；回滾率約 1/200 | 無法獨立驗證 | SEQ 0144 只記錄她個人上一個月約 3,000 個 PR，以及約 0.5% 的撤銷率；投影片的撤銷率指的是被還原的 commit 百分比。685 與 3,127 這兩個確切數字只見於 Codez 與本則轉述。 |
+| 錯誤的計時器修正在 5 週內被複製到 183 個計時器；lint 規則從 7 條增至 167 條，註解從 65,824 條減至 1,227 條 | 無法獨立驗證 | 與 Codez 的貼文一致，Codez 說計時器事件發生在 Cursor。沒有找到可核對這些變化的公開資料；影片總覽也顯示 167 lint rules。 |
+| 影片展示 Lauren Tan 的軟體工廠配置 | 非官方概念 | 影片底部標示 Unofficial concept. Bot jobs, tasks and counts on screen are examples.，所以影片是依據她公開的做法製作的概念介面，不是她實際使用的系統錄影。畫面中的倉庫星數也比現在少。 |
+
+倉庫與星數（2026-12-30 台北時間，依 Codez 原文的完整網址查詢）：
+
+| 倉庫 | 星數 | 授權 | 用途 |
+| --- | --- | --- | --- |
+| [poteto/noodle](https://github.com/poteto/noodle) | 2,358 | MIT | 以技能編排 agent 的 Go 工具 |
+| [cursor/plugins（pstack）](https://github.com/cursor/plugins/tree/main/pstack) | 31,924（整個父倉庫） | MIT（pstack） | 60 個工作技能 |
+| [poteto/how](https://github.com/poteto/how) | 1,399 | MIT | 解釋程式碼庫架構 |
+| [poteto/verification-skill-example](https://github.com/poteto/verification-skill-example) | 402 | GitHub 未標示 | 驗證技能與功能地圖範例 |
+| [microsoft/playwright](https://github.com/microsoft/playwright) | 103,879 | Apache-2.0 | 網頁測試與自動化 |
+| [antithesishq/bombadil](https://github.com/antithesishq/bombadil) | 4,478 | MIT | 網頁與終端機介面的屬性測試 |
+| [poteto/brainmaxxing](https://github.com/poteto/brainmaxxing) | 770 | MIT | Markdown 持久記憶 |
+
+這則貼文直接列出倉庫連結，只建議讀者收藏，沒有要求留言特定關鍵字才提供連結，不標 ⚠️。
+
+SkillSpector 2.12.0 靜態掃描（2026-12-30 台北時間，`scan --no-llm`，一次掃一個倉庫，每個上限 120 秒；cursor/plugins 只掃 pstack 子目錄）：
+
+- poteto/noodle：SkillSpector：掃描未完成（逾時）。
+- cursor/plugins/pstack：SkillSpector：掃描未完成（逾時）。
+- poteto/how：score 0、LOW、SAFE；模式命中 0 則（無）。
+- poteto/verification-skill-example：score 8、LOW、SAFE；模式命中 1 則（MEDIUM 1）。
+- microsoft/playwright：SkillSpector：掃描未完成（逾時）。
+- antithesishq/bombadil：SkillSpector：掃描未完成（逾時）。
+- poteto/brainmaxxing：score 89、CRITICAL、DO_NOT_INSTALL；模式命中 6 則（HIGH 3、MEDIUM 3）。
+
+這是規則與模式掃描，不是已確認的漏洞；安裝前應自行評估。
+
+相近條目：SEQ 0144 是 Lauren Tan 本人在 AI Engineer CODE 2026 的演講，已介紹 pstack、Bombadil 與相同的團隊數字；SEQ 0149 是 Matt Pocock 與她的對談；SEQ 0177 是另一個軟體工廠概念圖解；程式開發與品質分類另有 Playwright MCP。本則是另一支影片與另一篇轉述貼文，另立條目並交叉參照，不合併。
+
+互動重現：[lauren-tan-software-factory-seven-repos-facts](https://wiki.singularityengine.dev/demos/lauren-tan-software-factory-seven-repos-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原場景或下載資料）。GIF：約 1、4、8、14.5、17、21、24、27 秒，共 8 格，依序是總覽、開發看板、建立夜間工廠與夜間執行。token 用量未提供。
+
+![急急国王（@libhhv）轉述：Lauren Tan（poteto）的七步驟軟體工廠與七個開源倉庫](../assets/gifs/v140-lauren-tan-software-factory-concept.gif)
