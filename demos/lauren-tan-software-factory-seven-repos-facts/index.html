@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lauren Tan 軟體工廠七步驟查核卡（影片 151 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>Lauren Tan 軟體工廠七步驟查核卡（影片 151 重製）</h1>
+<div class="banner">查核時間為 2026-12-30（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://x.com/libhhv/status/2137916304212574469">影片 151</a>。<a href="https://x.com/0xCodez/status/2137619388945604997">Codez 的原文</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "pstack 包含 60 個免費技能，poteto-mode 有 22 套工作流程", "status": "已查證", "detail": "cursor/plugins 的 pstack 是 MIT 授權；skills/ 底下有 60 個 SKILL.md，另有 3 個自動化用技能。poteto-mode/playbooks/ 正好有 22 個檔案。setup-pstack 用來選模型與預算，make-bot-ui 用來製作可喚醒 Grok Bot 的按鈕介面。"}, {"claim": "夜間指令 /poteto-mode i'm going to bed. …", "status": "已查證", "detail": "pstack README 收錄了同一句指令。Codez 的貼文也說明這句話來自她自己的 README。"}, {"claim": "貼文列出 7 個開源倉庫的連結", "status": "部分有誤", "detail": "Codez 的原文 保留了完整網址：pstack 是 cursor/plugins/tree/main/pstack，驗證工具是 poteto/verification-skill-example，另有 microsoft/playwright、antithesishq/bombadil、poteto/brainmaxxing。中文貼文把這些網址截斷後直接存成連結，截斷的 github.com/poteto/verific、microsoft/play、antithesishq/b、poteto/brainma 都回傳不存在；「Verific」是把截斷的網址誤當成工具名稱，實際是一個虛構應用的驗證技能範例。pstack 的截斷連結仍會開到父倉庫 cursor/plugins。"}, {"claim": "noodle 可在終端機調度 agent；how 解釋舊程式碼；brainmaxxing 保存經驗", "status": "已查證", "detail": "poteto/noodle 是用 Go 寫的技能式 agent 編排工具；poteto/how 解釋程式碼庫架構，pstack 內也有 how 技能；poteto/brainmaxxing 是給 Claude Code 用的 Markdown 持久記憶。"}, {"claim": "6 月到 10 月，月合併 PR 從 809 增至 10,926，開發人數從 15 人增至 227 人", "status": "講者自述", "detail": "SEQ 0144 記錄 Lauren Tan 在 AI Engineer CODE 2026 的投影片寫 10 月合併 10,926 個 PR，10 月約 227 人至少貢獻一個 PR。這些是講者自述，沒有獨立查核。"}, {"claim": "個人月合併 PR 從 685 增至 3,127；回滾率約 1/200", "status": "無法獨立驗證", "detail": "SEQ 0144 只記錄她個人上一個月約 3,000 個 PR，以及約 0.5% 的撤銷率；投影片的撤銷率指的是被還原的 commit 百分比。685 與 3,127 這兩個確切數字只見於 Codez 與本則轉述。"}, {"claim": "錯誤的計時器修正在 5 週內被複製到 183 個計時器；lint 規則從 7 條增至 167 條，註解從 65,824 條減至 1,227 條", "status": "無法獨立驗證", "detail": "與 Codez 的貼文一致，Codez 說計時器事件發生在 Cursor。沒有找到可核對這些變化的公開資料；影片總覽也顯示 167 lint rules。"}, {"claim": "影片展示 Lauren Tan 的軟體工廠配置", "status": "非官方概念", "detail": "影片底部標示 Unofficial concept. Bot jobs, tasks and counts on screen are examples.，所以影片是依據她公開的做法製作的概念介面，不是她實際使用的系統錄影。畫面中的倉庫星數也比現在少。"}];
+const SCENES = ["約 0–2 秒：「Lauren Tan Software Factory」總覽，顯示 10,926 個 10 月合併的 PR、6 月至 10 月的長條圖，以及 Daifuku、Crumb、Matcha、Gyoza、Katsu 五個主管 Bot；下方列出 pstack 等倉庫。", "約 2–8 秒：進入 Build loop，看板分為 Planned、Building、Proving、Needs you、Merged，下方顯示各 agent 的電腦畫面。", "約 9–15 秒：建立新工廠，輸入 /poteto-mode 的夜間指令，再顯示目標、角色、工作流程、檢查規則與 pstack，按下 Start the factory。", "約 15–23 秒：Night shift 看板，agent 自動修正錯誤、錄製證明並合併任務。", "約 24–28 秒：回到總覽。整支影片底部都標示 Unofficial concept，表示這是非官方概念，畫面上的 Bot 分工、任務與數量是範例。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

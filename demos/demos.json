@@ -608,5 +608,85 @@
   "source": "影片 143",
   "sourceUrl": "https://x.com/Jonnyhlkw/status/2137556680930201984",
   "added": "2026-12-29"
+ },
+ {
+  "id": "opus56-3d-studio-12-repos-facts",
+  "title": "Opus 5.6 3D Studio：四層 12 個 repo 查核卡（影片 144 重製）",
+  "desc": "依影片 144 畫面的 MODEL、WORLD、MATERIAL、RENDER 四層整理 12 個 3D repo，列出用途、授權、星數與注意事項，可依分層篩選。不會安裝工具或算圖。",
+  "category": "3D／動畫與 DCC",
+  "path": "opus56-3d-studio-12-repos-facts/",
+  "source": "影片 144",
+  "sourceUrl": "https://www.facebook.com/reel/3003842646638885",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "thunder-passage-storm-preview-facts",
+  "title": "Thunder Passage 暴風海面預告查核卡（影片 145 重製）",
+  "desc": "依影片 145 與公開資料重製：列出 Thunder Passage 暴風海面預告 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原遊戲或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "thunder-passage-storm-preview-facts/",
+  "source": "影片 145",
+  "sourceUrl": "https://www.facebook.com/reel/1019526201239514",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "thunder-passage-surface-underwater-facts",
+  "title": "Thunder Passage 海面與水下玩法查核卡（影片 146 重製）",
+  "desc": "依影片 146 與公開資料重製：列出 Thunder Passage 海面與水下玩法 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原遊戲或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "thunder-passage-surface-underwater-facts/",
+  "source": "影片 146",
+  "sourceUrl": "https://www.facebook.com/reel/4535219856700989",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "nvidia-simready-assets-facts",
+  "title": "NVIDIA SimReady Assets查核卡（影片 147 重製）",
+  "desc": "依影片 147 與公開資料重製：列出 NVIDIA SimReady Assets 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原遊戲或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "nvidia-simready-assets-facts/",
+  "source": "影片 147",
+  "sourceUrl": "https://www.facebook.com/reel/3383394145381873",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "foldline-offline-bike-game-facts",
+  "title": "Foldline 離線下山單車遊戲查核卡（影片 148 重製）",
+  "desc": "依影片 148 與公開資料重製：列出 Foldline 離線下山單車遊戲 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原遊戲或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "foldline-offline-bike-game-facts/",
+  "source": "影片 148",
+  "sourceUrl": "https://www.facebook.com/reel/1155127360784853",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "screen-hub-particle-cloud",
+  "title": "螢幕動畫重現：發光中樞連線與洋紅粒子雲（影片 149 重製）",
+  "desc": "依影片 149 拍到的螢幕畫面，用 Canvas 2D 重畫兩種示意動畫：發光中樞連線與洋紅粒子雲，可用按鈕切換或暫停，並列出影片中其他螢幕動畫與推測的技術。不是原畫面的程式。",
+  "category": "前端與 UI 設計",
+  "path": "screen-hub-particle-cloud/",
+  "source": "影片 149",
+  "sourceUrl": "https://www.facebook.com/reel/1516986739864319",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "moonlit-swamp-performance-facts",
+  "title": "Moonlit Swamp 沼澤場景查核卡（影片 150 重製）",
+  "desc": "依影片 150 與公開資料重製：列出 Moonlit Swamp 沼澤場景 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "moonlit-swamp-performance-facts/",
+  "source": "影片 150",
+  "sourceUrl": "https://www.facebook.com/reel/1967722557731250",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "lauren-tan-software-factory-seven-repos-facts",
+  "title": "Lauren Tan 軟體工廠七步驟查核卡（影片 151 重製）",
+  "desc": "依影片 151 與公開資料重製：列出 Lauren Tan 軟體工廠七步驟 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "Agent 系統與編排",
+  "path": "lauren-tan-software-factory-seven-repos-facts/",
+  "source": "影片 151",
+  "sourceUrl": "https://x.com/libhhv/status/2137916304212574469",
+  "added": "2026-12-30"
  }
 ]

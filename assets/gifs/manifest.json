@@ -1148,5 +1148,85 @@
   "duration": 8.0,
   "size_bytes": 316475,
   "what_it_shows": "八格：約 1 秒、5 秒、9 秒、17 秒、25 秒、33 秒、37 秒、41 秒的 harness2.github.io 動畫簡報，含三個領域的成績、八個元件、Propose–Probe–Compose、兩種遞迴與 +11.5、+4.5、+11.8 成績；已略過片尾的專案標誌畫面。無私人資料"
+ },
+ {
+  "file": "v133-opus56-3d-studio-12-repos.gif",
+  "video_number": "影片 144",
+  "entry_name": "Lê Quốc Nghĩa：Opus 5.6 3D Studio 的 12 個寫實 3D repo（原作者 Alex @de1lymoon）",
+  "reel_url": "https://www.facebook.com/reel/3003842646638885",
+  "segment_start": 3.5,
+  "duration": 6.0,
+  "size_bytes": 823629,
+  "what_it_shows": "六格：約 3.5 秒 Ridge Line、8.5 秒 Thin Air、13.5 秒 Cathedral of Light、18.5 秒 Forest Rally、22 秒 Mountain Mesh、28.5 秒 Giant Steps，下方是四層 12 個 repo；影片沒有片尾引流字卡。無私人資料"
+ },
+ {
+  "file": "v134-thunder-passage-storm-sea.gif",
+  "video_number": "影片 145",
+  "entry_name": "Chetan Ankola：Thunder Passage 暴風海面預告（Three.js WebGPU、GPT 6.3 Astra）",
+  "reel_url": "https://www.facebook.com/reel/1019526201239514",
+  "segment_start": 0.5,
+  "duration": 5.0,
+  "size_bytes": 696018,
+  "what_it_shows": "約 0.5、1.5、4.5、6.5、8.5 秒，共 5 格。無私人資料"
+ },
+ {
+  "file": "v135-thunder-passage-boat-submarine.gif",
+  "video_number": "影片 146",
+  "entry_name": "Chetan Ankola：Thunder Passage 開放世界海洋遊戲，涵蓋海面與水下探索（即將登上 Mac）",
+  "reel_url": "https://www.facebook.com/reel/4535219856700989",
+  "segment_start": 1.0,
+  "duration": 6.0,
+  "size_bytes": 428347,
+  "what_it_shows": "約 1、5、8.4、15、19、23 秒，共 6 格。無私人資料"
+ },
+ {
+  "file": "v136-nvidia-simready-assets.gif",
+  "video_number": "影片 147",
+  "entry_name": "10xboost AndyLin：NVIDIA SimReady Assets，3,285 個含物理屬性的 OpenUSD 3D 模型",
+  "reel_url": "https://www.facebook.com/reel/3383394145381873",
+  "segment_start": 35.0,
+  "duration": 4.0,
+  "size_bytes": 185535,
+  "what_it_shows": "約 35、60、90、122 秒，共 4 格；已略過片尾問答與推薦 10倍學院的畫面。無私人資料"
+ },
+ {
+  "file": "v137-foldline-downhill-bike-demo.gif",
+  "video_number": "影片 148",
+  "entry_name": "AI Alchemists：Foldline，Oguz（@oguzsai）用 Codex 與 Three.js 做的單一 HTML 離線下山單車遊戲",
+  "reel_url": "https://www.facebook.com/reel/1155127360784853",
+  "segment_start": 1.0,
+  "duration": 6.0,
+  "size_bytes": 325165,
+  "what_it_shows": "約 1、8、14、22、24、30 秒，共 6 格。無私人資料"
+ },
+ {
+  "file": "v138-three-computer-screen-animations.gif",
+  "video_number": "影片 149",
+  "entry_name": "謝冠天：一人三台電腦的 AI 工作流程，螢幕上的粒子雲、發光中樞連線與儀表板動畫",
+  "reel_url": "https://www.facebook.com/reel/1516986739864319",
+  "segment_start": 1.0,
+  "duration": 8.8,
+  "size_bytes": 644529,
+  "what_it_shows": "裁切到螢幕，約 1、6、24、27、31、35、41、88 秒，共 8 格，依序是洋紅粒子雲、綠色發光中樞、K 線與長條圖、青色中樞連線與環形儀表、紅色儀表板、洋紅中樞連線、洋紅粒子雲與彎曲光帶、藍色儀表板。無私人資料"
+ },
+ {
+  "file": "v139-moonlit-swamp-boat-day-night.gif",
+  "video_number": "影片 150",
+  "entry_name": "Chetan Ankola：Moonlit Swamp 沼澤場景，一艘小船在日夜與天氣變化中航行（GPT 6.3 Astra）",
+  "reel_url": "https://www.facebook.com/reel/1967722557731250",
+  "segment_start": 1.0,
+  "duration": 8.0,
+  "size_bytes": 438214,
+  "what_it_shows": "約 1、11、22、26、32、38、42、46 秒，共 8 格，涵蓋白天、晚霞、夜晚、日出、藍天與月光下的沼澤。無私人資料"
+ },
+ {
+  "file": "v140-lauren-tan-software-factory-concept.gif",
+  "video_number": "影片 151",
+  "entry_name": "急急国王（@libhhv）轉述：Lauren Tan（poteto）的七步驟軟體工廠與七個開源倉庫",
+  "reel_url": "https://x.com/libhhv/status/2137916304212574469",
+  "segment_start": 1.0,
+  "duration": 8.0,
+  "size_bytes": 430350,
+  "what_it_shows": "約 1、4、8、14.5、17、21、24、27 秒，共 8 格，依序是總覽、開發看板、建立夜間工廠與夜間執行。無私人資料"
  }
 ]

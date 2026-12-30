@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opus 5.6 3D Studio：四層 12 個 repo 查核卡（影片 144 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>Opus 5.6 3D Studio：四層 12 個 repo 查核卡（影片 144 重製）</h1>
+<div class="banner">依影片畫面的四層排列整理，查核時間為 2026-12-30（台北時間）。這是查核卡，不會安裝或執行任何工具，也不會算圖。說明文提到材質、燈光與 AI 自我檢查算圖；這 12 個 repo 有材質與燈光工具，但沒有專門負責自我檢查的工具。不需要全部安裝。</div>
+<div class="filters" id="filters" role="group" aria-label="選擇分層"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div id="layers"></div>
+<h2>從哪裡開始</h2>
+<div class="card">
+<p><strong>Alex（@de1lymoon）的 X 原帖：</strong>從 Blender MCP、TRELLIS、Infinigen 三個開始。</p>
+<p><strong>Lê Quốc Nghĩa 的 Facebook 說明文：</strong>新手從 Blender MCP 開始；有強顯示卡再加 TRELLIS；做自然場景影片才需要 Infinigen；做網頁 3D 可看 Filament 或 Three GPU Pathtracer。</p>
+</div>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/3003842646638885">影片 144</a>。原始來源：<a href="https://x.com/de1lymoon/status/2136946797524169040">Alex（@de1lymoon）的 X 貼文</a>。</p>
+</div>
+<script>
+"use strict";
+const REPOS = [
+ {
+  "layer": "MODEL",
+  "name": "Blender MCP",
+  "repo": "ahujasid/mcp-for-blender",
+  "url": "https://github.com/ahujasid/mcp-for-blender",
+  "stars": "42,440",
+  "license": "GPL-3.0-or-later",
+  "use": "用 AI 控制 Blender",
+  "note": "已由 ahujasid/blender-mcp 改名；2.3.4 以前的版本是 MIT。第三方整合，不是 Blender 官方專案。"
+ },
+ {
+  "layer": "MODEL",
+  "name": "TRELLIS",
+  "repo": "microsoft/TRELLIS",
+  "url": "https://github.com/microsoft/TRELLIS",
+  "stars": "14,750",
+  "license": "MIT",
+  "use": "從文字或單張圖片生成 3D 模型",
+  "note": "原版需要至少 16 GB 記憶體的 NVIDIA GPU；官方只在 Linux 上測試過。"
+ },
+ {
+  "layer": "MODEL",
+  "name": "Hunyuan3D-2",
+  "repo": "Tencent-Hunyuan/Hunyuan3D-2",
+  "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+  "stars": "16,239",
+  "license": "Tencent Hunyuan 3D 2.0 Community License Agreement",
+  "use": "從圖片生成有貼圖的 3D 網格",
+  "note": "自訂授權，不適用於歐盟、英國與南韓。"
+ },
+ {
+  "layer": "WORLD",
+  "name": "Infinigen",
+  "repo": "princeton-vl/infinigen",
+  "url": "https://github.com/princeton-vl/infinigen",
+  "stars": "7,861",
+  "license": "BSD-3-Clause",
+  "use": "程序化生成自然場景",
+  "note": "說明文建議只在做自然場景影片時使用。"
+ },
+ {
+  "layer": "WORLD",
+  "name": "Nerfstudio",
+  "repo": "nerfstudio-project/nerfstudio",
+  "url": "https://github.com/nerfstudio-project/nerfstudio",
+  "stars": "12,426",
+  "license": "Apache-2.0",
+  "use": "從實拍影像重建 3D 場景（NeRF）",
+  "note": "需要實拍素材，不是從文字憑空生成。"
+ },
+ {
+  "layer": "WORLD",
+  "name": "Gaussian Splatting",
+  "repo": "graphdeco-inria/gaussian-splatting",
+  "url": "https://github.com/graphdeco-inria/gaussian-splatting",
+  "stars": "24,851",
+  "license": "Gaussian-Splatting License",
+  "use": "即時觀看重建的真實場景",
+  "note": "原版限非商業使用，商用前要另看授權。"
+ },
+ {
+  "layer": "MATERIAL",
+  "name": "MaterialX",
+  "repo": "AcademySoftwareFoundation/MaterialX",
+  "url": "https://github.com/AcademySoftwareFoundation/MaterialX",
+  "stars": "2,365",
+  "license": "Apache-2.0",
+  "use": "跨 3D 軟體與算圖器交換的材質標準",
+  "note": "是材質描述與交換標準，本身不是算圖器。"
+ },
+ {
+  "layer": "MATERIAL",
+  "name": "Three Geospatial",
+  "repo": "takram-design-engineering/three-geospatial",
+  "url": "https://github.com/takram-design-engineering/three-geospatial",
+  "stars": "1,882",
+  "license": "MIT",
+  "use": "Three.js 的天空、體積雲與大氣",
+  "note": "README 把 atmosphere、clouds 標為 Beta，core 標為 Alpha。"
+ },
+ {
+  "layer": "MATERIAL",
+  "name": "Filament",
+  "repo": "google/filament",
+  "url": "https://github.com/google/filament",
+  "stars": "21,466",
+  "license": "Apache-2.0",
+  "use": "即時物理渲染引擎",
+  "note": "影片列在材質層；說明文歸在燈光與算圖，並建議做網頁 3D 時參考。"
+ },
+ {
+  "layer": "RENDER",
+  "name": "Three GPU Pathtracer",
+  "repo": "gkjohnson/three-gpu-pathtracer",
+  "url": "https://github.com/gkjohnson/three-gpu-pathtracer",
+  "stars": "2,252",
+  "license": "MIT",
+  "use": "在瀏覽器中用 three.js 做路徑追蹤",
+  "note": "README 提醒 WebGPU 路徑追蹤仍不穩定。"
+ },
+ {
+  "layer": "RENDER",
+  "name": "Mitsuba 3",
+  "repo": "mitsuba-renderer/mitsuba3",
+  "url": "https://github.com/mitsuba-renderer/mitsuba3",
+  "stars": "3,126",
+  "license": "BSD-3-Clause",
+  "use": "精確的光照模擬算圖器",
+  "note": "與即時算圖的 Filament 用途不同。"
+ },
+ {
+  "layer": "RENDER",
+  "name": "Open Image Denoise",
+  "repo": "RenderKit/oidn",
+  "url": "https://github.com/RenderKit/oidn",
+  "stars": "2,280",
+  "license": "Apache-2.0",
+  "use": "去除算圖噪點",
+  "note": "Intel 的降噪函式庫，只處理算圖結果的噪點。"
+ }
+];
+const LAYERS = [
+  {id:"MODEL", label:"01 MODEL", desc:"模型"},
+  {id:"WORLD", label:"02 WORLD", desc:"場景"},
+  {id:"MATERIAL", label:"03 MATERIAL", desc:"材質"},
+  {id:"RENDER", label:"04 RENDER", desc:"算圖"}
+];
+const filtersEl=document.getElementById("filters");
+const layersEl=document.getElementById("layers");
+const countEl=document.getElementById("count");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  filtersEl.innerHTML="";
+  const options=[{id:"ALL",label:"全部"}].concat(LAYERS);
+  for(const option of options){
+    const b=make("button",option.label,option.id===current?"on":"");
+    b.type="button";
+    b.dataset.layer=option.id;
+    b.setAttribute("aria-pressed",String(option.id===current));
+    filtersEl.appendChild(b);
+  }
+  layersEl.innerHTML="";
+  let shown=0;
+  for(const layer of LAYERS){
+    if(current!=="ALL" && current!==layer.id) continue;
+    const section=make("section");
+    section.appendChild(make("h2",layer.label+"・"+layer.desc));
+    const grid=make("div","","grid");
+    for(const repo of REPOS){
+      if(repo.layer!==layer.id) continue;
+      const card=make("article","","card");
+      const h=make("h3");
+      const a=make("a",repo.name);
+      a.href=repo.url; a.target="_blank"; a.rel="noopener";
+      h.appendChild(a);
+      card.appendChild(h);
+      card.appendChild(make("div",repo.repo+"・"+repo.stars+" 星","meta"));
+      card.appendChild(make("p",repo.use));
+      card.appendChild(make("span",repo.license,"lic"));
+      card.appendChild(make("p","注意："+repo.note,"note"));
+      grid.appendChild(card);
+      shown+=1;
+    }
+    section.appendChild(grid);
+    layersEl.appendChild(section);
+  }
+  countEl.textContent="顯示 "+shown+" 個，共 "+REPOS.length+" 個";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-layer]");
+  if(!b) return;
+  current=b.dataset.layer;
+  render();
+});
+render();
+</script>
+</body>
+</html>

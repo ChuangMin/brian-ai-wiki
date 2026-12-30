@@ -682,3 +682,68 @@ Related entries: SEQ 0168, “hayderdotdev: Harness² lets an AI agent recursive
 Interactive recreation: [harness2-x-linwzot-facts](https://wiki.singularityengine.dev/demos/harness2-x-linwzot-facts/) (a fact card listing the post’s claims and the check results; it connects to no external service). GIF: the project site’s animated presentation at about 1 s, 5 s, 9 s, 17 s, 25 s, 33 s, 37 s, and 41 s; the closing project logo screen is left out. Token usage was not provided.
 
 ![Harness² project-site animated presentation: results across three domains, eight components, Propose–Probe–Compose, two recursion modes, and the +11.5, +4.5, +11.8 gains](../../assets/gifs/v131-harness2-project-site.gif)
+
+### 0195　[急急国王 (@libhhv) recounts Lauren Tan’s (poteto) seven-step software factory and seven open-source repositories](https://x.com/0xCodez/status/2137619388945604997)
+
+A roughly 28-second video and long post by the X account 急急国王 (@libhhv), recounting Codez’s (@0xCodez) summary of Lauren Tan’s (@poteto) software factory: find bottlenecks, divide work through a lead bot that writes no code, install the pstack skills, verify before merging, turn mistakes into rules, run overnight, and review results. The video itself says the interface is an unofficial concept and that the bot jobs, tasks and counts on screen are examples.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| recounted · concept showcase · mid-to-high credibility (pstack’s 60 skills, 22 playbooks and overnight prompt match the public repository; several links are truncated, and Verific is not a separate tool; team figures are the speaker’s own; the video is an unofficial concept) | Multiple repositories; see list below | [Video 151](https://x.com/libhhv/status/2137916304212574469) · [Codez’s original post](https://x.com/0xCodez/status/2137619388945604997) |
+
+An X video of about 28.1 seconds with a long post, [Video 151](https://x.com/libhhv/status/2137916304212574469) (1920×1200, 60 fps, H.264), posted by 急急国王 (@libhhv) on 2026-12-29 22:19 Taipei time; about 321,820 views were recorded at capture, and the account, with about 2,773 followers, describes itself as covering rational commentary, AI and finance. Brian sent the link to this post’s video directly in chat on 2026-12-30. The closing link to the “original full configuration” is the truncated http://x.com/0xCodez/status; comparing the content, this long post is essentially a Chinese rewrite of [the seven-step English post by Codez on 2026-12-29 02:39 Taipei time](https://x.com/0xCodez/status/2137619388945604997), and both videos last 28.08 seconds. The Codez post opens by saying there are 10 GitHub repositories, while the Chinese post says 7. Audio: faster-whisper recognized only music, with no narration.
+
+Key points of the post: a lead bot that writes no code (Matcha) assigns work, while other bots handle user feedback, development, verification and cleanup; work moves through planned, building, verifying, awaiting approval and merged; merging requires video proof; after fixing a mistake, delete the bad example and write a rule. Overnight runs require manual approval for login and payment features, one PR per bug, and no merge without video verification. It ends by suggesting viewers bookmark the 7 repositories.
+
+On screen:
+
+- About 0–2 s: the “Lauren Tan Software Factory” overview shows 10,926 PRs merged in October, a June-to-October bar chart, and five lead bots: Daifuku, Crumb, Matcha, Gyoza and Katsu; repositories including pstack are listed below.
+- About 2–8 s: the Build loop opens, with a board divided into Planned, Building, Proving, Needs you and Merged, and each agent’s computer screen below.
+- About 9–15 s: a new factory is created by entering the overnight /poteto-mode prompt; the goal, roles, workflow, checks and pstack appear, and Start the factory is clicked.
+- About 15–23 s: the Night shift board shows agents fixing bugs, recording proof and merging tasks automatically.
+- About 24–28 s: the video returns to the overview. The bottom of the video is labelled “Unofficial concept” throughout, meaning the interface is an unofficial concept and the bot jobs, tasks and counts on screen are examples.
+
+Verification (2026-12-30 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| pstack contains 60 free skills, and poteto-mode has 22 playbooks | verified | [pstack in cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) is MIT-licensed; skills/ contains 60 SKILL.md files, with 3 additional automation skills. poteto-mode/playbooks/ has exactly 22 files. setup-pstack selects models and budget, and make-bot-ui builds button interfaces that wake a Grok Bot. |
+| Overnight prompt /poteto-mode i'm going to bed. … | verified | The [pstack README](https://github.com/cursor/plugins/tree/main/pstack) contains the same prompt. The Codez post also says the prompt comes from her own README. |
+| The post lists links to 7 open-source repositories | partly incorrect | [The Codez post](https://x.com/0xCodez/status/2137619388945604997) keeps the full URLs: pstack is cursor/plugins/tree/main/pstack, verification is poteto/verification-skill-example, and the others are microsoft/playwright, antithesishq/bombadil and poteto/brainmaxxing. The Chinese post saved these truncated URLs as links; the truncated github.com/poteto/verific, microsoft/play, antithesishq/b and poteto/brainma do not exist. “Verific” treats a truncated URL as a tool name; it is actually an example verification skill for a fictional app. The truncated pstack link still opens the parent repository cursor/plugins. |
+| noodle orchestrates agents in the terminal; how explains old code; brainmaxxing retains lessons | verified | [poteto/noodle](https://github.com/poteto/noodle) is a skill-based agent orchestrator written in Go; [poteto/how](https://github.com/poteto/how) explains codebase architecture, and pstack also contains a how skill; [poteto/brainmaxxing](https://github.com/poteto/brainmaxxing) is persistent Markdown memory for Claude Code. |
+| From June to October, monthly merged PRs rose from 809 to 10,926 and contributors from 15 to 227 | speaker’s statement | SEQ 0144 records that Lauren Tan’s AI Engineer CODE 2026 slide shows 10,926 PRs merged in October, and that about 227 people contributed at least one PR in October. These are the speaker’s own figures and were not independently verified. |
+| Personal monthly merged PRs rose from 685 to 3,127; rollback rate about 1/200 | unverified | SEQ 0144 records only about 3,000 personal PRs in the previous month and a revert rate of about 0.5%; the slide’s revert rate is the percentage of reverted commits. The exact figures 685 and 3,127 appear only in the Codez post and this retelling. |
+| A bad timer fix was copied into 183 timers within 5 weeks; lint rules grew from 7 to 167, and comments fell from 65,824 to 1,227 | unverified | Consistent with the Codez post, which says the timer incident happened at Cursor. No public data was found to check these changes; the video overview also shows 167 lint rules. |
+| The video shows Lauren Tan’s software factory setup | unofficial concept | The bottom of the video reads “Unofficial concept. Bot jobs, tasks and counts on screen are examples.” The video is therefore a concept interface based on her public methods, not a recording of the system she actually uses. The repository star counts on screen are also lower than the current counts. |
+
+Repositories and stars (2026-12-30 Taipei time, checked against the full URLs in the Codez post):
+
+| Repository | Stars | License | Use |
+| --- | --- | --- | --- |
+| [poteto/noodle](https://github.com/poteto/noodle) | 2,358 | MIT | Go tool for skill-based agent orchestration |
+| [cursor/plugins (pstack)](https://github.com/cursor/plugins/tree/main/pstack) | 31,924 (entire parent repository) | MIT (pstack) | 60 workflow skills |
+| [poteto/how](https://github.com/poteto/how) | 1,399 | MIT | Explains codebase architecture |
+| [poteto/verification-skill-example](https://github.com/poteto/verification-skill-example) | 402 | Not listed on GitHub | Example verification skill and feature map |
+| [microsoft/playwright](https://github.com/microsoft/playwright) | 103,879 | Apache-2.0 | Web testing and automation |
+| [antithesishq/bombadil](https://github.com/antithesishq/bombadil) | 4,478 | MIT | Property-based testing for web and terminal UIs |
+| [poteto/brainmaxxing](https://github.com/poteto/brainmaxxing) | 770 | MIT | Persistent Markdown memory |
+
+Neither the video nor the caption requires commenting with a specific keyword to receive a link, so no warning is applied.
+
+SkillSpector 2.12.0 static scan (2026-12-30 Taipei time, `scan --no-llm`, one repository at a time, up to 120 seconds each; for cursor/plugins only the pstack subdirectory was scanned):
+
+- poteto/noodle: SkillSpector: scan not completed (timed out).
+- cursor/plugins/pstack: SkillSpector: scan not completed (timed out).
+- poteto/how: score 0, LOW, SAFE; 0 pattern hits (none).
+- poteto/verification-skill-example: score 8, LOW, SAFE; 1 pattern hits (MEDIUM 1).
+- microsoft/playwright: SkillSpector: scan not completed (timed out).
+- antithesishq/bombadil: SkillSpector: scan not completed (timed out).
+- poteto/brainmaxxing: score 89, CRITICAL, DO_NOT_INSTALL; 6 pattern hits (HIGH 3, MEDIUM 3).
+
+This is a rule and pattern scan, not confirmation of vulnerabilities; assess the repositories before installing.
+
+Related entries: SEQ 0144 is Lauren Tan’s own AI Engineer CODE 2026 talk, which already covers pstack, Bombadil and the same team figures; SEQ 0149 is her conversation with Matt Pocock; SEQ 0177 is another software factory concept diagram; the Software development and quality category also has Playwright MCP. This is a different video and a different retelling, so it is a separate entry with cross-references.
+
+Interactive recreation: [lauren-tan-software-factory-seven-repos-facts](https://wiki.singularityengine.dev/demos/lauren-tan-software-factory-seven-repos-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 8 frames at about 1, 4, 8, 14.5, 17, 21, 24 and 27 seconds, showing the overview, the development board, creation of an overnight factory and the night shift. Token usage not provided.
+
+![急急国王 (@libhhv) recounts Lauren Tan’s (poteto) seven-step software factory and seven open-source repositories](../../assets/gifs/v140-lauren-tan-software-factory-concept.gif)

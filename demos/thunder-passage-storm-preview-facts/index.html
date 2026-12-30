@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thunder Passage 暴風海面預告查核卡（影片 145 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>Thunder Passage 暴風海面預告查核卡（影片 145 重製）</h1>
+<div class="banner">查核時間為 2026-12-30（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原遊戲或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/1019526201239514">影片 145</a>。<a href="https://3ditions.com/notify/thunder-passage/">官方頁面</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "使用 Three.js WebGPU", "status": "已查證", "detail": "官方頁面寫明 Thunder Passage 以 Three.js WebGPU 結合 FFT 海洋、浪花、閃電與電影式鏡頭；頁面上的預告片與 Facebook 影片內容一致。"}, {"claim": "使用 GPT 6.3 Astra", "status": "作者自述", "detail": "官方頁面沒有提到模型。作者在 2026-12-30 04:47（台北時間）的 X 貼文 與 2026-12-27 10:06 的 X 貼文 也說用了 GPT 6.3 Astra，後者另提到 Fable 5.2。本次沒有取得遊戲原始碼，無法獨立確認。"}, {"claim": "畫質很高時仍有極佳的 FPS", "status": "無法驗證", "detail": "影片本身是 30 fps 的檔案，畫面沒有 FPS 計數器，也沒有硬體資訊。官方頁面寫可玩的 demo 即將推出，因此無法實測。"}, {"claim": "會比 DREDGE 更好、體驗前所未見", "status": "無法驗證", "detail": "這是作者對未完成遊戲的宣傳性預測，影片只有海面場景，沒有顯示完整玩法。"}, {"claim": "可從 thunder.3ditions.com 加入願望清單", "status": "已查證", "detail": "該網址會轉到 3ditions 的 Thunder Passage 頁面，目前開放願望清單，並寫明可玩 demo 即將推出。頁面把遊戲描述為用船與潛水艇在暴風海面上下打撈反應爐核心；列出的內容包含可直接執行與託管的完整瀏覽器體驗、可編輯的 Three.js 原始碼、建置提示與筆記，以及一份商業專案授權，不是公開的開源倉庫。"}];
+const SCENES = ["約 0–2 秒：船在陰暗多雲的海面上前進，船頭燈光掃過浪面，接著穿過陡峭的海崖之間。", "約 3–5 秒：浪花濺起，海上有綠色標記，畫面中可見滑鼠游標。", "約 6 秒：一道閃電打向船旁的海面。", "約 7–9 秒：船繼續在大浪中航行；片尾沒有字卡。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>
