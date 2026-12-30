@@ -22,14 +22,14 @@ li.t small{display:block;font-size:2.3vh;color:#bcd3e6}
 .act.s{background:#234763;color:#fff}
 .act:focus-visible{outline:.6vh solid #ff7a5c;outline-offset:.4vh}
 #note{font-size:2.5vh;min-height:4vh;color:#ffc83d;margin-top:1vh}
-textarea{width:100%;height:22vh;margin-top:1vh;border-radius:1vh;border:0;padding:1.4vh;font:2.1vh/1.4 ui-monospace,Menlo,Consolas,monospace;background:#0b1c2a;color:#d6e6f2}
+textarea{width:100%;height:60vh;margin-top:1vh;border-radius:1vh;border:0;padding:1.4vh;font:2.1vh/1.4 ui-monospace,Menlo,Consolas,monospace;background:#0b1c2a;color:#d6e6f2}
 @media (max-width:900px){.live,#pads .cols{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
 <main>
   <h1>手把和配件測試</h1>
-  <p class="lead">先確認家裡的手把和健身環連得上、方向對不對。測完把結果複製給我，遊戲就能照你的手把調整。（第 3 版）</p>
+  <p class="lead">先確認家裡的手把和健身環連得上、方向對不對。測完把結果複製給我，遊戲就能照你的手把調整。（第 4 版）</p>
   <div id="conn"></div>
   <div class="live">
     <div><h2>試試看</h2><canvas id="cv" width="1200" height="640" role="img" aria-label="手把的瞄準點、方向盤和揮動方向"></canvas>
@@ -40,7 +40,7 @@ textarea{width:100%;height:22vh;margin-top:1vh;border-radius:1vh;border:0;paddin
   </div>
 </main>
 <script type="module">
-/* ===== 配件轉接層（第 3 版）=====
+/* ===== 配件轉接層（第 4 版）=====
    把不同的手把和配件，翻成同一套訊號。遊戲只要用這裡的名字，不用管是哪一代。
 
    支援：Switch 2 的 Joy-Con 2、Pro 手把 2（Web Bluetooth）
@@ -134,15 +134,21 @@ const PADS = (() => {
   const KIND = {'cc1bbbb5-7354-4d32-a716-a81cb241a32a':['L','Joy-Con 2（左）','289326cb-a471-485d-a8f4-240c14f18241','ce49a830-dced-48ae-931e-c8cf88aadbea',17], 'd5a9e01e-2ffc-4cca-b20c-8b67142bf442':['R','Joy-Con 2（右）','fa19b0fb-cd1f-46a7-84a1-bbb09e00c149','65a724b3-f1e7-4a61-8078-a342376b27ff',17], '7492866c-ec3e-4619-8258-32755ffcc0f8':['P','Pro 手把 2','cc483f51-9258-427d-a939-630c31f72b05','3dacbc7e-6955-40b5-8eaf-6f9809e8b379',33]};
   const cmd = (id, sub, data=[]) => new Uint8Array([id,0x91,1,sub,0,data.length,0,0,...data]);
   function parse2(pad, d){ emit('raw', pad, 5, d);                                // 63 個位元組：按鍵、搖桿、電量、加速度、轉速
-    if (d.byteLength < 60) return; beat(pad); const u = i => d.getUint8(i), s = i => d.getInt16(i,true); buttons(pad, u(4), u(5), u(6));
-    pad.side === 'L' || pad.side === 'P' ? stick(pad,u(10),u(11),u(12)) : stick(pad,u(13),u(14),u(15)); const mv = d.getUint16(0x1f,true); if (mv > 2500) pad.bat = lim(Math.round((mv-3000)/12),0,100);
+    if (d.byteLength < 16) return; beat(pad); const u = i => d.getUint8(i), s = i => d.getInt16(i,true); buttons(pad, u(4), u(5), u(6));
+    pad.side === 'L' || pad.side === 'P' ? stick(pad,u(10),u(11),u(12)) : stick(pad,u(13),u(14),u(15)); if (d.byteLength < 60) return; const mv = d.getUint16(0x1f,true); if (mv > 2500) pad.bat = lim(Math.round((mv-3000)/12),0,100);
     const a = [s(0x30),s(0x32),s(0x34)], g = [s(0x36),s(0x38),s(0x3a)]; if (!a[0] && !a[1] && !a[2]) return; const ts = d.getUint32(0x2a,true); let dt = pad.ts ? (ts-pad.ts)/1e6 : 0; if (!(dt > .0005 && dt < .2)) dt = lim((performance.now()-(pad.mt||performance.now()-15))/1000,.002,.1); pad.ts = ts; pad.mt = performance.now(); pad.moves = (pad.moves||0)+1;
     motion(pad, mul(a,8/32767), mul(g,2000/32767), dt);
+  }
+  // 手把平常用的格式：只有按鍵、搖桿和電量。動作資料是沒公開的壓縮格式，讀不出來
+  function parse9(pad, d){
+    emit('raw', pad, 9, d); if (d.byteLength < 11) return; beat(pad); const u = i => d.getUint8(i), p = u(2), q = u(3), t = pad.side === 'P' ? u(4) : 0, on = (v, m, k) => v & m ? k : 0, L = pad.side === 'L'; pad.bat = Math.round((u(1) >> 2 & 15)/9*100);
+    const l = pad.side === 'P' ? q : L ? p : 0, r = L ? 0 : p, x = pad.side === 'P' ? 0 : q, sides = on(x,0x40,0x10)|on(x,0x80,0x20);
+    buttons(pad, on(r,4,1)|on(r,8,2)|on(r,1,4)|on(r,2,8)|on(r,0x10,0x40)|on(r,0x20,0x80)|(L ? 0 : sides), on(l,0x40,1)|on(r,0x40,2)|on(r,0x80,4)|on(l,0x80,8)|on(t,1,0x10)|on(t,2,0x20)|on(t,0x10,0x40)|(L ? on(x,1,0x20) : on(x,1,0x10)|on(x,0x10,0x40)), on(l,1,1)|on(l,8,2)|on(l,2,4)|on(l,4,8)|on(l,0x10,0x40)|on(l,0x20,0x80)|(L ? sides : 0)); stick(pad,u(5),u(6),u(7));
   }
   // 只列出正在配對的手把：廣播裡「主機位址」那六格全是 0。按到其他按鍵時手把會呼叫 Switch 主機，那時不可能連上電腦
   const PAIRING = [{manufacturerData:[{companyIdentifier:0x0553, dataPrefix:new Uint8Array([0,0,0,0x7e,5,0,0,0,0,0,0,0,0,0,0,0]), mask:new Uint8Array([0,0,0,255,255,0,0,0,0,0,255,255,255,255,255,255])}]}];
   const trail = [];                        // trail：每次連線走到哪一步，複製測試結果時會附上
-  const mark = t => { trail.push(`${new Date().toTimeString().slice(0,8)} ${t}`); if (trail.length > 40) trail.shift(); };
+  const mark = t => { trail.push(`${new Date().toTimeString().slice(0,8)} ${t}`); if (trail.length > 90) trail.shift(); };
   // 每一步都有時限。Mac 連不到裝置時會一直等，不會自己放棄
   async function stage(name, ms, f){ const t = performance.now(); let id; mark(name + ' 開始'); try { const v = await Promise.race([f(), new Promise((_,no) => { id = setTimeout(() => no(Object.assign(new Error(name + '：等了 ' + ms/1000 + ' 秒沒有回應'),{name:'StageTimeout',stage:name})), ms); })]); mark(`${name} 完成，${Math.round(performance.now()-t)} 毫秒`); return v; } catch (e) { mark(`${name} 失敗：${e.name} ${e.message}`); throw e; } finally { clearTimeout(id); } }
   async function connect2(){
@@ -152,27 +158,40 @@ const PADS = (() => {
     mark('選了 ' + (dev.name || '沒有名字的裝置')); let by = null, err = null;
     for (let i=1;i<=3 && !by;i++) {
       try {
-        emit('say',`第 1 步，共 4 步：連線${i > 1 ? '（第 ' + i + ' 次）' : ''}。先不要按手把上的任何按鍵。`); const srv = await stage('連線', 12000, () => dev.gatt.connect());
-        emit('say','第 2 步，共 4 步：找手把的資料通道。'); const svc = await stage('找服務', 10000, () => srv.getPrimaryService(SVC));
+        emit('say',`第 1 步，共 3 步：連線${i > 1 ? '（第 ' + i + ' 次）' : ''}。先不要按手把上的任何按鍵。`); const srv = await stage('連線', 12000, () => dev.gatt.connect());
+        emit('say','第 2 步，共 3 步：找手把的資料通道。'); const svc = await stage('找服務', 10000, () => srv.getPrimaryService(SVC));
         let all; try { all = await stage('找通道', 10000, () => svc.getCharacteristics()); } catch (e) { if (!dev.gatt.connected) throw e; all = []; for (const u of [IN, CMD, ...Object.entries(KIND).flatMap(([a,q]) => [a,q[2],q[3]])]) try { all.push(await stage('通道 ' + u.slice(0,8), 4000, () => svc.getCharacteristic(u))); } catch {} }
         const found = Object.fromEntries(all.map(c => [c.uuid,c])); mark('通道：' + Object.keys(found).map(u => u.slice(0,8) + (u.startsWith('ab7de9be') ? u.slice(-1) : '')).join(' ')); if (!found[IN] || !found[CMD]) throw Object.assign(new Error('連上了，但找不到動作資料的通道。'),{name:'NoChannel'}); by = found;
       } catch (e) { err = e; try { dev.gatt.disconnect(); } catch {} await wait(600); }
     }
     if (!by) throw err; const k = Object.keys(KIND).find(u => by[u]) || (Object.keys(by).some(u => u.startsWith('7492866c')) ? '7492866c-ec3e-4619-8258-32755ffcc0f8' : undefined);
     const [side,name,vib,mix,pre] = KIND[k] || ['R','Switch 2 手把','','',17], pad = make({gen:2, side, name, dev}); let q = Promise.resolve(), depth = 0;
-    const send = (ch, data, keep) => { if (!ch || !dev.gatt.connected || (depth > 4 && !keep)) return q; depth++; return q = q.then(() => ch.writeValueWithoutResponse ? ch.writeValueWithoutResponse(data) : ch.writeValue(data)).catch(e => console.warn('手把指令沒送出', e.message)).then(() => { depth--; }); };
+    const send = (ch, data, keep) => { if (!ch || !dev.gatt.connected || (depth > 4 && !keep)) return q; depth++; return q = q.then(() => ch.writeValueWithoutResponse ? ch.writeValueWithoutResponse(data) : ch.writeValue(data)).catch(e => { mark('指令沒送出：' + e.message); }).then(() => { depth--; }); };
     const zero = n => new Uint8Array(n), boxed = c => { const b = zero(pre+c.length); b.set(c,pre); return b; };
     pad.led = i => send(by[CMD], cmd(9,7,[1 << i,0,0,0,0,0,0,0]), true);
     let n = 0; pad.rumble = async (power=.6, ms=70) => { const ch = by[vib]; if (!ch) return; const end = performance.now()+ms, P = power > .5 ? [0x93,0x35,0x36,0x1c,0x0d] : [0x4b,0x7d,0x80,0x5a,0x02]; do { const b = zero(42); b[1] = 0x50 | (n++ & 15); b.set(P,2); if (side === 'P') { b[17] = b[1]; b.set(P,18); } await send(ch,b); await wait(12); } while (performance.now() < end); send(ch, zero(42), true); };
     pad.close = () => { pad.bye = true; dev.gatt.disconnect(); };
     dev.addEventListener('gattserverdisconnected', () => { mark('手把斷線'); leave(pad); }, {once:true});
-    by[IN].addEventListener('characteristicvaluechanged', e => parse2(pad, e.target.value)); emit('say','第 3 步，共 4 步：開始接收資料。'); try { await stage('接收資料', 10000, () => by[IN].startNotifications()); } catch (e) { dev.gatt.disconnect(); throw e; }
-    const flags = side === 'P' ? 0x2f : 0x37;
-    for (const way of [c => send(by[CMD],c,true), c => send(by[mix],boxed(c),true), c => send(by[CMD],c,true)]) {        // 先用一般方式打開動作感應；沒反應就改用主機的方式
-      emit('say','第 4 步，共 4 步：打開動作感應。'); for (const c of [cmd(0x0c,2,[flags,0,0,0]), cmd(0x0c,4,[flags,0,0,0])]) { await way(c); await wait(140); } const t = performance.now(); while (performance.now()-t < 1500 && !(pad.moves > 2)) await wait(50); if (pad.moves > 2) break;
-    }
+    /* 讓手把開始送資料。手把一次只送一種格式，不同韌體要的順序也不一樣，所以一種一種試 */
+    const seen = {}, hear = (ch, f, tag) => { ch.addEventListener('characteristicvaluechanged', e => { const v = e.target.value; if (!seen[tag]) { seen[tag] = 0; mark(`${tag} 第一包 ${v.byteLength} 位元組：${[...new Uint8Array(v.buffer,v.byteOffset,Math.min(20,v.byteLength))].map(x => x.toString(16).padStart(2,'0')).join('')}`); } seen[tag]++; f(v); }); };
+    const own = by[k] || by['7492866c-ec3e-4619-8258-32755ffcc0f9'] || Object.values(by).find(c => c.uuid.startsWith('7492866c') && c.properties?.notify), other = by['7492866c-ec3e-4619-8258-32755ffcc0f9'], ack = by['c765a961-d9d8-4d36-a20a-5315b111836a']; let plain = false;
+    hear(by[IN], v => parse2(pad,v), '動作格式'); for (const c of new Set([own,other].filter(c => c && c !== by[IN]))) hear(c, v => { if (plain) parse9(pad,v); }, '一般格式 ' + c.uuid.slice(-1)); if (ack) hear(ack, () => {}, '指令回覆');
+    const start = (ch, n) => stage(n, 6000, () => ch.startNotifications()), stop = ch => stage('停止接收', 4000, () => ch.stopNotifications()).catch(() => {}), flags = side === 'P' ? 0x2f : 0x37, F = [flags,0,0,0];
+    const feel = async (box) => { const go = c => box ? send(by[mix],boxed(c),true) : send(by[CMD],c,true); for (const c of [cmd(0x0c,2,F), cmd(0x0c,4,F)]) { await go(c); await wait(140); } };
+    const flow = async (ms, need=() => pad.moves > 2) => { const t = performance.now(); while (performance.now()-t < ms && dev.gatt.connected && !need()) await wait(40); return need(); };
+    const rate = async ch => { try { const q = await stage('設定頻率', 2500, async () => { const g = await ch.getDescriptor('679d5510-5a24-4dee-9557-95df80486ecb'); await g.writeValue(new Uint8Array([0x85,0])); }); return q; } catch {} };
+    const ways = [
+      ['先開感應器再接收', async () => { if (ack) await start(ack,'接收回覆').catch(() => {}); await feel(); await start(by[IN],'接收動作'); }],
+      ['再開一次感應器', async () => { await feel(); }],
+      ['設定頻率後重新接收', async () => { await stop(by[IN]); await rate(by[IN]); await start(by[IN],'接收動作'); await feel(); }],
+      ['指定動作格式', async () => { await send(by[CMD], cmd(3,0x0a,[5,0,0,0]), true); await wait(150); await stop(by[IN]); await start(by[IN],'接收動作'); await feel(); }],
+      ['用主機的方式', async () => { if (by[mix]) { await feel(true); } }],
+      ['先收一般格式再換', async () => { for (const c of new Set([other,own].filter(Boolean))) { try { await stop(by[IN]); await start(c,'接收一般格式'); await flow(1500, () => Object.keys(seen).some(n => n.startsWith('一般'))); await stop(c); } catch {} } await feel(); await start(by[IN],'接收動作'); }]];
+    let n0 = 0; for (const [name,f] of ways) { emit('say',`第 3 步，共 3 步：打開動作感應（第 ${++n0} 種方法）。請轉一轉搖桿、動一動手把。`); mark('方法 ' + n0 + '：' + name); try { await f(); } catch (e) { mark('沒成功：' + e.message); } if (!dev.gatt.connected) break; if (await flow(1600)) break; }
+    if (!dev.gatt.connected) throw Object.assign(new Error('手把在啟動時斷線了。'),{name:'NoChannel', stage:'啟動'});
+    if (!(pad.moves > 2) && !pad.count) for (const c of new Set([other,own].filter(Boolean))) { plain = true; await stop(by[IN]); try { await start(c,'改收一般格式'); } catch { continue; } if (await flow(2500, () => pad.count > 2)) { pad.plain = true; break; } }
     mark(`動作資料 ${pad.moves||0} 筆，封包 ${pad.count} 個`);
-    send(by[CMD], cmd(0x0a,2,[3,0,0,0]), true); join(pad); if (!(pad.moves > 2)) emit('say','按鍵有連上，但是收不到動作。請把手把移除，按住配對鈕再連一次。'); return pad;
+    send(by[CMD], cmd(0x0a,2,[3,0,0,0]), true); join(pad); pad.quiet = !pad.count; return pad;
   }
 
   /* ===== Switch 2 Pro 手把插 USB 線 =====
@@ -250,7 +269,7 @@ const PADS = (() => {
     if (box) return; if (!document.getElementById('padCss')) { const s = el('style'); s.id = 'padCss'; s.textContent = CSS; document.head.append(s); }
     box = el('div'); box.id = 'pads'; if (into) box.className = 'in'; (into || document.body).append(box); if (!into) el('h2','連接手把','',box); const say = el('div','','say',box), cols = el('div','','cols',box), L = el('div','','',cols), R = el('div','','',cols); say.setAttribute('role','status'); const tell = t => { say.textContent = t; }; tell(can.bt || can.hid ? '' : '這個瀏覽器不能連手把，請用 Chrome 或 Edge 打開這個檔案。');
     const steps = (t, a) => { el('h3',t,'',L); const o = el('ol','','',L); a.forEach(x => el('li',x,'',o)); };
-    const go = (label, f, ok) => { const b = el('button',label,'',L); b.disabled = !ok; b.onclick = async () => { b.disabled = true; tell('請在跳出來的視窗裡選手把。'); try { const p = await f(); if (p.moves > 2 || p.gen === 1) tell(p.name + ' 連上了，揮揮看。'); } catch (e) { console.warn(e); tell(why(e)); } b.disabled = false; draw(); }; return b; };
+    const go = (label, f, ok) => { const b = el('button',label,'',L); b.disabled = !ok; b.onclick = async () => { b.disabled = true; tell('請在跳出來的視窗裡選手把。'); try { const p = await f(); tell(p.moves > 2 || p.gen === 1 ? p.name + ' 連上了，揮揮看。' : p.count ? p.name + ' 連上了，但只收得到按鍵和搖桿，收不到動作。請按「複製測試結果」貼給我。' : p.name + ' 接上了，但沒有送任何資料。請按「複製測試結果」貼給我。'); } catch (e) { console.warn(e); tell(why(e)); } b.disabled = false; draw(); }; return b; };
     steps('Switch 2 的手把', ['Joy-Con 從主機拿下來，Pro 手把把 USB 線拔掉。不要到電腦的藍牙設定配對。','先按下面的按鈕，讓視窗開始掃描。','按住小圓鈕，直到燈來回跑，然後不要按其他按鍵。Joy-Con 的在側邊，Pro 手把的在上方充電孔旁邊。','清單出現「不明的裝置」就是手把，選它再按「配對」。']); go('連 Switch 2 手把', connect2, can.bt); go('Pro 手把插 USB 線連', connectWire, can.usb && can.hid); el('p','插線的方法：USB 線一頭接手把，另一頭接這台電腦，不是接 Switch 底座。要選兩次：選好第一次後，照上面的黃字再按一次這個按鈕。兩次都選 Pro Controller。','',L);
     steps('Switch 1 的手把和健身環', [`先到電腦的「${mac ? '系統設定 → 藍牙' : '設定 → 藍牙與裝置'}」配對：按住側邊的小圓鈕，選 Joy-Con。`,'按下面的按鈕，選 Joy-Con，再按「連線」。','有健身環的話，把右手 Joy-Con 推進環裡，再按右邊的「啟用健身環」。']); go('連 Switch 1 手把', connect1, can.hid);
     if (mac) el('p','Mac 第一次會問權限：「系統設定 → 隱私權與安全性 → 藍牙」要打開 Chrome。','',L);
@@ -309,7 +328,7 @@ function paint(){
   // 健身環、腿帶
   if (p?.ringOn) { txt('往外拉',150,590,28,'#bcd3e6'); txt('往內壓',1050,590,28,'#bcd3e6'); g.fillStyle = '#0f2436'; g.fillRect(240,560,720,44); const v = Math.max(-1,Math.min(1,p.ring||0)); g.fillStyle = '#7cc4ff'; g.fillRect(600,560,v*360,44); g.fillStyle = '#fff'; g.fillRect(597,552,6,60); if (v > .5) pass('squeeze'); if (v < -.35) pass('pull'); }
   else if (p?.legOn) txt(`踏步 ${p.steps||0}　大腿抬起 ${(p.thigh||0).toFixed(0)} 度${p.squat ? '　蹲著' : ''}`,600,595,34);
-  else txt(p ? p.name + '：正在讀取' : '還沒有連上手把',600,595,30,'#bcd3e6');
+  else txt(p ? (p.moves > 2 ? p.name + '：正在讀取' : p.count ? p.name + '：只收到按鍵和搖桿，沒有動作資料' : p.name + '：接上了，但沒有收到資料') : '還沒有連上手把',600,595,30,p && !(p.moves > 2) && p.gen ? '#ffc83d' : '#bcd3e6');
   if (p && Math.hypot(...p.stick) > .8) pass('stick');
 }
 requestAnimationFrame(paint);
@@ -317,9 +336,9 @@ $('mid').onclick = () => { const p = act(); if (p) PADS.center(p); };
 /* --- 結果 --- */
 const show = t => { $('out').hidden = false; $('out').value = t; };
 function report(){
-  const l = ['手把測試結果（配件轉接層第 3 版）', '電腦：' + (PADS.mac ? 'Mac' : navigator.userAgentData?.platform || navigator.platform) + '，' + (navigator.userAgent.match(/(Edg|Chrome)\/[\d.]+/g)||['其他瀏覽器']).join(' '), '通過：' + (TODO.filter(t => ok[t[0]]).map(t => t[1]).join('、') || '無'), '沒過或沒測：' + (TODO.filter(t => !ok[t[0]]).map(t => t[1]).join('、') || '無')];
+  const l = ['手把測試結果（配件轉接層第 4 版）', '電腦：' + (PADS.mac ? 'Mac' : navigator.userAgentData?.platform || navigator.platform) + '，' + (navigator.userAgent.match(/(Edg|Chrome)\/[\d.]+/g)||['其他瀏覽器']).join(' '), '通過：' + (TODO.filter(t => ok[t[0]]).map(t => t[1]).join('、') || '無'), '沒過或沒測：' + (TODO.filter(t => !ok[t[0]]).map(t => t[1]).join('、') || '無')];
   PADS.list.forEach((p,i) => l.push(`手把 ${i+1}：第 ${p.gen} 代 ${p.name}，每秒 ${Math.round(1000/(p.gapMs||1000))} 次，動作資料 ${p.moves||0} 筆，左右${p.flip[0] < 0 ? '有對調' : '正常'}，上下${p.flip[1] < 0 ? '有對調' : '正常'}，重力 ${p.up ? p.up.map(x => x.toFixed(2)).join(' ') : '無'}，歸零 ${p.bias.map(x => x.toFixed(1)).join(' ')}${p.ringOn ? `，健身環 原始 ${p.ringRaw} 歸零 ${p.R?.zero} 範圍 ${Math.round(p.R?.range)} 方向 ${p.R?.sign}` : ''}`));
-  if (PADS.trail.length) l.push('連線過程：\n' + PADS.trail.slice(-24).join('\n')); l.push('最近的揮動：' + (swings.slice(-15).map(s => ({right:'右',left:'左',up:'上',down:'下'})[s[1]] + s[2]).join(' ') || '無')); return l.join('\n');
+  if (PADS.trail.length) l.push('連線過程：\n' + PADS.trail.slice(-60).join('\n')); l.push('最近的揮動：' + (swings.slice(-15).map(s => ({right:'右',left:'左',up:'上',down:'下'})[s[1]] + s[2]).join(' ') || '無')); return l.join('\n');
 }
 $('copy').onclick = async () => { const t = report(); show(t); try { await navigator.clipboard.writeText(t); note('已經複製，貼給我就可以。'); } catch { $('out').select(); note('請按 ' + (PADS.mac ? 'Command' : 'Ctrl') + ' + C 複製下面的文字。'); } };
 let log = null; PADS.on('raw', (p,id,d) => { if (log && log.length < 4000) log.push([p.key,Math.round(performance.now()-log.t0),id,[...new Uint8Array(d.buffer,d.byteOffset,d.byteLength)].map(x => x.toString(16).padStart(2,'0')).join('')]); });
