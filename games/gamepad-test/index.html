@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手把和配件測試</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f2436;color:#fff;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1500px;margin:auto;padding:4vh 4vw 6vh}
+h1{font-size:6vh;margin:0 0 .6vh}
+.lead{font-size:2.8vh;line-height:1.5;margin:0 0 2vh;max-width:44em}
+.live{display:grid;grid-template-columns:3fr 2fr;gap:3vw;margin-top:3vh;border-top:.3vh solid #2c5372;padding-top:3vh}
+.live h2{font-size:4vh;margin:0 0 1.4vh}
+canvas{width:100%;display:block;border-radius:1.6vh;background:#183a54}
+ul{list-style:none;margin:0;padding:0}
+li.t{display:flex;gap:1.6vh;align-items:baseline;font-size:2.8vh;line-height:1.4;padding:1vh 0;border-bottom:.2vh solid #2c5372}
+li.t b{flex:0 0 4.4vh;height:4.4vh;border-radius:50%;border:.4vh solid #6f93ae;display:grid;place-items:center;align-self:center;font-size:2.8vh;line-height:1}
+li.t.ok b{background:#35c46a;border-color:#35c46a;color:#0b2516}
+li.t small{display:block;font-size:2.3vh;color:#bcd3e6}
+.act{font:inherit;font-size:2.8vh;font-weight:700;margin:2vh 1vh 0 0;padding:1.2vh 2.2vh;border:0;border-radius:1.2vh;background:#ffc83d;color:#12304a;cursor:pointer}
+.act.s{background:#234763;color:#fff}
+.act:focus-visible{outline:.6vh solid #ff7a5c;outline-offset:.4vh}
+#note{font-size:2.5vh;min-height:4vh;color:#ffc83d;margin-top:1vh}
+textarea{width:100%;height:22vh;margin-top:1vh;border-radius:1vh;border:0;padding:1.4vh;font:2.1vh/1.4 ui-monospace,Menlo,Consolas,monospace;background:#0b1c2a;color:#d6e6f2}
+@media (max-width:900px){.live,#pads .cols{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>手把和配件測試</h1>
+  <p class="lead">先確認家裡的手把和健身環連得上、方向對不對。測完把結果複製給我，遊戲就能照你的手把調整。</p>
+  <div id="conn"></div>
+  <div class="live">
+    <div><h2>試試看</h2><canvas id="cv" width="1200" height="640" role="img" aria-label="手把的瞄準點、方向盤和揮動方向"></canvas>
+      <button class="act s" id="mid">把瞄準點歸到中間</button></div>
+    <div><h2>一項一項測</h2><ul id="todo"></ul>
+      <button class="act" id="copy">複製測試結果</button><button class="act s" id="rec">錄 10 秒原始訊號</button>
+      <div id="note" role="status"></div><textarea id="out" hidden readonly aria-label="測試結果"></textarea></div>
+  </div>
+</main>
+<script type="module">
+/* ===== 配件轉接層（第 1 版）=====
+   把不同的手把和配件，翻成同一套訊號。遊戲只要用這裡的名字，不用管是哪一代。
+
+   支援：Switch 2 的 Joy-Con 2、Pro 手把 2（Web Bluetooth）
+         Switch 1 的 Joy-Con、Pro 手把、健身環、腿帶（WebHID）
+         其他一般手把：只有按鍵和搖桿（Gamepad API）
+   要用 Chrome 或 Edge。Safari 和 Firefox 不能用。
+
+   開連線視窗   PADS.ui({done})             一定要在使用者按了按鈕之後呼叫
+   拿手把       PADS.of(0)、PADS.of(1)      第一支、第二支；斷線時是 null
+   事件         PADS.on('swing', (pad, v, x, y) => {})   揮：v 是力道（1 剛好過門檻），x 右正左負，y 上正下負
+                PADS.on('grow',  同上)                    同一下揮得更快時，補送更新後的力道
+                PADS.on('button', (pad, name, down) => {}) 共用名稱：fire 扳機、ok 確定、back 返回、menu 暫停、mid 歸中
+                PADS.on('step',  (pad, n) => {})          腿帶：踏了一步
+                PADS.on('change', (pad, on) => {})        連上或斷線
+   隨時讀       pad.stick [x,y]    搖桿，-1 到 1
+                pad.yaw、pad.pitch 瞄準方向（弧度），PADS.center(pad) 把現在的方向設成正中間
+                PADS.wheel(pad)    當方向盤：往右轉幾度
+                pad.ring           健身環：往內壓是正、往外拉是負，用力時大約是 1；沒有環是 null
+                pad.thigh、pad.squat  腿帶：大腿抬起幾度、是不是蹲著
+                pad.btn.fire       按鍵現在有沒有按著
+   做           pad.rumble(力道 0 到 1, 毫秒)
+
+   Switch 2 手把只讀取、不寫入配對資料，玩完可以直接回主機用。 */
+const PADS = (() => {
+  const list = [], subs = {swing:[], grow:[], button:[], change:[], step:[], say:[], raw:[]};
+  const on = (k, f) => subs[k].push(f), emit = (k, ...a) => { for (const f of subs[k]) try { f(...a); } catch (e) { console.error(e); } };
+  const mac = /Mac/i.test(navigator.userAgentData?.platform || navigator.platform || ''), can = {bt:!!navigator.bluetooth, hid:!!navigator.hid};
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const wait = ms => new Promise(r => setTimeout(r, ms)), lim = (v,a,b) => Math.min(b, Math.max(a, v));
+  /* --- 向量 --- */
+  const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], len = a => Math.hypot(a[0],a[1],a[2]), mul = (a,k) => [a[0]*k,a[1]*k,a[2]*k], add = (a,b) => [a[0]+b[0],a[1]+b[1],a[2]+b[2]], unit = a => { const l = len(a); return l > 1e-9 ? mul(a,1/l) : [0,0,0]; };
+  const spin = (v, k, q) => { const c = Math.cos(q), s = Math.sin(q), d = dot(k,v)*(1-c), x = cross(k,v); return [v[0]*c+x[0]*s+k[0]*d, v[1]*c+x[1]*s+k[1]*d, v[2]*c+x[2]*s+k[2]*d]; };
+  const RAD = Math.PI/180, CFG = {swingAt:330};            // 手把轉多快才算揮（每秒幾度），越小越靈敏
+
+  function make(info){
+    const pad = {gen:1, side:'R', name:'', btn:{}, stick:[0,0], stick0:null, acc:[0,0,1], gyro:[0,0,0], bat:null, hz:0, last:0, count:0, live:false, ring:null, ringOn:false, tip:0,
+      up:null, fwd:null, bias:[0,0,0], still:{n:0, m:[0,0,0], a:[0,0,0]}, sw:{on:false, peak:0, p0:null, t:0}, dir:null, flip:[1,1], ...info};
+    pad.key = pad.gen + pad.side; pad.flip = load('pad-flip-' + pad.key, [1,1]);
+    pad.nose = () => pad.ringOn ? [0,0,1] : pad.gen === 2 ? [0,1,0] : [1,0,0];      // 手把「前端」朝哪個軸；裝在環上時改用環面
+    pad.setFlip = i => { pad.flip[i] *= -1; save('pad-flip-' + pad.key, pad.flip); };
+    return pad;
+  }
+  /* --- 感應器：算出哪邊是上面、手把前端往哪裡甩 --- */
+  function motion(pad, acc, raw, dt){
+    const S = pad.still, near = Math.abs(len(raw)-len(S.m)) < 6 && len(add(raw,mul(S.m,-1))) < 6 && len(add(acc,mul(S.a,-1))) < .06;
+    if (near) { S.n += dt; S.m = add(mul(S.m,.95),mul(raw,.05)); S.a = add(mul(S.a,.9),mul(acc,.1)); if (S.n > .7 && len(S.m) < 25) pad.bias = add(mul(pad.bias,.96),mul(S.m,.04*1)); } else { S.n = 0; S.m = raw.slice(); S.a = acc.slice(); }   // 放著不動時，順便修正歸零誤差
+    const g = add(raw, mul(pad.bias,-1)), w = mul(g, RAD), n = len(acc); pad.acc = acc; pad.gyro = g; pad.resting = S.n > .5;
+    if (!pad.up) { if (n < .5) return; pad.up = unit(acc); }
+    const W = len(w), k = W > 1e-6 ? mul(w,1/W) : null; if (k) { pad.up = spin(pad.up,k,-W*dt); if (pad.fwd) pad.fwd = spin(pad.fwd,k,-W*dt); }
+    if (n > .8 && n < 1.2) pad.up = unit(add(pad.up, mul(unit(acc), Math.min(1,dt*(W < 1 ? 4 : .8)))));
+    const p = pad.nose(), flat = add(p, mul(pad.up,-dot(p,pad.up))), fl = len(flat);
+    if (!pad.fwd) { if (fl > .3) pad.fwd = unit(flat); }
+    else { pad.fwd = unit(add(pad.fwd, mul(pad.up,-dot(pad.fwd,pad.up)))); if (fl > .5 && W < 2.5) pad.fwd = unit(add(pad.fwd, mul(unit(flat), Math.min(1,dt*.12)))); }      // 平常手把大多朝著電視，慢慢把「前面」修正過來
+    const F = pad.fwd || [0,0,0], R = cross(F, pad.up); pad.yaw = Math.atan2(dot(p,R), dot(p,F)); pad.pitch = Math.asin(lim(dot(p,pad.up),-1,1))*pad.flip[1];
+    pad.tip = len(cross(w,p))/RAD; if (pad.legOn) { leg(pad,dt); return; } if (!k) return;
+    // 從這一揮開始的位置，到再往前轉 40 度的位置，看往哪邊去。這樣每秒只收到十幾次也判斷得出來
+    const SW = pad.sw, q = spin(p, k, 40*RAD); SW.p0 = SW.p0 && pad.tip > CFG.swingAt*.35 ? spin(SW.p0, k, -W*dt) : p.slice(); const go = add(q, mul(SW.p0,-1)), x = dot(go,R)*pad.flip[0], y = dot(go,pad.up)*pad.flip[1], l = Math.hypot(x,y)||1;
+    const f = pad.tip/CFG.swingAt, now = performance.now(), turn = SW.on && SW.w0 && dot(SW.w0,k) < -.3;
+    if (SW.on && (f < .6 || turn)) { SW.on = false; SW.off = now; if (turn) SW.p0 = p.slice(); }
+    if (!SW.on && f > 1 && (now-(SW.off||0) > 70 || turn)) { SW.on = true; SW.w0 = k; SW.peak = f; SW.t = now; pad.dir = [x/l,y/l]; pad.swings = (pad.swings||0)+1; emit('swing', pad, f, x/l, y/l); }
+    else if (SW.on && f > SW.peak) { SW.peak = f; if (now-SW.t < 170) { pad.dir = [x/l,y/l]; emit('grow', pad, f, x/l, y/l); } }
+  }
+  // 腿帶：手把直放在大腿上。站直是 0 度，抬腿或蹲下時角度變大
+  function leg(pad, dt){
+    const p = pad.nose(), c = Math.abs(dot(p,pad.up)), a = Math.acos(lim(c,0,1))/RAD, G = pad.lg ||= {base:null, hi:false, t:0, low:0, down:0}; if (G.base === null) { G.sum = (G.sum||0)+a*dt; G.w = (G.w||0)+dt; if (G.w > 1.2) G.base = Math.min(35,G.sum/G.w); return; }
+    const t = pad.thigh = Math.max(0,a-G.base); G.t += dt; if (t > 48 && pad.tip < 120) G.down += dt; else if (t < 35) G.down = 0; pad.squat = G.down > .22;
+    if (!G.hi && t > 16) { G.hi = true; G.t = 0; } else if (G.hi && t < 9) { G.hi = false; if (G.t < .9 && G.t > .08) { pad.steps = (pad.steps||0)+1; emit('step', pad, pad.steps); } }
+  }
+  const legOn = (pad, on=true) => { pad.legOn = on; pad.lg = null; pad.thigh = 0; pad.squat = false; pad.steps = 0; };
+  const center = pad => { pad.fwd = null; };
+  // 橫著拿或拿著健身環當方向盤：左右傾斜幾度（往右轉是正的）
+  function wheel(pad){
+    if (!pad.up) return 0; const u = pad.up;
+    if (pad.ringOn) return Math.hypot(u[0],u[1]) < .35 ? 0 : Math.atan2(u[0],u[1])/RAD*pad.flip[0];      // 環立起來拿：右手 Joy-Con 在最上面，前端朝左
+    const L = pad.gen === 2 ? 1 : 0, s = pad.side === 'L' ? -1 : 1;                                 // 單支橫拿：左手把前端朝左，右手把前端朝右
+    if (pad.side === 'P') { const right = pad.gen === 2 ? u[0] : -u[1], rest = pad.gen === 2 ? Math.hypot(u[1],u[2]) : Math.hypot(u[0],u[2]); return -Math.atan2(right,rest)/RAD*pad.flip[0]; }
+    return -Math.atan2(u[L]*s, Math.hypot(u[1-L],u[2]))/RAD*pad.flip[0];
+  }
+  function press(pad, name, down){ if (!!pad.btn[name] === down) return; pad.btn[name] = down; emit('button', pad, name, down); }
+  const BITS = {0:['Y','X','B','A','SR','SL','R','ZR'], 1:['minus','plus','RS','LS','home','capture','C'], 2:['down','up','right','left','SR','SL','L','ZL']};
+  function buttons(pad, a, b, c){ const d = [a,b,c]; const got = {}; for (const i of [0,1,2]) BITS[i].forEach((n,k) => { got[n] = got[n] || !!(d[i] >> k & 1); });
+    for (const n in got) press(pad, n, got[n]); const g = {fire:got.ZR||got.ZL||got.R||got.L||got.SL||got.SR, ok:got.A||(pad.side === 'L' && got.right), back:got.B||(pad.side === 'L' && got.down), menu:got.plus||got.minus, mid:got.X||got.RS||got.LS||(pad.side === 'L' && got.up)}; for (const n in g) press(pad, n, !!g[n]); }
+  function stick(pad, a, b, c){ const x = a | (b & 15) << 8, y = b >> 4 | c << 4; if (!x && !y) return; if (!pad.stick0) pad.stick0 = Math.abs(x-2048) < 500 && Math.abs(y-2048) < 500 ? [x,y] : [2048,2048]; const f = v => { const q = lim(v/1150,-1,1); return Math.abs(q) < .18 ? 0 : q; }; pad.stick = [f(x-pad.stick0[0]), f(y-pad.stick0[1])]; }
+  function beat(pad){ const now = performance.now(), d = now-pad.last; pad.last = now; pad.count++; if (d < 1000) pad.hz += (1000/Math.max(1,d)-pad.hz)*.03; pad.gapMs = pad.gapMs ? pad.gapMs+(Math.min(400,d)-pad.gapMs)*.05 : 20; pad.live = true; return d/1000; }
+  function join(pad){ if (!list.includes(pad)) list.push(pad); numbers(); emit('change', pad, true); }
+  function leave(pad){ const i = list.indexOf(pad); if (i < 0) return; pad.live = false; for (const n in pad.btn) press(pad,n,false); list.splice(i,1); numbers(); emit('change', pad, false); }
+  const numbers = () => list.forEach((p,i) => { p.led?.(i); });
+
+  /* ===== Switch 2：Web Bluetooth ===== */
+  const SVC = 'ab7de9be-89fe-49ad-828f-118f09df7fd0', IN = 'ab7de9be-89fe-49ad-828f-118f09df7fd2', CMD = '649d4ac9-8eb7-4e6c-af44-1ea54fe5f005';
+  const KIND = {'cc1bbbb5-7354-4d32-a716-a81cb241a32a':['L','Joy-Con 2（左）','289326cb-a471-485d-a8f4-240c14f18241','ce49a830-dced-48ae-931e-c8cf88aadbea',17], 'd5a9e01e-2ffc-4cca-b20c-8b67142bf442':['R','Joy-Con 2（右）','fa19b0fb-cd1f-46a7-84a1-bbb09e00c149','65a724b3-f1e7-4a61-8078-a342376b27ff',17], '7492866c-ec3e-4619-8258-32755ffcc0f8':['P','Pro 手把 2','cc483f51-9258-427d-a939-630c31f72b05','3dacbc7e-6955-40b5-8eaf-6f9809e8b379',33]};
+  const cmd = (id, sub, data=[]) => new Uint8Array([id,0x91,1,sub,0,data.length,0,0,...data]);
+  function parse2(pad, d){ emit('raw', pad, 5, d);                                // 63 個位元組：按鍵、搖桿、電量、加速度、轉速
+    if (d.byteLength < 60) return; beat(pad); const u = i => d.getUint8(i), s = i => d.getInt16(i,true); buttons(pad, u(4), u(5), u(6));
+    pad.side === 'L' || pad.side === 'P' ? stick(pad,u(10),u(11),u(12)) : stick(pad,u(13),u(14),u(15)); const mv = d.getUint16(0x1f,true); if (mv > 2500) pad.bat = lim(Math.round((mv-3000)/12),0,100);
+    const a = [s(0x30),s(0x32),s(0x34)], g = [s(0x36),s(0x38),s(0x3a)]; if (!a[0] && !a[1] && !a[2]) return; const ts = d.getUint32(0x2a,true); let dt = pad.ts ? (ts-pad.ts)/1e6 : 0; if (!(dt > .0005 && dt < .2)) dt = lim((performance.now()-(pad.mt||performance.now()-15))/1000,.002,.1); pad.ts = ts; pad.mt = performance.now(); pad.moves = (pad.moves||0)+1;
+    motion(pad, mul(a,8/32767), mul(g,2000/32767), dt);
+  }
+  async function connect2(){
+    if (!can.bt) throw new Error('這個瀏覽器不能連 Switch 2 手把，請改用 Chrome 或 Edge。');
+    const dev = await navigator.bluetooth.requestDevice({filters:[{manufacturerData:[{companyIdentifier:0x0553, dataPrefix:new Uint8Array([0,0,0,0x7e,5]), mask:new Uint8Array([0,0,0,255,255])}]}], optionalServices:[SVC,'00c5af5d-1964-4e30-8f51-1956f96bd280']});
+    if (list.some(p => p.dev === dev)) return list.find(p => p.dev === dev);
+    emit('say','正在連線，手把先放在電腦旁邊…'); let srv, err; for (let i=0;i<3 && !srv;i++) try { srv = await dev.gatt.connect(); } catch (e) { err = e; await wait(500); } if (!srv) throw err;
+    const all = await (await srv.getPrimaryService(SVC)).getCharacteristics(), by = Object.fromEntries(all.map(c => [c.uuid,c])), k = Object.keys(KIND).find(u => by[u]); if (!by[IN] || !by[CMD]) { dev.gatt.disconnect(); throw new Error('連到的裝置不是 Switch 2 手把。'); }
+    const [side,name,vib,mix,pre] = KIND[k] || ['R','Switch 2 手把','','',17], pad = make({gen:2, side, name, dev}); let q = Promise.resolve(), depth = 0;
+    const send = (ch, data, keep) => { if (!ch || !dev.gatt.connected || (depth > 4 && !keep)) return q; depth++; return q = q.then(() => ch.writeValueWithoutResponse ? ch.writeValueWithoutResponse(data) : ch.writeValue(data)).catch(e => console.warn('手把指令沒送出', e.message)).then(() => { depth--; }); };
+    const zero = n => new Uint8Array(n), boxed = c => { const b = zero(pre+c.length); b.set(c,pre); return b; };
+    pad.led = i => send(by[CMD], cmd(9,7,[1 << i,0,0,0,0,0,0,0]), true);
+    let n = 0; pad.rumble = async (power=.6, ms=70) => { const ch = by[vib]; if (!ch) return; const end = performance.now()+ms, P = power > .5 ? [0x93,0x35,0x36,0x1c,0x0d] : [0x4b,0x7d,0x80,0x5a,0x02]; do { const b = zero(42); b[1] = 0x50 | (n++ & 15); b.set(P,2); if (side === 'P') { b[17] = b[1]; b.set(P,18); } await send(ch,b); await wait(12); } while (performance.now() < end); send(ch, zero(42), true); };
+    pad.close = () => { pad.bye = true; dev.gatt.disconnect(); };
+    dev.addEventListener('gattserverdisconnected', () => leave(pad), {once:true});
+    by[IN].addEventListener('characteristicvaluechanged', e => parse2(pad, e.target.value)); await by[IN].startNotifications();
+    const flags = side === 'P' ? 0x2f : 0x37;
+    for (const way of [c => send(by[CMD],c,true), c => send(by[mix],boxed(c),true), c => send(by[CMD],c,true)]) {        // 先用一般方式打開動作感應；沒反應就改用主機的方式
+      emit('say','正在打開動作感應…'); for (const c of [cmd(0x0c,2,[flags,0,0,0]), cmd(0x0c,4,[flags,0,0,0])]) { await way(c); await wait(140); } const t = performance.now(); while (performance.now()-t < 1500 && !(pad.moves > 2)) await wait(50); if (pad.moves > 2) break;
+    }
+    send(by[CMD], cmd(0x0a,2,[3,0,0,0]), true); join(pad); if (!(pad.moves > 2)) emit('say','按鍵有連上，但是收不到動作。請把手把移除，按住配對鈕再連一次。'); return pad;
+  }
+
+  /* ===== Switch 1：WebHID ===== */
+  const NEUTRAL = [0,1,0x40,0x40,0,1,0x40,0x40];
+  function buzz(f1, f2, a){                                // Switch 1 的震動格式：高頻、低頻、強度
+    const hf = (Math.round(32*Math.log2(f1*.1))-0x60)*4, lf = Math.round(32*Math.log2(f2*.1))-0x40, L = a > 0 ? Math.log2(a*1000)*32-0x60 : 0, e = Math.round(a <= 0 ? 0 : a < .117 ? L/(5-a*a)-1 : a < .23 ? L-0x5c : L*2-0xf6) & ~1; let l = Math.round(e*.5); const odd = l & 1; l = (l-odd >> 1)+0x40;
+    return [hf & 255, (hf >> 8 & 255)+e, lf+(odd ? 0x80 : 0), l];
+  }
+  function parse1(pad, id, d){ emit('raw', pad, id, d);
+    if (id === 0x21) { pad.reply?.(d); } if (id !== 0x30 && id !== 0x21 || d.byteLength < 12) return; const first = !pad.last, gap = beat(pad), u = i => d.getUint8(i); buttons(pad, u(2), u(3), u(4)); pad.side === 'L' || pad.side === 'P' ? stick(pad,u(5),u(6),u(7)) : stick(pad,u(8),u(9),u(10)); pad.bat = (u(1) >> 5)*25;
+    if (id !== 0x30 || d.byteLength < 48) return; if (first) return; if (pad.ringOn) flex(pad, d.getInt16(38,true));
+    const n = pad.ringOn ? 2 : 3, dt = lim(gap/n,.002,.04); for (let i=n-1;i>=0;i--) { const o = 12+i*12, v = j => d.getInt16(o+j*2,true), a = [v(0),v(1),v(2)]; if (!a[0] && !a[1] && !a[2]) continue; pad.moves = (pad.moves||0)+1; motion(pad, mul(a,.000244), mul([v(3),v(4),v(5)],.07), dt); }
+  }
+  // 健身環的彎曲程度：0 是放鬆，正負代表壓或拉（方向由校正決定），大小約 0 到 1
+  function flex(pad, raw){
+    if (!raw) return; pad.ringRaw = raw; const R = pad.R ||= {buf:[], zero:null, range:load('ring-range',0x0a00), sign:load('ring-sign',1), max:0}; if (R.zero === null) { R.buf.push(raw); if (R.buf.length > 40) { R.zero = R.buf.sort((a,b) => a-b)[20]; R.buf = []; emit('change', pad, true); } return; }
+    const v = raw-R.zero; R.max = Math.max(R.max*.9995, Math.abs(v)); pad.ring = lim(v/R.range*R.sign,-1.4,1.4);
+  }
+  const ringZero = pad => { if (pad.R) { pad.R.zero = null; pad.R.buf = []; } };
+  // 校正：請玩家用力往內壓，記住方向和力道
+  async function ringTune(pad, ms=2600){ if (!pad.R) return false; const z = pad.R.zero; if (z === null) return false; let best = 0; const t = performance.now(); while (performance.now()-t < ms) { const v = pad.ringRaw-z; if (Math.abs(v) > Math.abs(best)) best = v; await wait(16); } if (Math.abs(best) < 150) return false; pad.R.sign = Math.sign(best); pad.R.range = Math.max(400,Math.abs(best)*.8); save('ring-sign',pad.R.sign); save('ring-range',pad.R.range); return true; }
+  async function open1(dev){
+    if (list.some(p => p.dev === dev)) return list.find(p => p.dev === dev); if (!dev.opened) await dev.open();
+    const side = dev.productId === 0x2006 ? 'L' : dev.productId === 0x2007 ? 'R' : 'P', pad = make({gen:1, side, name:{L:'Joy-Con（左）', R:'Joy-Con（右）', P:'Pro 手把'}[side], dev}); let n = 0;
+    const sub = (...a) => dev.sendReport(1, new Uint8Array([n++ & 15, ...NEUTRAL, ...a])).catch(e => console.warn('手把指令沒送出', e.message));
+    const ask = (a, ok, ms=900) => new Promise(r => { const t = setTimeout(() => { pad.reply = null; r(null); }, ms); pad.reply = d => { if (d.getUint8(13) === a[0] && (!ok || ok(d))) { clearTimeout(t); pad.reply = null; setTimeout(() => r(d),40); } }; sub(...a); });
+    const got = e => parse1(pad, e.reportId, e.data); dev.addEventListener('inputreport', got);
+    pad.led = i => sub(0x30, 1 << i); pad.close = () => { pad.bye = true; dev.removeEventListener('inputreport', got); sub(3,0x3f); leave(pad); setTimeout(() => dev.close().catch(() => {}),200); }; pad.gone = () => { dev.removeEventListener('inputreport', got); leave(pad); };
+    let stop = 0; pad.rumble = (power=.6, ms=70) => { const q = buzz(power > .5 ? 320 : 220, power > .5 ? 160 : 120, lim(power,0,.9)), out = x => dev.sendReport(0x10, new Uint8Array([n++ & 15, ...x, ...x])).catch(() => {}); out(q); clearTimeout(stop); stop = setTimeout(() => out([0,1,0x40,0x40]), ms); };
+    await sub(3,0x30); await wait(80); await sub(0x40,1); await wait(80); await sub(0x48,1); await wait(80); join(pad); if (navigator.userActivation?.hasBeenActive) pad.rumble(.4,60);
+    pad.ringStart = async () => {                          // 啟用健身環：打開 Joy-Con 裡的副晶片，再問接頭上接的是什麼
+      if (side !== 'R') throw new Error('健身環要裝在 Switch 1 的右手 Joy-Con 上。'); emit('say','正在找健身環，先不要壓它…');
+      for (let k=0;k<4;k++) {
+        await ask([3,0x30]); await ask([0x22,1]); const A = new Array(39).fill(0); A.splice(0,4,0x21,0x21,1,1); A[38] = 0xf3; await ask(A); const f = await ask([0x59], d => d.getUint8(15) === 0x20, 1300); if (!f) { await wait(250); continue; }
+        await ask([0x5c,6,3,0x25,6,0,0,0,0,0x1c,0x16,0xed,0x34,0x36,0,0,0,0x0a,0x64,0x0b,0xe6,0xa9,0x22,0,0,4,0,0,0,0,0,0,0,0x90,0xa8,0xe1,0x34,0x36]); await ask([0x5a,4,1,1,2]); pad.R = null; pad.ringOn = true; pad.up = pad.fwd = null; const t = performance.now(); while (performance.now()-t < 3000 && !(pad.R && pad.R.zero !== null)) await wait(50); if (pad.R && pad.R.zero !== null) { emit('change',pad,true); return true; } pad.ringOn = false;
+      }
+      throw new Error('找不到健身環。請確認右手 Joy-Con 有推到底、聽到喀一聲，再按一次。');
+    };
+    return pad;
+  }
+  const FILTER = [0x2006,0x2007,0x2009].map(productId => ({vendorId:0x057e, productId}));
+  async function connect1(){ if (!can.hid) throw new Error('這個瀏覽器不能連 Switch 1 手把，請改用 Chrome 或 Edge。'); const [d] = await navigator.hid.requestDevice({filters:FILTER}); if (!d) throw Object.assign(new Error(''),{name:'NotFoundError'}); return open1(d); }
+  if (can.hid) { const mine = d => d.vendorId === 0x057e && FILTER.some(f => f.productId === d.productId); navigator.hid.getDevices().then(l => l.filter(mine).forEach(d => open1(d).catch(() => {}))).catch(() => {}); navigator.hid.addEventListener('connect', e => { if (mine(e.device)) open1(e.device).catch(() => {}); }); navigator.hid.addEventListener('disconnect', e => list.find(p => p.dev === e.device)?.gone()); }
+  /* ===== 其他手把：只有按鍵和搖桿 ===== */
+  let gpT = 0; const gp = new Map();
+  function pollAny(){ const now = [...(navigator.getGamepads?.() || [])].filter(Boolean); for (const g of now) { if (/057e/i.test(g.id)) continue; let p = gp.get(g.index); if (!p) { p = make({gen:0, side:'P', name:'一般手把', dev:g}); p.close = () => { p.bye = true; leave(p); }; p.rumble = (a=.6, ms=80) => { navigator.getGamepads()[g.index]?.vibrationActuator?.playEffect?.('dual-rumble',{duration:ms, strongMagnitude:a, weakMagnitude:a*.6}).catch(() => {}); }; gp.set(g.index,p); join(p); } if (p.bye) continue; p.last = performance.now(); p.live = true; p.gapMs = 16;
+      const b = i => !!g.buttons[i]?.pressed, f = v => Math.abs(v) < .18 ? 0 : v; p.stick = [f(g.axes[0]||0), -f(g.axes[1]||0)]; const s = {fire:b(4)||b(5)||b(6)||b(7), ok:b(0), back:b(1), menu:b(8)||b(9), mid:b(3)||b(10)||b(11), up:b(12), down:b(13), left:b(14), right:b(15)}; for (const n in s) press(p,n,s[n]); } }
+  if (typeof addEventListener === 'function') { addEventListener('gamepadconnected', () => { if (!gpT) gpT = setInterval(pollAny,16); }); addEventListener('gamepaddisconnected', e => { const p = gp.get(e.gamepad.index); if (p) { gp.delete(e.gamepad.index); leave(p); } if (!gp.size) { clearInterval(gpT); gpT = 0; } }); }
+  const why = e => e.name === 'NotFoundError' ? (/adapter|permission|denied|turned off/i.test(e.message) ? '電腦的藍牙沒有打開，或 Chrome 沒有藍牙權限。' + (mac ? '請到「系統設定 → 隱私權與安全性 → 藍牙」打開 Chrome，再重開 Chrome。' : '請到 Windows 設定打開藍牙。') : '沒有選手把。清單裡沒有的話，看一下燈是不是還在閃。') : e.name === 'NetworkError' ? '連到一半斷了。請把手把靠近電腦，按住配對鈕讓燈再閃一次，重新連線。' : e.name === 'NotAllowedError' && /open/i.test(e.message) ? '手把正被其他程式使用。請關掉 Steam 之類的程式再試。' : e.message || '沒有連上，請再試一次。';
+
+  /* ===== 連線視窗（所有遊戲共用） ===== */
+  let box = null; const el = (t, txt, cls, p) => { const e = document.createElement(t); if (txt) e.textContent = txt; if (cls) e.className = cls; p?.append(e); return e; };
+  const CSS = `#pads{position:fixed;inset:0;z-index:20;background:#0f2436;color:#fff;padding:5vh 5vw;overflow:auto;font-family:inherit}#pads [hidden]{display:none}#pads.in{position:static;padding:0;overflow:visible;background:none}#pads h2{font-size:5.4vh;margin:0 0 .6vh}#pads .cols{display:grid;grid-template-columns:1fr 1fr;gap:3vw}#pads h3{font-size:3.4vh;margin:2vh 0 .6vh}#pads ol{font-size:2.6vh;line-height:1.5;margin:0 0 1.4vh;padding-left:3.4vh}#pads p{font-size:2.6vh;line-height:1.5;margin:0 0 1vh}#pads button{font:inherit;font-size:2.8vh;font-weight:700;margin:0 1vh 1vh 0;padding:1.2vh 2.2vh;border:0;border-radius:1.2vh;background:#ffc83d;color:#12304a;cursor:pointer}#pads button.s{background:#234763;color:#fff;font-size:2.4vh;padding:1vh 1.6vh}#pads button:disabled{opacity:.45;cursor:default}#pads button:focus-visible{outline:.6vh solid #ff7a5c;outline-offset:.4vh}#pads .say{min-height:4.4vh;font-size:2.9vh;font-weight:700;color:#ffc83d}#pads .pad{background:#183a54;border-radius:1.6vh;padding:1.8vh 2.2vh;margin:0 0 1.6vh}#pads .pad b{font-size:3.2vh}#pads .pad small{font-size:2.3vh;color:#bcd3e6;margin-left:1.4vh}#pads .now{display:flex;align-items:center;gap:2vh;margin:1vh 0}#pads .bar{flex:1;height:2.4vh;border-radius:1.2vh;background:#0f2436;overflow:hidden}#pads .bar i{display:block;height:100%;width:0;background:#35c46a}#pads .arrow{width:9vh;height:9vh;flex:none;border-radius:50%;background:#0f2436;display:grid;place-items:center;font-size:5.4vh;font-weight:900;color:#ffc83d}#pads .keys{font-size:2.6vh;min-height:3.6vh}#pads .ringbar{position:relative;height:2.6vh;border-radius:1.3vh;background:#0f2436;margin:1vh 0}#pads .ringbar i{position:absolute;top:0;height:100%;background:#7cc4ff;border-radius:1.3vh}#pads .ringbar u{position:absolute;left:50%;top:-.5vh;width:.4vh;height:3.6vh;background:#fff}`;
+  function ui({done, names, into}={}){
+    if (box) return; if (!document.getElementById('padCss')) { const s = el('style'); s.id = 'padCss'; s.textContent = CSS; document.head.append(s); }
+    box = el('div'); box.id = 'pads'; if (into) box.className = 'in'; (into || document.body).append(box); if (!into) el('h2','連接手把','',box); const say = el('div','','say',box), cols = el('div','','cols',box), L = el('div','','',cols), R = el('div','','',cols); say.setAttribute('role','status'); const tell = t => { say.textContent = t; }; tell(can.bt || can.hid ? '' : '這個瀏覽器不能連手把，請用 Chrome 或 Edge 打開這個檔案。');
+    const steps = (t, a) => { el('h3',t,'',L); const o = el('ol','','',L); a.forEach(x => el('li',x,'',o)); };
+    const go = (label, f, ok) => { const b = el('button',label,'',L); b.disabled = !ok; b.onclick = async () => { b.disabled = true; tell('請在跳出來的視窗裡選手把。'); try { const p = await f(); if (p.moves > 2 || p.gen === 1) tell(p.name + ' 連上了，揮揮看。'); } catch (e) { console.warn(e); tell(why(e)); } b.disabled = false; draw(); }; return b; };
+    steps('Switch 2 的手把', ['從主機拿下來。不要先到電腦的藍牙設定配對。','按住側邊的小圓鈕，直到燈來回跑。','按下面的按鈕，選 Joy-Con 2，再按「配對」。']); go('連 Switch 2 手把', connect2, can.bt);
+    steps('Switch 1 的手把和健身環', [`先到電腦的「${mac ? '系統設定 → 藍牙' : '設定 → 藍牙與裝置'}」配對：按住側邊的小圓鈕，選 Joy-Con。`,'按下面的按鈕，選 Joy-Con，再按「連線」。','有健身環的話，把右手 Joy-Con 推進環裡，再按右邊的「啟用健身環」。']); go('連 Switch 1 手把', connect1, can.hid);
+    if (mac) el('p','Mac 第一次會問權限：「系統設定 → 隱私權與安全性 → 藍牙」要打開 Chrome。','',L);
+    const cards = el('div','','',R), foot = el('div','','',R), swap = el('button','對調玩家','s',foot), fin = el('button','完成','',foot); fin.hidden = !!into; swap.onclick = () => { list.reverse(); numbers(); emit('change',list[0],true); draw(); };
+    const off = () => { cancelAnimationFrame(raf); clearInterval(tick); subs.say.splice(subs.say.indexOf(tell),1); subs.change.splice(subs.change.indexOf(draw),1); box?.remove(); box = null; }; ui.close = off; fin.onclick = () => { off(); done?.(); };
+    let live = [], raf = 0, tick = 0;
+    function draw(){
+      if (!box) return; cards.textContent = ''; live = []; swap.hidden = list.length < 2; if (!list.length) el('p','還沒有連上手把。一般手把（例如 Xbox）接上後按任一鍵就會出現。','',cards);
+      list.forEach((p,i) => { const c = el('div','','pad',cards), t = el('div','','',c); el('b',p.name,'',t); const info = el('small','','',t), now = el('div','','now',c), ar = el('div','','arrow',now), bar = el('i','','',el('div','','bar',now)), keys = el('div','','keys',c), row = el('div','','',c); let rb = null;
+        if (p.ringOn) { const r = el('div','','ringbar',c); rb = el('i','','',r); el('u','','',r); }
+        const B = (txt, f) => { const b = el('button',txt,'s',row); b.onclick = f; return b; }; B('震動', () => p.rumble?.(.8,200)); if (p.gen) B('左右相反', () => { p.setFlip(0); tell('左右已經對調，再揮揮看。'); }); if (p.gen) B('上下相反', () => { p.setFlip(1); tell('上下已經對調，再揮揮看。'); });
+        if (p.gen === 1 && p.side === 'R' && !p.ringOn) B('啟用健身環', async e => { const b = e.currentTarget; b.disabled = true; try { await p.ringStart(); tell('健身環連上了。按「校正健身環」，用力往內壓。'); } catch (x) { tell(x.message); } draw(); });
+        if (p.ringOn) { B('環歸零', () => { ringZero(p); tell('放鬆不要壓，正在歸零。'); }); B('校正健身環', async e => { const b = e.currentTarget; b.disabled = true; tell('用力往內壓，維持三秒！'); const ok = await ringTune(p); tell(ok ? '校正好了。往內壓，藍條要往右；往外拉，藍條要往左。' : '沒有感覺到力道，放鬆後再試一次。'); b.disabled = false; }); }
+        if (p.gen && !p.ringOn) B(p.legOn ? '改回手拿' : '綁在大腿上', () => { legOn(p,!p.legOn); tell(p.legOn ? '綁好後站直，先不要動兩秒。' : '改回手拿。'); draw(); });
+        B('移除', () => p.close()); live.push({p, info, ar, bar, keys, rb, i}); });
+    }
+    const NAMES = {down:'下', up:'上', right:'右', left:'左', plus:'＋', minus:'－', home:'HOME', capture:'截圖', LS:'搖桿', RS:'搖桿'}, HIDE = ['fire','ok','back','menu','mid'];
+    const paint = () => { for (const q of live) { const p = q.p, s = p.stick; if (p.legOn) q.ar.textContent = p.squat ? '蹲' : p.steps||0; q.info.textContent = `${names?.(q.i) || '玩家 ' + (q.i+1)}${p.bat === null ? '' : '　電量約 ' + p.bat + '%'}　每秒 ${Math.round(1000/(p.gapMs||1000))} 次`; q.bar.style.width = lim(p.tip/14,0,100) + '%'; if (p.dir && !p.legOn) q.ar.textContent = performance.now()-p.sw.t < 1600 ? (Math.abs(p.dir[0]) > Math.abs(p.dir[1]) ? (p.dir[0] > 0 ? '→' : '←') : p.dir[1] > 0 ? '↑' : '↓') : ''; const k = Object.keys(p.btn).filter(n => p.btn[n] && !HIDE.includes(n)).map(n => NAMES[n] || n); if (s[0] || s[1]) k.push(`搖桿 ${Math.abs(s[0]) > Math.abs(s[1]) ? (s[0] > 0 ? '右' : '左') : s[1] > 0 ? '上' : '下'}`); q.keys.textContent = k.length ? '按著：' + k.join('、') : '按按看，或往左、右、上、下揮揮看'; if (q.rb) { const v = lim((p.ring||0)*50,-50,50); q.rb.style.left = (v < 0 ? 50+v : 50) + '%'; q.rb.style.width = Math.abs(v) + '%'; } } raf = requestAnimationFrame(paint); };
+    on('say',tell); on('change',draw); draw(); paint(); if (!into) fin.focus(); return box;
+  }
+  const alive = i => { const p = list[i]; return p && p.live && performance.now()-p.last < 900 ? p : null; };
+  return {list, on, connect1, connect2, ui, of:alive, center, wheel, legOn, why, CFG, get open(){ return !!box; }, ringZero, ringTune, mac, can, _:{make, motion, parse1, parse2, join, leave, buzz, open1, flex}};
+})();
+
+const $ = id => document.getElementById(id), note = t => { $('note').textContent = t; };
+PADS.ui({into:$('conn')});
+/* --- 測試項目 --- */
+const TODO = [
+  ['link','連上手把','用上面的按鈕連線'], ['btn','按鍵','隨便按兩個不同的按鍵'], ['stick','搖桿','推到底'],
+  ['right','往右揮','像拿球拍一樣直握，前端朝電視'], ['left','往左揮',''], ['down','從頭上往下揮',''], ['up','從下往上揮',''],
+  ['wheel','方向盤','手把橫著拿，左右各轉一次；有健身環就轉環'], ['squeeze','健身環往內壓','沒有健身環可以跳過'], ['pull','健身環往外拉','沒有健身環可以跳過'], ['step','踏五步','把手把綁在大腿上，沒有腿帶可以跳過']];
+const ok = {}, seen = new Set(), swings = []; let steps0 = 0, turned = [0,0];
+const items = Object.fromEntries(TODO.map(([k,a,b]) => { const li = document.createElement('li'); li.className = 't'; const c = document.createElement('b'), d = document.createElement('div'); d.textContent = a; if (b) { const s = document.createElement('small'); s.textContent = b; d.append(s); } li.append(c,d); $('todo').append(li); return [k,li]; }));
+const pass = k => { if (ok[k]) return; ok[k] = true; items[k].classList.add('ok'); items[k].firstChild.textContent = '✓'; };
+let cur = null; const act = () => cur && PADS.list.includes(cur) ? cur : cur = PADS.list[0] || null;
+PADS.on('change', (p,on) => { if (on) { pass('link'); cur = p; } });
+PADS.on('button', (p,n,d) => { if (d) { cur = p; if (!['fire','ok','back','menu','mid'].includes(n)) { seen.add(n); if (seen.size > 1) pass('btn'); } if (n === 'mid') PADS.center(p); } });
+let flash = null;
+PADS.on('swing', (p,v,x,y) => { cur = p; const d = Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : y > 0 ? 'up' : 'down'; pass(d); flash = {x,y,v,t:performance.now()}; swings.push([p.key,d,+v.toFixed(1)]); if (swings.length > 40) swings.shift(); p.rumble?.(.5,50); });
+PADS.on('grow', (p,v,x,y) => { if (flash) Object.assign(flash,{v:Math.max(flash.v,v),x,y}); if (swings.length) swings.at(-1)[2] = +v.toFixed(1); });
+PADS.on('step', (p,n) => { if (n >= 5) pass('step'); });
+/* --- 畫面 --- */
+const cv = $('cv'), g = cv.getContext('2d'), F = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+const txt = (t,x,y,s=30,c='#fff',a='center') => { g.font = `700 ${s}px ${F}`; g.fillStyle = c; g.textAlign = a; g.fillText(t,x,y); };
+function paint(){
+  requestAnimationFrame(paint); const p = act(), now = performance.now(); g.clearRect(0,0,1200,640);
+  // 瞄準
+  g.strokeStyle = '#6f93ae'; g.lineWidth = 4; for (const r of [50,110,170]) { g.beginPath(); g.arc(220,250,r,0,7); g.stroke(); } txt('瞄準',220,480,34); let ax = 0, ay = 0;
+  if (p?.up && p.gen) { ax = Math.max(-190,Math.min(190,(p.yaw||0)*330)); ay = Math.max(-190,Math.min(190,-(p.pitch||0)*330)); } g.fillStyle = p ? '#ffc83d' : '#3b5f7b'; g.beginPath(); g.arc(220+ax,250+ay,20,0,7); g.fill();
+  // 方向盤
+  const w = p && p.gen ? PADS.wheel(p) : 0; g.save(); g.translate(620,250); g.rotate(w*Math.PI/180); g.strokeStyle = p ? '#fff' : '#3b5f7b'; g.lineWidth = 26; g.beginPath(); g.arc(0,0,140,0,7); g.stroke(); g.lineWidth = 18; g.beginPath(); g.moveTo(-130,0); g.lineTo(130,0); g.moveTo(0,0); g.lineTo(0,130); g.stroke(); g.fillStyle = '#ffc83d'; g.fillRect(-12,-156,24,34); g.restore(); txt('方向盤　' + (Math.abs(w) < 3 ? '正中' : (w > 0 ? '右轉 ' : '左轉 ') + Math.abs(w).toFixed(0) + ' 度'),620,480,34);
+  if (p && Math.abs(w) < 100) { if (w > 25) turned[0] = 1; if (w < -25) turned[1] = 1; if (turned[0] && turned[1]) pass('wheel'); }
+  // 揮
+  txt('揮動',1000,480,34); g.strokeStyle = '#3b5f7b'; g.lineWidth = 4; g.beginPath(); g.arc(1000,250,150,0,7); g.stroke();
+  if (flash && now-flash.t < 1500) { const a = Math.atan2(-flash.y,flash.x), L = 60+Math.min(80,flash.v*22); g.globalAlpha = Math.max(.2,1-(now-flash.t)/1500); g.save(); g.translate(1000,250); g.rotate(a); g.fillStyle = '#ffc83d'; g.beginPath(); g.moveTo(-L,-16); g.lineTo(L-30,-16); g.lineTo(L-30,-46); g.lineTo(L+30,0); g.lineTo(L-30,46); g.lineTo(L-30,16); g.lineTo(-L,16); g.closePath(); g.fill(); g.restore(); g.globalAlpha = 1; }
+  // 健身環、腿帶
+  if (p?.ringOn) { txt('往外拉',150,590,28,'#bcd3e6'); txt('往內壓',1050,590,28,'#bcd3e6'); g.fillStyle = '#0f2436'; g.fillRect(240,560,720,44); const v = Math.max(-1,Math.min(1,p.ring||0)); g.fillStyle = '#7cc4ff'; g.fillRect(600,560,v*360,44); g.fillStyle = '#fff'; g.fillRect(597,552,6,60); if (v > .5) pass('squeeze'); if (v < -.35) pass('pull'); }
+  else if (p?.legOn) txt(`踏步 ${p.steps||0}　大腿抬起 ${(p.thigh||0).toFixed(0)} 度${p.squat ? '　蹲著' : ''}`,600,595,34);
+  else txt(p ? p.name + '：正在讀取' : '還沒有連上手把',600,595,30,'#bcd3e6');
+  if (p && Math.hypot(...p.stick) > .8) pass('stick');
+}
+requestAnimationFrame(paint);
+$('mid').onclick = () => { const p = act(); if (p) PADS.center(p); };
+/* --- 結果 --- */
+const show = t => { $('out').hidden = false; $('out').value = t; };
+function report(){
+  const l = ['手把測試結果（配件轉接層第 1 版）', '電腦：' + (PADS.mac ? 'Mac' : navigator.userAgentData?.platform || navigator.platform) + '，' + (navigator.userAgent.match(/(Edg|Chrome)\/[\d.]+/g)||['其他瀏覽器']).join(' '), '通過：' + (TODO.filter(t => ok[t[0]]).map(t => t[1]).join('、') || '無'), '沒過或沒測：' + (TODO.filter(t => !ok[t[0]]).map(t => t[1]).join('、') || '無')];
+  PADS.list.forEach((p,i) => l.push(`手把 ${i+1}：第 ${p.gen} 代 ${p.name}，每秒 ${Math.round(1000/(p.gapMs||1000))} 次，動作資料 ${p.moves||0} 筆，左右${p.flip[0] < 0 ? '有對調' : '正常'}，上下${p.flip[1] < 0 ? '有對調' : '正常'}，重力 ${p.up ? p.up.map(x => x.toFixed(2)).join(' ') : '無'}，歸零 ${p.bias.map(x => x.toFixed(1)).join(' ')}${p.ringOn ? `，健身環 原始 ${p.ringRaw} 歸零 ${p.R?.zero} 範圍 ${Math.round(p.R?.range)} 方向 ${p.R?.sign}` : ''}`));
+  l.push('最近的揮動：' + (swings.slice(-15).map(s => ({right:'右',left:'左',up:'上',down:'下'})[s[1]] + s[2]).join(' ') || '無')); return l.join('\n');
+}
+$('copy').onclick = async () => { const t = report(); show(t); try { await navigator.clipboard.writeText(t); note('已經複製，貼給我就可以。'); } catch { $('out').select(); note('請按 ' + (PADS.mac ? 'Command' : 'Ctrl') + ' + C 複製下面的文字。'); } };
+let log = null; PADS.on('raw', (p,id,d) => { if (log && log.length < 4000) log.push([p.key,Math.round(performance.now()-log.t0),id,[...new Uint8Array(d.buffer,d.byteOffset,d.byteLength)].map(x => x.toString(16).padStart(2,'0')).join('')]); });
+$('rec').onclick = async e => { const b = e.currentTarget; if (!PADS.list.length) { note('先連上手把再錄。'); return; } b.disabled = true; log = []; log.t0 = performance.now(); for (let i=10;i>0;i--) { note('錄製中，還有 ' + i + ' 秒。依序往右、左、下、上各揮一次。'); await new Promise(r => setTimeout(r,1000)); }
+  const a = document.createElement('a'), u = URL.createObjectURL(new Blob([JSON.stringify({report:report(), log})],{type:'application/json'})); a.href = u; a.download = 'controller-log.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u),5000); note('存成 controller-log.json 了，方向不對的時候傳給我。裡面只有手把訊號。'); log = null; b.disabled = false; };
+</script>
+</body>
+</html>
