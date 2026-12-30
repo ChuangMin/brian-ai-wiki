@@ -224,11 +224,11 @@ body.halt #split,body.halt #hud2x,body.halt .dash,body.halt #prog{visibility:hid
   </div>
   <p id="ai" hidden></p>
   <div id="buttons"><button id="menuBtn" class="alt" hidden>改設定</button><button id="padBtn">連接手把</button><button id="keyBtn" class="alt">用鍵盤玩</button><button id="camBtn" class="alt">用攝影機玩</button><button id="qBtn" class="alt">畫質：自動</button></div>
-<div id="ver">賽車第 1 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
+<div id="ver">賽車第 2 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
   <div id="tabs"><button data-tab="how">操作</button><button data-tab="moves">得分</button><button data-tab="board">排行榜</button><button data-tab="log">紀錄</button><button data-tab="set">設定</button></div>
   <div id="how"><table>
     <tr><th colspan="2">手把（橫著拿）或健身環</th></tr>
-    <tr><td>轉彎</td><td>像方向盤一樣轉</td></tr>
+    <tr><td>轉彎</td><td>像方向盤一樣轉，或推搖桿</td></tr>
     <tr><td>加速（用能量）</td><td>環往內壓，或按 A、扳機</td></tr>
     <tr><td>煞車</td><td>環往外拉，或按 B</td></tr>
     <tr><td>暫停</td><td>＋ 或 －</td></tr>
@@ -266,7 +266,7 @@ body.halt #split,body.halt #hud2x,body.halt .dash,body.halt #prog{visibility:hid
 /* ===== 可以自己調整的設定 ===== */
 const CONFIG = {
   wheelDead: 4,      // 方向盤轉幾度以內當作直走
-  wheelFull: 48,     // 方向盤轉幾度算轉到底，越小越靈敏
+  wheelFull: 34,     // 方向盤轉幾度算轉到底，越小越靈敏
   squeezeAt: 0.42,   // 健身環壓多大力算加速（0 到 1）
   pullAt: 0.42,      // 健身環拉多大力算煞車（0 到 1）
   camFull: 42,       // 攝影機：雙手轉幾度算轉到底
@@ -309,7 +309,7 @@ const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
 
-/* ===== 配件轉接層（第 6 版）=====
+/* ===== 配件轉接層（第 7 版）=====
    把不同的手把和配件，翻成同一套訊號。遊戲只要用這裡的名字，不用管是哪一代。
 
    支援：Switch 2 的 Joy-Con 2、Pro 手把 2（Web Bluetooth）
@@ -360,6 +360,7 @@ const PADS = (() => {
     if (!pad.up) { if (n < .5) return; pad.up = unit(acc); }
     const W = len(w), k = W > 1e-6 ? mul(w,1/W) : null; if (k) { pad.up = spin(pad.up,k,-W*dt); if (pad.fwd) pad.fwd = spin(pad.fwd,k,-W*dt); }
     if (n > .8 && n < 1.2) pad.up = unit(add(pad.up, mul(unit(acc), Math.min(1,dt*(W < 1 ? 4 : .8)))));
+    turning(pad, g, dt);
     const p = pad.nose(), flat = add(p, mul(pad.up,-dot(p,pad.up))), fl = len(flat);
     if (!pad.fwd) { if (fl > .3) pad.fwd = unit(flat); }
     else { pad.fwd = unit(add(pad.fwd, mul(pad.up,-dot(pad.fwd,pad.up)))); if (fl > .5 && W < 2.5) pad.fwd = unit(add(pad.fwd, mul(unit(flat), Math.min(1,dt*.12)))); }      // 平常手把大多朝著電視，慢慢把「前面」修正過來
@@ -379,15 +380,19 @@ const PADS = (() => {
     if (!G.hi && t > 16) { G.hi = true; G.t = 0; } else if (G.hi && t < 9) { G.hi = false; if (G.t < .9 && G.t > .08) { pad.steps = (pad.steps||0)+1; emit('step', pad, pad.steps); } }
   }
   const legOn = (pad, on=true) => { pad.legOn = on; pad.lg = null; pad.thigh = 0; pad.squat = false; pad.steps = 0; };
-  const center = pad => { pad.fwd = null; };
-  // 橫著拿或拿著健身環當方向盤：左右傾斜幾度（往右轉是正的）
-  function wheel(pad){
-    if (!pad.up) return 0; const u = pad.up;
-    if (pad.ringOn) return Math.hypot(u[0],u[1]) < .35 ? 0 : -Math.atan2(u[0],-u[1])/RAD*pad.flip[0];      // 環立起來拿：右手 Joy-Con 在最上面、按鍵朝自己，＋ 那頭朝右
-    const L = pad.gen === 2 ? 1 : 0, s = pad.side === 'L' ? -1 : 1;                                 // 單支橫拿：左手把前端朝左，右手把前端朝右
-    if (pad.side === 'P') { const right = pad.gen === 2 ? u[0] : -u[1], rest = pad.gen === 2 ? Math.hypot(u[1],u[2]) : Math.hypot(u[0],u[2]); return -Math.atan2(right,rest)/RAD*pad.flip[0]; }
-    return -Math.atan2(u[L]*s, Math.hypot(u[1-L],u[2]))/RAD*pad.flip[0];
+  const center = pad => { pad.fwd = null; if (pad.wh) pad.wh.t = pad.wh.e||0; };
+  /* 當方向盤：往右轉幾度。橫著拿、裝在健身環上都算。
+     手把立起來時看重力；平放時重力看不出來，就用轉動的速度累積。左右傾斜也算轉彎 */
+  function turning(pad, g, dt){
+    const u = pad.up, s = pad.side === 'L' ? -1 : 1, o = pad.wh ||= {t:0, k:1, n:0}, P = pad.side === 'P', two = pad.gen === 2;
+    const a = P ? (two ? -u[0] : u[1]) : two ? -u[1]*s : -u[0]*s, q = P ? (two ? u[1] : u[0]) : (two ? -u[0]*s : -u[1])*o.k, c = P || two ? (P ? -1 : -o.k) : s*o.k;      // a：右邊往下多少；q：上緣朝上多少
+    const m = Math.hypot(a,q), e = Math.asin(lim(a,-1,1))/RAD, r = Math.abs(g[2]); o.t += c*g[2]*dt; o.e = e; if (o.q0 === undefined) o.q0 = q; if (Math.abs(e) < 7) o.q0 += (q-o.q0)*Math.min(1,dt*1.5);      // q0：平常拿的角度，太平就不能只看重力
+    if (o.q0 > .2 && q > .05) { let d = Math.atan2(a,q)/RAD-o.t; d -= 360*Math.round(d/360); o.t += d*Math.min(1,dt*(3+14*m)); } else { o.calm = r < 14 ? (o.calm||0)+dt : 0; o.t -= o.t*Math.min(1,dt*(o.calm > .4 && Math.abs(o.t) < 13 ? 2.5 : .10)); }
+    if (o.t > 180) o.t -= 360; if (o.t < -180) o.t += 360; if (q < -.8) { o.n += dt; if (o.n > .8) { o.k *= -1; o.n = 0; o.t = 0; o.q0 = -q; } } else o.n = 0;
   }
+  const wheel = pad => pad.up && pad.wh ? (Math.abs(pad.wh.t) > Math.abs(pad.wh.e) ? pad.wh.t : pad.wh.e)*pad.flip[0] : 0;
+  // 橫著拿時，搖桿往畫面的左右推多少（單支 Joy-Con 的搖桿是轉 90 度的）
+  const sideStick = pad => pad.gen && pad.side !== 'P' ? pad.stick[1]*(pad.side === 'L' ? -1 : 1) : pad.stick[0];
   function press(pad, name, down){ if (!!pad.btn[name] === down) return; pad.btn[name] = down; emit('button', pad, name, down); }
   const BITS = {0:['Y','X','B','A','SR','SL','R','ZR'], 1:['minus','plus','RS','LS','home','capture','C'], 2:['down','up','right','left','SR','SL','L','ZL']};
   function buttons(pad, a, b, c){ const d = [a,b,c]; const got = {}; for (const i of [0,1,2]) BITS[i].forEach((n,k) => { got[n] = got[n] || !!(d[i] >> k & 1); });
@@ -499,9 +504,9 @@ const PADS = (() => {
     return [hf & 255, (hf >> 8 & 255)+e, lf+(odd ? 0x80 : 0), l];
   }
   function parse1(pad, id, d){ emit('raw', pad, id, d);
-    if (id === 0x21) { pad.reply?.(d); } if (id !== 0x30 && id !== 0x21 || d.byteLength < 12) return; const first = !pad.last, gap = beat(pad), u = i => d.getUint8(i); buttons(pad, u(2), u(3), u(4)); pad.side === 'L' || pad.side === 'P' ? stick(pad,u(5),u(6),u(7)) : stick(pad,u(8),u(9),u(10)); pad.bat = (u(1) >> 5)*25;
+    if (id === 0x3f) pad.simpleT = performance.now(); if (id === 0x21) { pad.reply?.(d); } if (id !== 0x30 && id !== 0x21 || d.byteLength < 12) return; const first = !pad.last, gap = beat(pad), u = i => d.getUint8(i); buttons(pad, u(2), u(3), u(4)); pad.side === 'L' || pad.side === 'P' ? stick(pad,u(5),u(6),u(7)) : stick(pad,u(8),u(9),u(10)); pad.bat = (u(1) >> 5)*25;
     if (id !== 0x30 || d.byteLength < 48) return; if (first) return; if (pad.ringOn) flex(pad, d.getInt16(38,true));
-    const n = pad.ringOn ? 2 : 3, dt = lim(gap/n,.002,.04); for (let i=n-1;i>=0;i--) { const o = 12+i*12, v = j => d.getInt16(o+j*2,true), a = [v(0),v(1),v(2)]; if (!a[0] && !a[1] && !a[2]) continue; pad.moves = (pad.moves||0)+1; motion(pad, mul(a,.000244), mul([v(3),v(4),v(5)],.07), dt); }
+    const n = pad.ringOn ? 2 : 3, dt = lim(gap/n,.002,.04); for (let i=n-1;i>=0;i--) { const o = 12+i*12, v = j => d.getInt16(o+j*2,true), a = [v(0),v(1),v(2)]; if (!a[0] && !a[1] && !a[2]) continue; pad.imuT = performance.now(); pad.moves = (pad.moves||0)+1; motion(pad, mul(a,.000244), mul([v(3),v(4),v(5)],.07), dt); }
   }
   // 健身環的彎曲程度：0 是放鬆，正負代表壓或拉（方向由校正決定），大小約 0 到 1
   function flex(pad, raw){
@@ -519,9 +524,11 @@ const PADS = (() => {
     const got = e => parse1(pad, e.reportId, e.data); dev.addEventListener('inputreport', got);
     pad.led = i => sub(0x30, 1 << i); pad.close = () => { pad.bye = true; dev.removeEventListener('inputreport', got); sub(3,0x3f); leave(pad); setTimeout(() => dev.close().catch(() => {}),200); }; pad.gone = () => { dev.removeEventListener('inputreport', got); leave(pad); };
     let stop = 0; pad.rumble = (power=.6, ms=70) => { const q = buzz(power > .5 ? 320 : 220, power > .5 ? 160 : 120, lim(power,0,.9)), out = x => dev.sendReport(0x10, new Uint8Array([n++ & 15, ...x, ...x])).catch(() => {}); out(q); clearTimeout(stop); stop = setTimeout(() => out([0,1,0x40,0x40]), ms); };
-    await sub(3,0x30); await wait(80); await sub(0x40,1); await wait(80); await sub(0x48,1); await wait(80); join(pad); if (navigator.userActivation?.hasBeenActive) pad.rumble(.4,60);
+    await sub(3,0x30); await wait(80); await sub(0x40,1); await wait(80); await sub(0x48,1); await wait(80); join(pad);
+    // 有時候「打開動作感應」的指令會漏掉，手把就只送按鍵。每半秒看一次，沒有動作資料就再打開一次
+    let tries = 0, askT = 0; const born = performance.now(), watch = setInterval(() => { const t = performance.now(); if (pad.bye || !list.includes(pad)) { clearInterval(watch); return; } const ok = pad.imuT && t-pad.imuT < 700; pad.noMove = !ok && t-born > 1200; if (ok) { tries = 0; return; } if (pad.busy || t-born < 700 || t-askT < 900) return; askT = t; tries++; if (t-(pad.simpleT||-9e9) < 1500 || t-pad.last > 700 || tries%3 === 0) sub(3,0x30); setTimeout(() => { if (tries%4 === 3) sub(0x40,0); setTimeout(() => sub(0x40,1), 60); }, 60); }, 500); if (navigator.userActivation?.hasBeenActive) pad.rumble(.4,60);
     pad.ringStart = async () => {                          // 啟用健身環：打開 Joy-Con 裡的副晶片，再問接頭上接的是什麼
-      if (side !== 'R') throw new Error('健身環要裝在 Switch 1 的右手 Joy-Con 上。'); emit('say','正在找健身環，先不要壓它…');
+      if (side !== 'R') throw new Error('健身環要裝在 Switch 1 的右手 Joy-Con 上。'); pad.busy = true; try { return await ringOn_(); } finally { pad.busy = false; } }; const ringOn_ = async () => { emit('say','正在找健身環，先不要壓它…');
       for (let k=0;k<4;k++) {
         await ask([3,0x30]); await ask([0x22,1]); const A = new Array(39).fill(0); A.splice(0,4,0x21,0x21,1,1); A[38] = 0xf3; await ask(A); const f = await ask([0x59], d => d.getUint8(15) === 0x20, 1300); if (!f) { await wait(250); continue; }
         await ask([0x5c,6,3,0x25,6,0,0,0,0,0x1c,0x16,0xed,0x34,0x36,0,0,0,0x0a,0x64,0x0b,0xe6,0xa9,0x22,0,0,4,0,0,0,0,0,0,0,0x90,0xa8,0xe1,0x34,0x36]); await ask([0x5a,4,1,1,2]); pad.R = null; pad.ringOn = true; pad.up = pad.fwd = null; const t = performance.now(); while (performance.now()-t < 3000 && !(pad.R && pad.R.zero !== null)) await wait(50); if (pad.R && pad.R.zero !== null) { emit('change',pad,true); return true; } pad.ringOn = false;
@@ -565,11 +572,11 @@ const PADS = (() => {
         B('移除', () => p.close()); live.push({p, info, ar, bar, keys, rb, i}); });
     }
     const NAMES = {down:'下', up:'上', right:'右', left:'左', plus:'＋', minus:'－', home:'HOME', capture:'截圖', LS:'搖桿', RS:'搖桿'}, HIDE = ['fire','ok','back','menu','mid'];
-    const paint = () => { for (const q of live) { const p = q.p, s = p.stick; if (p.legOn) q.ar.textContent = p.squat ? '蹲' : p.steps||0; q.info.textContent = `${names?.(q.i) || '玩家 ' + (q.i+1)}${p.bat === null ? '' : '　電量約 ' + p.bat + '%'}　每秒 ${Math.round(1000/(p.gapMs||1000))} 次`; q.bar.style.width = lim(p.tip/14,0,100) + '%'; if (p.dir && !p.legOn) q.ar.textContent = performance.now()-p.sw.t < 1600 ? (Math.abs(p.dir[0]) > Math.abs(p.dir[1]) ? (p.dir[0] > 0 ? '→' : '←') : p.dir[1] > 0 ? '↑' : '↓') : ''; const k = Object.keys(p.btn).filter(n => p.btn[n] && !HIDE.includes(n)).map(n => NAMES[n] || n); if (s[0] || s[1]) k.push(`搖桿 ${Math.abs(s[0]) > Math.abs(s[1]) ? (s[0] > 0 ? '右' : '左') : s[1] > 0 ? '上' : '下'}`); q.keys.textContent = k.length ? '按著：' + k.join('、') : '按按看，或往左、右、上、下揮揮看'; if (q.rb) { const v = lim((p.ring||0)*50,-50,50); q.rb.style.left = (v < 0 ? 50+v : 50) + '%'; q.rb.style.width = Math.abs(v) + '%'; } } raf = requestAnimationFrame(paint); };
+    const paint = () => { for (const q of live) { const p = q.p, s = p.stick; if (p.legOn) q.ar.textContent = p.squat ? '蹲' : p.steps||0; q.info.textContent = `${names?.(q.i) || '玩家 ' + (q.i+1)}${p.bat === null ? '' : '　電量約 ' + p.bat + '%'}　每秒 ${Math.round(1000/(p.gapMs||1000))} 次`; q.bar.style.width = lim(p.tip/14,0,100) + '%'; if (p.dir && !p.legOn) q.ar.textContent = performance.now()-p.sw.t < 1600 ? (Math.abs(p.dir[0]) > Math.abs(p.dir[1]) ? (p.dir[0] > 0 ? '→' : '←') : p.dir[1] > 0 ? '↑' : '↓') : ''; const k = Object.keys(p.btn).filter(n => p.btn[n] && !HIDE.includes(n)).map(n => NAMES[n] || n); if (s[0] || s[1]) k.push(`搖桿 ${Math.abs(s[0]) > Math.abs(s[1]) ? (s[0] > 0 ? '右' : '左') : s[1] > 0 ? '上' : '下'}`); const w = p.gen ? Math.round(wheel(p)) : 0, mv = !p.gen ? '' : p.noMove || !p.moves ? '沒有收到動作資料，正在重新打開…' : `方向盤：${Math.abs(w) < 4 ? '正中' : (w > 0 ? '右 ' : '左 ') + Math.abs(w) + ' 度'}`; q.keys.textContent = (k.length ? '按著：' + k.join('、') : '按按看，或揮揮看') + (mv && !p.legOn ? '　' + mv : ''); if (q.rb) { const v = lim((p.ring||0)*50,-50,50); q.rb.style.left = (v < 0 ? 50+v : 50) + '%'; q.rb.style.width = Math.abs(v) + '%'; } } raf = requestAnimationFrame(paint); };
     on('say',tell); on('change',draw); draw(); paint(); if (!into) fin.focus(); return box;
   }
   const alive = i => { const p = list[i]; return p && p.live && performance.now()-p.last < 900 ? p : null; };
-  return {list, on, connect1, connect2, ui, of:alive, center, wheel, legOn, why, trail, connectWire, CFG, get open(){ return !!box; }, ringZero, ringTune, mac, can, _:{press, make, motion, parse1, parse2, join, leave, buzz, open1, flex}};
+  return {list, on, connect1, connect2, ui, of:alive, center, wheel, sideStick, legOn, why, trail, connectWire, CFG, get open(){ return !!box; }, ringZero, ringTune, mac, can, _:{press, make, motion, parse1, parse2, join, leave, buzz, open1, flex}};
 })();
 
 const $ = id => document.getElementById(id);
@@ -1167,7 +1174,7 @@ function toCount(){
   saveOpts(); const two = duo(), again = state === 'over'; starting = true; reset(); starting = false;
   if (!two && mode === 'cam') { if (again && ptr) { bodies[0] = ptr; seen[0] = performance.now(); } refs = [null,null]; locked = !!bodies[0]; }     // 單人：舉手開始的這個人就是玩家，之後只跟著他
   if (two && mode === 'cam' && bodies[0] && bodies[1] && !locked) { refs = [null,null]; locked = true; }
-  cam.style.display = mode === 'cam' ? 'block' : 'none'; clearText(); seatUp(); setState('count'); setPoses(); $('panel').hidden = true; hudOff(); $('split').hidden = !two;
+  cam.style.display = mode === 'cam' ? 'block' : 'none'; clearText(); seatUp(); for (const q of PADS.list) PADS.center(q); setState('count'); setPoses(); $('panel').hidden = true; hudOff(); $('split').hidden = !two;
   $('hud').hidden = $('prog').hidden = $('dash0').hidden = false; $('hud').className = two ? 'duo' : ''; $('hud2x').hidden = $('dash1').hidden = !two; $('comboBox').hidden = two;
   $('who0').textContent = two ? nameOf(0) : '分數'; $('who1').textContent = nameOf(1); shown = {}; for (const i of [0,1]) $('rk'+i).previousSibling.textContent = pick('kind') === 'rush' ? '超車' : '名次'; drawProg(true); hear(vcmdOn);
   const ring = PADS.list.some(q => q.ringOn), c = track.corners[0]; talk(two ? '兩位車手準備' : SCENES[pick('scene')] + '，準備出發', 2); if (mode === 'key') toast(ring ? '健身環立起來拿，像方向盤。往內壓是加速' : PADS.list.some(q => q.gen) ? '手把橫著拿，像方向盤。按 A 或側邊的 SL、SR 是加速' : PADS.list.length ? '搖桿轉彎，A 加速，B 煞車' : two ? '左邊：A D 轉彎，W 加速，S 煞車。右邊用方向鍵' : '← → 轉彎，↑ 加速，↓ 煞車');
@@ -1290,7 +1297,7 @@ function readInput(p, dt){
   const pad = padOf(p.i), I = p.inp; let steer = 0, boost = false, brake = false;
   const right = p.i === 1 || PS.length < 2, left = p.i === 0, k = (a,b) => (right && keys[a]) || (left && keys[b]);
   if (mode === 'cam') { steer = p.camSt; boost = !!p.squat; brake = p.down; }
-  if (pad) { const dead = CONFIG.wheelDead, w = pad.up ? PADS.wheel(pad) : 0, a = clamp((Math.abs(w)-dead)/(CONFIG.wheelFull-dead),0,1); let s = Math.sign(w)*a**1.15; if ((!pad.gen || pad.side === 'P') && Math.abs(pad.stick[0]) > .15) s = pad.stick[0]; steer = s;
+  if (pad) { const dead = CONFIG.wheelDead, w = PADS.wheel(pad), a = clamp((Math.abs(w)-dead)/(CONFIG.wheelFull-dead),0,1); let s = Math.sign(w)*a; const sx = PADS.sideStick(pad); if (Math.abs(sx) > .15 && Math.abs(sx) > Math.abs(s)) s = sx; steer = s;
     const r = pad.ring ?? 0; p.sq = pad.ringOn && r > CONFIG.squeezeAt*(p.sq ? .6 : 1); boost ||= p.sq || !!pad.btn.fire || !!pad.btn.ok; brake = !!pad.btn.back || (pad.ringOn && r < -CONFIG.pullAt); }
   const kx = (k('ArrowRight','d') ? 1 : 0)-(k('ArrowLeft','a') ? 1 : 0); if (kx || mode === 'key' && !pad) { p.ks = (p.ks||0)+(kx-(p.ks||0))*Math.min(1,dt*(kx ? 6 : 10)); steer = p.ks; } boost ||= !!k('ArrowUp','w') || (left && !!keys[' ']); brake ||= !!k('ArrowDown','s');
   if ((p.vb -= dt) > 0) boost = true; if ((p.vk -= dt) > 0) brake = true; if (brake) boost = false;
@@ -1340,7 +1347,7 @@ function update(dt, now){
   }
   if (state === 'count') {
     for (const p of PS) { readInput(p, dt); drawDash(p); }
-    const n = 4 - Math.floor(stateT), t = n > 0 ? (n > 3 ? '方向盤轉正，準備' : String(n)) : '';
+    const dead = PS.map(p => padOf(p.i)).find(q => q && q.gen && (q.noMove || !q.moves)), n = 4 - Math.floor(stateT), t = n > 0 ? (dead && n > 1 ? '手把沒有動作資料，先用搖桿轉彎' : n > 3 ? '方向盤轉正，準備' : String(n)) : '';
     if ($('msg').textContent !== t && n <= 3 && n > 0) beep(440);
     $('msg').textContent = t; if (stateT >= 4) { $('msg').textContent = ''; toPlay(); } return;
   }
