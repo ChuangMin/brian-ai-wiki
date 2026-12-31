@@ -149,8 +149,8 @@ body.halt #hud,body.halt #cls,body.halt #beat,body.halt #bars,body.halt #fix,bod
 .cue{bottom:auto;top:20.5vh;font-size:6.4vh}
 #split:not([hidden])~#cue0,#split:not([hidden])~#cue1{font-size:5.2vh}
 body.halt #split,body.halt #hud2x,body.halt .dash,body.halt #prog{visibility:hidden}
-#msg{top:28vh;font-size:8vh}
-.pop{top:30vh}
+#msg{top:31vh;font-size:8vh}
+.pop{top:31vh}
 #split:not([hidden])~#pauseBtn{bottom:auto;top:7vh}
 #song{bottom:16.5vh}
 #ai{font-size:2.9vh;line-height:1.45;color:#ffe08a;margin:0;max-width:52vw}
@@ -167,6 +167,15 @@ body.halt #split,body.halt #hud2x,body.halt .dash,body.halt #prog{visibility:hid
 #car2Box b{font-size:2.7vh;font-weight:400;color:#bcd3e6;white-space:nowrap}
 #cars>div{display:flex;flex-wrap:wrap;gap:1vh}
 #pads{z-index:20}
+/* 沿用主選單的設定：準備畫面的「改設定」，和修改用的總覽 */
+#sum{display:block;color:#ffc83d;font-weight:900;font-size:3.3vh;line-height:1.45;margin-bottom:1.6vh;max-width:52vw;word-break:keep-all;overflow-wrap:anywhere}
+#pick.over.ready #cards{left:auto;right:5vw;width:24vw;top:57vh;height:14vh}
+#pick.over.ready #foot{left:auto;right:5vw;width:24vw;top:75vh;height:10vh}
+#pick.edit #cards{top:43vh;height:38vh;flex-wrap:wrap;gap:1.6vh 1.2vw}
+#pick.edit #cards button{flex:1 1 15vw;font-size:3vh;color:#bcd3e6;font-weight:700}
+#pick.edit #cards small{font-size:3.9vh;line-height:1.25;color:#fff;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pick.edit #foot button:first-child{background:#ffc83d;color:#12304a}
+#cam{z-index:3}
 </style>
 </head>
 <body>
@@ -217,8 +226,8 @@ body.halt #split,body.halt #hud2x,body.halt .dash,body.halt #prog{visibility:hid
       <label><input type="radio" name="mins" value="3"><span>約3分鐘</span></label></fieldset>
   </div>
   <p id="ai" hidden></p>
-  <div id="buttons"><button id="menuBtn" class="alt" hidden>改設定</button><button id="camBtn">用攝影機玩</button><button id="padBtn" class="alt">連接手把</button><button id="keyBtn" class="alt">用鍵盤玩</button><button id="qBtn" class="alt">畫質：自動</button></div>
-<div id="ver">滑板第 2 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
+  <div id="buttons"><button id="menuBtn" class="alt" hidden>改設定</button><button id="camBtn">用攝影機玩</button><button id="padBtn" class="alt">連接手把</button><button id="keyBtn" class="alt">用鍵盤玩</button><button id="qBtn" class="alt">畫質：自動</button><button id="homeBtn" class="alt" style="background:#7cc4ff;color:#12304a" hidden>回大廳</button></div>
+<div id="ver">滑板第 6 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
   <div id="tabs"><button data-tab="how">操作</button><button data-tab="moves">得分</button><button data-tab="board">排行榜</button><button data-tab="log">紀錄</button><button data-tab="set">設定</button></div>
   <div id="how"><table>
     <tr><th colspan="2">攝影機</th></tr>
@@ -702,7 +711,7 @@ function feats(p, dt){
     if (o.jump && !o['o'+p.i] && inW && d < -o.l/2-.3 && c.air && !c.grind) { o['o'+p.i] = clock+.01; (c.done ||= {}).over = 1; award2(p,'jump','跳過去了！'); }
     if (!inL || !inW || low > o.h-.12) continue;
     if (o.k === 'cone') { if (!o.hit) { o.hit = clock+.01; o.hx = (o.x-c.x)*3+rnd(-1,1); o.hv = c.v; p.score = Math.max(0,p.score+PTS.cone*L.mult); say2(p,'撞倒三角錐',true); thud(420,.05); buzz(p,.3,60); } continue; }
-    if (o.k === 'park' || o.k === 'parkv') { const sd = Math.sign(o.x), inn = o.x-sd*(o.w/2+.26), deep = Math.abs(c.x-inn); if (deep < .55) { if (c.safe <= 0) { c.safe = .6; c.v *= .86; say2(p,'擦到車了',true); buzz(p,.6,90); thud(160,.08); } c.x = inn; c.vx = -sd*1.6; continue; } if (c.safe <= 0) crash(c,'撞到路邊的車'); c.x += (inn-c.x)*Math.min(1,dt*7); c.vx = 0; continue; }
+    if (o.k === 'park' || o.k === 'parkv') { const sd = Math.sign(o.x), inn = o.x-sd*(o.w/2+.26), deep = Math.abs(c.x-inn); if (deep < .55) { if (c.safe <= 0) { c.safe = .6; c.v *= .86; say2(p,'擦到車了',true); buzz(p,.6,90); thud(160,.08); } c.x = inn; c.vx = -sd*1.6; continue; } if (c.safe <= 0) { crash(c,'撞到路邊的車'); c.stuck = o; } if (c.stuck === o) { c.s = Math.min(c.s,Math.max(o.s-o.l/2-.4,c.s-c.v*dt*2)); } const mv = Math.min(Math.abs(inn-c.x),dt*4.6); c.x += Math.sign(inn-c.x)*mv; c.vx = 0; continue; }
     if (c.safe <= 0) { crash(c, o.k === 'park' || o.k === 'parkv' ? '撞到路邊的車' : o.jump ? '下次要跳過去！' : '撞到了'); c.x += Math.sign(c.x-o.x||1)*.5; } }
   if (!track.things.some(o => o.k === 'ramp' && Math.abs(o.s-c.s) < o.l/2 && Math.abs(o.x-c.x) < o.w/2+.24)) c.rampY = 0; else if (c.air) c.rampY = 0;
   for (const o of cars) { if (!o.traffic) continue; const d = o.s-c.s, dx = Math.abs(o.x-c.x), hw = o.w/2+.28; if (Math.abs(d) < o.l/2+.4 && dx < hw && c.y < 1.3) { if (c.safe <= 0) crash(c,'撞到車了'); c.v = Math.min(c.v,o.v*.8); if (d > 0) c.s = Math.min(c.s,o.s-o.l/2-.4); else c.x += Math.sign(c.x-o.x||1)*.3; } if (d < -o.l/2 && !c.near.has(o)) { c.near.add(o); p.passN++; if (dx-hw < 1.05 && c.safe <= 0) { p.nearN++; c.en = Math.min(100,c.en+10); award2(p,'near','擦身而過！'); } } }
@@ -848,7 +857,7 @@ async function startCamera(){
     }
     mode = 'cam'; cam.style.display = 'block';
     cam.height = Math.round(320 * video.videoHeight / video.videoWidth);
-    setPoses(); wizard(ALL);
+    setPoses(); toReady();
   } catch (e) {
     console.error(e);
     video.srcObject?.getTracks().forEach(t => t.stop()); video.srcObject = null;
@@ -1010,7 +1019,11 @@ function side(){
   drawBoard(); if (tab === 'log') drawLog();
   for (const t of ['how','moves','board','log','set']) $(t).hidden = tab !== t;
   for (const b of $('tabs').children) b.classList.toggle('on', b.dataset.tab === tab);
+  fitMenu();
 }
+// 選單太高放不下時，整塊縮小一點，標題才不會被切掉
+function fitMenu(){ const b = $('panel').firstElementChild; b.style.zoom = 1; if ($('panel').hidden || $('panel').classList.contains('motion')) return; const h = b.getBoundingClientRect().height; if (h > innerHeight*.93) b.style.zoom = (innerHeight*.93/h).toFixed(3); }
+addEventListener('resize', fitMenu);
 $('tabs').onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; side(); } };
 $('set').addEventListener('change', e => { if (e.target.name === 'quality') setQuality(e.target.value); });
 setInterval(() => { if (!$('set').hidden) $('fps').textContent = '現在用「' + QUALITY[qNow].name + '」，每秒約 ' + Math.round(fps) + ' 張畫面' + (viewFailed ? '（這台電腦不能用 3D 畫面）' : ''); }, 700);
@@ -1082,16 +1095,40 @@ function showPick(title, hint, cards, foot, over=false){
 }
 function hidePick(){ $('pick').hidden = $('cursor').hidden = true; items = []; cur = hot = null; }
 function choose(it){ beep(880,.18,'triangle',1320); armed = false; stuck = 0; anchor = cur && {...cur}; it.fn(); }
-function wizard(steps){ flow = steps; step = 0; showStep(); }
+function wizard(steps){ editing = false; flow = steps; step = 0; showStep(); }
 function showStep(){
   setState('pick'); $('panel').hidden = true; hudOff(); cam.style.display = mode === 'cam' ? 'block' : 'none';
   const n = flow[step], foot = [];
   if (step > 0) foot.push({label:'上一步', fn:() => { do step--; while (skip()); showStep(); }});
-  if (n === 'num') { foot.push({label:'用目前設定直接開始', fn:toReady}); foot.push(musicItem(), voiceItem(), qualityItem()); }
-  showPick(n === 'name' && duo() ? '左邊的人是誰？' : n === 'car' && duo() ? '左邊的人選角色' : LEAD[n].q, pickTip(), n === 'num' ? numItems() : n === 'kind' ? kindItems() : n.startsWith('car') ? carItems(n) : n.startsWith('name') ? nameItems(n) : radioItems(n), foot);
+  if (editing) foot.push({label:'不改，回到設定', fn:toEdit}); else if (n === 'num') { foot.push({label:'用目前設定直接開始', fn:toReady}); foot.push(musicItem(), voiceItem(), qualityItem()); }
+  showPick(n === 'name' && duo() ? '左邊的人是誰？' : n === 'car' && duo() ? '左邊的人選角色' : LEAD[n].q, pickTip(), itemsOf(n), foot);
+}
+/* ===== 沿用主選單選好的設定 ===== */
+const ALL = ['num','name','car','name2','car2','kind','scene','level','mins'];
+let before = '';                                                // 玩過一局後才改設定：人沒換就不用再站一次準備位置
+const whoNow = () => pick('num') + '|' + nameOf(0) + '|' + (duo() ? nameOf(1) : '');
+let editing = false;                                            // 正在改其中一項
+const STEP_NAME = {num:'人數', name:'名字', car:'角色', name2:'右邊的人', car2:'右邊角色', kind:'玩法', scene:'街道', level:'難度', mins:'時間'};
+const itemsOf = n => n === 'num' ? numItems() : n === 'kind' ? kindItems() : n.startsWith('car') ? carItems(n) : n.startsWith('name') ? nameItems(n) : radioItems(n);
+const stepsNow = () => ALL.filter(n => { const a = flow, b = step; flow = [n]; step = 0; const s = skip(); flow = a; step = b; return !s; });      // 現在用得到的項目
+const valueOf = n => n === 'name' ? nameOf(0) : n === 'name2' ? nameOf(1) : itemsOf(n).find(q => q.on)?.label || '';
+function toEdit(){                                              // 列出所有設定，要改哪一項就選哪一項
+  if (!editing) before = state === 'over' || halt ? whoNow() : ''; editing = true; for (const k of ['m0','m1','msg','cue0','cue1']) if ($(k)) $(k).textContent = ''; if (typeof hear === 'function') hear(false); setState('pick'); $('panel').hidden = true; hudOff(); cam.style.display = mode === 'cam' ? 'block' : 'none';
+  const nm = n => duo() && ['name','me','car'].includes(n) ? '左邊' + ({name:'的人', me:'角色', car:STEP_NAME.car === '車子' ? '的車' : '角色'})[n] : STEP_NAME[n];
+  showPick('目前的設定', '選一項來改，改好了就選「開始」。' + pickTip(), stepsNow().map(n => ({label:nm(n), sub:valueOf(n), fn:() => { flow = n === 'type' ? ['type','course'] : [n]; step = 0; showStep(); }})), [{label:'開始', on:true, fn:() => { if (before && before === whoNow()) { editing = false; toCount(); } else toReady(); }}, musicItem(), voiceItem(), qualityItem()]); $('pick').className = 'edit';
+}
+function toReady(){
+  editing = false; if (mode !== 'cam') { toCount(); return; } readyPanel();
+  const s = document.createElement('span'); s.id = 'sum'; s.textContent = stepsNow().filter(n => !n.startsWith('name') || $(n).value.trim()).map(valueOf).join('、'); $('text').prepend(s);
+  showPick('', '', [{label:'改設定', sub:'舉一隻手移過來', fn:toEdit}], [{label:'回主選單', fn:toMenu}, ...homeItem()], true); $('pick').classList.add('ready');
+}
+// 準備畫面：手舉高是開始，手舉到旁邊是按「改設定」，兩個不會混在一起
+function readyPick(){
+  if (state !== 'ready' || stateT < .8) return false; if (handsT <= 0 && !people.some(b => raisedOf(b) > .6)) return true;
+  cur = null; $('cursor').hidden = true; if (hot) { hot.el.classList.remove('hot'); hot.el.style.setProperty('--p',0); hot = null; } hold = 0; return false;
 }
 const skip = () => ['name2','car2'].includes(flow[step]) && !duo();
-function next(){ do step++; while (skip()); if (step < flow.length) showStep(); else toReady(); }
+function next(){ do step++; while (skip()); if (step < flow.length) showStep(); else if (editing) toEdit(); else toReady(); }
 function updatePick(dt, now){
   if (!items.length) return;
   // 誰舉手就由誰選；選到一半不會被別人搶走
@@ -1125,7 +1162,7 @@ function updatePick(dt, now){
 function setState(s){ dropHalt(); if (s !== 'play') heat = .3; if (s === 'menu' || s === 'pick') hush(); state = s; stateT = 0; handsT = 0; armed0 = false; }
 let armed0 = false;                                             // 進入準備畫面後，手要先放下過一次
 function panel(title, html, buttons){
-  $('panel').hidden = false; $('panel').className = buttons ? 'info' : ''; $('opts').hidden = !buttons; $('card').hidden = !buttons; if (buttons) side(); $('title').textContent = title; $('text').innerHTML = html; $('buttons').hidden = !buttons; $('ai').hidden = true; $('menuBtn').hidden = true;
+  $('panel').hidden = false; $('panel').className = buttons ? 'info' : ''; $('opts').hidden = !buttons; $('card').hidden = !buttons; if (buttons) side(); $('title').textContent = title; $('text').innerHTML = html; $('buttons').hidden = !buttons; $('ai').hidden = true; $('menuBtn').hidden = true; fitMenu();
 }
 const clearText = () => { for (const k of ['m0','m1','msg','cue0','cue1']) $(k).textContent = ''; };
 const hudOff = () => { for (const k of ['hud','hud2x','dash0','dash1','prog','split']) $(k).hidden = true; };
@@ -1136,7 +1173,7 @@ function toMenu(){
   video.srcObject?.getTracks().forEach(t => t.stop()); video.srcObject = null; bodies = [null,null]; people = []; ptr = null; unlock(); hear(false);
   panel('體感滑板', INTRO, true); $(PADS.list.length ? 'keyBtn' : 'camBtn').focus();
 }
-function toReady(){
+function readyPanel(){
   if (mode !== 'cam') { toCount(); return; }
   hidePick(); if (!duo()) unlock(); setState('ready'); hudOff(); cam.style.display = 'block';
   const how = '身體往左右<b>移動或傾斜</b>是轉彎。<b>蹲低</b>是加速。<br><b>蹲下後快速站起來</b>就會起跳，腳不用離地。<br>';
@@ -1180,13 +1217,12 @@ function toOver(){
   } else { const q = res[0]; panel(race ? '第 ' + q.pos + ' 名' : q.s + ' 分', '<b>' + (race ? q.s + ' 分，' : '') + '評等：' + q.rank + '</b>' + where + '<br><b>' + (q.time ? '時間 ' + clockText(q.time) + (fresh ? '，新紀錄！' : '') : '這次沒跑完') + '</b><br>' + work(PS[0]) + '<br>' + pl(q.place) + tip, true); talk(race ? q.pos === 1 ? '第一名！太厲害了！' : '第' + PLN[q.pos] + '名，' + (q.pos < 4 ? '站上頒獎台！' : '下次一定更好。') : '完成！' + q.s + '分', 2); }
   if (mode === 'cam' || padMenu()) {
     $('panel').classList.add('motion'); $('opts').hidden = $('buttons').hidden = true; armed = true;
-    showPick('', '', [{label:'再玩一次', fn:toCount}, {label:'換人', fn:() => wizard(['num','name','car','name2','car2'])}, {label:'換街道和玩法', fn:() => wizard(['kind','scene','level','mins'])}], [{label:'結束', fn:toMenu}, musicItem(), qualityItem()], true);
-  } else { $('opts').hidden = true; $('menuBtn').hidden = false; $('keyBtn').focus(); }
+    showPick('', '', [{label:'再玩一次', fn:toCount}, {label:'改設定', fn:toEdit}], [{label:'結束', fn:toMenu}, ...homeItem(), musicItem(), qualityItem()], true);
+  } else { $('opts').hidden = true; $('menuBtn').hidden = false; $('keyBtn').focus(); fitMenu(); }
   aiReview(res);
 }
-const ALL = ['num','name','car','name2','car2','kind','scene','level','mins'];
 $('camBtn').onclick = startCamera; $('menuBtn').onclick = toMenu;
-$('keyBtn').onclick = () => { initAudio(); mode = 'key'; cam.style.display = 'none'; if (PADS.list.length) wizard(ALL); else toCount(); };
+$('keyBtn').onclick = e => { initAudio(); mode = 'key'; cam.style.display = 'none'; if (PADS.list.length && !e?.isTrusted) toEdit(); else toCount(); };
 
 /* ===== 聲音：輪子滾動、風、煞車 ===== */
 let eng = null;
@@ -1302,7 +1338,7 @@ function update(dt, now){
   stateT += dt; for (const p of PS) p.flashT -= dt; engineTick();
   if (mode === 'cam' && state !== 'menu') {
     const need = duo() ? [0,1] : [0];
-    if (state === 'pick' || (state === 'over' && stateT > 1.2)) updatePick(dt, now);
+    if (state === 'pick' || (state === 'over' && stateT > 1.2) || readyPick()) updatePick(dt, now);
     if (state === 'ready') {
       if (duo() && $('same')) $('same').textContent = need.every(i => inView(i,now)) && (bodies[0].top && bodies[1].top) && unlike(bodies[0],bodies[1]) < .25 ? '兩個人的衣服顏色很像，建議其中一人換件外套。' : '';
       const all = need.every(i => inView(i,now)), ups = all && need.every(i => bodies[i].up[0] || bodies[i].up[1]); if (all && need.every(i => !bodies[i].up[0] && !bodies[i].up[1])) armed0 = true;
@@ -1443,7 +1479,7 @@ PADS.on('button', (pad, name, down) => {
   if (name === 'menu' && state === 'play') togglePause();
   else if (name === 'ok' && state === 'play' && !halt) { const p = PS[SEAT.indexOf(pad)]; if (p) p.jump = performance.now(); }
   else if (name === 'ok' && picking) { padMark(); choose(items[padSel]); }
-  else if (name === 'back' && picking) { const b = items.find(q => q.label === '上一步'); if (b) choose(b); }
+  else if (name === 'back' && picking) { const b = items.find(q => q.label === '上一步' || q.fn === toEdit); if (b) choose(b); }
   else if (name === 'ok' && state === 'menu') $('keyBtn').click();
 });
 /* ===== 暫停 =====
@@ -1451,7 +1487,7 @@ PADS.on('button', (pad, name, down) => {
 let halt = false, resumeT = 0, haltT = 0, crossT = 0;
 function dropHalt(){ if (!halt) return; halt = false; resumeT = 0; hidePick(); document.body.classList.remove('halt'); $('resume').hidden = true; if (!document.hidden) ac?.resume(); }
 function pauseGame(){ if (state !== 'play' || halt) return; halt = true; hush(); resumeT = haltT = crossT = 0; for (const k in keys) keys[k] = false; ac?.suspend(); document.body.classList.add('halt'); showPause(); }
-function showPause(){ $('resume').hidden = true; showPick('暫停中', mode === 'cam' ? '舉起一隻手，移到選項上停一下，也可以按 P 繼續' : padMenu() ? '用搖桿選，按 A 確定，或按手把的 ＋、－ 繼續' : '點選項，或按 P 繼續', [{label:'繼續', sub:'倒數三秒後開始', fn:resumeGame}, {label:'重新開始', sub:'這一局重來', fn:toCount}, {label:'回主選單', sub:'這一局不算分', fn:toMenu}], [musicItem(), voiceItem()]); armed = false; stuck = 0; anchor = null; }
+function showPause(){ $('resume').hidden = true; showPick('暫停中', mode === 'cam' ? '舉起一隻手，移到選項上停一下，也可以按 P 繼續' : padMenu() ? '用搖桿選，按 A 確定，或按手把的 ＋、－ 繼續' : '點選項，或按 P 繼續', [{label:'繼續', sub:'倒數三秒後開始', fn:resumeGame}, {label:'重新開始', sub:'這一局重來', fn:toCount}, {label:'改設定', sub:'這一局不算分', fn:toEdit}, {label:'回主選單', sub:'這一局不算分', fn:toMenu}], [musicItem(), ...homeItem(), voiceItem()]); armed = false; stuck = 0; anchor = null; }
 function resumeGame(){ if (!halt || resumeT > 0) return; resumeT = 3; hidePick(); $('resume').hidden = false; ac?.resume(); }
 function togglePause(){ if (!halt) pauseGame(); else if (resumeT > 0) { resumeT = 0; ac?.suspend(); showPause(); } else resumeGame(); }
 // 雙手抱胸：左右手腕交叉，高度在肩膀附近
@@ -1491,7 +1527,7 @@ async function initView(){
       vec3 aces(vec3 x){ x *= 1.28; mat3 a = mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777), c = mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602); x = a*x; vec3 q = x*(x+.0245786)-.000090537, r = x*(.983729*x+.432951)+.238081; return clamp(c*(q/r),0.,1.); }
       float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
       void main(){ float rt = two > .5 && u.x > .5 ? 1. : 0., lo = two > .5 ? rt*.5 : 0., hi = two > .5 ? lo+.5 : 1., am = rt > .5 ? k.y : k.x; vec2 c = vec2((lo+hi)*.5,.60), d = u-c; float as = two > .5 ? asp*.5 : asp, sx = two > .5 ? 2. : 1.; vec2 e = vec2(d.x*sx*as,d.y); float r = length(e*vec2(.75,1.)); vec2 m = vec2((u.x-c.x)*sx*as,(u.y-.36)*.72); float ms = smoothstep(.13,.36,length(m)), s = am*smoothstep(.10,.75,r)*ms;
-        vec3 col = vec3(0.); float w = 0.; if (s > .002) { float j = h(u*vec2(917.,653.)+time)*.9; for (int i=0;i<10;i++) { float q = (float(i)+j)/10.; vec2 p = c+d*(1.-s*q); p.x = clamp(p.x,lo+.001,hi-.001); float g = 1.-q*.45; col += texture2D(t,p).rgb*g; w += g; } col /= w; } else col = texture2D(t,u).rgb;
+        vec3 col = vec3(0.); float w = 0.; if (s > .002) { float j = h(u*vec2(917.,653.)+time)*.9; for (int i=0;i<12;i++) { float q = (float(i)+j)/12.; vec2 p = c+d*(1.-s*q); p.x = clamp(p.x,lo+.001,hi-.001); float g = 1.-q*.45; col += texture2D(t,p).rgb*g; w += g; } col /= w; } else col = texture2D(t,u).rgb;
         col += texture2D(b,u).rgb*.55; col *= ex*tint; col = aces(col); float l = dot(col,vec3(.3,.59,.11)); col = mix(vec3(l),col,.97); col = mix(col,col*col*(3.-2.*col),.22); col *= 1.-.30*smoothstep(.55,1.15,length(vec2((u.x-(lo+hi)*.5)*sx,(u.y-.5)))*1.25); col = max(col,vec3(0.)); col += (h(u*731.+time)-.5)*.02*sqrt(col+.002); col = max(col,vec3(0.)); gl_FragColor = vec4(col,1.);
         #include <colorspace_fragment>
       }`);
@@ -1548,7 +1584,7 @@ async function initView(){
   const bumpT = () => tx('bump',() => tex(256,256,(c,w,h) => { c.fillStyle = '#808080'; c.fillRect(0,0,w,h); speck(c,w,h,16000,['#8a8a8a','#767676','#929292','#6e6e6e'],2); },true,false));
   const WALLT = {cape:plaster, lisbon:plaster, sf:boards, jiufen:bricks}, M_ = {}, stdM = (k, p, l) => { const id = k+(low ? 'L' : 'H'); if (M_[id]) return M_[id]; const m = low ? new T.MeshLambertMaterial(l || Object.fromEntries(Object.entries(p).filter(([n]) => ['color','map','vertexColors','side','alphaTest','emissive','transparent','opacity','depthWrite'].includes(n)))) : new T.MeshStandardMaterial(p); if (!low && envNow) { m.envMap = envNow; m.envMapIntensity = (p.envMapIntensity ?? 1)*th.env; } return M_[id] = m; };
   const mWall = () => stdM('wall'+theme,{map:WALLT[theme](), roughness:.94, bumpMap:bumpT(), bumpScale:.6}), mTile = () => stdM('tile',{map:tiles(), roughness:.35}), mTrim = () => stdM('trim',{vertexColors:true, roughness:.78}), mGlass = () => stdM('glass',{color:th.dusk ? '#3a2c22' : '#1c2730', roughness:.12, metalness:.2, envMapIntensity:1.7}), mLit = () => M_.lit ||= new T.MeshBasicMaterial({vertexColors:true}), mPaint = () => stdM('paint',{vertexColors:true, roughness:.28, metalness:.35, envMapIntensity:1.2}), mCarGl = () => stdM('cargl',{color:'#0d1218', roughness:.08, metalness:.4, envMapIntensity:1.6}), mMetal = () => stdM('metal',{color:'#c3c8ce', roughness:.3, metalness:.9});
-  const leafT = () => tx('leaf',() => tex(256,256,(c,w,h) => { c.clearRect(0,0,w,h); for (let i=0;i<260;i++) { const a = Math.random()*6.28, r = Math.sqrt(Math.random())*108, x = w/2+Math.cos(a)*r, y = h/2+Math.sin(a)*r, v = Math.random(); c.fillStyle = `hsl(${82+v*34},${36+v*20}%,${20+v*28}%)`; c.save(); c.translate(x,y); c.rotate(Math.random()*6.28); c.beginPath(); c.ellipse(0,0,13,5.5,0,0,7); c.fill(); c.restore(); } })), mLeaf = () => stdM('leaf',{map:leafT(), alphaTest:.45, side:T.DoubleSide, roughness:.9, vertexColors:true});
+  const leafT = () => tx('leaf',() => tex(256,256,(c,w,h) => { c.clearRect(0,0,w,h); for (let i=0;i<260;i++) { const a = Math.random()*6.28, r = Math.sqrt(Math.random())*108, x = w/2+Math.cos(a)*r, y = h/2+Math.sin(a)*r, v = Math.random(); c.fillStyle = `hsl(${82+v*34},${36+v*20}%,${20+v*28}%)`; c.save(); c.translate(x,y); c.rotate(Math.random()*6.28); c.beginPath(); c.ellipse(0,0,13,5.5,0,0,7); c.fill(); c.restore(); } })), mLeaf = () => { const m = stdM('leaf',{map:leafT(), alphaTest:.45, side:T.DoubleSide, roughness:.9, vertexColors:true}); if (!m.userData.soft) { m.userData.soft = 1; m.onBeforeCompile = q => { q.fragmentShader = q.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); }; } return m; };
   function foliage(n, rx, ry, seed){ const l = []; for (let i=0;i<n;i++) { const a = hash(i,seed)*6.28, u = hash(i,seed+1)*2-1, r = .55+hash(i,seed+2)*.45, s = Math.sqrt(1-u*u), x = Math.cos(a)*s*rx*r, y = u*ry*r, z = Math.sin(a)*s*rx*r, g0 = plane(rx*.95,rx*.95); g0.applyMatrix4(at(x,y,z,hash(i,seed+3)*3,a,hash(i,seed+4)*6)); const N = g0.attributes.normal, d = Math.hypot(x,y,z)||1; for (let j=0;j<N.count;j++) N.setXYZ(j,x/d,y/d*.8+.45,z/d); const v = .62+.38*(y/ry*.5+.5)+hash(i,seed+5)*.12; l.push([g0,new T.Color(v,v,v)]); } return merge(l); }
 
   /* --- 房子：先決定樓層和門窗，再用小零件拼出窗框、門、欄杆、屋簷 --- */
@@ -1607,7 +1643,7 @@ async function initView(){
     else if (kind === 'van') { l.push([loft([[-L2,.8,.4,.8,4],[-L2+.2,.96,.28,1.1,5],[-1.5,1,.26,1.3,6],[-1,1,.26,2.05,6],[2,1,.26,2.1,7],[L2,.97,.32,2.04,7]]),color]); gl = merge([[box(1.8,.80,.05),'#111820',at(0,1.66,-1.255,-.59,0,0)],[box(2.03,.5,1.3),'#111820',at(0,1.62,-.5)],[box(1.6,.6,.05),'#111820',at(0,1.6,L2+.005)]]); ax = [-1.55,1.5]; }
     else if (kind === 'bus') { l.push([loft([[-L2,1.12,.4,2.9,8],[-L2+.15,1.24,.34,3.1,9],[0,1.25,.34,3.15,10],[L2-.15,1.24,.34,3.1,9],[L2,1.14,.4,2.95,8]]),color],[box(2.53,.24,L2*2-.4),'#f4f4f2',at(0,1.2,0)]); gl = merge([[box(2.54,.9,L2*2-1.2),'#111820',at(0,2.12,.1)],[box(2.2,1.3,.05),'#111820',at(0,2.1,-L2-.01)],[box(2,.8,.05),'#111820',at(0,2.3,L2+.01)]]); ax = [-3.2,2.9]; r = .46; }
     else { l.push([loft([[-L2,1.05,.5,2.5,6],[-L2+.2,1.2,.42,2.75,8],[-L2+1.9,1.2,.42,2.8,8],[-L2+2,1.18,.5,2.7,8]]),color],[box(2.46,2.65,6.6),'#f1f2f4',at(0,2.2,L2-3.3)],[box(2.48,.32,6.62),color,at(0,1.5,L2-3.3)],[box(1.6,.3,8.4),D,at(0,.62,.2)]); gl = merge([[box(2.1,.85,.06),'#111820',at(0,2.05,-L2-.005)],[box(2.43,.7,.9),'#111820',at(0,2.05,-L2+.9)]]); ax = [-L2+1.1,2.9]; r = .48; }
-    for (const z of ax) for (const s of [-1,1]) l.push([cyl(r+.07,r+.07,.2,16),D,at(s*(w-.08),r,z,0,0,PI/2)]); for (const s of [-1,1]) { li.push([box(.3,.16,.05),'#fff8dc',at(s*w*.7,.66,-L2-.01)]); br.push([box(.24,.22,.05),'#ff2a1a',at(s*w*.78,kind === 'sedan' ? .74 : .95,L2+.015)]); } li.push([box(.5,.14,.02),'#e9edf2',at(0,.55,L2+.03)]); return {body:merge(l), glass:gl, light:merge(li), brake:merge(br), wheel:wheelGeo(r), ax, wx:w-.12, r, zr:L2};
+    for (const z of ax) for (const s of [-1,1]) l.push([cyl(r+.07,r+.07,.2,16),D,at(s*(w-.08),r,z,0,0,PI/2)]); for (const s of [-1,1]) { li.push([box(.3,.14,.10),'#fff8dc',at(s*w*(kind === 'sedan' ? .56 : .66),.66,-L2+.045)]); br.push([box(.24,.22,.05),'#ff2a1a',at(s*w*.78,kind === 'sedan' ? .74 : .95,L2+.015)]); } li.push([box(.5,.14,.02),'#e9edf2',at(0,.55,L2+.03)]); return {body:merge(l), glass:gl, light:merge(li), brake:merge(br), wheel:wheelGeo(r), ax, wx:w-.12, r, zr:L2};
   }
   const carKit = {}, kit = (kind,color) => carKit[kind+color] ||= (() => { const g0 = lorry(kind,color), l = [[g0.body,'#fff']]; for (const z of g0.ax) for (const s of [-1,1]) l.push([g0.wheel.clone(),'#fff',at(s*g0.wx,g0.r,z)]); const hw = TRAFFIC[kind].w/2; for (const s of [-1,1]) { l.push([box(.16,.12,.2),color,at(s*(hw+.06),kind === 'van' ? 1.35 : .98,-(kind === 'van' ? 1.35 : .75))]); for (const z of kind === 'van' ? [-.7,.9] : [-.45,.55]) l.push([box(.02,.035,.16),'#2b2e33',at(s*(hw-.005),kind === 'van' ? 1.12 : .82,z)],[box(.008,.7,.012),'#22252a',at(s*(hw+.002),kind === 'van' ? 1 : .62,z-.5)]); } l.push([box(hw*1.86,.13,.12),'#26292e',at(0,.42,-g0.zr+.02)],[box(hw*1.86,.13,.12),'#26292e',at(0,.42,g0.zr)],[box(hw*1.0,.12,.05),'#15181c',at(0,.64,-g0.zr+.02)]); return {body:merge(l), glass:g0.glass, light:merge([[g0.light,'#fff'],[g0.brake,'#fff']])}; })();
   const PARK = [['sedan','#8d9298'],['sedan','#2b3a58'],['sedan','#e6e4de'],['sedan','#7e2a2a'],['sedan','#5d6b58'],['sedan','#c9a94e']], PARKV = [['van','#f1f1ee'],['van','#f1f1ee'],['van','#2f5f8a'],['van','#e9e3d2'],['van','#b8bcc0'],['van','#f1f1ee']];
@@ -1937,7 +1973,7 @@ function skeleton(q){
     const p = PS[i] || PS[0], k = cs[i], W0 = innerWidth, H0 = innerHeight, asp = W0*w/H0, narrow = asp < 1.2; let c = p.car; camera.aspect = asp; const u = clamp(c.v/L.v,0,1.5);
     if (menu) { const show = state === 'pick' && /^car/.test(flow[step]||''); if (flow[step] === 'car2' && PS[1]) c = PS[1].car; if (state === 'over') { spot(c.s+3.6,c.x+Math.sin(t*.3)*1.4,1.5,a4); spot(c.s,c.x-1.3,.9,b4); } else if (show) { const a = t*.5; spot(c.s+Math.cos(a)*2.9,c.x+Math.sin(a)*2.9,1.15,a4); spot(c.s,c.x,.25,b4); } else { spot(c.s-4.3,c.x*.6+Math.sin(t*.2)*.6+.4,1.9,a4); spot(c.s+7,c.x*.5-(PS.length > 1 ? 1.1 : 1.8),1.1,b4); } camera.position.set(a4[0],a4[1],a4[2]); look.set(b4[0],b4[1],b4[2]); camera.fov = show ? 44 : 54; camera.up.set(0,1,0); camera.lookAt(look); k.y = null; k.bl = 0; }
     else { k.x += (c.x-k.x)*Math.min(1,dt*6.5); const fin = c.fin ? sm((clock-c.fin)/2.2) : 0, back = mix(narrow ? 4.5 : 3.9,2.9,fin)+c.boost*.35, up = mix(narrow ? 2.15 : 1.95,1.35,fin)-c.boost*.22; k.sh = c.shake = Math.max(0,(c.shake||0)-dt*2.4); const r = Math.max(k.sh,u*.10+c.boost*.10)*.035, an = fin*2.5; k.yy += ((c.y+(c.rampY||0))*.55-k.yy)*Math.min(1,dt*7);
-      spot(c.s-back*Math.cos(an),k.x*.9+Math.sin(an)*back,up+k.yy,a4); spot(c.s+mix(6.5,0,fin),k.x*.72+c.vx*.10,mix(1.02,.95,fin)+k.yy*.9,b4); const y = a4[1]; k.y = k.y === null || Math.abs(k.y-y) > 4 ? y : k.y+(y-k.y)*Math.min(1,dt*16); camera.position.set(a4[0]+Math.sin(t*47)*r,k.y+Math.sin(t*53)*r,a4[2]); look.set(b4[0],b4[1],b4[2]); k.f += ((narrow ? 66 : 57)+u*9+c.boost*9-k.f)*Math.min(1,dt*3.5); camera.fov = k.f; camera.up.set(0,1,0); camera.lookAt(look); camera.rotateZ(-c.st*.045); k.bl += ((state === 'play' && !fin ? clamp((u-.72)*.13+c.boost*.13,0,.24) : 0)-k.bl)*Math.min(1,dt*4); }
+      spot(c.s-back*Math.cos(an),k.x*.9+Math.sin(an)*back,up+k.yy,a4); spot(c.s+mix(6.5,0,fin),k.x*.72+c.vx*.10,mix(1.02,.95,fin)+k.yy*.9,b4); const y = a4[1]; k.y = k.y === null || Math.abs(k.y-y) > 4 ? y : k.y+(y-k.y)*Math.min(1,dt*16); camera.position.set(a4[0]+Math.sin(t*47)*r,k.y+Math.sin(t*53)*r,a4[2]); look.set(b4[0],b4[1],b4[2]); k.f += ((narrow ? 66 : 57)+u*9+c.boost*9-k.f)*Math.min(1,dt*3.5); camera.fov = k.f; camera.up.set(0,1,0); camera.lookAt(look); camera.rotateZ(-c.st*.045); k.bl += ((state === 'play' && !fin ? clamp((u-.78)*.10+c.boost*.10,0,.165) : 0)-k.bl)*Math.min(1,dt*4); }
     if (window.CAMO) { spot(c.s+CAMO[0][0],CAMO[0][1],CAMO[0][2],a4); spot(c.s+CAMO[1][0],CAMO[1][1],CAMO[1][2],b4); camera.position.set(a4[0],a4[1],a4[2]); camera.lookAt(b4[0],b4[1],b4[2]); camera.fov = CAMO[2]; }
     camera.updateProjectionMatrix(); const cp = camera.position; sky.position.copy(cp); far[theme].position.copy(cp); spot(c.s+7,c.x*.5,0,b4); sun.target.position.set(b4[0],b4[1],b4[2]); sun.position.set(b4[0]+th.dir[0]*62,b4[1]+th.dir[1]*62,b4[2]+th.dir[2]*62);
     const vd = scene.fog.far+10, s0 = c.s; for (const q of chunks) q.g.visible = q.b > s0-10 && q.a < s0+vd; cars.forEach((o,j) => { const m = movers[j]; if (o.traffic && m) m.q.visible = o.s > s0-9 && o.s < s0+Math.min(vd,300); });
@@ -1959,6 +1995,13 @@ function skeleton(q){
 findVoice(); try { speechSynthesis.onvoiceschanged = findVoice; } catch {}
 setVoice(voiceOn); $('voice').onchange = e => { setVoice(e.target.checked); if (voiceOn) talk('領航員準備好了', 2); }; setVcmd(stored('race-vcmd') === 'on'); $('vcmd').onchange = e => setVcmd(e.target.checked);
 reset(); padLabel(); $('camBtn').focus();
+/* ===== 遊戲大廳 =====
+   從大廳開進來時，網址的 ?hall 會帶大廳的位置，選單就多一個「換遊戲」；帶 cam 就直接開攝影機 */
+const HALL = new URLSearchParams(location.search), HALL_URL = (() => { try { const u = new URL(HALL.get('hall') || '', location.href); return HALL.get('hall') && u.protocol === location.protocol && u.host === location.host ? u.href.split(/[?#]/)[0] : ''; } catch { return ''; } })();
+const goHome = () => { try { saveOpts(); } catch {} location.href = HALL_URL + (mode === 'cam' ? '?cam' : ''); };
+function homeItem(){ return HALL_URL ? [{label:'換遊戲', fn:goHome}] : []; }
+if (HALL_URL) { $('homeBtn').hidden = false; $('homeBtn').onclick = goHome; }
+if (HALL.has('cam')) setTimeout(() => { if (state === 'menu') startCamera(); }, 300);
 requestAnimationFrame(loop);
 document.querySelector(`input[name=quality][value="${qSet}"]`).checked = true; $('qBtn').textContent = qLabel(); side(); $('qBtn').onclick = () => { cycleQuality(); side(); }; applyQuality();
 </script>
