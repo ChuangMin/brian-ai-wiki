@@ -172,7 +172,7 @@ fieldset label span{white-space:nowrap}
   <p id="text">從認識火箭開始，一路起飛、訓練、探險，最後保護太空站。<br>雙手像握方向盤一樣，就能開太空船。</p>
   <div id="opts"><fieldset><legend>玩家</legend><label><input type="radio" name="num" value="1" checked><span>單人</span></label><label><input type="radio" name="num" value="2"><span>雙人</span></label><input id="name" type="text" maxlength="8" placeholder="輸入名字" aria-label="玩家名字" autocomplete="off"><input id="name2" type="text" maxlength="8" placeholder="右邊的人" aria-label="右邊玩家的名字" autocomplete="off" hidden></fieldset><fieldset><legend>任務</legend><div class="wrap"><label><input type="radio" name="kind" value="full" checked><span>完整任務</span></label><label><input type="radio" name="kind" value="skip"><span>跳過訓練</span></label><label><input type="radio" name="kind" value="launch"><span>起飛</span></label><label><input type="radio" name="kind" value="train"><span>飛行訓練</span></label><label><input type="radio" name="kind" value="explore"><span>太空探險</span></label><label><input type="radio" name="kind" value="battle"><span>太空對戰</span></label></div></fieldset><fieldset><legend>火箭</legend><div class="wrap"><label><input type="radio" name="rocket" value="heavy" checked><span>重型火箭</span></label><label><input type="radio" name="rocket" value="reuse"><span>可回收火箭</span></label></div></fieldset><fieldset><legend>難度</legend><div class="wrap"><label><input type="radio" name="level" value="easy" checked><span>初級</span></label><label><input type="radio" name="level" value="mid"><span>中級</span></label><label><input type="radio" name="level" value="hard"><span>高級</span></label></div></fieldset></div>
   <div id="buttons"><button id="camBtn">用攝影機玩</button><button id="keyBtn" class="alt">用鍵盤玩</button><button id="padBtn" class="alt">連接手把</button><button id="qBtn" class="alt">畫質：自動</button><button id="homeBtn" hidden>回大廳</button></div>
-<div id="ver">太空船第 4 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
+<div id="ver">太空船第 5 版，按「畫質」可切換：自動、高、中、低、極簡</div></div><div id="card">
   <div id="tabs"><button data-tab="moves">動作</button><button data-tab="board">排行榜</button><button data-tab="log">紀錄</button><button data-tab="set">設定</button></div>
   <div id="moves"></div><div id="more" hidden></div><div id="board" hidden></div><div id="log" hidden></div>
   <div id="set" hidden><h2>畫質</h2><div class="q">
@@ -190,7 +190,7 @@ fieldset label span{white-space:nowrap}
 
 <script type="module">
 /* ===== 可以自己調整的設定 ===== */
-const META = {"id": "space", "ver": 4, "title": "體感太空船", "key": "space", "intro": "從認識火箭開始，一路起飛、訓練、探險，最後保護太空站。<br>雙手像握方向盤一樣，就能開太空船。", "theme": "space", "untimed": true, "human": false, "ui": true, "slot": ["kind", "level"], "hudDuo": ["stage"], "opts": {"kind": {"full": ["完整任務", "四關連著玩，約 10 分鐘"], "skip": ["跳過訓練", "起飛後直接探險、對戰，約 8 分鐘"], "launch": ["起飛", "認識火箭，飛進太空"], "train": ["飛行訓練", "拿到太空駕駛執照"], "explore": ["太空探險", "拜訪月球和行星"], "battle": ["太空對戰", "擋下搗蛋機器人"]}, "rocket": {"heavy": ["重型火箭", "兩支助推火箭一起推"], "reuse": ["可回收火箭", "第一節會飛回來降落"]}, "level": {"easy": ["初級", "會自動瞄準發射，慢慢飛"], "mid": ["中級", "飛快一點，多一些任務"], "hard": ["高級", "行星最多，對手最強"]}}, "names": {"kind": "任務", "rocket": "火箭"}, "lead": {"kind": {"q": "要出哪個任務？"}}, "hud": [["stage", "現在"], ["go", "進度"], ["sh", "護盾"]], "count": "雙手握好方向盤", "moves": [["怎麼開"], ["左手高、右手低", "往右飛"], ["右手高、左手低", "往左飛"], ["雙手一起往上、往下", "往上、往下飛"], ["舉高一隻手", "回答、按按鈕、發射飛彈"], ["得分"], ["穿過光環、撿到能量星", 20], ["答對一題", 100], ["找到行星的祕密", 50], ["打中搗蛋機器人", 30], ["撞到東西", "護盾少一格"]], "how": "雙手放在胸前，像<b>握著方向盤</b>。往哪邊轉就往哪邊飛，雙手抬高是往上飛。<br>要回答或按按鈕時，<b>把一隻手舉高</b>。坐著也可以玩。", "keyHelp": "方向鍵開船，空白鍵發射，Enter 按按鈕（雙人左邊 A D W S、F、G，右邊方向鍵、/、.）", "padHelp": "搖桿開船，扳機發射，A 按按鈕和發射飛彈，回答用搖桿往左或往右", "songs": ["晨光", "藍色閃電", "破紀錄", "火力全開"], "steps": ["num", "name", "name2", "kind", "rocket", "level"]};
+const META = {"id": "space", "ver": 5, "title": "體感太空船", "key": "space", "intro": "從認識火箭開始，一路起飛、訓練、探險，最後保護太空站。<br>雙手像握方向盤一樣，就能開太空船。", "theme": "space", "untimed": true, "human": false, "ui": true, "slot": ["kind", "level"], "hudDuo": ["stage"], "opts": {"kind": {"full": ["完整任務", "四關連著玩，約 10 分鐘"], "skip": ["跳過訓練", "起飛後直接探險、對戰，約 8 分鐘"], "launch": ["起飛", "認識火箭，飛進太空"], "train": ["飛行訓練", "拿到太空駕駛執照"], "explore": ["太空探險", "拜訪月球和行星"], "battle": ["太空對戰", "擋下搗蛋機器人"]}, "rocket": {"heavy": ["重型火箭", "兩支助推火箭一起推"], "reuse": ["可回收火箭", "第一節會飛回來降落"]}, "level": {"easy": ["初級", "會自動瞄準發射，慢慢飛"], "mid": ["中級", "飛快一點，多一些任務"], "hard": ["高級", "行星最多，對手最強"]}}, "names": {"kind": "任務", "rocket": "火箭"}, "lead": {"kind": {"q": "要出哪個任務？"}}, "hud": [["stage", "現在"], ["go", "進度"], ["sh", "護盾"]], "count": "雙手握好方向盤", "moves": [["怎麼開"], ["左手高、右手低", "往右飛"], ["右手高、左手低", "往左飛"], ["雙手一起往上、往下", "往上、往下飛"], ["舉高一隻手", "回答、按按鈕、發射飛彈"], ["得分"], ["穿過光環、撿到能量星", 20], ["答對一題", 100], ["找到行星的祕密", 50], ["打中搗蛋機器人", 30], ["撞到東西", "護盾少一格"]], "how": "雙手放在胸前，像<b>握著方向盤</b>。往哪邊轉就往哪邊飛，雙手抬高是往上飛。<br>要回答或按按鈕時，<b>把一隻手舉高</b>。坐著也可以玩。", "keyHelp": "方向鍵開船，空白鍵發射，Enter 按按鈕（雙人左邊 A D W S、F、G，右邊方向鍵、/、.）", "padHelp": "搖桿開船，扳機發射，A 按按鈕和發射飛彈，回答用搖桿往左或往右", "songs": ["晨光", "藍色閃電", "破紀錄", "火力全開"], "steps": ["num", "name", "name2", "kind", "rocket", "level"]};
 const CONFIG = {
   turn: .75,         // 兩手高低差多少（肩寬）就轉到底，越小越靈敏
   rest: -.55,        // 雙手握方向盤時的高度（肩寬，肩膀是 0）
@@ -495,7 +495,7 @@ const QUALITY = {
 const STEPS = ['high','mid','low','simple'], store = (k,v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } }, stored = k => { try { return localStorage.getItem(k); } catch { return null; } };
 let qSet = 'auto', qNow = 'high', fps = 0, qAvg = 16, qCount = 0, qTime = 0;
 if (stored('ski-quality') in QUALITY) qSet = qNow = stored('ski-quality');
-else if (stored('ski-quality-auto') in QUALITY) qNow = stored('ski-quality-auto');        // 自動：從上次適合的畫質開始
+else if (stored('ski-quality-auto2') in QUALITY) qNow = stored('ski-quality-auto2');        // 自動：從上次適合的畫質開始
 
 /* ===== 狀態 ===== */
 let state = 'menu', mode = 'key', stateT = 0, clock = 0;
@@ -970,8 +970,8 @@ function toCount(){
   store('ski-players', JSON.stringify(players)); saveOpts(); const two = duo(), again = state === 'over'; for (const i of two ? [0,1] : [0]) { const q = padOf(i); if (q && mode === 'key') handOf[i] = q.side === 'L' ? 0 : 1; if (q) PADS.center(q); } reset();
   if (!two && mode === 'cam') { if (again && ptr) { bodies[0] = ptr; seen[0] = performance.now(); } refs = [null,null]; locked = !!bodies[0]; }     // 單人：舉手開始的這個人就是玩家，之後只跟著他
   if (two && mode === 'cam' && bodies[0] && bodies[1] && !locked) { refs = [null,null]; locked = true; }
-  if (mode === 'key') { const q = padOf(0), t = q ? (q.ringOn && META.ringHelp) || (!q.gen && META.plainHelp) || META.padHelp : META.keyHelp; if (t) toast(t, 7000); }
-  if (mode === 'cam') cam.style.display = 'block'; clearText(); setState('count'); setPoses(); $('panel').hidden = true; $('split').hidden = !two; $('ui').hidden = !META.ui;
+  if (mode === 'key') { const q = padOf(0), t = q ? (q.ringOn && META.ringHelp) || (!q.gen && META.plainHelp) || META.padHelp : two && META.keyHelp2 || META.keyHelp; if (t) toast(t, 7000); }
+  if (mode === 'cam') cam.style.display = 'block'; clearText(); setState('count'); setPoses(); $('panel').hidden = true; $('split').hidden = !two || !!META.shared; $('ui').hidden = !META.ui;
   $('hud').hidden = false; $('hud').className = two ? 'duo' : ''; $('hud2').hidden = !two; $('timeBox').hidden = !!META.untimed; for (const [k] of META.hud) $('h_'+k).parentElement.hidden = two && !META.hudDuo?.includes(k);
   $('who0').textContent = two ? nameOf(0) : '分數'; $('who1').textContent = nameOf(1); $('score').textContent = $('score2').textContent = 0; $('time').textContent = total; showHud(); RULES.onCount?.();
 }
@@ -1243,7 +1243,7 @@ let last = performance.now();
 function applyQuality(){
   if (!view && !viewBusy && !viewFailed) {
     viewBusy = true;
-    initView().then(v => { view = v; v.setQ(QUALITY[qNow]); }).catch(e => { console.warn('3D 畫面無法使用', e); viewFailed = true; }).finally(() => { viewBusy = false; applyQuality(); });
+    initView().then(async v => { v.setQ(QUALITY[qNow]); await Promise.race([v.warm().catch(() => {}), new Promise(r => setTimeout(r,12000))]); view = v; }).catch(e => { console.warn('3D 畫面無法使用', e); viewFailed = true; }).finally(() => { viewBusy = false; applyQuality(); });
     return;
   }
   $('gl').hidden = !view; $('game').hidden = !!view; if (view) view.setQ(QUALITY[qNow]);
@@ -1253,17 +1253,20 @@ function applyQuality(){
 function draw(){ const w = cv.width = innerWidth, h = cv.height = innerHeight; g.fillStyle = '#10263f'; g.fillRect(0,0,w,h); g.fillStyle = '#bcd3e6'; g.textAlign = 'center'; g.font = `700 ${h*.04}px sans-serif`; if (state !== 'menu') g.fillText(viewFailed ? '3D 畫面載入失敗：請確認有連上網路，並用新版 Chrome 或 Edge' : '正在準備畫面…', w/2, h*.9); }
 const qLabel = () => '畫質：' + (qSet === 'auto' ? '自動' : QUALITY[qSet].name);
 function setQuality(q){
-  qSet = q; qNow = q === 'auto' ? 'high' : q; store('ski-quality', q); if (q === 'auto') store('ski-quality-auto', 'high');
+  qSet = q; qNow = q === 'auto' ? 'high' : q; store('ski-quality', q); if (q === 'auto') store('ski-quality-auto2', 'high');
   document.querySelector(`input[name=quality][value="${q}"]`).checked = true; $('qBtn').textContent = qLabel(); applyQuality();
 }
 const cycleQuality = () => { const l = ['auto', ...STEPS]; setQuality(l[(l.indexOf(qSet)+1)%l.length]); };
-// 自動：連續幾秒跑不順，就降一級
+/* 自動畫質：連續幾秒「大部分」的畫面都跑不順才降一級；偶爾停頓（準備 3D、換場景）不算。很順的時候會自己升回來 */
+let qWait = 2500, qSlow = 0, qStall = 0, qFast = 0, qUps = 0, qUpAt = -1e9;
 function watchSpeed(ms, active){
-  if (!active || asleep || ms > 1500 || document.hidden) { qCount = qTime = 0; return; }
-  qAvg += (ms - qAvg) * (ms > 60 ? .15 : .04); qCount++; qTime += ms; fps = 1000/qAvg;
-  if (qSet !== 'auto' || viewBusy || qTime < 3000 || qCount < 8 || qAvg < 40 || !view) return;
-  const i = STEPS.indexOf(qNow); if (i >= STEPS.length-1) return;
-  qNow = STEPS[Math.min(STEPS.length-1, i + (qAvg > 130 ? 2 : 1))]; store('ski-quality-auto', qNow); applyQuality(); toast('電腦有點吃力，畫質改為「' + QUALITY[qNow].name + '」');
+  const clear = () => { qCount = qTime = qSlow = 0; }; if (!active || asleep || document.hidden || viewBusy || !view) { clear(); qWait = Math.max(qWait,1500); return; }
+  if (ms > 220 && ++qStall < 10) { clear(); qWait = Math.max(qWait,1200); return; } if (ms <= 220) qStall = Math.max(0,qStall-.1);
+  qAvg += (ms - qAvg) * .06; fps = 1000/qAvg; if (qWait > 0) { qWait -= ms; return; }
+  qCount++; qTime += ms; if (ms > 40) qSlow++; if (qTime < 4000 || qCount < 8) return;
+  const avg = qTime/qCount, slow = qSlow/qCount > .6, i = STEPS.indexOf(qNow), go = (j, t) => { qNow = STEPS[j]; store('ski-quality-auto2', qNow); applyQuality(); qWait = 3000; toast(t + QUALITY[qNow].name + '」'); }; clear(); if (qSet !== 'auto') return;
+  if (slow && i < STEPS.length-1) { qFast = 0; if (performance.now()-qUpAt < 60000) qUps = 9; go(Math.min(STEPS.length-1, i + (avg > 130 ? 2 : 1)), '電腦有點吃力，畫質改為「'); }
+  else if (avg < 21 && i > 0 && qUps < 3) { if (++qFast >= 2) { qFast = 0; qUps++; qUpAt = performance.now(); go(i-1, '跑得很順，畫質升為「'); } } else qFast = 0;
 }
 // 省資源：比賽和選擇時最多約 60 張，選單 30 張；太久沒人動就休息
 let lastUse = 0, asleep = false;
@@ -1828,7 +1831,7 @@ async function initView(){
   const coreM = hot('#ff4a6a',2.4), core = mesh(sph(2.5,36,24),coreM,mum,0,0,2.4,false), lid = mesh(KIT.merge([0,1,2,3,4,5].map(i => G2(box(2.5,1.1,.35),i%2 ? '#6b5a98' : '#7f6cb0',Math.cos(i*1.047)*1.45,Math.sin(i*1.047)*1.45,0,0,0,i*1.047+Math.PI/2))),paintM({metalness:.5}),mum,0,0,4.7), turG = KIT.merge([G2(cyl(1.1,1.35,.9,20),P2,0,0,-.3,Math.PI/2),G2(sph(.95,22,16),'#8a3a5a',0,0,.3),G2(cyl(.26,.30,1.9,14),YL,0,0,1.4,Math.PI/2)]), turs = pool(turG,botM(),5), beamM = new T.ShaderMaterial({transparent:true,depthWrite:false,fog:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{tm:du.time,k:{value:0}},vertexShader:'varying vec2 u; varying vec3 n,v; void main(){ u=uv; vec4 q=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=normalize(-q.xyz); gl_Position=projectionMatrix*q; }',fragmentShader:'varying vec2 u; varying vec3 n,v; uniform float tm,k; void main(){ float f=pow(abs(dot(normalize(n),v)),1.2); float s=.75+.25*sin(u.y*60.-tm*40.); gl_FragColor=vec4(mix(vec3(1.,.12,.25),vec3(1.,.7,.8),f*k*.7)*f*f*s*k*.55,1.); }'}), beamO = new T.Mesh(new T.CylinderGeometry(6.2,4.6,64,40,1,true).rotateX(Math.PI/2).translate(0,0,-30),beamM); beamO.frustumCulled = false; beamO.renderOrder = 7; scene.add(beamO);
   const toy = new T.Group(); scene.add(toy); { mesh(KIT.merge([G2(sph(.085,22,16),'#ffd24a',0,0,0,0,0,0,V(1,.95,.9)),G2(sph(.065,20,14),'#ffd24a',0,.115,0),...[-1,1].flatMap(s => [G2(sph(.026,12,10),'#ffb02e',s*.05,.17,0),G2(sph(.030,12,10),'#ffd24a',s*.09,.02,.01,0,0,0,V(1.5,.8,.8)),G2(sph(.034,12,10),'#ffb02e',s*.05,-.085,.02),G2(sph(.009,8,8),'#222',s*.024,.128,.058)]),G2(sph(.016,10,8),'#fff2c8',0,.108,.062)]),paintM({roughness:.95,metalness:0,hk:0}),toy,0,0,0,false); } const pen = mesh(KIT.merge([G2(cyl(.011,.011,.17,10),'#4fd6ff'),G2(new T.ConeGeometry(.011,.03,10),'#222',0,-.10,0,Math.PI)]),paintM({roughness:.4,hk:0}),scene,0,0,0,false);
   const ret = spr(ringT,{color:'#59e0ff'}), ret2 = spr(ringT,{color:'#ffffff'}), poiS = spr(ringT,{color:'#ffc83d'});
-  const WORLD = [ship,RK.heavy.rocket,RK.reuse.rocket,seaQ,padQ,lane,stn,mum,beamO,toy,pen,planet,moon2,ring6,...pits]; GV.hide = () => [ship,RK.heavy.rocket,RK.reuse.rocket,seaQ,padQ,lane,stn,mum,beamO,toy,pen,planet,moon2,...pits,smoke.m,fire.m]; GV.speed = () => 0;
+  const WORLD = [ship,RK.heavy.rocket,RK.reuse.rocket,seaQ,padQ,lane,stn,mum,beamO,toy,pen,planet,moon2,ring6,...pits]; GV.hide = () => [ship,RK.heavy.rocket,RK.reuse.rocket,seaQ,padQ,lane,stn,mum,beamO,toy,pen,planet,moon2,...pits,smoke.m,fire.m]; GV.speed = 0; GV.textures = () => Object.values(baked); GV.warm = () => { const u = planet.b.material.uniforms; if (!u.t.value) planet.set('earth'); };
   GV.env = e => { for (const m of [shipM,glassM,...RK.heavy.segM,...RK.reuse.segM]) { m.envMap = e; m.envMapIntensity = .85; m.needsUpdate = true; } glassM.envMapIntensity = 1.3; };
   GV.quality = q => { const on = q.fx > .3; for (const m of detL) if (!!m.defines.DET !== on) { if (on) m.defines.DET = 1; else delete m.defines.DET; m.needsUpdate = true; } starM.uniforms.px.value = Math.max(1,innerHeight*R.getPixelRatio()/900); };
   const puffs = []; let puffN = 0, pid = 0, shake = 0;
@@ -1899,7 +1902,7 @@ async function initView(){
   function envFor(k){ if (Q.fx < .5) return; if (!envRT[k]) { pmrem ||= new T.PMREMGenerator(R); const hid = [...(GV.hide?.() || []), ...actors.map(a => a.q)], v = hid.map(o => o.visible); hid.forEach(o => o.visible = false); scene.position.y = -1.3; scene.updateMatrixWorld(true); envRT[k] = pmrem.fromScene(scene,.03,.1,400); scene.position.y = 0; hid.forEach((o,i) => o.visible = v[i]); } envNow = envRT[k].texture; for (const a of actors) a.man?.env(envNow); GV.env?.(envNow); }
   let fr = 0;
   function render(dt){
-    const t = G.time.value += dt, k = RULES.sky?.() || (pick('scene') in THEMES ? pick('scene') : META.theme); if (k !== theme) setTheme(k); if (!PS.length) return; const menu = state !== 'play' && state !== 'count', two = PS.length > 1 && !menu; fr++;
+    const t = G.time.value += dt, k = RULES.sky?.() || (pick('scene') in THEMES ? pick('scene') : META.theme); if (k !== theme) setTheme(k); if (!PS.length) return; const menu = state !== 'play' && state !== 'count', two = PS.length > 1 && !menu && !META.shared; fr++;
     const cr = envs[theme].userData; if (cr.crowd && Q.fx > .5 && fr%2 === 0) cr.crowd.tick(t,heat,fr>>1); if (cr.scr && !cr.scr.done) { cr.scr.done = 1; cr.scr.material = new T.MeshBasicMaterial({map:tex(512,192,(c,w,h) => { c.fillStyle = '#0b1b4a'; c.fillRect(0,0,w,h); c.fillStyle = '#ffd23d'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 84px '+FONT; c.fillText(META.title.replace('體感',''),w/2,h/2); })}); }
     for (const q of fx) q.tick(dt); GV.step?.(dt,t,menu); R.setScissorTest(true); if (post.on) post.begin();
     for (const p of two ? PS : [PS[0]]) { const x0 = two ? p.i*.5 : 0, w = two ? .5 : 1, W0 = innerWidth, H0 = innerHeight; camera.aspect = W0*w/H0; fx.forEach((q,i) => q.m.visible = i === p.i); GV.frame(p,dt,t,camera,menu,camera.aspect);
@@ -1911,7 +1914,9 @@ async function initView(){
   function setQ(q){ Q = q; post.set(q.fx >= .5); size(); G.lq.value = q.fx < .5 || th?.clear ? 1 : 0; for (const a of actors) a.man?.level(q); if (theme) envFor(theme); sun.castShadow = !!q.shadow; for (const a of actors) a.blob.material.opacity = q.shadow ? .3 : .75; if (q.shadow && sun.shadow.mapSize.x !== q.shadow) { sun.shadow.mapSize.set(q.shadow,q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; } GV.quality?.(q); }
   function free(){ canvas.removeEventListener('webglcontextlost', lost); removeEventListener('resize', size); for (const a of actors) { a.man?.free(); a.man = null; } for (const x of Object.values(envRT)) x.dispose(); pmrem?.dispose(); scene.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { m.map?.dispose(); m.dispose(); } }); sun.shadow.map?.dispose(); post.free(); R.dispose(); R.forceContextLoss(); const c = canvas.cloneNode(false); c.hidden = true; canvas.replaceWith(c); }
   setQ(QUALITY[qNow]); setTheme(pick('scene') in THEMES ? pick('scene') : META.theme); render(.016); await Promise.all(actors.filter(a => a.want && window.HUMAN).map(a => a.busyP).filter(Boolean));
-  return {render, burst:(p,kind) => GV.burst?.(p,kind), setQ, free, R, camera, scene, GV, get busy(){ return actors.some(a => a.busy); }};
+  /* 先把所有材質準備好（不擋住畫面），開始玩的時候才不會停頓 */
+  async function warm(){ const k0 = theme, ks = Object.keys(BUILD).filter(k => k in THEMES); for (const k of ks.length <= 2 ? ks : [k0]) { setTheme(k); GV.warm?.(); for (const t of GV.textures?.() || []) if (t.image) R.initTexture(t); if (post.on) post.begin(); const p = R.compileAsync(scene,camera); R.setRenderTarget(null); await p; } setTheme(k0); }
+  return {warm, render, burst:(p,kind) => GV.burst?.(p,kind), setQ, free, R, camera, scene, GV, get busy(){ return actors.some(a => a.busy); }};
 }
 reset(); panel(META.title, META.intro, true); $('camBtn').focus(); padLabel(); requestAnimationFrame(loop);
 document.querySelector(`input[name=quality][value="${qSet}"]`).checked = true; $('qBtn').textContent = qLabel(); side(); $('qBtn').onclick = () => { cycleQuality(); side(); }; applyQuality();
