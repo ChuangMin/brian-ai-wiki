@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>落日琴鍵</title>
+<meta name="claude:search" content="A four-lane falling-tile piano rhythm game in Traditional Chinese, played by touch or with the D F J K keys. Children or adults tap and hold tiles to built-in nursery rhymes, original pop tracks in rock, disco, hip-hop, Latin, city pop, ballad, EDM, reggae, country, soul and R&amp;B styles and classical tunes or import their own MP3 or WAV, such as an AI-generated song, and the page builds the tiles from its beats. Illustrated sunset sea backdrop, stars, combos, three speeds and a no-fail practice mode. Also known as a piano tiles or 鋼琴方塊 game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&display=swap">
+<style>
+:root{--ink:#10263f;--paper:#fff6e6;--coral:#f2603f;--sea:#0f6b78;--lemon:#ffe45c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{color-scheme:light;background:#ff8a62;color:var(--ink);font:500 16px/1.5 "Chiron GoRound TC","PingFang TC","Noto Sans TC",sans-serif;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;min-height:44px;border-radius:12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="遊戲畫面"></canvas>
+
+<style>
+#menu{position:fixed;inset:0;overflow-y:auto;padding:clamp(20px,5vh,56px) 16px 24px;display:flex;flex-direction:column;align-items:center}
+#menu>*{width:min(100%,560px)}
+h1{margin:0;font-size:clamp(40px,11vw,60px);line-height:1.05;font-weight:900}
+#menu>p{margin:8px 0 clamp(70px,15vh,150px);font-weight:700}
+#sheet{background:var(--paper);border-radius:22px;padding:16px;box-shadow:0 8px 0 #10263f33}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button{flex:1;background:#f3e0c3;font-weight:700}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#cat button{padding:0 4px}
+#songs{list-style:none;margin:0;padding:0}
+#songs li{display:flex;gap:6px;border-top:2px solid #f3e0c3}
+#songs .none{padding:16px 4px}
+#songs .go{flex:1;display:flex;align-items:center;gap:12px;background:none;text-align:start;padding:10px 4px;border-radius:0}
+#songs .go::before{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:var(--coral)}
+#songs .go i{flex:none;margin-inline-start:-37px;width:0;height:0;border:8px solid transparent;border-left:13px solid #fff;border-right:0;margin-inline-end:11px}
+#songs b{display:block;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+#songs small{font-size:14px;color:#4d5a68}
+#songs em{margin-inline-start:auto;font-style:normal;font-weight:700;white-space:nowrap;color:var(--sea)}
+#songs .del{background:none;color:#8a4a38;font-size:14px;padding:0 8px}
+#add{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;background:var(--coral);color:#fff;font-weight:900;font-size:18px;cursor:pointer;text-shadow:0 1px 2px #7a200a66}
+#add:focus-within{outline:3px solid var(--ink)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#msg{margin:8px 0;font-size:14px;min-height:21px}
+#sheet label.r{display:block;font-size:14px}
+#sheet input[type=range]{width:100%;height:36px;accent-color:var(--sea)}
+</style>
+<main id="menu">
+  <h1>落日琴鍵</h1>
+  <p>方塊碰到亮線時點下去，長方塊要按住。</p>
+  <section id="sheet">
+    <div class="seg" id="diff" role="group" aria-label="速度"><button data-v="0">慢</button><button data-v="1">中</button><button data-v="2">快</button></div>
+    <div class="seg" id="mode" role="group" aria-label="模式"><button data-v="0">練習，不會失敗</button><button data-v="1">挑戰，5 顆心</button></div>
+    <label id="add"><input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a">匯入音樂（Suno 的 MP3 也可以）</label>
+    <p id="msg" role="status">歌曲只存在這台裝置的瀏覽器裡，不會上傳。</p>
+    <div class="seg" id="cat" role="group" aria-label="歌曲分類"><button data-v="4">熱門</button><button data-v="0">流行</button><button data-v="1">兒歌</button><button data-v="2">古典</button><button data-v="3">我的</button></div>
+    <ul id="songs"></ul>
+    <label class="r" for="off">同步微調：<span id="offv">0</span> 毫秒（用藍牙喇叭、聲音慢半拍時往右）</label>
+    <input type="range" id="off" min="-200" max="400" step="10" value="0">
+  </section>
+</main>
+
+<style>
+#pause{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+#pause::before{content:"";width:14px;height:18px;border:solid var(--ink);border-width:0 5px}
+.pop{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#10263f80}
+.pop>div{width:min(100%,360px);background:var(--paper);border-radius:22px;padding:24px;text-align:center}
+.pop h2{margin:0 0 8px;font-size:32px;line-height:1.1;font-weight:900}
+.pop button{width:100%;margin-top:10px;font-weight:700;background:#f3e0c3;min-height:50px}
+.pop .main{background:var(--ink);color:#fff}
+#score{font-size:56px;font-weight:900;line-height:1.1}
+#stars svg{width:56px;height:56px}
+#stat{margin:4px 0 8px}
+</style>
+<button id="pause" aria-label="暫停" hidden></button>
+<div class="pop" id="pp" hidden><div><h2>暫停中</h2><button class="main" id="resume">繼續</button><button class="again">重新開始</button><button class="home">回選單</button></div></div>
+<div class="pop" id="res" hidden><div><h2 id="rt"></h2><div id="stars"></div><div id="score"></div><p id="stat"></p><button class="main again">再玩一次</button><button class="home">換一首</button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), cv=$('cv'), g=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FONT='"Chiron GoRound TC","PingFang TC","Noto Sans TC",sans-serif';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sunset-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sunset-'+k,JSON.stringify(v))}catch{}}};
+const cfg={diff:store.get('diff',0),mode:store.get('mode',0),off:store.get('off',0)};
+const best=store.get('best',{});
+// 每種速度：判定寬度(秒)、落下速度(畫面高/秒)、內建曲速度、匯入曲最短間隔(秒)
+const LV=[{w:.27,v:.4,tempo:.78,gap:.55},{w:.2,v:.54,tempo:1,gap:.36},{w:.16,v:.7,tempo:1.25,gap:.23}];
+
+/* ---------- 內建曲目 ---------- */
+const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const midi=s=>NOTE[s[0]]+(s.includes('#')?1:0)+12*(+s.at(-1)+1);
+const parse=str=>{let t=0;return str.trim().split(/\s+/).map(x=>{const[p,d=1]=x.split(':'),n={b:t,d:+d,m:midi(p)};t+=+d;return n})};
+const CH={C:[48,52,55],F:[53,57,60],G:[43,55,59],Am:[45,57,60],E:[40,56,59],Em:[40,55,59],Dm:[50,57,65],FM7:[41,57,60,64],Em7:[40,55,59,62],Dm7:[50,57,60,65],CM7:[48,55,59,64]};
+const tw1='C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 ',tw2='G4 G4 F4 F4 E4 E4 D4:2 ';
+const od1='E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2 ',od2='E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2 ',od3='D4 D4 E4 C4 D4 E4:.5 F4:.5 E4 C4 D4 E4:.5 F4:.5 E4 D4 C4 D4 G3:2 ';
+const elA='E5 D#5 E5 B4 D5 C5 A4:3 C4 E4 A4 ',el='E5 D#5 '+elA+'B4:3 E4 G#4 B4 C5:3 E4 E5 D#5 '+elA+'B4:3 E4 C5 B4 A4:3 ';
+const elise=el+'B4 C5 D5 E5:3 G4 F5 E5 D5:3 F4 E5 D5 C5:3 E4 D5 C5 B4:3 E4 E5 E4 E5 D#5 E5 D#5 E5 D#5 '+elA+'B4:3 E4 C5 B4 A4:6';
+const G16='C C C C G G C C C C C C G G C C',KID=[
+ {id:'tiger',name:'兩隻老虎',by:'兒歌',u:.56,cl:2,n:'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2',c:'C C C C C C C C C C C C G C G C'},
+ {id:'bee',name:'小蜜蜂',by:'兒歌',u:.5,cl:2,n:'G4 E4 E4:2 F4 D4 D4:2 C4 D4 E4 F4 G4 G4 G4:2 G4 E4 E4:2 F4 D4 D4:2 C4 E4 G4 G4 C4:4 D4 D4 D4 D4 D4 E4 F4:2 E4 E4 E4 E4 E4 F4 G4:2 G4 E4 E4:2 F4 D4 D4:2 C4 E4 G4 G4 C4:4',c:'C C G G C C C C C C G G C C C C G G G G C C C C C C G G C C C C'},
+ {id:'lamb',name:'瑪莉有隻小綿羊',by:'兒歌',u:.5,cl:2,n:'E4 D4 C4 D4 E4 E4 E4:2 D4 D4 D4:2 E4 G4 G4:2 E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4:4',c:G16},
+ {id:'bday',name:'生日快樂',by:'兒歌',u:.62,cl:3,c0:1,n:'G4:.5 G4:.5 A4 G4 C5 B4:2 G4:.5 G4:.5 A4 G4 D5 C5:2 G4:.5 G4:.5 G5 E5 C5 B4 A4 F5:.5 F5:.5 E5 C5 D5 C5:3',c:'C G G C C F G C'},
+ {id:'london',name:'倫敦鐵橋',by:'兒歌',u:.52,cl:2,n:'G4:1.5 A4:.5 G4 F4 E4 F4 G4:2 D4 E4 F4:2 E4 F4 G4:2 G4:1.5 A4:.5 G4 F4 E4 F4 G4:2 D4:2 G4:2 E4 C4:3',c:G16},
+ {id:'bells',name:'聖誕鈴聲',by:'兒歌',u:.46,cl:2,n:'E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 E4 D4 D4 E4 D4:2 G4:2 E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 G4 G4 F4 D4 C4:4',c:'C C C C C C C C F F C C G G G G C C C C C C C C F F C C G G C C'}
+].map(k=>({...k,notes:parse(k.n),ch:k.c.split(' '),c0:k.c0||0}));
+const tc='C C F C F C G C ',oc2='C C G G C C G C ';
+function train(){ // 原創電子曲
+  let s=20;const r=()=>(s=(s*16807)%2147483647)/2147483647,sc=[69,72,74,76,79,81,84],out=[];let k=3;
+  const rh=[[1,1,1,1],[1.5,.5,1,1],[1,.5,.5,2],[1,1,2]];
+  for(let bar=0;bar<24;bar++){let t=bar*4;for(const d of rh[bar%8==7?3:Math.floor(r()*3)]){k=Math.max(0,Math.min(6,k+Math.floor(r()*5)-2));out.push({b:t,d,m:sc[k]});t+=d}}
+  return out}
+// 原創流行風：第一小節是鼓的前奏
+const sA='E4 G4 G4 A4 G4:2 D4:2 E4 E4 A4 G4 F4:4 E4 G4 G4 A4 B4:2 G4:2 C5 B4 A4 G4 A4:4 ',sB='A4 A4 C5 A4 B4 B4 D5:2 C5:1.5 B4:.5 G4 E4 A4:4 A4 A4 C5 A4 B4 D5 B4:2 C5:2 G4:2 C5:4 ';
+const kA='A4:.5 A4:.5 C5 A4 G4 A4:2 F4:2 G4:.5 G4:.5 C5 G4 E4 D4:4 A4:.5 A4:.5 C5 D5 E5 C5:2 A4:2 G4:.5 G4:.5 E5 D5 C5 B4:4 ',kB='E5 E5 D5 C5 A4 C5 C5:2 E5 E5 D5 C5 D5 G4 G4:2 E5 E5 D5 C5 F5 E5 C5:2 E5 D5 C5 G4 B4:2 G4:2 ';
+const nA='A4 C5 A4 F4 B4:2 G4:2 G4 B4 G4 E4 A4:4 A4 C5 D5 C5 B4 A4 G4:2 E4 G4 E4 D4 C4:4 ',nB='C5:1.5 D5:.5 C5 A4 D5:2 B4:2 E5:1.5 D5:.5 B4 G4 C5:4 C5:1.5 D5:.5 C5 A4 D5 E5 D5 B4 C5 G4 E4 G4 C5:4 ';
+const ax='Am F C G ',POP=[
+ {id:'summer',name:'夏天出發',by:'青春流行',u:.54,n:sA+sB+sB,c:'C G Am F C G Am F '+'F G C Am F G C C '.repeat(2)},
+ {id:'stage',name:'星星舞台',by:'偶像舞曲',u:.46,n:kA+kB+kA+kB+'A4:4',c:ax.repeat(8)+'Am'},
+ {id:'night',name:'晚風散步',by:'輕慢流行',u:.6,n:nA+nB+nB,c:'F G Em Am F G C C '.repeat(3)}
+].map(k=>({...k,pop:1,cl:4,c0:0,notes:parse(k.n).map(n=>({...n,b:n.b+4})),ch:['-',...k.c.trim().split(' ')]}));
+// 曲風：每小節 16 格，x=根音 5=五度 o=高八度
+const STY={
+ rock:{lead:'rock',k:'x.....x.x.x.....',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.',b:'x.x.x.x.x.x.x.x.',c:'x.....x.x.....x.',ci:'gtr',cl:.3,cv:.06},
+ disco:{lead:'pluck',k:'x...x...x...x...',s:'....x.......x...',h:'..x...x...x...x.',b:'x.o.x.o.x.o.x.o.',c:'..x..x....x..x..',ci:'pluck',cl:.14,cv:.07},
+ hiphop:{lead:'bell',k:'x......x..x.....',s:'....x.......x...',h:'x.xxx.x.x.xxx.x.',b:'x......x..x.....',c:'x.......x.......',ci:'ep',cl:1.7,cv:.07,sw:.35},
+ latin:{lead:'brass',k:'x...x...x...x...',s:'...x..x....x..x.',h:'x.x.x.x.x.x.x.x.',b:'x.....x.5...x...',c:'x..x..x.x..x..x.',ci:'pluck',cl:.18,cv:.06},
+ city:{lead:'ep',k:'x.....x...x.....',s:'....x.......x...',h:'x.xxx.xxx.xxx.xx',b:'x..x..o.x..x.5o.',c:'x.....x...x.....',ci:'ep',cl:.9,cv:.075},
+ ballad:{lead:'piano',k:'x.........x.....',s:'........x.......',h:'x...x...x...x...',b:'x.......5.......',c:'',arp:1},
+ edm:{lead:'super',k:'x...x...x...x...',s:'....x.......x...',h:'..x...x...x...x.',b:'..x...x...x...x.',c:'..x...x...x...x.',ci:'super',cl:.35,cv:.045},
+ reggae:{lead:'organ',k:'........x.......',s:'........x.......',h:'x.x.x.x.x.x.x.x.',b:'x.....x.5...x...',c:'....x.......x...',ci:'organ',cl:.2,cv:.09}};
+Object.assign(STY,{
+ country:{lead:'ac',k:'x.......x.......',s:'....x.......x...',h:'x.xxx.xxx.xxx.xx',b:'x.......5.......',c:'....x.x.....x.x.',ci:'ac',cl:.3,cv:.08},
+ soul:{lead:'ep',k:'x......x..x.....',s:'....x.......x...',h:'x.xxx.xxx.xxx.xx',b:'x.....x.5..o....',c:'x.....x.....x...',ci:'organ',cl:.5,cv:.045,sw:.33},
+ funk:{lead:'brass',k:'x..x..x...x..x..',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.',b:'x..x..o.x..x.o5.',c:'..x..x....x..x..',ci:'pluck',cl:.12,cv:.07},
+ synth:{lead:'super',k:'x...x...x...x...',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.',b:'x.x.x.x.x.x.x.x.',c:'x.....x.....x...',ci:'pluck',cl:.3,cv:.05},
+ rnb:{lead:'bell',k:'x.....x...x.....',s:'....x.......x...',h:'x.x.x.xxx.x.xxxx',b:'x.........x...5.',c:'x...............',ci:'ep',cl:3.4,cv:.07,sw:.3},
+ indie:{lead:'rock',k:'x.......x.x.....',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.',b:'x.x.x.x.x.x.x.x.',c:'x.x.x.x.x.x.x.x.',ci:'ac',cl:.25,cv:.05},
+ idol:{lead:'super',k:'x...x...x..xx...',s:'....x.......x..x',h:'..x...x...x...x.',b:'x..x..x.x..x..o.',c:'x..x..x...x..x..',ci:'super',cl:.25,cv:.04},
+ afro:{lead:'pluck',k:'x...x...x...x...',s:'...x...x..x...x.',h:'x.xxx.xxx.xxx.xx',b:'..x...x.x...5...',c:'x.....x...x.....',ci:'ep',cl:.5,cv:.07},
+ snow:{lead:'bell',k:'x.......x.......',s:'....x.......x...',h:'x..xx..xx..xx..x',b:'x...5...o...5...',c:'....x.......x...',ci:'ep',cl:.5,cv:.08,sw:.33}});
+// 參考近年排行榜常見曲風寫的原創曲，旋律不取自任何歌曲
+const HOT=[
+ {id:'country',name:'公路盡頭',by:'鄉村流行',u:.55,tr:2,f:'ABB',
+  A:'E4 G4 G4:.5 A4:.5 G4 A4:1.5 G4:.5 F4:2 E4 G4 C5 G4 D5:4 E5 D5 C5 G4 A4:1.5 C5:.5 A4:2 B4 A4 G4 D4 C4:4',a:'C F C G C F G C',
+  B:'C5:2 A4 C5 E5:1.5 D5:.5 C5:2 D5 B4 G4 B4 C5:4 C5 C5 D5 C5 E5 G4 C5:2 D5 E5 D5 B4 C5:4',b:'F C G Am F C G C'},
+ {id:'soul',name:'星期天的早餐',by:'新靈魂樂',u:.6,tr:3,f:'ABB',
+  A:'C5 A4 C5:.5 D5:.5 C5 B4:2 G4:2 A4 F4 A4 C5 B4:2 G4 E4 C5 A4 E5 C5 D5 B4 G4 B4 A4:2 C5 B4 A4:4',a:'FM7 Em7 Dm7 CM7 FM7 Em7 Am Am',
+  B:'E5:1.5 C5:.5 A4:2 D5:1.5 B4:.5 G4:2 F4 A4 D5 C5 G4:4 A4 C5 E5 F5 E5 D5 B4 G4 C5 B4 A4 G4 A4:4',b:'FM7 Em7 Dm7 CM7 FM7 Em7 Am Am'},
+ {id:'funk',name:'亮皮鞋',by:'復古放克',u:.52,tr:-1,f:'ABB',
+  A:'A4 A4:.5 G4:.5 A4 C5 A4 E4 A4:2 D5 D5:.5 C5:.5 D5 F5 D5 A4 D5:2 C5 C5:.5 D5:.5 C5 A4 B4 D5 G5 D5 E5:1.5 D5:.5 C5 A4 B4:4',a:'Am Am Dm Dm F G Am E',
+  B:'F5:2 E5 C5 D5:1.5 E5:.5 D5 B4 B4 D5 E5 B4 C5:2 A4:2 A4 C5 F5 C5 D5:1.5 B4:.5 G4:2 G#4 B4 E5 D5 A4:4',b:'F G Em Am F G E Am'},
+ {id:'synth',name:'玻璃舞鞋',by:'合成器流行',u:.48,tr:1,f:'ABAB',
+  A:'E5:.5 E5:.5 E5 D5 C5 A4:2 C5:2 G4:.5 G4:.5 C5 D5 E5 D5:4 E5:.5 E5:.5 E5 G5 E5 F5 E5 C5:2 E5 D5 C5 G4 B4:4',a:'Am F C G Am F C G',
+  B:'A5:1.5 G5:.5 F5 C5 D5 G5 D5:2 E5 C5 D5 E5 G4:2 C5:2 F5:1.5 E5:.5 D5 C5 B4 D5 G5 F5 E5:2 D5:2 C5:4',b:'F G Am C F G C C'},
+ {id:'rnb',name:'雨停以後',by:'節奏藍調',u:.72,tr:-2,f:'ABB',
+  A:'A4:1.5 C5:.5 D5:2 B4:1.5 G4:.5 E4:2 A4 C5:.5 B4:.5 A4 E4 A4:4 C5:1.5 D5:.5 E5:2 D5 B4 G4:2 F4 A4 C5 A4 B4:4',a:'Dm7 Em7 Am Am FM7 Em7 Dm7 E',
+  B:'E5 E5:.5 D5:.5 C5 A4 B4:2 D5:2 C5 C5:.5 B4:.5 A4 G4 E4:4 A4 C5 E5 C5 D5 B4 G4 B4 G#4:2 B4:2 A4:4',b:'FM7 Em7 Am Am FM7 Em7 E Am'},
+ {id:'indie',name:'舊球鞋',by:'獨立搖滾',u:.5,tr:-1,f:'ABAB',
+  A:'G4 G4 C5 E5 D5:1.5 B4:.5 G4:2 A4 A4 C5 F5 E5:2 C5:2 G4 C5 E5 G5 E5:1.5 D5:.5 B4:2 C5 A4 F4 A4 B4:4',a:'C Em F FM7 C Em F G',
+  B:'C5 C5:.5 C5:.5 B4 A4 C5:2 F5:2 E5 E5:.5 E5:.5 D5 C5 D5:4 E5 C5 A4 C5 F5 E5 C5 A4 D5 B4 G4 D5 C5:4',b:'Am F C G Am F G C'},
+ {id:'idol',name:'一起發光',by:'韓系動感',u:.47,tr:3,f:'ABAB',
+  A:'A4:.5 C5:.5 F5 E5 C5 D5:2 B4:2 G4:.5 B4:.5 E5 D5 B4 C5:4 A4:.5 C5:.5 F5 E5 F5 G5:2 D5:2 E5 D5 C5 G4 C5:4',a:'F G Em Am F G C C',
+  B:'C5 F5 A5 F5 G5:1.5 F5:.5 D5:2 E5 G5 E5 B4 C5 E5 A5:2 F5 A5 F5 C5 D5 G5 B4 D5 E5:1.5 D5:.5 C5 G4 C5:4',b:'F G Em Am F G C C'},
+ {id:'afro',name:'月光沙灘',by:'非洲節拍',u:.58,tr:0,f:'ABB',
+  A:'A4:1.5 C5:1.5 A4 B4:1.5 D5:1.5 B4 C5:1.5 A4:1.5 F4 G4:4 A4:1.5 C5:1.5 E5 D5:1.5 B4:1.5 G4 A4 C5 F5 C5 D5:4',a:'Am G F G Am G F G',
+  B:'E5 C5:.5 C5:.5 A4 C5 D5 B4:.5 B4:.5 G4 B4 C5 A4:.5 A4:.5 F4 A4 B4:2 G4:2 E5 C5:.5 C5:.5 A4 C5 D5 B4:.5 B4:.5 G4 B4 G#4 B4 E5 D5 A4:4',b:'Am G F G Am G E Am'},
+ {id:'snow',name:'雪夜鈴鐺',by:'冬季節慶',u:.5,tr:0,f:'ABB',
+  A:'G4 C5 E5 C5 A4:2 C5:2 F4 A4 C5 A4 G4:4 G4 C5 E5 G5 E5:2 C5:2 D5 C5 A4 C5 B4:4',a:'C Am F G C Am Dm G',
+  B:'C5 C5 D5 C5 B4 D5 G5:2 E5 E5 D5 B4 C5:2 A4:2 F5 E5 D5 A4 B4 D5 F5 D5 E5:1.5 D5:.5 C5:2 C5:4',b:'F G Em Am Dm G C C'}
+].map(k=>({...k,hot:1}));
+const MIX=[...HOT,
+ {id:'rock',name:'衝吧少年',by:'搖滾',u:.44,tr:2,f:'ABAB',
+  A:'G4:.5 G4:.5 C5 C5 E5 D5 C5 G4:2 A4:.5 A4:.5 C5 C5 F5 E5 D5 D5:2 G4:.5 G4:.5 C5 C5 E5 D5 C5 G4:2 F5 E5 D5 C5 D5:4',a:'C C F G C C F G',
+  B:'F5:1.5 F5:.5 E5 D5 D5:2 G4:2 E5:1.5 E5:.5 D5 C5 C5:2 A4:2 A4 C5 D5 F5 E5 D5 B4 D5 C5:4 G4 G4 C5:2',b:'F G C Am F G C C'},
+ {id:'disco',name:'迪斯可週末',by:'迪斯可',u:.5,tr:0,f:'ABAB',
+  A:'A4 A4:.5 C5:.5 E5 C5 D5 D5:.5 F5:.5 D5:2 B4 B4:.5 D5:.5 G5 D5 E5:4 F5 F5:.5 E5:.5 D5 C5 D5 C5 A4:2 G#4 G#4:.5 B4:.5 D5 B4 E5:4',a:'Am Dm G C F Dm E E',
+  B:'E5:2 D5 C5 D5:2 A4:2 D5:2 C5 B4 C5:2 G4:2 A4 C5 F5 E5 D5 F5 D5:2 E5 D5 B4 G#4 A4:4',b:'Am Dm G C F Dm E Am'},
+ {id:'hiphop',name:'街角節拍',by:'嘻哈',u:.64,tr:-2,f:'ABB',
+  A:'A4:.5 A4:.5 E4 A4 C5 C5:.5 A4:.5 F4 A4:2 D5:.5 D5:.5 A4 D5 F5 E5 B4 G#4:2 A4:.5 A4:.5 E4 A4 C5 C5:.5 A4:.5 F4 A4:2 D5:.5 D5:.5 F5 D5 A4 B4:2 G#4:2',a:'Am F Dm E Am F Dm E',
+  B:'C5 B4 A4 E4 F4 A4 C5:2 D5 C5 A4 F4 E4 G#4 B4:2 C5 B4 A4 E4 F4 A4 C5:2 B4 G#4 E4 B4 A4:4',b:'Am F Dm E Am F E Am'},
+ {id:'latin',name:'熱帶舞步',by:'拉丁',u:.6,tr:1,f:'ABB',
+  A:'A4:1.5 C5:1.5 B4 A4:2 F4:2 G4:1.5 C5:1.5 D5 B4:4 A4:1.5 C5:1.5 E5 F5:2 C5:2 E5:1.5 D5:1.5 C5 D5:4',a:'Am F C G Am F C G',
+  B:'E5 E5:.5 E5:.5 D5 C5 C5:1.5 A4:1.5 C5 E5 E5:.5 E5:.5 D5 C5 D5:1.5 B4:1.5 G4 E5 E5:.5 E5:.5 D5 C5 C5:1.5 A4:1.5 C5 D5 C5 B4 G4 A4:4',b:'Am F C G Am F G Am'},
+ {id:'city',name:'霓虹海風',by:'城市流行',u:.54,tr:3,f:'ABB',
+  A:'A4:1.5 C5:.5 E5:2 D5 B4 G4:2 F4 A4 C5 D5 B4:4 A4:1.5 C5:.5 F5:2 E5 D5 B4 G#4 A4 B4 C5 E5 A4:4',a:'FM7 Em7 Dm7 CM7 FM7 E Am Am',
+  B:'C5 C5:.5 D5:.5 E5 C5 D5:1.5 B4:.5 G4:2 A4 A4:.5 B4:.5 C5 A4 G4:4 C5 D5 E5 F5 E5:2 B4:2 C5 B4 A4 E4 A4:4',b:'FM7 Em7 Dm7 CM7 FM7 E Am Am'},
+ {id:'ballad',name:'星光下的信',by:'抒情',u:.7,tr:-1,f:'ABB',
+  A:'E5:2 D5 C5 B4:2 D5:2 C5:2 B4 A4 G4:4 A4:2 C5 F5 E5:2 C5:2 D5 E5 F5 D5 D5:4',a:'C G Am Em F C Dm G',
+  B:'G4 C5 E5:2 D5:2 B4:2 A4 C5 E5:2 B4:2 G4:2 F5 E5 D5 C5 E5:2 G4:2 D5 E5 D5 B4 C5:4',b:'C G Am Em F C G C'},
+ {id:'edm',name:'電光跑道',by:'電音',u:.46,tr:0,f:'ABAB',
+  A:'C5 C5:.5 C5:.5 A4 C5 D5 D5:.5 D5:.5 B4 D5 E5 E5:.5 E5:.5 C5 E5 G5:2 E5:2 C5 C5:.5 C5:.5 A4 C5 D5 D5:.5 D5:.5 B4 D5 E5 D5 C5 B4 A4:4',a:'F G Am C F G Am Am',
+  B:'F5:1.5 E5:1.5 C5 D5:1.5 C5:1.5 B4 C5:1.5 B4:1.5 A4 G4:4 A4 C5 F5 A5 G5 D5 B4 D5 E5 C5 A4 C5 A4:4',b:'F G Am C F G Am Am'},
+ {id:'reggae',name:'椰子樹下',by:'雷鬼',u:.66,tr:2,f:'ABB',
+  A:'E4 G4 G4:2 A4 G4 F4:2 D4 G4 B4 G4 E4:4 E4 G4 C5:2 A4 C5 A4:2 G4 F4 E4 D4 C4:4',a:'C F G C C F G C',
+  B:'C5:1.5 A4:1.5 F4 G4:4 A4 A4 C5 A4 G4 B4 D5:2 E5 D5 C5 G4 A4 C5 A4:2 B4 A4 G4 B4 C5:4',b:'F C F G C F G C'}
+].map(k=>({...k,a:undefined,sty:STY[k.id],cl:4,c0:0,notes:parse([...k.f].map(x=>k[x]).join(' ')).map(n=>({...n,b:n.b+4,m:n.m+k.tr})),ch:['-',...[...k.f].map(x=>k[x.toLowerCase()]).join(' ').split(' ')]}));
+const SONGS=[...POP,...MIX,...KID,
+ {id:'twinkle',name:'小星星',by:'兒歌',u:.6,notes:parse(tw1+tw2+tw2+tw1),ch:(tc+'C F C G C F C G '+tc).trim().split(' '),cl:2,c0:0},
+ {id:'ode',name:'快樂頌',by:'貝多芬',u:.5,notes:parse(od1+od2+od3+od2),ch:('C C G G C C C G '+oc2+'G C G C G C G G '+oc2).trim().split(' '),cl:2,c0:0},
+ {id:'elise',name:'給愛麗絲',by:'貝多芬，簡化版',u:.3,notes:parse(elise),ch:'- Am E Am - Am E Am C G Am E - - Am E Am'.split(' '),cl:6,c0:2},
+ {id:'train',name:'海岸列車',by:'輕電子',u:.48,notes:train(),ch:Array(6).fill(['Am','F','C','G']).flat(),cl:4,c0:0,drum:1}];
+
+function laneOf(prev,dir){let l=prev+(dir||(prev%2?-1:1));if(l>3)l=2;if(l<0)l=1;return l}
+function buildSong(s,lv){
+  const u=s.u/LV[lv].tempo;let lane=1,pm=0;
+  const notes=s.notes.map((n,i)=>{const dir=i?Math.sign(n.m-pm):0;const jump=Math.abs(n.m-pm)>7&&i?2:1;lane=laneOf(lane,dir);if(jump==2&&lane>0&&lane<3)lane=dir>0?3:0;pm=n.m;
+    const len=n.d*u;return{t:n.b*u,lane,m:n.m,len,hold:len>=.8?len*.72:0}});
+  for(let i=1;i<notes.length;i++)if(notes[i].lane==notes[i-1].lane&&notes[i-1].hold)notes[i].lane=(notes[i].lane+1)%4;
+  const bg=[];
+  if(s.sty)s.ch.forEach((c,i)=>{const y=s.sty,q=u/4,at=(x,o)=>bg.push({t:i*4*u+(x+(x%2?y.sw||0:0))*q,...o}),low=m=>{m+=s.tr;return m>47?m-12:m};
+    for(let x=0;x<16;x++){if(y.k[x]=='x')at(x,{k:'kick'});if(y.s[x]=='x')at(x,{k:'snare'});if(y.h[x]=='x')at(x,{k:'hat'});
+      if(c=='-')continue;const R=CH[c][0],b=y.b[x];
+      if(b!='.')at(x,{k:'sub',m:low(R)+(b=='5'?7:b=='o'?12:0),d:(y.b.slice(x+1).search(/[^.]/)+1||16-x)*q*.85});
+      if(y.c[x]=='x')CH[c].slice(1).forEach(m=>at(x,{k:'ins',n:y.ci,m:m+s.tr,d:y.cl*u,v:y.cv}));
+      if(y.arp&&x%2==0){const a=[R,CH[c][1],CH[c][2],CH[c][1]+12];at(x,{k:'bass',m:a[[0,1,2,3,2,1,2,1][x/2]]+s.tr,d:u*1.2})}}});
+  else if(s.pop)s.ch.forEach((c,i)=>{const at=(b,k,m,d)=>bg.push({t:(i*4+b)*u,k,m,d:d*u});
+    [0,2,2.5].forEach(b=>at(b,'kick'));[1,3].forEach(b=>at(b,'snare'));for(let b=0;b<4;b+=.5)at(b,'hat');
+    if(c=='-')return;CH[c].forEach((m,j)=>at(0,'pad',j?m:m+12,3.9));[0,.5,1.5,2,2.5,3.5].forEach(b=>at(b,'sub',CH[c][0]>47?CH[c][0]-12:CH[c][0],.45))});
+  else s.ch.forEach((c,i)=>{if(c=='-')return;const t=(s.c0+i*s.cl)*u,step=s.cl*u/ (s.cl==2?2:s.cl%3==0?3:4);
+    const c3=CH[c],seq=s.cl==2?[0,2]:s.cl%3==0?[0,1,2]:[0,2,1,2];seq.forEach((k,j)=>bg.push({t:t+j*step,m:c3[k],d:step*1.6,k:'bass'}))});
+  const L=notes.at(-1),end=L.t+L.len;
+  if(s.drum)for(let b=0;b*u<end;b+=.5)bg.push({t:b*u,k:b%1?'hat':b%2?'snare':'kick'});
+  bg.sort((a,b)=>a.t-b.t);
+  return{notes,bg,end}}
+
+/* ---------- 音效 ---------- */
+let ac,out,noise;
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});noise=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}ac.resume();return ac}
+function bus(){out?.disconnect();out=ac.createGain();out.gain.value=.7;const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination)}
+function piano(m,t,d,vol){const f=440*2**((m-69)/12),e=ac.createGain(),lp=ac.createBiquadFilter();t=Math.max(t,ac.currentTime);d=Math.max(.5,d*1.3);
+  lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(9000,f*8),t);lp.frequency.exponentialRampToValueAtTime(f*2,t+d);
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.004);e.gain.exponentialRampToValueAtTime(vol*.35,t+.18);e.gain.exponentialRampToValueAtTime(.0008,t+d);
+  lp.connect(e);e.connect(out);
+  [[1,'triangle',1],[2.001,'sine',.35],[3.003,'sine',.12]].forEach(([k,ty,a])=>{const o=ac.createOscillator(),q=ac.createGain();o.type=ty;o.frequency.value=f*k;q.gain.value=a;o.connect(q);q.connect(lp);o.start(t);o.stop(t+d+.02)})}
+function synth(k,m,t,d){t=Math.max(t,ac.currentTime);const f=440*2**((m-69)/12),e=ac.createGain(),lp=ac.createBiquadFilter(),pad=k=='pad',sub=k=='sub',v=pad?.05:sub?.2:.2,a=pad?.12:.006;
+  if(!pad&&!sub)d=Math.max(.35,d);
+  lp.type='lowpass';lp.Q.value=sub?1:2;lp.frequency.setValueAtTime(pad?1100:sub?500:5200,t);lp.frequency.exponentialRampToValueAtTime(pad?700:sub?160:1500,t+d);
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+a);e.gain.setValueAtTime(v,t+Math.max(a,d*.55));e.gain.linearRampToValueAtTime(0,t+d);lp.connect(e);e.connect(out);
+  for(const c of sub?[0]:[-7,7]){const o=ac.createOscillator();o.type=sub?'triangle':'sawtooth';o.frequency.value=f;o.detune.value=c;o.connect(lp);o.start(t);o.stop(t+d+.02)}}
+// 音色：波形[倍頻,種類,音量,微調]、濾波起訖、音量、是否持續
+const INS={ac:{w:[[1,'triangle',.9,0],[2,'sawtooth',.16,4],[3,'triangle',.14,0]],c:[5200,900],v:.34},pluck:{w:[[1,'square',.5,0],[1,'sawtooth',.4,6]],c:[4200,900],v:.24},bell:{w:[[1,'sine',1,0],[3,'sine',.25,0],[5.4,'sine',.1,0]],c:[8000,5000],v:.3},organ:{w:[[1,'sine',1,0],[2,'sine',.5,0],[3,'sine',.3,0]],c:[5000,5000],v:.24,hold:1},
+ rock:{w:[[1,'sawtooth',.6,-5],[1,'square',.4,5],[.5,'sawtooth',.3,0]],c:[3600,2200],v:.22,hold:1},gtr:{w:[[1,'sawtooth',1,-6],[.5,'sawtooth',.8,6]],c:[2200,1200],v:.1,hold:1},brass:{w:[[1,'sawtooth',.7,-5],[1,'sawtooth',.7,5]],c:[1400,3200],v:.2,hold:1,a:.02},
+ ep:{w:[[1,'sine',1,0],[2,'sine',.3,3],[7,'sine',.05,0]],c:[6000,2500],v:.34},super:{w:[[1,'sawtooth',.5,-14],[1,'sawtooth',.5,0],[1,'sawtooth',.5,14]],c:[6000,2600],v:.2,hold:1}};
+function ins(k,m,t,d,v){const I=INS[k],f=440*2**((m-69)/12),e=ac.createGain(),lp=ac.createBiquadFilter(),a=I.a||.005;v??=I.v;t=Math.max(t,ac.currentTime);
+  if(!I.hold)d=Math.max(d,v<.1?d:.5);d=Math.max(d,.08);
+  lp.type='lowpass';lp.frequency.setValueAtTime(I.c[0],t);lp.frequency.exponentialRampToValueAtTime(I.c[1],t+Math.min(d,.5));
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+a);if(I.hold){e.gain.setValueAtTime(v,t+Math.max(a,d*.75));e.gain.linearRampToValueAtTime(0,t+d)}else e.gain.exponentialRampToValueAtTime(.0008,t+d);
+  lp.connect(e);e.connect(out);for(const[r,ty,g1,c]of I.w){const o=ac.createOscillator(),q=ac.createGain();o.type=ty;o.frequency.value=f*r;o.detune.value=c;q.gain.value=g1;o.connect(q);q.connect(lp);o.start(t);o.stop(t+d+.02)}}
+function drum(k,t){t=Math.max(t,ac.currentTime);const e=ac.createGain();e.connect(out);
+  if(k=='kick'){const o=ac.createOscillator();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);e.gain.setValueAtTime(.5,t);e.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(e);o.start(t);o.stop(t+.25)}
+  else{const n=ac.createBufferSource(),h=ac.createBiquadFilter();n.buffer=noise;h.type='highpass';h.frequency.value=k=='hat'?7000:1800;e.gain.setValueAtTime(k=='hat'?.07:.18,t);e.gain.exponentialRampToValueAtTime(.001,t+(k=='hat'?.05:.16));n.connect(h);h.connect(e);n.start(t)}}
+
+/* ---------- 匯入音樂：找出重音 ---------- */
+async function analyse(ab,tick){
+  const SR=22050,N=512,H=256,oc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,SR);
+  const buf=await new Promise((a,b)=>{const p=oc.decodeAudioData(ab,a,b);p?.catch?.(b)}),sr=buf.sampleRate,L=buf.getChannelData(0),R=buf.numberOfChannels>1?buf.getChannelData(1):L;
+  const F=Math.max(0,Math.floor((L.length-N)/H)),win=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/N));
+  const cs=Float32Array.from({length:N/2},(_,i)=>Math.cos(2*Math.PI*i/N)),sn=Float32Array.from({length:N/2},(_,i)=>-Math.sin(2*Math.PI*i/N));
+  const rev=Uint16Array.from({length:N},(_,i)=>{let r=0;for(let b=1,x=i;b<N;b<<=1){r=r<<1|x&1;x>>=1}return r});
+  const re=new Float32Array(N),im=new Float32Array(N),prev=new Float32Array(N/2),flux=new Float32Array(F),cen=new Float32Array(F),eng=new Float32Array(F);
+  for(let f=0;f<F;f++){
+    let e=0;for(let i=0;i<N;i++){const x=(L[f*H+i]+R[f*H+i])*.5;e+=x*x;re[rev[i]]=x*win[i];im[rev[i]]=0}
+    for(let s=2;s<=N;s*=2){const h=s/2,st=N/s;for(let i=0;i<N;i+=s)for(let k=0;k<h;k++){const a=i+k,b=a+h,c=cs[k*st],d=sn[k*st],x=re[b]*c-im[b]*d,y=re[b]*d+im[b]*c;re[b]=re[a]-x;im[b]=im[a]-y;re[a]+=x;im[a]+=y}}
+    let fl=0,a=0,b=0;for(let k=1;k<N/2;k++){const m=Math.log1p(20*Math.hypot(re[k],im[k])),df=m-prev[k];if(df>0){fl+=df;a+=df*k;b+=df}prev[k]=m}
+    flux[f]=fl;cen[f]=b?a/b:0;eng[f]=Math.sqrt(e/N);
+    if(f%1500==0){tick(f/F);await new Promise(r=>setTimeout(r))}
+  }
+  // 高於附近平均的局部高峰
+  const pk=[],W=20;let sum=0;const pre=new Float64Array(F+1);for(let i=0;i<F;i++)pre[i+1]=sum+=flux[i];
+  for(let i=3;i<F-3;i++){const a=Math.max(0,i-W),b=Math.min(F,i+W),mean=(pre[b]-pre[a])/(b-a);
+    if(flux[i]>mean*1.25+2&&eng[Math.min(F-1,i+2)]>.004&&flux[i]>=flux[i-1]&&flux[i]>flux[i+1]&&flux[i]>=flux[i-2]&&flux[i]>=flux[i+2])pk.push({t:(i*H+N/2)/sr,s:flux[i]-mean,c:cen[i]})}
+  const env=[];for(let i=0;i<F;i+=8)env.push(+eng[i].toFixed(3));
+  return{pk,env,step:8*H/sr,dur:buf.duration}}
+function buildImport(a,lv){
+  const gap=LV[lv].gap,kept=[];
+  for(const p of [...a.pk].sort((x,y)=>y.s-x.s)){ // 先留最強的重音
+    let lo=0,hi=kept.length;while(lo<hi){const m=lo+hi>>1;kept[m].t<p.t?lo=m+1:hi=m}
+    if((lo&&p.t-kept[lo-1].t<gap)||(lo<kept.length&&kept[lo].t-p.t<gap))continue;kept.splice(lo,0,p)}
+  const at=t=>a.env[Math.min(a.env.length-1,Math.max(0,Math.round(t/a.step)))]||0;
+  let lane=1,pc=0;
+  const notes=kept.map((p,i)=>{const nx=kept[i+1]?.t??a.dur,sp=nx-p.t;lane=laneOf(lane,Math.sign(p.c-pc));pc=p.c;
+    const hold=sp>.85&&at(p.t+sp*.5)>at(p.t+.05)*.35?Math.min(2.5,sp*.62):0;return{t:p.t,lane,hold,len:sp}});
+  return{notes,bg:[],end:a.dur}}
+let db;const idb=new Promise(r=>{try{const q=indexedDB.open('sunset-piano',1);q.onupgradeneeded=()=>q.result.createObjectStore('songs',{keyPath:'id'});q.onsuccess=()=>r(db=q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const dbDo=(m,f)=>idb.then(d=>d&&new Promise(r=>{try{const q=f(d.transaction('songs',m).objectStore('songs'));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}}));
+let mine=[];
+
+for(const x of SONGS){x.cat=x.hot?4:x.pop||x.sty||x.id=='train'?0:x.by=='兒歌'?1:2;const d=x.notes.length/(x.notes.length?buildSong(x,1).end:1);x.lvl=d<1.25?'簡單':d<1.75?'普通':'挑戰'}
+cfg.cat=store.get('cat',4);
+/* ---------- 選單 ---------- */
+function list(){
+  const ul=$('songs');ul.textContent='';
+  for(const s of cfg.cat==3?mine:SONGS.filter(x=>x.cat==cfg.cat)){const li=document.createElement('li'),b=document.createElement('button');b.className='go';b.innerHTML='<i></i><span><b></b><small></small></span><em></em>';
+    b.querySelector('b').textContent=s.name;b.querySelector('small').textContent=s.a?'我的音樂，'+Math.floor(s.a.dur/60)+' 分 '+Math.round(s.a.dur%60)+' 秒':s.cat==1||s.cat==2?s.by:s.by+'，'+s.lvl;
+    const bs=best[s.id+cfg.diff];if(bs)b.querySelector('em').textContent='最高 '+bs;b.onclick=()=>start(s);li.append(b);
+    if(s.a){const d=document.createElement('button');d.className='del';d.textContent='移除';d.setAttribute('aria-label','移除 '+s.name);d.onclick=()=>{if(d.dataset.y){mine=mine.filter(x=>x!==s);dbDo('readwrite',o=>o.delete(s.id));list()}else{d.dataset.y=1;d.textContent='確定？'}};li.append(d)}
+    ul.append(li)}
+  if(cfg.cat==3&&!mine.length)ul.innerHTML='<li class="none">還沒有匯入的歌。按上面的「匯入音樂」加一首。</li>'}
+for(const k of['diff','mode','cat'])$(k).querySelectorAll('button').forEach(b=>{const sync=()=>$(k).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===cfg[k]));b.onclick=()=>{cfg[k]=+b.dataset.v;store.set(k,cfg[k]);sync();list()};sync()});
+$('off').value=cfg.off;$('offv').textContent=cfg.off;$('off').oninput=e=>{cfg.off=+e.target.value;$('offv').textContent=cfg.off;store.set('off',cfg.off)};
+let busy=false;
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||busy)return;busy=true;
+  try{$('msg').textContent='正在讀取音樂…';const ab=await f.arrayBuffer(),a=await analyse(ab.slice(0),p=>$('msg').textContent='正在找節拍… '+Math.round(p*100)+'%');
+    if(a.pk.length<8)throw 0;
+    const s={id:'u'+Date.now(),name:f.name.replace(/\.[^.]+$/,''),ab,a};mine.unshift(s);$('cat').querySelector('[data-v="3"]').click();
+    const ok=await dbDo('readwrite',o=>o.put(s));$('msg').textContent='「'+s.name+'」準備好了，點它開始。'+(ok?'':'（瀏覽器無法保存，關掉頁面後要重新匯入）');list()}
+  catch{$('msg').textContent='這個檔案讀不出來或找不到節拍，請換成 MP3 或 WAV 再試一次。'}
+  busy=false};
+
+/* ---------- 遊戲 ---------- */
+let G=null,W=0,Hh=0,X=0,LW=0,hitY=0,scene,last=null,loading=false;
+const now=()=>ac.currentTime-G.t0-G.lat-cfg.off/1000;
+async function start(s){
+  if(loading)return;loading=true;audio();last=s;let ch;
+  try{
+    if(s.a&&!s.buf){$('msg').textContent='載入中…';s.buf=await new Promise((a,b)=>{const p=ac.decodeAudioData(s.ab.slice(0),a,b);p?.catch?.(b)});mine.forEach(x=>{if(x!==s)x.buf=null});$('msg').textContent=''}
+    ch=s.a?buildImport(s.a,cfg.diff):buildSong(s,cfg.diff);
+  }catch{$('msg').textContent='這首歌無法播放，請重新匯入。';loading=false;return}
+  loading=false;bus();
+  for(const n of ch.notes)n.st=0;
+  G={s,...ch,lv:LV[cfg.diff],t0:ac.currentTime+2.4,lat:ac.outputLatency||ac.baseLatency||0,bi:0,score:0,combo:0,max:0,cnt:[0,0,0,0],hp:5,fx:[],judge:null,flash:[0,0,0,0],ptr:new Map,first:0};
+  G.full=G.notes.length*3+G.notes.reduce((a,n)=>a+Math.floor(n.hold*5),0);
+  if(s.a){G.src=ac.createBufferSource();G.src.buffer=s.buf;G.src.connect(out);G.src.start(G.t0)}
+  for(const i of['menu','pp','res'])$(i).hidden=true;$('pause').hidden=false}
+function say(txt,c){G.judge={txt,c,t:performance.now()}}
+function press(id,lane,y){
+  if(!G||G.over||!$('pp').hidden)return;const t=now();G.flash[lane]=performance.now();
+  let n=null;for(let i=G.first;i<G.notes.length;i++){const q=G.notes[i];if(q.t-t>1.6)break;if(q.lane==lane&&!q.st){n=q;break}}
+  if(!n)return;const dt=Math.abs(n.t-t),[top,bot]=span(n,t),on=y!=null&&y>=top&&y<=bot&&n.t-t<.5;
+  if(dt>G.lv.w&&!on)return;
+  const j=dt<G.lv.w*.4?0:dt<G.lv.w*.75?1:2;n.st=1;n.hy=span(n,t)[1];G.cnt[j]++;G.combo++;G.max=Math.max(G.max,G.combo);G.score+=3-j;say(['完美','很好','不錯'][j],['#ffe45c','#fff','#ffd9c4'][j]);
+  if(n.m)G.s.sty&&G.s.sty.lead!='piano'?ins(G.s.sty.lead,n.m,0,n.len*.9):G.s.pop?synth('lead',n.m,0,n.len*.9):piano(n.m,0,n.len,.42);
+  burst(lane);if(n.hold){n.st=2;n.tick=Math.max(t,n.t);n.got=0;G.ptr.set(id,n)}}
+function release(id){const n=G?.ptr.get(id);if(n){n.st=1;n.cut=now();G.ptr.delete(id)}}
+function burst(l){if(calm)return;for(let i=0;i<9;i++){const a=Math.random()*6.28,v=60+Math.random()*190;G.fx.push({x:X+LW*(l+.5),y:hitY,vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,r:3+Math.random()*6,t:0})}}
+function finish(win){G.over=true;const s=G,p=Math.round(s.score/s.full*1000),k=s.s.id+cfg.diff,rec=win&&p>(best[k]||0);if(rec){best[k]=p;store.set('best',best)}
+  try{s.src?.stop()}catch{}
+  $('pause').hidden=true;$('res').hidden=false;$('rt').textContent=win?(rec?'新紀錄！':'完成了！'):'差一點，再試一次';
+  const st=win?(p>=850?3:p>=600?2:1):0;
+  $('stars').innerHTML=[1,2,3].map(i=>`<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="${STAR}" fill="${i<=st?'#f2603f':'#ecd6b4'}"/></svg>`).join('');$('stars').setAttribute('aria-label',st+' 顆星');
+  $('score').textContent=p;$('stat').textContent=`最多連擊 ${s.max}，完美 ${s.cnt[0]}，很好 ${s.cnt[1]}，不錯 ${s.cnt[2]}，漏掉 ${s.cnt[3]}`}
+const STAR=Array.from({length:10},(_,i)=>{const r=i%2?4.8:10.5,a=i*Math.PI/5-Math.PI/2;return(i?'L':'M')+(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)}).join('')+'Z',starP=new Path2D(STAR);
+function home(){try{G?.src?.stop()}catch{}out?.disconnect();G=null;ac?.resume();for(const i of['pp','res','pause'])$(i).hidden=true;$('menu').hidden=false;list()}
+function pause(){if(G&&!G.over){for(const id of[...G.ptr.keys()])release(id);ac.suspend();$('pp').hidden=false}}
+$('pause').onclick=pause;$('resume').onclick=()=>{$('pp').hidden=true;ac.resume()};
+document.querySelectorAll('.home').forEach(b=>b.onclick=home);
+document.querySelectorAll('.again').forEach(b=>b.onclick=()=>{const s=last;home();start(s)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();const l=Math.floor((e.clientX-X)/LW);if(l>=0&&l<4){try{cv.setPointerCapture(e.pointerId)}catch{}press(e.pointerId,l,e.clientY)}});
+for(const t of['pointerup','pointercancel'])cv.addEventListener(t,e=>release(e.pointerId));
+cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});cv.addEventListener('contextmenu',e=>e.preventDefault());
+const KEY={d:0,f:1,j:2,k:3};
+addEventListener('keydown',e=>{if(e.repeat)return;if(e.key=='Escape'&&G&&!G.over)return $('pp').hidden?pause():$('resume').click();const l=KEY[e.key.toLowerCase()];if(l!=null)press('k'+l,l)});
+addEventListener('keyup',e=>{const l=KEY[e.key.toLowerCase()];if(l!=null)release('k'+l)});
+
+/* ---------- 畫面 ---------- */
+function resize(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;Hh=innerHeight;cv.width=W*d;cv.height=Hh*d;g.setTransform(d,0,0,d,0,0);
+  const sw=Math.min(W,Math.max(320,Hh*.72));LW=sw/4;X=(W-sw)/2;hitY=Hh*.76;
+  scene=document.createElement('canvas');scene.width=W*d;scene.height=Hh*d;const c=scene.getContext('2d');c.scale(d,d);paint(c)}
+function paint(c){
+  const hz=Hh*.5,lin=(y0,y1,...s)=>{const q=c.createLinearGradient(0,y0,0,y1);s.forEach((k,i)=>q.addColorStop(i/(s.length-1),k));return q};
+  c.fillStyle=lin(0,hz,'#f2694c','#ff9a63','#ffd08a');c.fillRect(0,0,W,hz);
+  const R=Math.min(W*.3,Hh*.17),sx=W*.62;c.fillStyle='#ffe9a8';c.beginPath();c.arc(sx,hz-R*.35,R,0,7);c.fill();
+  const cloud=(x,y,s,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,s*3,s*.5,s*.25);c.roundRect(x+s*.6,y-s*.35,s*1.5,s*.6,s*.3);c.roundRect(x+s*1.4,y+s*.3,s*2.2,s*.4,s*.2);c.fill()};
+  const u=Math.min(W,Hh)*.1;cloud(-u*.6,Hh*.13,u*1.3,'#ff8f69');cloud(W-u*3.4,Hh*.08,u,'#ff8f69');cloud(W*.1,Hh*.33,u*.8,'#ffbd85');
+  c.fillStyle='#d9695a';c.beginPath();c.moveTo(0,hz);c.lineTo(0,hz-Hh*.07);c.bezierCurveTo(W*.1,hz-Hh*.12,W*.18,hz-Hh*.02,W*.36,hz);c.fill();
+  c.fillStyle='#a94a55';c.beginPath();c.moveTo(0,hz);c.lineTo(0,hz-Hh*.035);c.quadraticCurveTo(W*.12,hz-Hh*.05,W*.24,hz);c.fill();
+  // 燈塔
+  const lx=W*.1,ly=hz-Hh*.035,lh=Hh*.1,lw=lh*.2;c.fillStyle='#fff0d8';c.beginPath();c.moveTo(lx-lw*.6,ly);c.lineTo(lx-lw*.38,ly-lh);c.lineTo(lx+lw*.38,ly-lh);c.lineTo(lx+lw*.6,ly);c.fill();
+  c.fillStyle='#f2603f';c.fillRect(lx-lw*.5,ly-lh*.62,lw,lh*.2);c.fillStyle='#10263f';c.fillRect(lx-lw*.5,ly-lh*1.04,lw,lh*.06);c.fillStyle='#ffe45c';c.fillRect(lx-lw*.28,ly-lh*1.2,lw*.56,lh*.16);c.fillStyle='#f2603f';c.beginPath();c.moveTo(lx-lw*.42,ly-lh*1.2);c.lineTo(lx,ly-lh*1.38);c.lineTo(lx+lw*.42,ly-lh*1.2);c.fill();
+  c.fillStyle=lin(hz,Hh,'#f59a72','#2b8a8f','#0c5566');c.fillRect(0,hz,W,Hh-hz);
+  c.fillStyle='#ffe9a8';for(let i=0;i<9;i++){const w=R*(1.7-i*.13)*(i%2?.7:1);c.globalAlpha=.75-i*.07;c.beginPath();c.roundRect(sx-w/2+(i%3-1)*R*.12,hz+8+i*Hh*.026,w,Hh*.007,4);c.fill()}c.globalAlpha=1;
+  for(let i=0;i<4;i++){const y=Hh*(.72+i*.075);c.fillStyle=['#1d7a84','#146b78','#0f5c6b','#0a4a5b'][i];c.beginPath();c.moveTo(0,Hh);c.lineTo(0,y);const n=6,s=W/n;for(let k=0;k<n;k++)c.quadraticCurveTo(s*(k+.5),y-Hh*.03*(k+i&1?1:-.6),s*(k+1),y);c.lineTo(W,Hh);c.fill()}}
+function span(n,t){const v=G.lv.v*Hh,h=Math.min(Hh*.16,G.lv.w<.2?Hh*.13:Hh*.16),y=hitY-(n.t-t)*v;return[y-h/2-n.hold*v,y+h/2]}
+function boat(x,y){g.fillStyle='#fff6e6';g.beginPath();g.moveTo(x-13,y);g.lineTo(x+13,y);g.lineTo(x+7,y+8);g.lineTo(x-7,y+8);g.fill();g.beginPath();g.moveTo(x,y-14);g.lineTo(x+8,y-1);g.lineTo(x-8,y-1);g.fill();g.fillStyle='#f3cfa0';g.beginPath();g.moveTo(x,y-14);g.lineTo(x+8,y-1);g.lineTo(x,y-1);g.fill()}
+let pt=0;
+function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.05,(ts-pt)/1000);pt=ts;g.drawImage(scene,0,0,W,Hh);if(!G)return;
+  const t=now(),paused=!$('pp').hidden,v=G.lv.v*Hh;
+  if(!paused&&!G.over){
+    const raw=ac.currentTime-G.t0;while(G.bi<G.bg.length&&G.bg[G.bi].t<raw+.15){const b=G.bg[G.bi++];b.k=='ins'?ins(b.n,b.m,G.t0+b.t,b.d,b.v):b.k=='bass'?piano(b.m,G.t0+b.t,b.d,.13):b.m?synth(b.k,b.m,G.t0+b.t,b.d):drum(b.k,G.t0+b.t)}
+    for(let i=G.first;i<G.notes.length;i++){const n=G.notes[i];if(n.t>t)break;
+      if(!n.st&&t-n.t>G.lv.w){n.st=3;G.cnt[3]++;G.combo=0;say('漏掉','#ffc9b8');if(cfg.mode&&--G.hp<=0){finish(false);break}}
+      if(n.st==2){while(n.tick+.2<=Math.min(t,n.t+n.hold)&&n.got<Math.floor(n.hold*5)){n.tick+=.2;n.got++;G.score++}if(t>=n.t+n.hold){G.score+=Math.floor(n.hold*5)-n.got;n.st=1;n.done=1;for(const[k,q]of G.ptr)if(q===n)G.ptr.delete(k);burst(n.lane)}}}
+    while(G.first<G.notes.length&&G.notes[G.first].st&&G.notes[G.first].st!=2&&t>G.notes[G.first].t+G.notes[G.first].hold+1)G.first++;
+    if(!G.over&&t>G.end+.8)finish(true)}
+  // 琴道
+  g.fillStyle='#fff6e62e';g.fillRect(X,0,LW*4,Hh);
+  const pn=performance.now();
+  for(let i=0;i<4;i++){const a=1-(pn-G.flash[i])/220;if(a>0){g.globalAlpha=a*.35;g.fillStyle='#fff';g.fillRect(X+LW*i,0,LW,Hh);g.globalAlpha=1}}
+  g.fillStyle='#fff6e6aa';for(let i=0;i<5;i++)g.fillRect(X+LW*i-1,0,2,Hh);
+  g.fillStyle='#ffe45c';g.fillRect(X,hitY-3,LW*4,6);
+  for(let i=G.first;i<G.notes.length;i++){const n=G.notes[i];let[y0,y1]=span(n,t);if(y1<-20)break;if(y0>Hh+20)continue;if(n.st==1&&(!n.hold||n.done))continue;
+    const x=X+LW*n.lane+4,w=LW-8,r=14;g.globalAlpha=n.st==3||n.cut?.35:1;
+    g.fillStyle='#071626';g.beginPath();g.roundRect(x,y0+5,w,y1-y0,r);g.fill();
+    g.fillStyle='#17375a';g.beginPath();g.roundRect(x,y0,w,y1-y0,r);g.fill();
+    g.fillStyle='#ffffff30';g.beginPath();g.roundRect(x+6,y0+5,w-12,5,3);g.fill();
+    if(n.hold){g.fillStyle='#ffe45c';g.fillRect(x+w/2-2,y0+26,4,Math.max(0,y1-y0-Hh*.08-26));g.beginPath();g.arc(x+w/2,y0+24,8,0,7);g.fill();
+      g.beginPath();g.arc(x+w/2,hitY-(n.t-t)*v,LW*.13,0,7);g.fill();
+      if(n.st==2){const top=hitY;g.save();g.beginPath();g.roundRect(x,y0,w,y1-y0,r);g.clip();g.fillStyle='#39c6b8';g.fillRect(x,top,w,Hh);g.beginPath();g.arc(x+w/2,top,w*.5,0,7);g.fill();g.fillStyle='#c9fff2';g.beginPath();g.arc(x+w/2,top,w*.24,0,7);g.fill();g.restore()}}
+    g.globalAlpha=1}
+  if(!paused)G.fx=G.fx.filter(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;return p.t<.55});
+  g.fillStyle='#ffe45c';for(const p of G.fx){g.globalAlpha=1-p.t/.55;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}g.globalAlpha=1;
+  // 進度、分數
+  const px=X+22,pw=LW*4-(X>70?44:100),py=36,pr=Math.max(0,Math.min(1,t/G.end));
+  g.fillStyle='#10263f80';g.beginPath();g.roundRect(px,py-3,pw,6,3);g.fill();g.fillStyle='#fff6e6';g.beginPath();g.roundRect(px,py-3,pw*pr,6,3);g.fill();
+  const sc=G.score/G.full;[.33,.66,1].forEach((k,i)=>{g.save();g.translate(px+pw*k,py);g.scale(1.05,1.05);g.fillStyle=sc>=[.3,.6,.85][i]?'#ffe45c':'#fff6e6';g.strokeStyle='#10263f';g.lineWidth=2;g.stroke(starP);g.fill(starP);g.restore()});
+  boat(px+pw*pr,py-6);
+  g.textAlign='center';g.lineJoin='round';const cx=X+LW*2,txt=(s,y,z,c)=>{g.font=`900 ${z}px ${FONT}`;g.lineWidth=z*.16;g.strokeStyle='#10263f';g.strokeText(s,cx,y);g.fillStyle=c;g.fillText(s,cx,y)};
+  txt(Math.round(sc*1000),108,Math.min(52,LW*.55),'#fff6e6');
+  if(cfg.mode)for(let i=0;i<5;i++){const hx=cx+(i-2)*24,hy=128;g.fillStyle=i<G.hp?'#f2603f':'#10263f66';g.strokeStyle='#fff6e6';g.lineWidth=2;g.beginPath();g.moveTo(hx,hy+15);g.bezierCurveTo(hx-16,hy+3,hx-8,hy-7,hx,hy+2);g.bezierCurveTo(hx+8,hy-7,hx+16,hy+3,hx,hy+15);g.stroke();g.fill()}
+  if(G.judge&&!G.over){const a=(pn-G.judge.t)/650;if(a<1){g.globalAlpha=Math.min(1,2-a*2);const z=Math.min(42,LW*.42)*(calm?1:1+.25*Math.max(0,1-a*5));txt(G.judge.txt,Hh*.3,z,G.judge.c);if(G.combo>2)txt('連擊 '+G.combo,Hh*.3+38,22,'#fff6e6');g.globalAlpha=1}}
+  if(t<0&&t>-3){const k=Math.ceil(-t/.8);if(k<4)txt(k,Hh*.5,96,'#ffe45c')}}
+addEventListener('resize',resize);resize();list();requestAnimationFrame(frame);
+dbDo('readonly',o=>o.getAll()).then(r=>{if(r?.length){mine=[...mine,...r.reverse()];list()}});
+}
+</script>
+</body>
+</html>
