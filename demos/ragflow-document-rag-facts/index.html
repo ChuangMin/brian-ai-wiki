@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGFlow查核卡（影片 155 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>RAGFlow查核卡（影片 155 重製）</h1>
+<div class="banner">查核時間為 2027-01-01（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/1720492949707837">影片 155</a>。<a href="https://github.com/infiniflow/ragflow">RAGFlow GitHub</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "RAGFlow 是融合 RAG 與 Agent 的開源引擎", "status": "已查證", "detail": "官方 README 將 RAGFlow 描述為融合 RAG 與 Agent 能力的開源檢索增強生成引擎；GitHub 與 LICENSE 標示 Apache-2.0。最新發布版本是 2026-12-07 的 v1.1.0。"}, {"claim": "GitHub 九萬六千多顆星", "status": "已查證", "detail": "影片畫面顯示 96.3k。GitHub API 在 2027-01-01 17:05（台北時間）回傳 infiniflow/ragflow 97,498 stars、11,958 forks。"}, {"claim": "支援 Word、Excel、PDF 與掃描檔", "status": "已查證", "detail": "官方 README 列出 Word、PowerPoint、Excel、TXT、圖片、PDF、掃描副本、結構化資料與網頁等來源。"}, {"claim": "回答附引用出處，文件切分可查看與調整", "status": "已查證", "detail": "官方 README 寫明可將文字切分視覺化並由人工介入，以及快速查看關鍵參考資料與可追溯的引用。"}, {"claim": "複雜問題會拆解、多輪檢索並核對證據", "status": "已查證", "detail": "官方 README 的 Agentic Retrieval 段落如此說明，並提供 Low、Medium、High、Ultra 四種思考模式。"}, {"claim": "有雲端版，也能用 Docker 自行架設", "status": "已查證", "detail": "RAGFlow Cloud 頁面可開啟（未登入試用）；README 同時說明 Docker 與從原始碼部署。Docker 部署建議至少 4 核心 CPU、16 GB RAM、50 GB 可用磁碟。"}];
+const SCENES = ["約 0–2 秒：開場字卡「問 AI 老是亂掰？丟文件進去，答案附出處」，接著顯示 README 的主要功能與 RAGFlow 標誌。", "約 3–9 秒：中文版 README 與 GitHub 倉庫簡介，說明 RAGFlow 融合 RAG 與 Agent；畫面圈出 96.3k 顆星。", "約 10–13 秒：支援 Word、Excel、PDF 與掃描檔的說明，以及資料集中的檔案清單。", "約 14–16 秒：引用片段與對應表格、文字的畫面，接著回到 README 說明可追溯的引用。", "約 17–20 秒：多步驟檢索的說明，以及智慧檢索的工作流程與推理、工具呼叫紀錄。", "約 21–24 秒：原文文件旁顯示解析出的文字區塊與圖表，README 寫明文本切片可視覺化並支援手動調整。", "約 25–27 秒：README 的快速開始與本機部署段落，分別指出 cloud.ragflow.io 與 Docker；沒有片尾字卡。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

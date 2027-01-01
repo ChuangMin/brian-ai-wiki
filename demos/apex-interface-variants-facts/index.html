@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex 多種介面查核卡（影片 156 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>Apex 多種介面查核卡（影片 156 重製）</h1>
+<div class="banner">查核時間為 2027-01-01（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/1034781459194947">影片 156</a>。<a href="https://apex-eng.ai/">Apex 官網</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "這是 Reznikov Engineering 的 Apex", "status": "已查證", "detail": "畫面右上角標示 APEX。Apex 官網 介紹它是 Reznikov Engineering 內部開發的自主 AI 幕僚長，由核心智慧指揮銷售、營運、內容與工程的專業 agent。"}, {"claim": "有免費公開的介面原始碼", "status": "已查證", "detail": "RubenM1990/APEX-UI 採 MIT 授權，內容是金色光環、青色粒子核心、推理網與 STANDBY 狀態列，和影片約 19–25 秒的畫面相近。GitHub API：2027-01-01 為 202 stars、88 forks；最新 commit a8732fa 為 2026-09-11。"}, {"claim": "公開倉庫不等於影片中的全部介面", "status": "已查證", "detail": "APEX-UI 明寫不包含 Apex Humanoid，它位於另一個倉庫。官網 說免費公開 APEX 與 MIRA 兩種動態 HUD，使用者需自行連接 AI 與語音；完整的長期記憶、排程與動作驗證內容則放在付費指南中。影片中每個 HUD 是否都在公開倉庫內，沒有逐一比對。"}, {"claim": "能聽懂並回應使用者的語音", "status": "作者自述", "detail": "影片有回應 Ruben 的英文語音，設定畫面也顯示 ElevenLabs 語音。作者另一支較早的 Apex 展示曾註明，按下光球時播放的是預錄語音；這支沒有說明，因此不判定本次語音是即時產生。"}];
+const SCENES = ["約 0–7 秒：藍色球形粒子逐漸變成散開的粒子雲，上方顯示問候語、時間與溫度，以及 APEX、LOCAL、VOICE 狀態；右下方 HUD 選單列出 Default Apex、Living Orb、Ballish、Waveform。", "約 8–15 秒：切換成橫跨畫面的青、粉、橘、紫色聲音波形，並出現語音或文字輸入框與選單。", "約 16–18 秒：回到弧形線條中的粒子雲。", "約 19–25 秒：金色圓環包住青色粒子核心，底部顯示 STANDBY；右側 Modes 選單列出語音設定、主腦與思考、手勢、Apex humanoid、MIRA humanoid、ElevenLabs 語音與 Local bridge 等項目。", "約 26–29 秒：粒子核心周圍出現多圈紫色光線；沒有片尾字卡。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

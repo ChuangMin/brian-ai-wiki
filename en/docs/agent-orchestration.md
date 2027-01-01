@@ -747,3 +747,142 @@ Related entries: SEQ 0144 is Lauren Tan’s own AI Engineer CODE 2026 talk, whic
 Interactive recreation: [lauren-tan-software-factory-seven-repos-facts](https://wiki.singularityengine.dev/demos/lauren-tan-software-factory-seven-repos-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 8 frames at about 1, 4, 8, 14.5, 17, 21, 24 and 27 seconds, showing the overview, the development board, creation of an overnight factory and the night shift. Token usage not provided.
 
 ![急急国王 (@libhhv) recounts Lauren Tan’s (poteto) seven-step software factory and seven open-source repositories](../../assets/gifs/v140-lauren-tan-software-factory-concept.gif)
+
+### 0197　[msitarzewski/agency-agents: The Agency, 284 installable specialist AI agents across 18 divisions (MIT)](https://github.com/msitarzewski/agency-agents)
+
+msitarzewski/agency-agents (The Agency) is an open-source, MIT-licensed library of AI agent personas maintained by Michael Sitarzewski and the community. Each agent is a Markdown prompt file with frontmatter that defines an identity and personality, core mission, workflows, deliverables and success metrics; the files are not standalone models or programs. There are currently 284 agents in 18 divisions, including engineering, design, marketing, product, testing and security. They can be installed with the desktop app or converted and installed into tools such as Claude Code, Cursor and Codex with scripts/convert.sh and scripts/install.sh.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| open-source repository · high credibility (agent count, divisions, installation scripts and license checked against the GitHub API and repository contents; the README’s claim of production testing was not separately tested) | 179,315 (2027-01-01) | [Video 153](https://github.com/msitarzewski/agency-agents) · [GitHub repository](https://github.com/msitarzewski/agency-agents) |
+
+On 2027-01-01, Brian sent the GitHub repository [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) directly in chat. This entry records only the repository and there is no video; following the numbering used for non-video entries such as SEQ 0187, the source row is Video 153. The checked version is the latest commit on main, [fd23acf](https://github.com/msitarzewski/agency-agents/commit/fd23acfd643df79c208da537d94a2ba7afc1fe6a), from 2026-12-28 15:56 Taipei time, which updated the copyright holder in LICENSE. The content is public and links directly to the original repository, so no warning is applied.
+
+Structure:
+
+`divisions.json` is the authoritative list of divisions. `scripts/` contains conversion, installation and checking scripts. `integrations/` contains conversion documentation and outputs for each tool, which are not source agents. `strategy/` contains coordination playbooks and runbooks (`strategy/runbooks.json` has 4), and `examples/` contains workflow examples; neither is counted among the 284 agents. [Frontend Developer](https://github.com/msitarzewski/agency-agents/blob/fd23acfd643df79c208da537d94a2ba7afc1fe6a/engineering/engineering-frontend-developer.md), for example, starts with frontmatter for name, description, color, emoji and vibe, followed by its identity, core mission and other sections.
+
+Divisions (commit fd23acf):
+
+| Division | Agents | Examples |
+| --- | --- | --- |
+| [Academic](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/academic) | 6 | Historian, Psychologist |
+| [Design](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/design) | 10 | UI Designer, Brand Guardian |
+| [Engineering](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/engineering) | 67 | Frontend Developer, AI Engineer |
+| [Finance](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/finance) | 5 | Financial Analyst, Tax Strategist |
+| [Game Development](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/game-development) | 21 | Game Designer, Godot Gameplay Scripter |
+| [GIS](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/gis) | 13 | GIS Analyst |
+| [Healthcare](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/healthcare) | 3 | Clinical Evidence Agent |
+| [Marketing](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/marketing) | 37 | Reddit Community Builder |
+| [Paid Media](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/paid-media) | 7 | Paid Media Auditor |
+| [Product](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/product) | 6 | Product Manager, Sprint Prioritizer |
+| [Project Management](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/project-management) | 7 | Meeting Notes Specialist |
+| [Research](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/research) | 1 | Research Synthesist |
+| [Sales](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/sales) | 9 | Sales Engineer, Deal Strategist |
+| [Security](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/security) | 12 | Security Architect, Application Security Engineer |
+| [Spatial Computing](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/spatial-computing) | 6 | visionOS Spatial Engineer |
+| [Specialized](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/specialized) | 59 | Agents Orchestrator |
+| [Support](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/support) | 6 | Analytics Reporter |
+| [Testing](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/testing) | 9 | Accessibility Auditor, Performance Benchmarker |
+| Total (18 divisions) | 284 | |
+
+Installation:
+
+- The README recommends the separate [Agency Agents desktop app](https://agencyagents.app) for macOS, Linux and Windows, which browses and installs agents; on a Mac, it can also be installed with `brew install --cask msitarzewski/agency-agents/agency-agents`.
+- Claude Code: after cloning the repository, run `./scripts/install.sh --tool claude-code`, or manually copy a division’s Markdown files into `~/.claude/agents/`, for example `cp engineering/*.md ~/.claude/agents/`.
+- Other tools: run `./scripts/convert.sh` to generate each tool’s format, then `./scripts/install.sh` to choose interactively, or name a tool directly, such as `./scripts/install.sh --tool cursor` or `./scripts/install.sh --tool codex`. The README’s supported-tools section lists 17 tools, including Claude Code, GitHub Copilot, Cursor, Codex, Gemini CLI and OpenCode; tools.json also registers Mistral Vibe and ZCode, for 19 in total.
+- To install a subset, use `--division engineering,security`, `--agent frontend-developer,ui-designer` or `--agents-file`; add `--dry-run` to preview. The files can also be read and adapted without installing them.
+
+Verification (2027-01-01 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| 284 specialist agents in 18 divisions | verified | Checking the 18 directories listed in divisions.json gives 284 Markdown files with a name in their frontmatter, matching the README’s Stats. The largest divisions are Engineering (67), Specialized (59) and Marketing (37). |
+| 179,315 stars and 29,295 forks | verified | The GitHub API returned 179,315 stars and 29,295 forks on 2027-01-01 at 10:54 Taipei time. The repository was created on 2025-10-13, uses main as its default branch and is not archived. |
+| MIT license | verified | Both [LICENSE](https://github.com/msitarzewski/agency-agents/blob/fd23acfd643df79c208da537d94a2ba7afc1fe6a/LICENSE) and the GitHub API indicate MIT, with copyright 2025 Michael Sitarzewski. The README says “Attribution appreciated but not required”, but the LICENSE text requires the copyright and permission notices to be included in all copies or substantial portions; the LICENSE is the controlling text. |
+| Scripts convert, install and select subsets of agents | verified | The repository contains scripts/convert.sh and scripts/install.sh, and the installer supports --tool, --division, --agent, --agents-file and --dry-run. The scripts were read; nothing was installed. |
+| OpenCode registers only about 119 agents | author’s statement | The README warns that OpenCode currently registers only about 119 agents and drops the rest, and recommends installing a subset with --division. This limitation was not tested. |
+| Agents are battle-tested and production-ready | author’s statement | The README describes the agents as production-ready and battle-tested. The agents were not run individually and the quality of their output was not evaluated. |
+
+SkillSpector 2.12.0 (--no-llm, commit fd23acf): the scan of the whole repository did not finish; it timed out after 300 seconds without producing a report. 22 directories were then scanned separately (the 18 agent divisions, plus scripts, integrations, strategy and examples), and all produced reports; root files (including the README) and .github were not scanned. These 22 directories contain 369 files, of which 328 were fully inspected and 41 partially inspected. There were 209 pattern hits (3 CRITICAL, 69 HIGH, 129 MEDIUM, 8 LOW); the most common categories were Agent Snooping (76), Excessive Agency (30) and Tool Misuse (18). The scripts directory had 93 hits and a score of 100. The scanner marked engineering, marketing, scripts, security and specialized as DO_NOT_INSTALL, 10 other directories as CAUTION and 7 as SAFE. These are only static rule and pattern hits, not confirmed vulnerabilities; DO_NOT_INSTALL is not proof of malware, and incomplete coverage does not prove that the remaining content is safe.
+
+Related entries: SEQ 0174, “UTech: AITMPL (Claude Code Templates)”, also offers installable agent components but additionally covers skills, hooks and MCP; SEQ 0113 is a list of 10 kinds of AI employees a company could build, without an implementation; SEQ 0137 describes dividing work among Claude Code subagents. The wiki had no previous entry for agency-agents, so this is a new entry.
+
+Interactive recreation: [agency-agents-divisions-facts](https://wiki.singularityengine.dev/demos/agency-agents-divisions-facts/) (a division catalog card that filters the 18 divisions by size; it does not install or run agents). The README contains only badges, there are no screenshots in the repository and there is no video, so no GIF was made. Token usage not provided.
+
+### 0198　⚠️ [Tyrin Barney: CentraMind, a 3D office for viewing AI agent teams across departments (⚠️ comment “HQ” for the link)](https://centramind.app/) ⚠️
+
+A vertical Facebook Reel of about 46 seconds by Tyrin Barney, showing how he runs his company with Eternium’s CentraMind: a 3D office puts AI agents for design, video editing, sales, finance and marketing in one view, coordinated by an agent named Sovereign. The public website is https://centramind.app/, but both the caption and the ending ask viewers to comment “HQ” to receive the link, so a warning is applied.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ engagement bait · tool showcase · medium credibility (the official site confirms CentraMind’s departmental agents, orchestrator and Claude/Codex connections; the Hermes fork, the claim that the entire company is run by AI, and setup in under five minutes are the author’s own statements) | Not applicable (hosted service; source of the service itself is not public) | [Video 154](https://www.facebook.com/reel/1107956192268531) · [CentraMind website](https://centramind.app/) |
+
+A vertical Facebook video of about 46.2 seconds, [Video 154](https://www.facebook.com/reel/1107956192268531) (1440×2560, 30 fps, AV1), uploaded by Tyrin Barney (@theaityrant) on 2026-12-29 10:25 Taipei time; at download, the metrics field recorded 13,167 views, while the title field reads 26K views · 177 reactions. Brian sent the share link https://www.facebook.com/share/r/1AMcaP6rrU/ directly in chat on 2027-01-01. [The Eternium AI website](https://eternium.ai/) lists Tyrin Barney’s YouTube and Instagram accounts as associated accounts, and the globe in the video is also labelled Eternium. The audio was transcribed in English with faster-whisper; the first pass with voice detection missed the middle, and a second pass without it captured the full narration.
+
+Full caption: Business has changed forever. Comment “HQ” for this tool. Narration: his entire company is run completely by AI agents; this week there were almost 300 new leads and almost 200 ad conversions; all agents run natively on the CentraMind harness, a fork of the Hermes harness; he has connected his Claude and Codex subscriptions for the agents to use when needed; it can be set up in under five minutes; finally, he says commenting “HQ” will get the viewer the link.
+
+On screen:
+
+- About 0–4 s: a camera films a monitor showing an overview of Eternium’s 3D office, with spherical agents spread across work areas.
+- About 5–10 s: the “Centralized HQ / Eternium” trends panel shows 8 published items, 276 new leads and 175 ad conversions over 7 days.
+- About 11–17 s: rows of agent desks, a task board and an activity panel, with the number of live agents at the top; the view then moves to an area labelled Development (18 agents).
+- About 19–30 s: the Sovereign (Orchestrator) panel opens, with Profile, Work, Tasks and Baseline tabs and Claude, Codex and Centralized sources; it also shows that a daily progress check stopped because of an error.
+- About 31–42 s: the central coordination area, followed by design, the video editing studio, sales and marketing, each with its own pipeline or metrics board.
+- About 43–46 s: Tyrin Barney appears on camera, says it can be set up in under five minutes and asks viewers to comment “HQ”.
+
+Verification (2027-01-01 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| The tool is Eternium’s CentraMind | verified | The narration names CentraMind, and bookmarks and the central globe on screen point to CentraMind and Eternium. [The CentraMind website](https://centramind.app/), published by Eternium LLC, describes “the AI team that runs your business”, with agents for marketing, design, video, web, sales, customer success, product or finance. |
+| An orchestrator assigns work; Claude and Codex can connect | verified | [The official site](https://centramind.app/) says every workspace starts with an Orchestrator that hands out work and can connect Claude, ChatGPT, Claude Code, Codex or Muse; [EterniumAI/centramind-plugins](https://github.com/EterniumAI/centramind-plugins) provides MCP connections for Claude Code and Codex. The site does not explicitly say that agents can use the allowance of personal Claude and Codex subscriptions. |
+| CentraMind is a fork of the Hermes harness | author’s statement | [The official site](https://centramind.app/) does not mention Hermes, and the public EterniumAI GitHub account has no source code for CentraMind itself, so this could not be checked. For reference, see [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent). |
+| Almost 300 new leads and almost 200 ad conversions this week | matches the screen | The panel in the video shows 276 new leads and 175 ad conversions over 7 days, roughly matching the narration; these are the uploader’s own figures and were not independently verified. |
+| The entire company is run completely by AI agents | author’s statement | The video cannot verify how the entire company operates. [The official site](https://centramind.app/) says users can require agents to get approval before publishing content or contacting customers, and the video also shows a scheduled check that has stopped. |
+| Can be set up in under five minutes | author’s statement | The video does not show the setup process, and no setup was attempted for this entry. A separate introductory repository from EterniumAI, [armory-centramind-blueprint](https://github.com/EterniumAI/armory-centramind-blueprint), says the first run takes about 15 minutes, but it is not the CentraMind service shown in the video. |
+| Trial and pricing | verified | [The official site](https://centramind.app/) lists Launch, Growth and Scale plans; new trials last 7 days and include 250 credits. Agent work and generated content consume credits. The public page does not list prices for the plans. |
+
+⚠️ Engagement bait: the caption says Comment “HQ” for this tool, and the ending narration also says commenting “HQ” gets you the link. The public website is [CentraMind](https://centramind.app/) and opens without commenting.
+
+SkillSpector 2.12.0 (--no-llm): no public repository for the CentraMind service itself was found, so two related public EterniumAI repositories were scanned as a supplement. ① [EterniumAI/centramind-plugins](https://github.com/EterniumAI/centramind-plugins) (commit 4091378): score 82, CRITICAL, DO_NOT_INSTALL; 35 hits (8 HIGH, 27 MEDIUM), mainly Data Exfiltration (17) and Agent Snooping (12); 26 of 30 files fully inspected and 4 partially inspected. ② [EterniumAI/armory-centramind-blueprint](https://github.com/EterniumAI/armory-centramind-blueprint) (commit e6affa1, MIT): score 100, CRITICAL, DO_NOT_INSTALL; 76 hits (3 CRITICAL, 26 HIGH, 31 MEDIUM, 16 LOW), mainly Supply Chain (28), Data Exfiltration (17) and Privilege Escalation (12); 90 of 145 files fully inspected and 55 partially inspected. These are only static rule and pattern hits, not confirmed vulnerabilities; DO_NOT_INSTALL is not proof of malware. GitHub API on 2027-01-01: centramind-plugins has 0 stars and 0 forks; armory-centramind-blueprint has 1 star and 1 fork.
+
+Related entries: SEQ 0078, “Paperclip: managing AI agents like a company”, and SEQ 0117, “SkillTree: claims 47 agents run a company”, also manage a company with agents across departments; SEQ 0197, “msitarzewski/agency-agents”, is a collection of self-installable agent prompt files for different departments. The wiki had no previous entry for CentraMind, so this is a new entry.
+
+Interactive recreation: [centramind-3d-agent-office-facts](https://wiki.singularityengine.dev/demos/centramind-3d-agent-office-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: cropped to the 3D office and department views on the monitor, removing the browser bookmarks bar; 10 frames at about 1, 3, 7, 13, 15, 21, 31, 35, 37 and 41 seconds, omitting the ending where the uploader appears and asks for comments. Token usage not provided.
+
+![⚠️ Tyrin Barney: CentraMind, a 3D office for viewing AI agent teams across departments (⚠️ comment “HQ” for the link)](../../assets/gifs/v142-centramind-3d-agent-office.gif)
+
+### 0201　[Ben Liu: Naomi, a custom multi-department AI digital company for a Taiwanese architecture firm, with local shared memory](https://www.facebook.com/share/p/1CemDNuotd/)
+
+A Facebook post with text and an image by Ben Liu introducing a custom system still being tested: a multi-department digital company built for Taiwanese architecture firms, labelled Naomi in the attached image. Each department has several members, which can form cross-department teams to independently handle administration, finance, design, quality control, legal matters and other work. The image also shows a local shared memory store, My_AI_Agent, and a manager process that organizes memory and checks for conflicts.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| personal experience · author’s statement (the text and attached image agree; there is no public code, website or execution record for independent verification) | Not applicable (custom system; no public repository) | [Video 157](https://www.facebook.com/share/p/1CemDNuotd/) |
+
+A Facebook post with text and an image by Ben Liu, published on 2026-12-29 22:10 Taipei time. On 2027-01-01, Brian sent the share link directly in chat: [original post](https://www.facebook.com/share/p/1CemDNuotd/). There is no video; following the numbering used for SEQ 0187 and 0197, the source row is Video 157.
+
+The author says the system is being tested to address the context of cloud models and the slow pace of technological iteration. Each large box is a department with five or more members, and members from different departments can form a new department. While away, the user can ask a manager to assign administration, finance, design and quality-control work; design covers documents, green building materials, floor area, perspectives, animation, structure, mechanical and electrical systems, regulations and final BIM delivery, with agents able to work independently agent to agent (A to A). After the user uploads a photo of a parking receipt, the overall manager notifies administration and finance; the system also compiles tax documents, gives reminders about expiring contracts and pre-checks contracts against case law. The author says that, apart from insufficient project samples, memory and local computing power, most tasks have been put into practice, and that AI can amplify a person’s ability 10 to 20 times but can also amplify weaknesses 100 times.
+
+Attached image:
+
+- The upper part is an overall architecture diagram labelled Naomi, with 16 connected large boxes arranged in 4 rows of 4, each divided into multiple levels of nodes. The image is small and most details are illegible; comments also mention that it is blurry.
+- The lower section, “Naomi: company-wide memory exchange and cross-project error prevention”, has three parts: design and development by each group; the local shared memory store My_AI_Agent (company rules, group rules, team leaders’ experience, members’ skills, project decisions and work progress); and S00, the memory manager. This flow is labelled as a proposed process.
+- When a project closes, the system lists gaps, traces causes and synthesizes rules that are general, conditional or specific to one project; when a new project starts, it reads approved rules and checks whether earlier mistakes recur; when handing over to another window, it transfers the project first and returns to the original conversation only when information is missing or conflicting.
+
+Verification (2027-01-01 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| A digital company with multiple departments and members | text matches image | Both the text and image in [the original post](https://www.facebook.com/share/p/1CemDNuotd/) show multiple departments with multiple nodes inside them. The image labels the memory flow as a proposed process, so not every item in the lower section can be treated as a completed feature. |
+| Custom-built system, not an off-the-shelf package | author’s statement | The author says the system was developed with a front end and code using multimodal models, specifically for Taiwanese architecture firms. The post provides no public product website or GitHub repository, and no other public information confirming the same system was found. |
+| Most tasks led to real projects and contracts; ability amplified 10 to 20 times | author’s statement | These are the author’s own statements; no verifiable cases or performance data are provided. The author also says the system is still being tested and lacks project samples, memory and local computing power. |
+
+The post does not ask viewers to comment for a link, so no warning is applied. The public source is [Ben Liu’s original post](https://www.facebook.com/share/p/1CemDNuotd/).
+
+SkillSpector: not run. The post provides no public repository.
+
+Related entries: this post and SEQ 0198, “Tyrin Barney: CentraMind”, both use multi-department agents to run a company, but this post describes the author’s custom system for architecture firms and is a different source; SEQ 0113 lists 10 kinds of AI employees a company could build; SEQ 0161, “TencentDB Agent Memory team memory center”, also deals with shared team memory. The wiki had no previous entry for Naomi, so this is a new entry.
+
+Interactive recreation: [naomi-digital-architecture-firm-facts](https://wiki.singularityengine.dev/demos/naomi-digital-architecture-firm-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). There is no video, so no GIF was made. Token usage not provided.

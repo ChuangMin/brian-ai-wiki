@@ -206,3 +206,46 @@ Same-uploader explainers such as SEQ 0050, 0071, 0086, 0092, and 0107 are differ
 Interactive recreation: [tencentdb-agent-memory](https://wiki.singularityengine.dev/demos/tencentdb-agent-memory/) (a fact card; it does not install anything or write your assistant settings). Audio: voiceover and a continuous music bed (loudness range about 0.9 LU, true peak about -1.5 dBFS); the track is not named; no verbatim transcript was made. GIF: five typography cards from about 5, 10, 20, 63, and 78 seconds (31.2K stars, four assets, L0–L3, private-by-default, and PersonaMem 48→76); the comment-bait end card is omitted.
 
 ![Five typography cards: 31.2K stars, four memory assets, L0 to L3, private by default, and PersonaMem 48 to 76](../../assets/gifs/v106-tencentdb-agent-memory.gif)
+
+### 0199　[G哥AI: RAGFlow, an open-source RAG engine for documents and scanned files with cited answers (infiniflow/ragflow)](https://github.com/infiniflow/ragflow)
+
+A vertical Facebook Reel of about 27 seconds by G哥AI introducing RAGFlow, an open-source engine that combines RAG with agent capabilities. It handles Word, Excel, PDF and scanned files, attaches traceable citations to answers, breaks down complex questions and performs multiple rounds of retrieval, and lets users view and adjust document chunking. It is available as a cloud service or can be self-hosted with Docker.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| tool showcase · high credibility (features, star count, cloud service and Docker deployment match the official README and GitHub API; the video does not show a complete live question-and-answer session) | 97,498 (2027-01-01) | [Video 155](https://www.facebook.com/reel/1720492949707837) · [RAGFlow on GitHub](https://github.com/infiniflow/ragflow) |
+
+A vertical Facebook video of about 27.4 seconds, [Video 155](https://www.facebook.com/reel/1720492949707837) (1080×1920, 30 fps, AV1), uploaded by G哥AI on 2026-12-31 10:30 Taipei time; at download, the metrics field recorded 2,772 views, while the title field reads 8.2K views · 29 reactions. Brian sent the share link https://www.facebook.com/share/r/1a66vT5ngK/ directly in chat on 2027-01-01. The video is part of a daily open-source tools series.
+
+The caption describes RAGFlow as an open-source RAG engine that accepts Word, Excel, PDF and scanned files and gives answers with citations that can be traced to the original text. It says the project has more than 96,000 GitHub stars, offers a cloud version to try, and can be self-hosted with Docker. It then asks viewers which kind of document they would most like it to read. According to the caption, the music is “Pyro Flow” by Kevin MacLeod (CC BY 4.0). The Chinese narration, transcribed with faster-whisper, also mentions combining RAG and agents, breaking down complex questions, verifying evidence through multiple retrieval rounds, and viewing and manually adjusting document chunks.
+
+On screen:
+
+- About 0–2 s: an opening card about AI giving unreliable answers and getting cited answers by adding documents, followed by the README’s main features and the RAGFlow logo.
+- About 3–9 s: the Chinese README and GitHub repository description explain that RAGFlow combines RAG and agents; the 96.3k star count is circled.
+- About 10–13 s: a description of support for Word, Excel, PDF and scanned files, followed by a list of files in a dataset.
+- About 14–16 s: cited passages with corresponding tables and text, then back to the README’s description of traceable citations.
+- About 17–20 s: an explanation of multi-step retrieval, followed by an intelligent retrieval workflow and a log of reasoning and tool calls.
+- About 21–24 s: parsed text chunks and charts appear beside the original document; the README says text chunking can be visualized and adjusted manually.
+- About 25–27 s: the README’s quick-start and local-deployment sections point to cloud.ragflow.io and Docker; there is no end card.
+
+Verification (2027-01-01 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| RAGFlow is an open-source engine combining RAG and agents | verified | [The official README](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/README.md) describes RAGFlow as an open-source retrieval-augmented generation engine that fuses RAG with agent capabilities. GitHub and [LICENSE](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/LICENSE) indicate Apache-2.0. The latest release is v1.1.0, from 2026-12-07. |
+| More than 96,000 GitHub stars | verified | The video shows 96.3k. The GitHub API returned 97,498 stars and 11,958 forks for [infiniflow/ragflow](https://github.com/infiniflow/ragflow) on 2027-01-01 at 17:05 Taipei time. |
+| Supports Word, Excel, PDF and scanned files | verified | [The official README](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/README.md) lists Word, PowerPoint, Excel, TXT, images, PDFs, scanned copies, structured data, web pages and other sources. |
+| Answers include citations; document chunks can be viewed and adjusted | verified | [The official README](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/README.md) describes visualizing text chunking to allow human intervention, quickly viewing key references, and traceable citations. |
+| Complex questions are broken down, with multiple retrieval rounds and evidence checks | verified | The Agentic Retrieval section of [the official README](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/README.md) describes this behavior and offers Low, Medium, High and Ultra thinking modes. |
+| Cloud version and self-hosting with Docker | verified | [RAGFlow Cloud](https://cloud.ragflow.io/) opens (it was not tried while signed in); [the README](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/README.md) describes deployment with Docker and from source. Docker deployment recommends at least 4 CPU cores, 16 GB RAM and 50 GB of available disk space. |
+
+The caption only asks viewers which documents they would most like RAGFlow to read, and the video directly shows infiniflow/ragflow and cloud.ragflow.io; this is not comment-for-link bait, so no warning is applied.
+
+SkillSpector 2.12.0 (--no-llm, [infiniflow/ragflow](https://github.com/infiniflow/ragflow) commit 665a2f2): the scan of the whole repository did not finish; it timed out after 120 seconds without a report. Supplementary scans of the plugins, docker and sdk directories: plugins: score 58, HIGH, DO_NOT_INSTALL; 5 hits (HIGH 3, MEDIUM 2), mainly Privilege Escalation (3), Agent Snooping (1), Data Exfiltration (1); 6 of 6 files fully inspected and 0 partially inspected. docker: score 100, CRITICAL, DO_NOT_INSTALL; 46 hits (HIGH 35, MEDIUM 11), mainly Privilege Escalation (35), Tool Misuse (5), MCP Rug Pull (4); 24 of 27 files fully inspected and 3 partially inspected. sdk: score 100, CRITICAL, DO_NOT_INSTALL; 36 hits (CRITICAL 16, HIGH 1, MEDIUM 14, LOW 5), mainly Data Flow (18), Data Exfiltration (11), Dangerous Code Execution (5); 33 of 33 files fully inspected and 0 partially inspected. The remaining directories were not fully scanned. These are only static rule and pattern hits, not confirmed vulnerabilities; DO_NOT_INSTALL is not proof of malware.
+
+Related entries: SEQ 0066, “RAG Design Patterns: diagrams of 7 RAG architectures”, and SEQ 0072, “ai-pdf-chatbot-langchain: a LangGraph PDF question-answering template”. The wiki had no previous entry for RAGFlow, so this is a new entry.
+
+Interactive recreation: [ragflow-document-rag-facts](https://wiki.singularityengine.dev/demos/ragflow-document-rag-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 8 frames at about 3.3, 8.3, 10.3, 15.3, 19.3, 21.3, 22.3 and 25.3 seconds, omitting the opening title card. Token usage not provided.
+
+![G哥AI: RAGFlow, an open-source RAG engine for documents and scanned files with cited answers (infiniflow/ragflow)](../../assets/gifs/v143-ragflow-document-rag.gif)

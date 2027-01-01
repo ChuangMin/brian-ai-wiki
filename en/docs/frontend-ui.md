@@ -563,3 +563,42 @@ Related entries: SEQ 0150, Altair AI’s VFX-pipeline concept dashboard, and SEQ
 Interactive recreation: [screen-hub-particle-cloud](https://wiki.singularityengine.dev/demos/screen-hub-particle-cloud/) (illustrative animations redrawn with Canvas 2D; you can switch between the glowing hub-and-spoke links and the magenta particle cloud, and it lists the screen animations in the video with inferred techniques; it is not the original screen’s code). GIF: cropped to the screens, 8 frames at about 1, 6, 24, 27, 31, 35, 41 and 88 seconds: a magenta particle cloud, a green glowing hub, candlestick and bar charts, cyan hub-and-spoke links with a ring gauge, a red dashboard, magenta hub-and-spoke links, a magenta particle cloud with curved light trails, and a blue dashboard. Token usage not provided.
 
 ![謝冠天: a one-person, three-computer AI workflow, with particle clouds, glowing hub-and-spoke links and dashboard animations on the screens](../../assets/gifs/v138-three-computer-screen-animations.gif)
+
+### 0200　[Reznikov Engineering: several HUD interfaces for the Apex AI assistant (particles, waveforms, a golden ring and purple light rings)](https://apex-eng.ai/)
+
+A Facebook Reel of about 29 seconds by Reznikov Engineering whose caption is only “Some of the interfaces on Apex”. It records a horizontal screen shown sideways in the vertical video, switching between several Apex HUDs, including particle clouds, a colorful voice waveform, a golden-ringed orb and purple light rings, along with settings menus for the interface and voice.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| interface showcase · medium-to-high credibility (consistent with the author’s official website and public APEX-UI; the public repository contains only part of the interface, and it is unclear whether the speech is a live conversation) | APEX-UI: 202 (2027-01-01) | [Video 156](https://www.facebook.com/reel/1034781459194947) · [Apex website](https://apex-eng.ai/) |
+
+A vertical Facebook video of about 29.3 seconds, [Video 156](https://www.facebook.com/reel/1034781459194947) (1080×1920, 30 fps, AV1), uploaded by Reznikov Engineering on 2026-12-31 20:10 Taipei time; at download, the metrics field recorded 2,802 views, while the title field reads 7K views · 71 reactions. Brian sent the share link https://www.facebook.com/share/r/1AE1KdFeE5/ directly in chat on 2027-01-01.
+
+Full caption: Some of the interfaces on Apex. faster-whisper transcribed a few English phrases separated by longer gaps: “I'm here, Ruben. I hear you clearly.” “Would you say something? This is me, loud and clear.” “One thing while I have you.” The timing is only the transcription result and does not establish whether the speech is a live conversation or prerecorded audio.
+
+On screen:
+
+- About 0–7 s: a blue particle sphere becomes a scattered particle cloud; the top shows a greeting, time and temperature, plus APEX, LOCAL and VOICE indicators; a HUD menu at the lower right lists Default Apex, Living Orb, Ballish and Waveform.
+- About 8–15 s: the view switches to cyan, pink, orange and purple voice waveforms spanning the screen, with a voice or text input box and a menu.
+- About 16–18 s: the view returns to the particle cloud inside curved lines.
+- About 19–25 s: a golden ring surrounds a cyan particle core, with STANDBY at the bottom; the Modes menu on the right lists voice settings, main brain and thinking, hand gestures, Apex humanoid, MIRA humanoid, ElevenLabs voice, Local bridge and other items.
+- About 26–29 s: several loops of purple light appear around the particle core; there is no end card.
+
+Verification (2027-01-01 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| This is Apex by Reznikov Engineering | verified | The upper right of the screen is labelled APEX. [The Apex website](https://apex-eng.ai/) describes it as an autonomous AI chief of staff developed in-house at Reznikov Engineering, with a core intelligence commanding specialist agents across sales, operations, content and engineering. |
+| Free, public interface source code is available | verified | [RubenM1990/APEX-UI](https://github.com/RubenM1990/APEX-UI) is MIT-licensed and contains a golden ring, a cyan particle core, a reasoning web and a STANDBY status bar, similar to the video at about 19–25 s. GitHub API on 2027-01-01: 202 stars and 88 forks; the latest commit, a8732fa, is from 2026-09-11. |
+| The public repository does not necessarily contain every interface in the video | verified | [APEX-UI](https://github.com/RubenM1990/APEX-UI) explicitly says it does not include Apex Humanoid, which is in a separate repository. [The official site](https://apex-eng.ai/) says two animated HUDs, APEX and MIRA, are free and open source and that users connect their own AI and voice; the complete persistent memory, scheduling and verified-action material is in a paid guide. Each HUD in the video was not individually compared with the public repository. |
+| Understands and responds to the user’s speech | author’s statement | The video contains English speech responding to Ruben, and the settings screen shows ElevenLabs voice. In another, earlier Apex demonstration, the author noted that pressing the orb played prerecorded announcements; this video does not specify, so this entry does not conclude that the speech here was generated live. |
+
+Neither the caption nor the transcript asks viewers to comment for a link, so no warning is applied. Public sources: [Apex website](https://apex-eng.ai/) and [APEX-UI](https://github.com/RubenM1990/APEX-UI).
+
+SkillSpector 2.12.0 (--no-llm, commit a8732fa): RubenM1990/APEX-UI: score 70, HIGH, DO_NOT_INSTALL; 18 hits (CRITICAL 1, HIGH 2, MEDIUM 3, LOW 12), mainly Supply Chain (17), Data Exfiltration (1); 16 of 22 files fully inspected and 6 partially inspected. This is the related public interface repository and does not include any non-public parts that may appear in the video. These are only static rule and pattern hits, not confirmed vulnerabilities; DO_NOT_INSTALL is not proof of malware.
+
+Related entries: SEQ 0041, “Apex: JARVIS-style AI chief-of-staff interface”, records the public APEX-UI source for the same product, and SEQ 0183, “Reznikov Engineering: The APEX tree”, records the feature map for three versions. This is a different video showing several HUDs of the same product, so it is filed separately with cross-references.
+
+Interactive recreation: [apex-interface-variants-facts](https://wiki.singularityengine.dev/demos/apex-interface-variants-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: rotated to horizontal; 9 frames at about 1, 3.5, 6, 10, 15, 17, 21, 24 and 27 seconds. Token usage not provided.
+
+![Reznikov Engineering: several HUD interfaces for the Apex AI assistant (particles, waveforms, a golden ring and purple light rings)](../../assets/gifs/v144-apex-interface-variants.gif)

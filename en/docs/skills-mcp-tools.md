@@ -682,3 +682,46 @@ SkillSpector: not run. There is no linked repo or skill package.
 Related entries: SEQ 0154, “Altair AI: Anthropic Academy’s seven free courses learning path”, is also a free-course roundup, but the platform and content differ, so nothing is merged. The wiki has no other learn.grok.com or Grok University entry.
 
 Interactive recreation: [grok-university-catalog-facts](https://wiki.singularityengine.dev/demos/grok-university-catalog-facts/) (a fact card that lets you browse the 22-item catalog by path and lists the post’s claims and the check results; it connects to no external service). GIF: none; the post has only text and screenshots, no video. Token usage was not provided.
+
+### 0196　⚠️ [Techinsixty: 0toAI, an interactive ten-stage AI engineering roadmap of 273 official free resources (⚠️ comment “Ai” for the link)](https://0toai.app/) ⚠️
+
+A vertical Facebook Reel of about 15.7 seconds by Techinsixty introducing the free website 0toAI, which organizes 273 AI engineering learning resources with a 3D shelf, ten learning stages, a system-building view and a connection graph. The site opens directly at https://0toai.app/, but this Reel’s caption requires commenting “Ai” to receive the link, so a warning is applied.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ engagement bait · tool showcase · high credibility (the official site lists 273 resources and ten stages; it is free and requires no account; the claim that it helps users build production-ready systems is promotional) | Not applicable (no repository linked for the site itself) | [Video 152](https://www.facebook.com/reel/1125138360583989) · [0toAI website](https://0toai.app/) |
+
+A vertical Facebook video of about 15.7 seconds, [Video 152](https://www.facebook.com/reel/1125138360583989) (1080×1920, 30 fps, AV1), uploaded by Techinsixty on 2026-12-30 23:11 Taipei time; 20,592 views were recorded at download, and the title field reads 3.7K views · 447 reactions. Brian sent the share link https://www.facebook.com/share/r/1FW3Vm4b31/ directly in chat on 2027-01-01. This is a third-party account’s introduction; [the X post by 0toAI’s creator NO1ennn (@N01ennn)](https://x.com/N01ennn/status/2137742272170959164) was published on 2026-12-29 10:47 Taipei time, before this Reel, and a prompt on the official site points to the same X account. Audio: faster-whisper with voice detection recognized no speech, so this entry relies on the caption and the visuals.
+
+First line of the caption: Comment " Ai " for link. It then lists ten learning stages; LLMs, prompt engineering, RAG, MCP, AI agents and fine-tuning; an interactive knowledge graph; resources from major companies; 24 open projects and AI system blueprints; search by topic, company and stage; and completely free use with no paid subscription.
+
+On screen:
+
+- The video is vertical, with a horizontal recording of the website in the middle and a fixed caption above: “Someone has organized 273 AI learning resources into one free platform.”
+- About 0–3 s: the home page shows hanging badges for nine AI companies, then opens Anthropic’s course list.
+- About 3–6 s: a ten-step learning checklist and 3D platforms, showing progress and checked items.
+- About 6–8 s: “The shelf” arranges resources by company, with a row of books below.
+- About 8–11 s: the Builders page lists developers, followed by Build a system, which assembles AI systems such as a research agent from components.
+- About 11–15 s: the “Everything, connected” graph can be filtered by company and topic and shows a learning path.
+- About 15–15.7 s: the video returns to the home page; there is no end card.
+
+Verification (2027-01-01 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| 273 resources and ten learning stages | verified | The static list on [the 0toAI website](https://0toai.app/) contains 273 items in ten stages: Models, Prompting & Context, RAG & Memory, Tools & MCP, Agents, Coding Agents, Evals, Fine-Tuning & Training, Inference & Production, and Safety. |
+| Resources come from OpenAI, Anthropic, Google, NVIDIA, Microsoft and Hugging Face | verified | The official list includes these companies (Google is labelled Google DeepMind), plus Meta, DeepSeek and Mistral AI, for nine in total. The site notes that it is not affiliated with or endorsed by them; not all 273 external links were opened individually. |
+| Search by topic, company and learning stage | verified | The site’s search section says it searches titles, descriptions, companies, topics, types and step names. |
+| Interactive knowledge graph, 24 open projects and system blueprints | verified | Both the site and the Reel show an “Everything, connected” graph. The site says users can take a ready blueprint or build their own from 24 open projects, and the site’s code includes a list of open-source projects for assembling systems. |
+| Completely free, no paid subscription required | verified | The publicly loaded site says all 273 resources are free, and a prompt in the site’s code says it is free with no account and offers a skippable follow request. [The creator’s post](https://x.com/N01ennn/status/2137742272170959164) also says no account or email is required and progress is stored on the user’s own device; these details are the creator’s own statements. |
+| Helps users go from beginner to building production-ready AI systems | author’s statement | This describes the learning outcome in the Reel; learning results were not tested. |
+
+⚠️ Engagement bait: the first line of the caption is Comment “Ai” for link, requiring a comment keyword to receive the link. The public website is [0toAI](https://0toai.app/) and opens without commenting.
+
+SkillSpector: not run. 0toAI is a website, and this Reel does not provide a GitHub repository for 0toAI itself.
+
+Related entries: SEQ 0154, “Altair AI: Anthropic Academy’s seven free courses learning path”, and SEQ 0187, “Grok University”, also collect free AI learning resources, but differ in source and scope. The wiki had no previous entry for 0toAI, so this is a new entry.
+
+Interactive recreation: [zero-to-ai-roadmap-facts](https://wiki.singularityengine.dev/demos/zero-to-ai-roadmap-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: cropped to the website, 8 frames at about 0.5, 2.5, 3.5, 5.5, 6.5, 9.5, 11.5 and 12.5 seconds; the Builders page is omitted. Token usage not provided.
+
+![⚠️ Techinsixty: 0toAI, an interactive ten-stage AI engineering roadmap of 273 official free resources (⚠️ comment “Ai” for the link)](../../assets/gifs/v141-0toai-interactive-roadmap.gif)

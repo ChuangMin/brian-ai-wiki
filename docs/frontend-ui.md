@@ -567,3 +567,42 @@ SkillSpector：沒有執行。本則沒有連結 GitHub 倉庫，螢幕上也沒
 互動重現：[screen-hub-particle-cloud](https://wiki.singularityengine.dev/demos/screen-hub-particle-cloud/)（Canvas 2D 重畫的示意動畫，可在發光中樞連線與洋紅粒子雲之間切換，並列出影片中的螢幕動畫與推測技術；不是原畫面的程式）。GIF：裁切到螢幕，約 1、6、24、27、31、35、41、88 秒，共 8 格，依序是洋紅粒子雲、綠色發光中樞、K 線與長條圖、青色中樞連線與環形儀表、紅色儀表板、洋紅中樞連線、洋紅粒子雲與彎曲光帶、藍色儀表板。token 用量未提供。
 
 ![謝冠天：一人三台電腦的 AI 工作流程，螢幕上的粒子雲、發光中樞連線與儀表板動畫](../assets/gifs/v138-three-computer-screen-animations.gif)
+
+### 0200　[Reznikov Engineering：Apex AI 助理的多種 HUD 介面（粒子、波形、金色光環與紫色光圈）](https://apex-eng.ai/)
+
+Reznikov Engineering 的約 29 秒 Facebook Reel，說明文只有「Some of the interfaces on Apex」。畫面記錄的是橫向螢幕，在直式影片中側放；影片切換 Apex 的多種 HUD，包括粒子雲、彩色聲音波形、金色光環球體與紫色光圈，並顯示介面與語音等設定選單。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 介面展示・可信度中高（作者官方網站與公開的 APEX-UI 說明相符；公開倉庫只包含部分介面，語音內容是否為即時對話無法確認） | APEX-UI：202（2027-01-01） | [影片 156](https://www.facebook.com/reel/1034781459194947)・[Apex 官網](https://apex-eng.ai/) |
+
+Reznikov Engineering 上傳的約 29.3 秒直式 Facebook [影片 156](https://www.facebook.com/reel/1034781459194947)（1080×1920、30 fps、AV1），發布時間 2026-12-31 20:10（台北時間）；下載時的數據欄記錄 2,802 次觀看，標題欄寫 7K views · 71 reactions。Brian 在 2027-01-01 直接在對話傳來分享連結 https://www.facebook.com/share/r/1AE1KdFeE5/。
+
+說明文全文：Some of the interfaces on Apex。faster-whisper 轉錄到幾句英文，片段間有較長間隔：「I'm here, Ruben. I hear you clearly.」「Would you say something? This is me, loud and clear.」「One thing while I have you.」聲音的起訖時間只是轉錄結果，無法據此判斷是即時對話還是預錄語音。
+
+畫面：
+
+- 約 0–7 秒：藍色球形粒子逐漸變成散開的粒子雲，上方顯示問候語、時間與溫度，以及 APEX、LOCAL、VOICE 狀態；右下方 HUD 選單列出 Default Apex、Living Orb、Ballish、Waveform。
+- 約 8–15 秒：切換成橫跨畫面的青、粉、橘、紫色聲音波形，並出現語音或文字輸入框與選單。
+- 約 16–18 秒：回到弧形線條中的粒子雲。
+- 約 19–25 秒：金色圓環包住青色粒子核心，底部顯示 STANDBY；右側 Modes 選單列出語音設定、主腦與思考、手勢、Apex humanoid、MIRA humanoid、ElevenLabs 語音與 Local bridge 等項目。
+- 約 26–29 秒：粒子核心周圍出現多圈紫色光線；沒有片尾字卡。
+
+查證（2027-01-01 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| 這是 Reznikov Engineering 的 Apex | 已查證 | 畫面右上角標示 APEX。[Apex 官網](https://apex-eng.ai/) 介紹它是 Reznikov Engineering 內部開發的自主 AI 幕僚長，由核心智慧指揮銷售、營運、內容與工程的專業 agent。 |
+| 有免費公開的介面原始碼 | 已查證 | [RubenM1990/APEX-UI](https://github.com/RubenM1990/APEX-UI) 採 MIT 授權，內容是金色光環、青色粒子核心、推理網與 STANDBY 狀態列，和影片約 19–25 秒的畫面相近。GitHub API：2027-01-01 為 202 stars、88 forks；最新 commit a8732fa 為 2026-09-11。 |
+| 公開倉庫不等於影片中的全部介面 | 已查證 | [APEX-UI](https://github.com/RubenM1990/APEX-UI) 明寫不包含 Apex Humanoid，它位於另一個倉庫。[官網](https://apex-eng.ai/) 說免費公開 APEX 與 MIRA 兩種動態 HUD，使用者需自行連接 AI 與語音；完整的長期記憶、排程與動作驗證內容則放在付費指南中。影片中每個 HUD 是否都在公開倉庫內，沒有逐一比對。 |
+| 能聽懂並回應使用者的語音 | 作者自述 | 影片有回應 Ruben 的英文語音，設定畫面也顯示 ElevenLabs 語音。作者另一支較早的 Apex 展示曾註明，按下光球時播放的是預錄語音；這支沒有說明，因此不判定本次語音是即時產生。 |
+
+說明文與逐字稿都沒有要求留言換連結，不標 ⚠️。公開來源：[Apex 官網](https://apex-eng.ai/) 與 [APEX-UI](https://github.com/RubenM1990/APEX-UI)。
+
+SkillSpector 2.12.0（--no-llm，commit a8732fa）：RubenM1990/APEX-UI：score 70、HIGH、DO_NOT_INSTALL；18 筆命中（CRITICAL 1、HIGH 2、MEDIUM 3、LOW 12），主要類別為 Supply Chain 17、Data Exfiltration 1；22 個檔案中 16 個完整檢查、6 個部分檢查。這是相關的公開介面倉庫，不包含影片中可能使用的非公開部分。以上只是靜態規則與模式命中，不是已確認的漏洞；DO_NOT_INSTALL 並不證明有惡意程式。
+
+相近條目：SEQ 0041「Apex：JARVIS 風 AI 幕僚長介面」記錄同一產品的公開 APEX-UI 原始碼，SEQ 0183「Reznikov Engineering：The APEX tree」記錄三個版本的功能地圖。本則是不同的影片，展示同一產品的多種 HUD，因此分開收錄並交叉參照。
+
+互動重現：[apex-interface-variants-facts](https://wiki.singularityengine.dev/demos/apex-interface-variants-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原場景或下載資料）。GIF：將畫面轉正為橫向，約 1、3.5、6、10、15、17、21、24、27 秒，共 9 格；token 用量未提供。
+
+![Reznikov Engineering：Apex AI 助理的多種 HUD 介面（粒子、波形、金色光環與紫色光圈）](../assets/gifs/v144-apex-interface-variants.gif)

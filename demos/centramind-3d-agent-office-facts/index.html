@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CentraMind 3D 辦公室查核卡（影片 154 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>CentraMind 3D 辦公室查核卡（影片 154 重製）</h1>
+<div class="banner">查核時間為 2027-01-01（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/1107956192268531">影片 154</a>。<a href="https://centramind.app/">CentraMind 官網</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "影片工具是 Eternium 的 CentraMind", "status": "已查證", "detail": "旁白提到 CentraMind，畫面中的書籤與中央地球標誌指向 CentraMind 與 Eternium。CentraMind 官網 由 Eternium LLC 發布，介紹「營運你的事業的 AI 團隊」，可取得行銷、設計、影片、網頁、銷售、客服、產品或財務部門的 agent。"}, {"claim": "由調度 agent 分派工作，可連接 Claude 與 Codex", "status": "已查證", "detail": "官網 寫明每個工作區都從一個負責分派工作的 Orchestrator 開始，可連接 Claude、ChatGPT、Claude Code、Codex 或 Muse；EterniumAI/centramind-plugins 提供 Claude Code 與 Codex 的 MCP 連接方式。官網沒有明確說明可直接使用個人的 Claude 與 Codex 訂閱額度。"}, {"claim": "CentraMind 是 Hermes harness 的分支", "status": "作者自述", "detail": "官網 沒有提到 Hermes，EterniumAI 的公開 GitHub 帳號下也沒有 CentraMind 本體的原始碼，因此無法核對。可參考 NousResearch/hermes-agent。"}, {"claim": "這週近 300 個新潛在客戶、近 200 次廣告轉換", "status": "畫面相符", "detail": "影片面板顯示 7 天內 276 個新潛在客戶與 175 次廣告轉換，和旁白大致相符；這些是上傳者自己的數據，沒有獨立查證。"}, {"claim": "整家公司完全由 AI agent 經營", "status": "作者自述", "detail": "無法從影片驗證整家公司的運作。官網 說明使用者可以要求 agent 在發布內容或聯絡客戶前先取得核准；影片中也看得到停止運作的排程檢查。"}, {"claim": "不到五分鐘就能建好", "status": "作者自述", "detail": "影片沒有展示建置過程，本次也沒有實際建置。EterniumAI 另一個入門用的 armory-centramind-blueprint 寫著首次執行約 15 分鐘，但它不是影片中的 CentraMind 服務本身。"}, {"claim": "試用與付費方式", "status": "已查證", "detail": "官網 列出 Launch、Growth、Scale 三種方案，新試用期 7 天、含 250 credits；agent 工作與生成內容會消耗 credits。官網公開頁面沒有列出各方案價格。"}];
+const SCENES = ["約 0–4 秒：用相機拍攝螢幕，呈現 Eternium 的 3D 辦公室全景，各個球形 agent 分布在不同工作區。", "約 5–10 秒：「Centralized HQ／Eternium」趨勢面板顯示 7 天內已發布 8 則、新潛在客戶 276、廣告轉換 175。", "約 11–17 秒：成排的 agent 工作桌、任務看板與活動面板，頂端顯示即時運作的 agent 數量；接著轉到標示 Development（18 agents）的區域。", "約 19–30 秒：打開 Sovereign（Orchestrator）面板，有 Profile、Work、Tasks、Baseline 分頁，以及 Claude、Codex、Centralized 來源；面板也顯示某項每日進度檢查因錯誤而停止。", "約 31–42 秒：中央指揮區，接著依序進入設計、影片剪輯工作室、銷售與行銷部門，各部門有自己的流程或數據看板。", "約 43–46 秒：Tyrin Barney 本人出鏡，說不到五分鐘就能建好，並要求留言「HQ」。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

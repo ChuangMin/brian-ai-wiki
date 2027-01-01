@@ -688,5 +688,65 @@
   "source": "影片 151",
   "sourceUrl": "https://x.com/libhhv/status/2137916304212574469",
   "added": "2026-12-30"
+ },
+ {
+  "id": "zero-to-ai-roadmap-facts",
+  "title": "0toAI 學習地圖查核卡（影片 152 重製）",
+  "desc": "依影片 152 與公開資料重製：列出 0toAI 學習地圖 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "Skills／MCP／工具",
+  "path": "zero-to-ai-roadmap-facts/",
+  "source": "影片 152",
+  "sourceUrl": "https://www.facebook.com/reel/1125138360583989",
+  "added": "2027-01-01"
+ },
+ {
+  "id": "agency-agents-divisions-facts",
+  "title": "The Agency 部門目錄（影片 153 重製）",
+  "desc": "依 msitarzewski/agency-agents 倉庫重製：列出 18 個部門、各部門的 agent 數量與範例，可依部門大小篩選，並整理安裝方式。不會安裝或執行 agent。",
+  "category": "Agent 系統與編排",
+  "path": "agency-agents-divisions-facts/",
+  "source": "影片 153",
+  "sourceUrl": "https://github.com/msitarzewski/agency-agents",
+  "added": "2027-01-01"
+ },
+ {
+  "id": "centramind-3d-agent-office-facts",
+  "title": "CentraMind 3D 辦公室查核卡（影片 154 重製）",
+  "desc": "依影片 154 與公開資料重製：列出 CentraMind 3D 辦公室 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "Agent 系統與編排",
+  "path": "centramind-3d-agent-office-facts/",
+  "source": "影片 154",
+  "sourceUrl": "https://www.facebook.com/reel/1107956192268531",
+  "added": "2027-01-01"
+ },
+ {
+  "id": "ragflow-document-rag-facts",
+  "title": "RAGFlow查核卡（影片 155 重製）",
+  "desc": "列出 RAGFlow 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "記憶與上下文",
+  "path": "ragflow-document-rag-facts/",
+  "source": "影片 155",
+  "sourceUrl": "https://www.facebook.com/reel/1720492949707837",
+  "added": "2027-01-01"
+ },
+ {
+  "id": "apex-interface-variants-facts",
+  "title": "Apex 多種介面查核卡（影片 156 重製）",
+  "desc": "列出 Apex 多種介面 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "前端與 UI 設計",
+  "path": "apex-interface-variants-facts/",
+  "source": "影片 156",
+  "sourceUrl": "https://www.facebook.com/reel/1034781459194947",
+  "added": "2027-01-01"
+ },
+ {
+  "id": "naomi-digital-architecture-firm-facts",
+  "title": "Naomi 數位建築師事務所查核卡（影片 157 重製）",
+  "desc": "列出 Naomi 數位建築師事務所 的各項主張與查證結果，可依結果篩選，並整理貼文附圖。不會執行原場景或下載資料。",
+  "category": "Agent 系統與編排",
+  "path": "naomi-digital-architecture-firm-facts/",
+  "source": "影片 157",
+  "sourceUrl": "https://www.facebook.com/share/p/1CemDNuotd/",
+  "added": "2027-01-01"
  }
 ]
