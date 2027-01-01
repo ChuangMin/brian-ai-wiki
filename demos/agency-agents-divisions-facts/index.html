@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Agency 部門目錄（影片 153 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>The Agency 部門目錄（影片 153 重製）</h1>
+<div class="banner">依 2027-01-01（台北時間）查核的 commit fd23acf 整理：18 個部門，共 284 個 agent。這是靜態目錄，不會安裝或執行 agent。</div>
+<div class="filters" id="filters" role="group" aria-label="依部門大小篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>安裝方式</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://github.com/msitarzewski/agency-agents">msitarzewski/agency-agents</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "Academic（學術）", "status": "1–9 個", "detail": "6 個 agent。範例：Historian、Psychologist。"}, {"claim": "Design（設計）", "status": "10–19 個", "detail": "10 個 agent。範例：UI Designer、Brand Guardian。"}, {"claim": "Engineering（工程）", "status": "20 個以上", "detail": "67 個 agent。範例：Frontend Developer、AI Engineer。"}, {"claim": "Finance（財務）", "status": "1–9 個", "detail": "5 個 agent。範例：Financial Analyst、Tax Strategist。"}, {"claim": "Game Development（遊戲開發）", "status": "20 個以上", "detail": "21 個 agent。範例：Game Designer、Godot Gameplay Scripter。"}, {"claim": "GIS（地理資訊）", "status": "10–19 個", "detail": "13 個 agent。範例：GIS Analyst。"}, {"claim": "Healthcare（醫療）", "status": "1–9 個", "detail": "3 個 agent。範例：Clinical Evidence Agent。"}, {"claim": "Marketing（行銷）", "status": "20 個以上", "detail": "37 個 agent。範例：Reddit Community Builder。"}, {"claim": "Paid Media（付費廣告）", "status": "1–9 個", "detail": "7 個 agent。範例：Paid Media Auditor。"}, {"claim": "Product（產品）", "status": "1–9 個", "detail": "6 個 agent。範例：Product Manager、Sprint Prioritizer。"}, {"claim": "Project Management（專案管理）", "status": "1–9 個", "detail": "7 個 agent。範例：Meeting Notes Specialist。"}, {"claim": "Research（研究）", "status": "1–9 個", "detail": "1 個 agent。範例：Research Synthesist。"}, {"claim": "Sales（銷售）", "status": "1–9 個", "detail": "9 個 agent。範例：Sales Engineer、Deal Strategist。"}, {"claim": "Security（安全）", "status": "10–19 個", "detail": "12 個 agent。範例：Security Architect、Application Security Engineer。"}, {"claim": "Spatial Computing（空間運算）", "status": "1–9 個", "detail": "6 個 agent。範例：visionOS Spatial Engineer。"}, {"claim": "Specialized（特殊領域）", "status": "20 個以上", "detail": "59 個 agent。範例：Agents Orchestrator。"}, {"claim": "Support（支援）", "status": "1–9 個", "detail": "6 個 agent。範例：Analytics Reporter。"}, {"claim": "Testing（測試）", "status": "1–9 個", "detail": "9 個 agent。範例：Accessibility Auditor、Performance Benchmarker。"}];
+const SCENES = ["README 最推薦使用獨立的 Agency Agents 桌面應用程式，支援 macOS、Linux 與 Windows，可瀏覽並安裝 agent；Mac 也可用 brew install --cask msitarzewski/agency-agents/agency-agents。", "Claude Code：複製倉庫後執行 ./scripts/install.sh --tool claude-code，或手動把某個部門的 Markdown 檔複製到 ~/.claude/agents/，例如 cp engineering/*.md ~/.claude/agents/。", "其他工具：先執行 ./scripts/convert.sh 產生各工具的格式，再執行 ./scripts/install.sh 以互動方式選擇；也可直接指定工具，例如 ./scripts/install.sh --tool cursor 或 ./scripts/install.sh --tool codex。README 的支援工具清單列出 Claude Code、GitHub Copilot、Cursor、Codex、Gemini CLI、OpenCode 等 17 種工具；tools.json 另登記 Mistral Vibe 與 ZCode，共 19 種。", "只安裝部分 agent：--division engineering,security、--agent frontend-developer,ui-designer 或 --agents-file；加 --dry-run 可先預覽。也可以不安裝，直接閱讀並改寫需要的檔案。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL","20 個以上","10–19 個","1–9 個"];
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 個部門，共 "+CLAIMS.length+" 個部門";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

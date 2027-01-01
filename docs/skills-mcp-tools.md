@@ -682,3 +682,46 @@ SkillSpector：沒有執行。沒有連結的倉庫或 skill 包。
 相近條目：SEQ 0154「Altair AI：Anthropic Academy 七堂免費課學習路徑」同屬免費課程整理，但平台與內容不同，不合併。站內沒有其他 learn.grok.com 或 Grok University 條目。
 
 互動重現：[grok-university-catalog-facts](https://wiki.singularityengine.dev/demos/grok-university-catalog-facts/)（查核卡，可依路徑瀏覽 22 項目錄，並列出貼文各項主張與查證結果；不會連到外部服務）。GIF：沒有做，貼文只有文字與截圖，沒有影片。token 用量未提供。
+
+### 0196　⚠️ [Techinsixty：0toAI，把 273 份官方免費資源整理成十個階段的互動 AI 工程學習地圖（⚠️ 留言「Ai」換連結）](https://0toai.app/) ⚠️
+
+Techinsixty 的約 15.7 秒直式 Facebook Reel，介紹免費網站 0toAI：以 3D 書架、十個學習階段、系統組裝畫面與關聯圖整理 273 份 AI 工程學習資源。網站可直接從 https://0toai.app/ 開啟，但這支 Reel 的說明文要求留言「Ai」才提供連結，所以標 ⚠️。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・工具展示・可信度高（官網列出 273 份資源與十個階段，免費、免帳號；可讓使用者建成可上線系統的說法是宣傳描述） | 不適用（沒有連結網站本身的倉庫） | [影片 152](https://www.facebook.com/reel/1125138360583989)・[0toAI 官網](https://0toai.app/) |
+
+Techinsixty 上傳的約 15.7 秒直式 Facebook [影片 152](https://www.facebook.com/reel/1125138360583989)（1080×1920、30 fps、AV1），發布時間 2026-12-30 23:11（台北時間）；下載時記錄 20,592 次觀看，標題欄寫 3.7K views · 447 reactions。Brian 在 2027-01-01 直接在對話傳來分享連結 https://www.facebook.com/share/r/1FW3Vm4b31/。這是第三方帳號轉述的影片；[0toAI 作者 NO1ennn（@N01ennn）的 X 貼文](https://x.com/N01ennn/status/2137742272170959164) 發布於 2026-12-29 10:47（台北時間），早於這支 Reel，官網跳出的提示也指向這個 X 帳號。音訊：faster-whisper 開啟語音偵測時沒有辨識出語音，本則以說明文與畫面為準。
+
+說明文第一行：Comment " Ai " for link。接著列出十個學習階段、LLM、提示工程、RAG、MCP、AI agent 與微調、互動知識圖譜、各家公司的資源、24 個開放專案與 AI 系統藍圖、依主題公司與階段搜尋，以及完全免費、不需付費訂閱。
+
+畫面：
+
+- 整支影片是直式畫面，中段放橫向的網站錄影，上方固定字幕寫「Someone has organized 273 AI learning resources into one free platform.」。
+- 約 0–3 秒：首頁掛著九家 AI 公司的名牌，接著進入 Anthropic 的課程清單。
+- 約 3–6 秒：十個步驟的學習清單與 3D 平台，畫面上有進度與勾選紀錄。
+- 約 6–8 秒：「The shelf」依公司排列資源，下方是一排書本。
+- 約 8–11 秒：Builders 頁列出開發者，接著是 Build a system，用元件組裝研究助理等 AI 系統。
+- 約 11–15 秒：「Everything, connected」關聯圖，可依公司與主題篩選，並顯示學習路徑。
+- 約 15–15.7 秒：回到首頁；沒有片尾字卡。
+
+查證（2027-01-01 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| 273 份資源、十個學習階段 | 已查證 | [0toAI 官網](https://0toai.app/) 的靜態清單共有 273 項，分成 Models、Prompting & Context、RAG & Memory、Tools & MCP、Agents、Coding Agents、Evals、Fine-Tuning & Training、Inference & Production、Safety 十個階段。 |
+| 資源來自 OpenAI、Anthropic、Google、NVIDIA、Microsoft、Hugging Face | 已查證 | 官網清單包含這幾家公司（Google 標為 Google DeepMind），另有 Meta、DeepSeek 與 Mistral AI，共九家。官網也註明與這些公司沒有隸屬或背書關係；沒有逐一開啟全部 273 個外部連結。 |
+| 可依主題、公司與學習階段搜尋 | 已查證 | 官網的搜尋區寫明可搜尋標題、描述、公司、主題、類型與步驟名稱。 |
+| 有互動知識圖譜，以及 24 個開放專案與系統藍圖 | 已查證 | 官網與 Reel 都有「Everything, connected」關聯圖。官網寫明可使用現成藍圖，或從 24 個開放專案自行組合；網站程式中也有供組裝系統的開源專案清單。 |
+| 完全免費，不需付費訂閱 | 已查證 | 官網公開載入的內容寫著 273 份資源全部免費，網站程式中的提示寫明免費且不需帳號，並有可略過的追蹤提示。[作者貼文](https://x.com/N01ennn/status/2137742272170959164) 也說不需帳號、不收集電子郵件，進度存在使用者自己的裝置上；這些細節是作者自述。 |
+| 能幫助使用者從初學到建立可上線的 AI 系統 | 作者自述 | 這是 Reel 對學習效果的描述，沒有實際測試學習成果。 |
+
+⚠️ 引流：說明文第一行是 Comment 「Ai」 for link，要求留言關鍵字才提供連結。公開官網是 [0toAI](https://0toai.app/)，不需留言即可開啟。
+
+SkillSpector：沒有執行。0toAI 是網站，這支 Reel 沒有提供 0toAI 本身的 GitHub 倉庫。
+
+相近條目：SEQ 0154「Altair AI：Anthropic Academy 七堂免費課學習路徑」與 SEQ 0187「Grok University」也是免費 AI 學習資源的整理，但來源與收錄範圍不同。站內原先沒有 0toAI 的條目，另立本則。
+
+互動重現：[zero-to-ai-roadmap-facts](https://wiki.singularityengine.dev/demos/zero-to-ai-roadmap-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原場景或下載資料）。GIF：裁切到網站畫面，約 0.5、2.5、3.5、5.5、6.5、9.5、11.5、12.5 秒，共 8 格；略過 Builders 頁。token 用量未提供。
+
+![⚠️ Techinsixty：0toAI，把 273 份官方免費資源整理成十個階段的互動 AI 工程學習地圖（⚠️ 留言「Ai」換連結）](../assets/gifs/v141-0toai-interactive-roadmap.gif)

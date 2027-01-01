@@ -746,3 +746,142 @@ SkillSpector 2.12.0 靜態掃描（2026-12-30 台北時間，`scan --no-llm`，�
 互動重現：[lauren-tan-software-factory-seven-repos-facts](https://wiki.singularityengine.dev/demos/lauren-tan-software-factory-seven-repos-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原場景或下載資料）。GIF：約 1、4、8、14.5、17、21、24、27 秒，共 8 格，依序是總覽、開發看板、建立夜間工廠與夜間執行。token 用量未提供。
 
 ![急急国王（@libhhv）轉述：Lauren Tan（poteto）的七步驟軟體工廠與七個開源倉庫](../assets/gifs/v140-lauren-tan-software-factory-concept.gif)
+
+### 0197　[msitarzewski/agency-agents：The Agency，18 個部門、284 個可安裝的專業 AI agent（MIT）](https://github.com/msitarzewski/agency-agents)
+
+msitarzewski/agency-agents（The Agency）是 Michael Sitarzewski 與社群維護的開源 AI agent 角色庫，採 MIT 授權。每個 agent 是一份帶有 frontmatter 的 Markdown 提示檔，定義角色身分與個性、核心任務、工作流程、交付成果與成功指標，本身不是獨立執行的模型或程式。目前共 284 個 agent，分布在工程、設計、行銷、產品、測試、安全等 18 個部門；可用桌面應用程式安裝，或以 scripts/convert.sh 與 scripts/install.sh 轉換並安裝到 Claude Code、Cursor、Codex 等工具。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 開源倉庫・可信度高（GitHub API 與倉庫內容核對過 agent 數量、部門、安裝腳本與授權；README 宣稱已在正式環境驗證的效果未另行測試） | 179,315（2027-01-01） | [影片 153](https://github.com/msitarzewski/agency-agents)・[GitHub 倉庫](https://github.com/msitarzewski/agency-agents) |
+
+Brian 在 2027-01-01 直接在對話傳來這個 GitHub 倉庫 [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents)。本則只記錄倉庫，沒有影片；來源列沿用 SEQ 0187 等非影片條目的編號方式，記為影片 153。查核版本是 main 分支的最新 commit [fd23acf](https://github.com/msitarzewski/agency-agents/commit/fd23acfd643df79c208da537d94a2ba7afc1fe6a)，時間為 2026-12-28 15:56（台北時間），內容是更新 LICENSE 的著作權人。這些都是公開內容，直接連到原始倉庫，不標 ⚠️。
+
+結構：
+
+`divisions.json` 是部門清單的依據。`scripts/` 放轉換、安裝與檢查腳本；`integrations/` 放各工具的轉換說明與輸出，不算原始 agent；`strategy/` 放協作手冊與 runbook（`strategy/runbooks.json` 有 4 組），`examples/` 放工作流程範例，這兩處也不計入 284 個 agent。以 [Frontend Developer](https://github.com/msitarzewski/agency-agents/blob/fd23acfd643df79c208da537d94a2ba7afc1fe6a/engineering/engineering-frontend-developer.md) 為例，檔案開頭的 frontmatter 寫 name、description、color、emoji 與 vibe，內文接著寫身分、核心任務等內容。
+
+各部門（commit fd23acf）：
+
+| 部門 | 數量 | 範例 |
+| --- | --- | --- |
+| [Academic（學術）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/academic) | 6 | Historian, Psychologist |
+| [Design（設計）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/design) | 10 | UI Designer, Brand Guardian |
+| [Engineering（工程）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/engineering) | 67 | Frontend Developer, AI Engineer |
+| [Finance（財務）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/finance) | 5 | Financial Analyst, Tax Strategist |
+| [Game Development（遊戲開發）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/game-development) | 21 | Game Designer, Godot Gameplay Scripter |
+| [GIS（地理資訊）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/gis) | 13 | GIS Analyst |
+| [Healthcare（醫療）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/healthcare) | 3 | Clinical Evidence Agent |
+| [Marketing（行銷）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/marketing) | 37 | Reddit Community Builder |
+| [Paid Media（付費廣告）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/paid-media) | 7 | Paid Media Auditor |
+| [Product（產品）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/product) | 6 | Product Manager, Sprint Prioritizer |
+| [Project Management（專案管理）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/project-management) | 7 | Meeting Notes Specialist |
+| [Research（研究）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/research) | 1 | Research Synthesist |
+| [Sales（銷售）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/sales) | 9 | Sales Engineer, Deal Strategist |
+| [Security（安全）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/security) | 12 | Security Architect, Application Security Engineer |
+| [Spatial Computing（空間運算）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/spatial-computing) | 6 | visionOS Spatial Engineer |
+| [Specialized（特殊領域）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/specialized) | 59 | Agents Orchestrator |
+| [Support（支援）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/support) | 6 | Analytics Reporter |
+| [Testing（測試）](https://github.com/msitarzewski/agency-agents/tree/fd23acfd643df79c208da537d94a2ba7afc1fe6a/testing) | 9 | Accessibility Auditor, Performance Benchmarker |
+| 合計（18 個部門） | 284 | |
+
+安裝方式：
+
+- README 最推薦使用獨立的 [Agency Agents 桌面應用程式](https://agencyagents.app)，支援 macOS、Linux 與 Windows，可瀏覽並安裝 agent；Mac 也可用 `brew install --cask msitarzewski/agency-agents/agency-agents`。
+- Claude Code：複製倉庫後執行 `./scripts/install.sh --tool claude-code`，或手動把某個部門的 Markdown 檔複製到 `~/.claude/agents/`，例如 `cp engineering/*.md ~/.claude/agents/`。
+- 其他工具：先執行 `./scripts/convert.sh` 產生各工具的格式，再執行 `./scripts/install.sh` 以互動方式選擇；也可直接指定工具，例如 `./scripts/install.sh --tool cursor` 或 `./scripts/install.sh --tool codex`。README 的支援工具清單列出 Claude Code、GitHub Copilot、Cursor、Codex、Gemini CLI、OpenCode 等 17 種工具；tools.json 另登記 Mistral Vibe 與 ZCode，共 19 種。
+- 只安裝部分 agent：`--division engineering,security`、`--agent frontend-developer,ui-designer` 或 `--agents-file`；加 `--dry-run` 可先預覽。也可以不安裝，直接閱讀並改寫需要的檔案。
+
+查證（2027-01-01 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| 284 個專業 agent、18 個部門 | 已查證 | 逐一檢查 divisions.json 列出的 18 個目錄，共有 284 份帶有 name frontmatter 的 Markdown 檔，與 README 的 Stats 一致。最多的是 Engineering（67）、Specialized（59）與 Marketing（37）。 |
+| 179,315 顆星、29,295 個 fork | 已查證 | GitHub API 在 2027-01-01 10:54（台北時間）回傳 179,315 stars、29,295 forks。倉庫建立於 2025-10-13，預設分支 main，未封存。 |
+| MIT 授權 | 已查證 | [LICENSE](https://github.com/msitarzewski/agency-agents/blob/fd23acfd643df79c208da537d94a2ba7afc1fe6a/LICENSE) 與 GitHub API 都標示 MIT，著作權為 2025 Michael Sitarzewski。README 寫 Attribution appreciated but not required，但 LICENSE 本文要求所有副本或實質部分保留著作權聲明與授權聲明，應以 LICENSE 為準。 |
+| 可用腳本轉換、安裝並挑選部分 agent | 已查證 | 倉庫中有 scripts/convert.sh 與 scripts/install.sh，腳本支援 --tool、--division、--agent、--agents-file 與 --dry-run。本次只閱讀腳本，沒有實際安裝。 |
+| OpenCode 只會註冊約 119 個 agent | 作者自述 | README 提醒 OpenCode 目前約只註冊 119 個 agent，其餘會被略過，建議用 --division 安裝子集。這項限制未實測。 |
+| agent 已在正式環境驗證、可直接上線 | 作者自述 | README 稱這些 agent 是 Production-Ready、Battle-tested。本次沒有逐一執行或評估 agent 的輸出品質。 |
+
+SkillSpector 2.12.0（--no-llm，commit fd23acf）：整個倉庫的掃描未完成，300 秒逾時，沒有產出報告。之後分別掃描 22 個目錄（18 個 agent 部門，以及 scripts、integrations、strategy、examples），全部有產出報告；未掃描根目錄檔案（含 README）與 .github。這 22 個目錄共 369 個檔案，其中 328 個完整檢查、41 個部分檢查；共 209 筆模式命中（CRITICAL 3、HIGH 69、MEDIUM 129、LOW 8），最多的類別是 Agent Snooping（76）、Excessive Agency（30）與 Tool Misuse（18）。scripts 目錄有 93 筆、分數 100。scanner 對 engineering、marketing、scripts、security、specialized 五個目錄標為 DO_NOT_INSTALL，另外 10 個目錄為 CAUTION、7 個為 SAFE。以上只是靜態規則與模式命中，不是已確認的漏洞；DO_NOT_INSTALL 並不證明有惡意程式，覆蓋不完整也不能證明其餘內容安全。
+
+相近條目：SEQ 0174「UTech：AITMPL（Claude Code Templates）」也提供可安裝的 agent 元件，但還包含 skills、hooks 與 MCP；SEQ 0113 是每間公司可建立的 10 種 AI Employees 角色清單，沒有實作；SEQ 0137 介紹 Claude Code 子代理的分工。站內原先沒有 agency-agents 的條目，另立本則。
+
+互動重現：[agency-agents-divisions-facts](https://wiki.singularityengine.dev/demos/agency-agents-divisions-facts/)（部門目錄卡，可依部門規模篩選 18 個部門；不會安裝或執行 agent）。README 只有徽章，倉庫內沒有截圖，也沒有影片，因此沒有做 GIF。token 用量未提供。
+
+### 0198　⚠️ [Tyrin Barney：CentraMind，用 3D 辦公室查看分部門 AI agent 團隊（⚠️ 留言「HQ」換連結）](https://centramind.app/) ⚠️
+
+Tyrin Barney 的約 46 秒直式 Facebook Reel，展示他以 Eternium 的 CentraMind 經營公司：3D 辦公室把設計、影片剪輯、銷售、財務與行銷等部門的 AI agent 放在同一畫面，並由名為 Sovereign 的 agent 負責調度。公開官網是 https://centramind.app/，但說明文與片尾都要求留言「HQ」才提供連結，所以標 ⚠️。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| ⚠️ 引流・工具展示・可信度中（官網證實 CentraMind 的部門 agent、調度者與 Claude／Codex 連接；Hermes 分支、整家公司完全由 AI 經營與五分鐘內建好都是作者自述） | 不適用（託管服務；未公開服務本體的倉庫） | [影片 154](https://www.facebook.com/reel/1107956192268531)・[CentraMind 官網](https://centramind.app/) |
+
+Tyrin Barney（@theaityrant）上傳的約 46.2 秒直式 Facebook [影片 154](https://www.facebook.com/reel/1107956192268531)（1440×2560、30 fps、AV1），發布時間 2026-12-29 10:25（台北時間）；下載時的數據欄記錄 13,167 次觀看，標題欄寫 26K views · 177 reactions。Brian 在 2027-01-01 直接在對話傳來分享連結 https://www.facebook.com/share/r/1AMcaP6rrU/。[Eternium AI 官網](https://eternium.ai/) 將 Tyrin Barney 的 YouTube 與 Instagram 列為關聯帳號，影片中的地球標誌也寫著 Eternium。音訊以 faster-whisper 轉成英文逐字稿；第一次開啟語音偵測時漏掉中段，關閉後重新轉寫，補齊全部內容。
+
+說明文全文：Business has changed forever. Comment “HQ” for this tool。旁白：整家公司完全由 AI agent 經營；這週有近 300 個新潛在客戶與近 200 次廣告轉換；所有 agent 原生執行在 CentraMind harness 上，它是 Hermes harness 的分支；已連接 Claude 與 Codex 訂閱，讓 agent 需要時使用；不到五分鐘就能建好；最後說留言「HQ」就會傳連結。
+
+畫面：
+
+- 約 0–4 秒：用相機拍攝螢幕，呈現 Eternium 的 3D 辦公室全景，各個球形 agent 分布在不同工作區。
+- 約 5–10 秒：「Centralized HQ／Eternium」趨勢面板顯示 7 天內已發布 8 則、新潛在客戶 276、廣告轉換 175。
+- 約 11–17 秒：成排的 agent 工作桌、任務看板與活動面板，頂端顯示即時運作的 agent 數量；接著轉到標示 Development（18 agents）的區域。
+- 約 19–30 秒：打開 Sovereign（Orchestrator）面板，有 Profile、Work、Tasks、Baseline 分頁，以及 Claude、Codex、Centralized 來源；面板也顯示某項每日進度檢查因錯誤而停止。
+- 約 31–42 秒：中央指揮區，接著依序進入設計、影片剪輯工作室、銷售與行銷部門，各部門有自己的流程或數據看板。
+- 約 43–46 秒：Tyrin Barney 本人出鏡，說不到五分鐘就能建好，並要求留言「HQ」。
+
+查證（2027-01-01 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| 影片工具是 Eternium 的 CentraMind | 已查證 | 旁白提到 CentraMind，畫面中的書籤與中央地球標誌指向 CentraMind 與 Eternium。[CentraMind 官網](https://centramind.app/) 由 Eternium LLC 發布，介紹「營運你的事業的 AI 團隊」，可取得行銷、設計、影片、網頁、銷售、客服、產品或財務部門的 agent。 |
+| 由調度 agent 分派工作，可連接 Claude 與 Codex | 已查證 | [官網](https://centramind.app/) 寫明每個工作區都從一個負責分派工作的 Orchestrator 開始，可連接 Claude、ChatGPT、Claude Code、Codex 或 Muse；[EterniumAI/centramind-plugins](https://github.com/EterniumAI/centramind-plugins) 提供 Claude Code 與 Codex 的 MCP 連接方式。官網沒有明確說明可直接使用個人的 Claude 與 Codex 訂閱額度。 |
+| CentraMind 是 Hermes harness 的分支 | 作者自述 | [官網](https://centramind.app/) 沒有提到 Hermes，EterniumAI 的公開 GitHub 帳號下也沒有 CentraMind 本體的原始碼，因此無法核對。可參考 [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)。 |
+| 這週近 300 個新潛在客戶、近 200 次廣告轉換 | 畫面相符 | 影片面板顯示 7 天內 276 個新潛在客戶與 175 次廣告轉換，和旁白大致相符；這些是上傳者自己的數據，沒有獨立查證。 |
+| 整家公司完全由 AI agent 經營 | 作者自述 | 無法從影片驗證整家公司的運作。[官網](https://centramind.app/) 說明使用者可以要求 agent 在發布內容或聯絡客戶前先取得核准；影片中也看得到停止運作的排程檢查。 |
+| 不到五分鐘就能建好 | 作者自述 | 影片沒有展示建置過程，本次也沒有實際建置。EterniumAI 另一個入門用的 [armory-centramind-blueprint](https://github.com/EterniumAI/armory-centramind-blueprint) 寫著首次執行約 15 分鐘，但它不是影片中的 CentraMind 服務本身。 |
+| 試用與付費方式 | 已查證 | [官網](https://centramind.app/) 列出 Launch、Growth、Scale 三種方案，新試用期 7 天、含 250 credits；agent 工作與生成內容會消耗 credits。官網公開頁面沒有列出各方案價格。 |
+
+⚠️ 引流：說明文寫 Comment “HQ” for this tool，片尾旁白也說留言「HQ」才會傳連結。公開官網是 [CentraMind](https://centramind.app/)，不需留言即可開啟。
+
+SkillSpector 2.12.0（--no-llm）：沒有找到 CentraMind 服務本體的公開倉庫，因此只補充掃描 EterniumAI 的兩個相關公開倉庫。① [EterniumAI/centramind-plugins](https://github.com/EterniumAI/centramind-plugins)（commit 4091378）：score 82、CRITICAL、DO_NOT_INSTALL；35 筆命中（HIGH 8、MEDIUM 27），主要是 Data Exfiltration 17 筆與 Agent Snooping 12 筆；30 個檔案中 26 個完整檢查、4 個部分檢查。② [EterniumAI/armory-centramind-blueprint](https://github.com/EterniumAI/armory-centramind-blueprint)（commit e6affa1，MIT）：score 100、CRITICAL、DO_NOT_INSTALL；76 筆命中（CRITICAL 3、HIGH 26、MEDIUM 31、LOW 16），主要是 Supply Chain 28 筆、Data Exfiltration 17 筆與 Privilege Escalation 12 筆；145 個檔案中 90 個完整檢查、55 個部分檢查。以上只是靜態規則與模式命中，不是已確認的漏洞；DO_NOT_INSTALL 並不證明有惡意程式。GitHub API：2027-01-01，centramind-plugins 為 0 stars、0 forks；armory-centramind-blueprint 為 1 star、1 fork。
+
+相近條目：SEQ 0078「Paperclip：把 AI agent 當一家公司來管」與 SEQ 0117「SkillTree：宣稱 47 個 agent 跑一家公司」也是用多部門 agent 管理公司；SEQ 0197「msitarzewski/agency-agents」是可自行安裝的各部門 agent 提示檔集合。站內原先沒有 CentraMind 的條目，另立本則。
+
+互動重現：[centramind-3d-agent-office-facts](https://wiki.singularityengine.dev/demos/centramind-3d-agent-office-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原場景或下載資料）。GIF：裁切到螢幕上的 3D 辦公室與部門畫面，去掉瀏覽器書籤列，約 1、3、7、13、15、21、31、35、37、41 秒，共 10 格；略過片尾本人出鏡要求留言的段落。token 用量未提供。
+
+![⚠️ Tyrin Barney：CentraMind，用 3D 辦公室查看分部門 AI agent 團隊（⚠️ 留言「HQ」換連結）](../assets/gifs/v142-centramind-3d-agent-office.gif)
+
+### 0201　[Ben Liu：Naomi，自建的台灣建築師事務所多部門 AI 數位公司與本機共用記憶](https://www.facebook.com/share/p/1CemDNuotd/)
+
+Ben Liu 的 Facebook 圖文貼文介紹一套仍在測試中的自建系統：為台灣建築師事務所打造的多部門數位公司，附圖上方標示為 Naomi。各部門下有多個組員，可跨部門組隊，自主處理行政、財務、設計、品管與法務等工作；圖中另畫出本機共用記憶庫 My_AI_Agent，以及整理記憶、比對衝突的總管流程。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 個人經驗・作者自述（貼文文字與附圖一致；沒有公開程式碼、網站或實際執行紀錄可獨立查證） | 不適用（自建系統，未公開倉庫） | [影片 157](https://www.facebook.com/share/p/1CemDNuotd/) |
+
+Ben Liu 發布的 Facebook 圖文貼文，時間為 2026-12-29 22:10（台北時間）。Brian 在 2027-01-01 直接在對話傳來分享連結 [原始貼文](https://www.facebook.com/share/p/1CemDNuotd/)。本則沒有影片，來源列沿用 SEQ 0187、0197 的編號方式，記為影片 157。
+
+作者說這是為了解決雲端模型上下文與技術迭代緩慢而測試的系統。每個大框是一個部門，每部門有五個以上組員，不同部門可組隊成新部門；外出時可交辦經理分配行政、財務、設計、品管等工作，設計涵蓋文書、綠建材、面積、透視、動畫、結構、機電、法規到最後交付 BIM，各項可進行 agent 對 agent（A to A）自主作業。拍照上傳停車費收據後，總管會通知行政與財務處理；系統也會彙整報稅文件、提醒合約到期、依判例預先檢查合約。作者說除了案例樣本、記憶體與本機算力不足外，絕大部分作業都已落地，並認為 AI 可把一個人的能力放大 10 到 20 倍，也可能把弱點放大 100 倍。
+
+附圖：
+
+- 上半部是標示 Naomi 的整體架構圖，可看出 4 列、每列 4 個，共 16 個相互連接的大方框，內部再分成多層節點；圖片較小，大部分細節無法辨讀，留言也提到圖很模糊。
+- 下方「Naomi 全公司記憶交換與跨案防錯」分成三部分：各組設計與開發、本機共用記憶庫 My_AI_Agent（公司制度、組別規範、組長經驗、組員技術、案件決議、工作進度），以及 S00 記憶總管。此流程標為「流程提案」。
+- 結案時列出缺失、追查原因、合成通用、條件適用或個案限定的規則；新案開工時讀取已核准規則並檢查是否重蹈覆轍；換窗接手時先交接案件，有缺漏或衝突才回原始對話。
+
+查證（2027-01-01 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| 多部門、多組員的數位公司 | 圖文相符 | [原始貼文](https://www.facebook.com/share/p/1CemDNuotd/) 的文字與附圖都呈現多個部門，以及部門內的多個節點；圖中另將記憶流程標為流程提案，因此不能把下方每一項都當成已完成功能。 |
+| 自建系統，不是現成套件 | 作者自述 | 作者說這套系統以前台搭配多模態模型的程式碼發展而成，專供台灣建築師事務所使用。貼文沒有提供公開產品網站或 GitHub 倉庫，本次也沒有找到可確認是同一系統的其他公開資料。 |
+| 絕大部分作業已落地簽約、能力放大 10 到 20 倍 | 作者自述 | 這些是作者自述，沒有提供可查核的案例或成效數據；作者也說系統仍在測試，且案例樣本、記憶體與本機算力不夠。 |
+
+貼文沒有要求留言換連結，不標 ⚠️。公開來源是 [Ben Liu 的原始貼文](https://www.facebook.com/share/p/1CemDNuotd/)。
+
+SkillSpector：沒有執行。貼文沒有提供公開倉庫。
+
+相近條目：本篇與 SEQ 0198「Tyrin Barney：CentraMind」都用多部門 agent 經營公司，但本篇是作者自建、專供建築師事務所的系統，也不是同一支影片；SEQ 0113 是每間公司可建立的 10 種 AI Employees 角色清單；SEQ 0161「TencentDB Agent Memory 團隊記憶中心」同樣處理團隊共用記憶。站內原先沒有 Naomi 的條目，另立本則。
+
+互動重現：[naomi-digital-architecture-firm-facts](https://wiki.singularityengine.dev/demos/naomi-digital-architecture-firm-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原場景或下載資料）。沒有影片，因此沒有做 GIF。token 用量未提供。

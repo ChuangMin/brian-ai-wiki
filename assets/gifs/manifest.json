@@ -1228,5 +1228,45 @@
   "duration": 8.0,
   "size_bytes": 430350,
   "what_it_shows": "約 1、4、8、14.5、17、21、24、27 秒，共 8 格，依序是總覽、開發看板、建立夜間工廠與夜間執行。無私人資料"
+ },
+ {
+  "file": "v141-0toai-interactive-roadmap.gif",
+  "video_number": "影片 152",
+  "entry_name": "⚠️ Techinsixty：0toAI，把 273 份官方免費資源整理成十個階段的互動 AI 工程學習地圖（⚠️ 留言「Ai」換連結）",
+  "reel_url": "https://www.facebook.com/reel/1125138360583989",
+  "segment_start": 0.5,
+  "duration": 8.0,
+  "size_bytes": 457993,
+  "what_it_shows": "裁切到網站畫面，約 0.5、2.5、3.5、5.5、6.5、9.5、11.5、12.5 秒，共 8 格；略過 Builders 頁。無私人資料"
+ },
+ {
+  "file": "v142-centramind-3d-agent-office.gif",
+  "video_number": "影片 154",
+  "entry_name": "⚠️ Tyrin Barney：CentraMind，用 3D 辦公室查看分部門 AI agent 團隊（⚠️ 留言「HQ」換連結）",
+  "reel_url": "https://www.facebook.com/reel/1107956192268531",
+  "segment_start": 1.0,
+  "duration": 9.0,
+  "size_bytes": 1147385,
+  "what_it_shows": "裁切到螢幕上的 3D 辦公室與部門畫面，去掉瀏覽器書籤列，約 1、3、7、13、15、21、31、35、37、41 秒，共 10 格；略過片尾本人出鏡要求留言的段落。無私人資料"
+ },
+ {
+  "file": "v143-ragflow-document-rag.gif",
+  "video_number": "影片 155",
+  "entry_name": "G哥AI：RAGFlow，支援多種文件與掃描檔、回答附引用出處的開源 RAG 引擎（infiniflow/ragflow）",
+  "reel_url": "https://www.facebook.com/reel/1720492949707837",
+  "segment_start": 3.3,
+  "duration": 7.2,
+  "size_bytes": 512352,
+  "what_it_shows": "約 3.3、8.3、10.3、15.3、19.3、21.3、22.3、25.3 秒，共 8 格，略過開場字卡；無私人資料"
+ },
+ {
+  "file": "v144-apex-interface-variants.gif",
+  "video_number": "影片 156",
+  "entry_name": "Reznikov Engineering：Apex AI 助理的多種 HUD 介面（粒子、波形、金色光環與紫色光圈）",
+  "reel_url": "https://www.facebook.com/reel/1034781459194947",
+  "segment_start": 1.0,
+  "duration": 8.1,
+  "size_bytes": 517862,
+  "what_it_shows": "將畫面轉正為橫向，約 1、3.5、6、10、15、17、21、24、27 秒，共 9 格；無私人資料"
  }
 ]

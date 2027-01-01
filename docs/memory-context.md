@@ -198,3 +198,46 @@ SkillSpector 靜態掃描（2026-12-04 台北時間，skillspector 2.12.0，`sca
 互動重現：[tencentdb-agent-memory](https://wiki.singularityengine.dev/demos/tencentdb-agent-memory/)（查核卡，對照說明文、畫面與官方文件，不會代為安裝或寫入你的助手設定）。配樂：有旁白與持續配樂（loudness range 約 0.9 LU，true peak 約 -1.5 dBFS），曲名未標；未另做逐字聽寫。GIF：五張字卡，取自約 5、10、20、63、78 秒，可見 31.2K 星、四種記憶資產、L0 到 L3、預設私有字卡，以及 PersonaMem 48 到 76；已略過片尾留言換連結卡。
 
 ![五張字卡：31.2K 星、四種記憶資產、L0 到 L3、預設私有、PersonaMem 48 到 76](../assets/gifs/v106-tencentdb-agent-memory.gif)
+
+### 0199　[G哥AI：RAGFlow，支援多種文件與掃描檔、回答附引用出處的開源 RAG 引擎（infiniflow/ragflow）](https://github.com/infiniflow/ragflow)
+
+G哥AI 的約 27 秒直式 Facebook Reel 介紹 RAGFlow：結合 RAG 與 agent 能力的開源引擎，可處理 Word、Excel、PDF 與掃描檔，回答會附可追溯的引用出處，複雜問題會拆解並多輪檢索，也能查看與調整文件切分。可使用雲端版，或以 Docker 自行架設。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 工具展示・可信度高（功能、星數、雲端版與 Docker 部署都對得上官方 README 與 GitHub API；影片沒有展示完整的實際問答流程） | 97,498（2027-01-01） | [影片 155](https://www.facebook.com/reel/1720492949707837)・[RAGFlow GitHub](https://github.com/infiniflow/ragflow) |
+
+G哥AI 上傳的約 27.4 秒直式 Facebook [影片 155](https://www.facebook.com/reel/1720492949707837)（1080×1920、30 fps、AV1），發布時間 2026-12-31 10:30（台北時間）；下載時的數據欄記錄 2,772 次觀看，標題欄寫 8.2K views · 29 reactions。Brian 在 2027-01-01 直接在對話傳來分享連結 https://www.facebook.com/share/r/1a66vT5ngK/。影片屬於「每天一個開源神器」系列。
+
+說明文：RAGFlow 是開源的 RAG 引擎，Word、Excel、PDF、掃描檔都能丟進去，問問題時回答會附上引用出處，一路追到原文。GitHub 上已經九萬六千多顆星，雲端版可以直接試，也能用 Docker 自己架。接著問觀眾最想丟哪種文件給它讀。配樂依說明文為 Kevin MacLeod 的「Pyro Flow」（CC BY 4.0）。faster-whisper 轉錄的中文旁白另外提到融合 RAG 與 agent、自動拆解複雜問題、多輪檢索核對證據，以及查看和手動調整文件切分。
+
+畫面：
+
+- 約 0–2 秒：開場字卡「問 AI 老是亂掰？丟文件進去，答案附出處」，接著顯示 README 的主要功能與 RAGFlow 標誌。
+- 約 3–9 秒：中文版 README 與 GitHub 倉庫簡介，說明 RAGFlow 融合 RAG 與 Agent；畫面圈出 96.3k 顆星。
+- 約 10–13 秒：支援 Word、Excel、PDF 與掃描檔的說明，以及資料集中的檔案清單。
+- 約 14–16 秒：引用片段與對應表格、文字的畫面，接著回到 README 說明可追溯的引用。
+- 約 17–20 秒：多步驟檢索的說明，以及智慧檢索的工作流程與推理、工具呼叫紀錄。
+- 約 21–24 秒：原文文件旁顯示解析出的文字區塊與圖表，README 寫明文本切片可視覺化並支援手動調整。
+- 約 25–27 秒：README 的快速開始與本機部署段落，分別指出 cloud.ragflow.io 與 Docker；沒有片尾字卡。
+
+查證（2027-01-01 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| RAGFlow 是融合 RAG 與 Agent 的開源引擎 | 已查證 | [官方 README](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/README.md) 將 RAGFlow 描述為融合 RAG 與 Agent 能力的開源檢索增強生成引擎；GitHub 與 [LICENSE](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/LICENSE) 標示 Apache-2.0。最新發布版本是 2026-12-07 的 v1.1.0。 |
+| GitHub 九萬六千多顆星 | 已查證 | 影片畫面顯示 96.3k。GitHub API 在 2027-01-01 17:05（台北時間）回傳 [infiniflow/ragflow](https://github.com/infiniflow/ragflow) 97,498 stars、11,958 forks。 |
+| 支援 Word、Excel、PDF 與掃描檔 | 已查證 | [官方 README](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/README.md) 列出 Word、PowerPoint、Excel、TXT、圖片、PDF、掃描副本、結構化資料與網頁等來源。 |
+| 回答附引用出處，文件切分可查看與調整 | 已查證 | [官方 README](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/README.md) 寫明可將文字切分視覺化並由人工介入，以及快速查看關鍵參考資料與可追溯的引用。 |
+| 複雜問題會拆解、多輪檢索並核對證據 | 已查證 | [官方 README](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/README.md) 的 Agentic Retrieval 段落如此說明，並提供 Low、Medium、High、Ultra 四種思考模式。 |
+| 有雲端版，也能用 Docker 自行架設 | 已查證 | [RAGFlow Cloud](https://cloud.ragflow.io/) 頁面可開啟（未登入試用）；[README](https://github.com/infiniflow/ragflow/blob/665a2f20c93d236b875df0ccf9f5102f536be30d/README.md) 同時說明 Docker 與從原始碼部署。Docker 部署建議至少 4 核心 CPU、16 GB RAM、50 GB 可用磁碟。 |
+
+說明文只是問觀眾最想讓 RAGFlow 讀哪種文件，影片畫面也直接顯示 infiniflow/ragflow 與 cloud.ragflow.io；不是留言換連結，不標 ⚠️。
+
+SkillSpector 2.12.0（--no-llm，[infiniflow/ragflow](https://github.com/infiniflow/ragflow) commit 665a2f2）：整個倉庫的掃描未完成，120 秒逾時，沒有產出報告。補充掃描 plugins、docker、sdk 三個目錄的結果：plugins：score 58、HIGH、DO_NOT_INSTALL；5 筆命中（HIGH 3、MEDIUM 2），主要類別為 Privilege Escalation 3、Agent Snooping 1、Data Exfiltration 1；6 個檔案中 6 個完整檢查、0 個部分檢查。docker：score 100、CRITICAL、DO_NOT_INSTALL；46 筆命中（HIGH 35、MEDIUM 11），主要類別為 Privilege Escalation 35、Tool Misuse 5、MCP Rug Pull 4；27 個檔案中 24 個完整檢查、3 個部分檢查。sdk：score 100、CRITICAL、DO_NOT_INSTALL；36 筆命中（CRITICAL 16、HIGH 1、MEDIUM 14、LOW 5），主要類別為 Data Flow 18、Data Exfiltration 11、Dangerous Code Execution 5；33 個檔案中 33 個完整檢查、0 個部分檢查。其餘目錄沒有完成掃描。以上只是靜態規則與模式命中，不是已確認的漏洞；DO_NOT_INSTALL 並不證明有惡意程式。
+
+相近條目：SEQ 0066「RAG Design Patterns：7 種 RAG 架構圖解」與 SEQ 0072「ai-pdf-chatbot-langchain：LangGraph PDF 問答範本」。站內原先沒有 RAGFlow 的條目，另立本則。
+
+互動重現：[ragflow-document-rag-facts](https://wiki.singularityengine.dev/demos/ragflow-document-rag-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原場景或下載資料）。GIF：約 3.3、8.3、10.3、15.3、19.3、21.3、22.3、25.3 秒，共 8 格，略過開場字卡；token 用量未提供。
+
+![G哥AI：RAGFlow，支援多種文件與掃描檔、回答附引用出處的開源 RAG 引擎（infiniflow/ragflow）](../assets/gifs/v143-ragflow-document-rag.gif)

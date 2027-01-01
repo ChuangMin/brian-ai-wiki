@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naomi 數位建築師事務所查核卡（影片 157 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>Naomi 數位建築師事務所查核卡（影片 157 重製）</h1>
+<div class="banner">查核時間為 2027-01-01（台北時間）。這是依貼文與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>貼文附圖</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/share/p/1CemDNuotd/">影片 157</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "多部門、多組員的數位公司", "status": "圖文相符", "detail": "原始貼文 的文字與附圖都呈現多個部門，以及部門內的多個節點；圖中另將記憶流程標為流程提案，因此不能把下方每一項都當成已完成功能。"}, {"claim": "自建系統，不是現成套件", "status": "作者自述", "detail": "作者說這套系統以前台搭配多模態模型的程式碼發展而成，專供台灣建築師事務所使用。貼文沒有提供公開產品網站或 GitHub 倉庫，本次也沒有找到可確認是同一系統的其他公開資料。"}, {"claim": "絕大部分作業已落地簽約、能力放大 10 到 20 倍", "status": "作者自述", "detail": "這些是作者自述，沒有提供可查核的案例或成效數據；作者也說系統仍在測試，且案例樣本、記憶體與本機算力不夠。"}];
+const SCENES = ["上半部是標示 Naomi 的整體架構圖，可看出 4 列、每列 4 個，共 16 個相互連接的大方框，內部再分成多層節點；圖片較小，大部分細節無法辨讀，留言也提到圖很模糊。", "下方「Naomi 全公司記憶交換與跨案防錯」分成三部分：各組設計與開發、本機共用記憶庫 My_AI_Agent（公司制度、組別規範、組長經驗、組員技術、案件決議、工作進度），以及 S00 記憶總管。此流程標為「流程提案」。", "結案時列出缺失、追查原因、合成通用、條件適用或個案限定的規則；新案開工時讀取已核准規則並檢查是否重蹈覆轍；換窗接手時先交接案件，有缺漏或衝突才回原始對話。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

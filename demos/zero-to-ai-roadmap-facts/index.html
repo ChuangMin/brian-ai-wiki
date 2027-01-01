@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0toAI 學習地圖查核卡（影片 152 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>0toAI 學習地圖查核卡（影片 152 重製）</h1>
+<div class="banner">查核時間為 2027-01-01（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/1125138360583989">影片 152</a>。<a href="https://0toai.app/">0toAI 官網</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "273 份資源、十個學習階段", "status": "已查證", "detail": "0toAI 官網 的靜態清單共有 273 項，分成 Models、Prompting & Context、RAG & Memory、Tools & MCP、Agents、Coding Agents、Evals、Fine-Tuning & Training、Inference & Production、Safety 十個階段。"}, {"claim": "資源來自 OpenAI、Anthropic、Google、NVIDIA、Microsoft、Hugging Face", "status": "已查證", "detail": "官網清單包含這幾家公司（Google 標為 Google DeepMind），另有 Meta、DeepSeek 與 Mistral AI，共九家。官網也註明與這些公司沒有隸屬或背書關係；沒有逐一開啟全部 273 個外部連結。"}, {"claim": "可依主題、公司與學習階段搜尋", "status": "已查證", "detail": "官網的搜尋區寫明可搜尋標題、描述、公司、主題、類型與步驟名稱。"}, {"claim": "有互動知識圖譜，以及 24 個開放專案與系統藍圖", "status": "已查證", "detail": "官網與 Reel 都有「Everything, connected」關聯圖。官網寫明可使用現成藍圖，或從 24 個開放專案自行組合；網站程式中也有供組裝系統的開源專案清單。"}, {"claim": "完全免費，不需付費訂閱", "status": "已查證", "detail": "官網公開載入的內容寫著 273 份資源全部免費，網站程式中的提示寫明免費且不需帳號，並有可略過的追蹤提示。作者貼文 也說不需帳號、不收集電子郵件，進度存在使用者自己的裝置上；這些細節是作者自述。"}, {"claim": "能幫助使用者從初學到建立可上線的 AI 系統", "status": "作者自述", "detail": "這是 Reel 對學習效果的描述，沒有實際測試學習成果。"}];
+const SCENES = ["整支影片是直式畫面，中段放橫向的網站錄影，上方固定字幕寫「Someone has organized 273 AI learning resources into one free platform.」。", "約 0–3 秒：首頁掛著九家 AI 公司的名牌，接著進入 Anthropic 的課程清單。", "約 3–6 秒：十個步驟的學習清單與 3D 平台，畫面上有進度與勾選紀錄。", "約 6–8 秒：「The shelf」依公司排列資源，下方是一排書本。", "約 8–11 秒：Builders 頁列出開發者，接著是 Build a system，用元件組裝研究助理等 AI 系統。", "約 11–15 秒：「Everything, connected」關聯圖，可依公司與主題篩選，並顯示學習路徑。", "約 15–15.7 秒：回到首頁；沒有片尾字卡。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>
