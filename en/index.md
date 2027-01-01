@@ -6,7 +6,7 @@
 
 [Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (559 nodes, 1199 edges).
 
-[Games](../games/index.html) — interactive web mini-games (the Family Motion Game Hall, plus Motion Spaceship, Motion Ski, Motion Surf, Motion Ping-Pong, Motion Badminton, Motion Skateboard, Motion Racing, Motion Boxing, Motion Rowing, Motion Baseball Batting, Motion Bowling, Motion Archery, Motion Rhythm, Ring Fit Adventure, Motion Block World, Move & Learn English, Motion Fitness Class, and 6 Motion Fitness workouts, plus the music game Sunset Keys) plus a gamepad and accessories tester.
+[Games](../games/index.html) — interactive web mini-games (the Family Motion Game Hall, plus Motion Spaceship, Motion Mech, Motion Squash, Motion Ski, Motion Surf, Motion Ping-Pong, Motion Badminton, Motion Skateboard, Motion Racing, Motion Boxing, Motion Rowing, Motion Baseball Batting, Motion Bowling, Motion Archery, Motion Rhythm, Ring Fit Adventure, Motion Block World, Move & Learn English, Motion Fitness Class, and 6 Motion Fitness workouts, plus the music game Sunset Keys) plus a gamepad and accessories tester.
 
 Brian's public wiki. It collects AI tools and viewpoints from Facebook videos, screenshots, and recommendation lists, files them by topic, and marks credibility such as engagement bait and concept animation. New videos keep getting added.
 
