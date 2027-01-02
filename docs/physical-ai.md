@@ -147,3 +147,84 @@ SkillSpector 2.12.0，`scan --no-llm`（2026-12-11 台北時間；倉庫 commit 
 互動重現：[magnitude-66gb-claims-check](https://wiki.singularityengine.dev/demos/magnitude-66gb-claims-check/)（查核卡，列出影片的說法與查證狀態；不會下載模型，也不會代為留言）。GIF：約 7 秒 GitHub About、約 17 秒 How does it run models bigger than my memory、約 29 秒 The Neuron 的 66 GB／41 tokens 報導、約 36 秒 decode 數字的但書；已略過片尾留言 RUN 字幕。token 用量未提供。
 
 ![GitHub About、README 專家圖卡、The Neuron 的 66 GB 報導與 decode 但書](../assets/gifs/v116-david-ooi-magnitude-66gb.gif)
+
+### 0211　[IEEE Computer Society PSUT Student Chapter：無人機自主飛行的三個步驟——建立地圖、A* 路徑規劃與 AI 降落](https://www.facebook.com/reel/2184491508840668/)
+
+IEEE Computer Society PSUT Student Chapter 發布的 35 秒直式 Facebook 動畫，從一架撞上障礙物的無人機開始，接著展示無人機如何建立地圖、用 A* 規劃及重新規劃路徑，再以 AI 尋找並降落在移動的降落墊上。這支影片同時宣傳 PSUT 的 Drones Week 第三天活動。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 概念動畫・活動宣傳・可信度中（所介紹的深度建圖、A* 路徑規劃與精準降落都是公開文件記載的技術；畫面是動畫，顯示的程式碼是簡化的示意碼，未提供實際實作） | 不適用（活動宣傳動畫；發布者未提供公開程式碼倉庫） | [影片 167](https://www.facebook.com/reel/2184491508840668/) |
+
+IEEE Computer Society PSUT Student Chapter 上傳的 35 秒直式 Facebook [影片 167](https://www.facebook.com/reel/2184491508840668/)（1080×1920、30 fps、AV1），發布時間 2026-12-30 22:34（台北時間）。Brian 在 2027-01-02 直接在對話傳來 https://www.facebook.com/reel/2184491508840668。
+
+貼文以「No pilot. No code. You saw how that ends.」開頭，接著說明讓程式碼擔任飛行員的三個步驟，並附上活動資訊。語音轉錄未辨識出旁白，本則內容依畫面文字與貼文說明記錄。
+
+畫面：
+
+- 約 0–3 秒：以「No pilot. No code.」開場，無人機撞上立板並摔落地面。
+- 約 3–9 秒：第一步建立地圖，無人機從相機向周圍紙箱射出測距線，上方同步顯示深度影像與逐漸形成的網格地圖。
+- 約 9–14 秒：第二步規劃路徑，地圖上標出繞過障礙物的路線，無人機沿著路線飛行。
+- 約 14–18 秒：路線被障礙物擋住，無人機重新規劃另一條路徑。
+- 約 18–25 秒：第三步使用 AI，相機畫面框出標有 H 的降落墊，無人機跟隨移動中的降落墊。
+- 約 25–28 秒：無人機下降並降落在降落墊上。
+- 約 28–35 秒：片尾是 Drones Week 第三天「Coding, Control & AI」的活動海報。
+
+**影片中的 3 個步驟與示意程式碼**
+
+畫面上方的程式碼標示為 `day3.cpp`，以下依影片順序逐字記錄。這些是簡化的示意程式碼，不能直接執行。影片沒有提供提示詞。
+
+1. **Mapping（建立地圖）**：相機測量距離並建立地圖。
+
+```cpp
+// 1. mapping
+depth = camera.depth();
+map.add(depth);
+```
+
+2. **Path planning（路徑規劃）**：A* 找出路徑；若路徑被阻擋，就重新規劃。
+
+```cpp
+// 2. path planning
+path = astar(map, start, goal);
+fly.along(path);
+if (blocked) replan();
+```
+
+3. **AI（人工智慧）**：找出降落墊、跟隨降落墊，並降落在上面。
+
+```cpp
+// 3. AI
+pad = model.find(camera);
+fly.follow(pad);
+fly.land(pad);
+```
+
+**活動介紹的四項內容**
+
+貼文與片尾海報寫明，活動由 IEEE Computer Society 與 IEEE AESS 在 PSUT 舉辦，時間為 Tuesday, January 5（1 月 5 日星期二）2:00–6:00 PM，地點為 Room 307, PSUT。貼文未寫時區。活動內容如下：
+
+1. **`Flight controllers`**（飛控）：飛行控制器。
+2. **`Embedded programming`**（嵌入式程式設計）：嵌入式系統的程式開發。
+3. **`PID implementation`**（PID 實作）：實作 PID 控制。
+4. **`AI for drones`**（無人機的 AI）：將人工智慧應用於無人機。
+
+查證（2027-01-02 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| 影片依序展示建立地圖、路徑規劃與 AI 降落 | 畫面相符 | [原始影片](https://www.facebook.com/reel/2184491508840668/)的三個段落與貼文說明一致。畫面是電腦動畫；其中的距離、檢查過的格子數及 0.96 至 0.98 的偵測信心值，只是動畫中顯示的數值，不是實際飛行測試數據。 |
+| 深度相機可用於建立環境地圖 | 已查證 | [RTAB-Map 官方網站](https://introlab.github.io/rtabmap/)說明該系統可用 RGB-D、立體相機或光達進行即時定位與建圖。這只證明此類技術可行，不代表影片使用 RTAB-Map。 |
+| A* 可用於在地圖上尋找路徑 | 已查證 | [Red Blob Games 的 A* 介紹](https://www.redblobgames.com/pathfinding/a-star/introduction.html)說明，A* 結合從起點到目前位置的實際距離與到目標的估計距離，尋找通往目標的路徑。影片中路徑受阻後重新規劃，是另外加上的處理；畫面只顯示 `if (blocked) replan();`。 |
+| 以 AI 找出移動中的降落墊，跟隨並降落 | 部分相符 | [PX4 精準降落文件](https://docs.px4.io/main/en/advanced_features/precland)說明多旋翼無人機可精準降落在靜止或移動目標上，文件列舉的目標來源是紅外線感測器與信標，或外部定位系統。它證實跟隨移動目標降落是可行的，但影片沒有說明所用的 AI 模型或訓練資料。 |
+| PSUT 將於 1 月 5 日舉辦 Drones Week 第三天活動 | 作者自述 | 活動時間、地點與內容僅依貼文及片尾海報記錄；本次未找到其他公開的活動頁面或報名網址。2027 年 1 月 5 日確實是星期二。 |
+
+未標示 ⚠️：片尾海報寫「Register: link in bio」，請觀眾透過發布者的個人簡介連結報名，沒有要求留言換取資料。原始影片可直接觀看；公開技術資料可參考 [RTAB-Map](https://introlab.github.io/rtabmap/)、[A* 介紹](https://www.redblobgames.com/pathfinding/a-star/introduction.html)與 [PX4 精準降落](https://docs.px4.io/main/en/advanced_features/precland)。
+
+SkillSpector：沒有執行。發布者沒有提供公開倉庫；條目引用的 RTAB-Map 與 PX4 只作為技術佐證。
+
+站內原先沒有這支影片或這位發布者的條目，另立本則。
+
+互動重現：[psut-autonomous-drone-three-steps-facts](https://wiki.singularityengine.dev/demos/psut-autonomous-drone-three-steps-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原場景或下載資料）。GIF：約 0.5、2、5、8、12、15.5、21、24、26.5 秒，共 9 格，呈現失控墜機與三個自主飛行步驟；略過片尾活動海報；token 用量未提供。
+
+![IEEE Computer Society PSUT Student Chapter：無人機自主飛行的三個步驟——建立地圖、A* 路徑規劃與 AI 降落](../assets/gifs/v154-psut-autonomous-drone-three-steps.gif)

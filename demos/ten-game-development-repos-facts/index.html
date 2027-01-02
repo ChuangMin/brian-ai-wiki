@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 個遊戲開發倉庫查核卡（影片 158 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>10 個遊戲開發倉庫查核卡（影片 158 重製）</h1>
+<div class="banner">查核時間為 2027-01-01（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/3122325278116569">影片 158</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "10 個公開的遊戲開發倉庫", "status": "已查證", "detail": "GitHub API 在 2027-01-02（台北時間）確認以下 10 個倉庫皆為公開且未封存：Zylann/godot_voxel（MIT，4,626 stars）、jrouwe/JoltPhysics（MIT，14,077 stars）、TokisanGames/Terrain3D（MIT，5,897 stars）、recastnavigation/recastnavigation（Zlib，9,135 stars）、effekseer/Effekseer（MIT，3,091 stars）、guillaumeblanc/ozz-animation（MIT，3,571 stars）、Auburn/FastNoiseLite（MIT，3,739 stars）、RodZill4/material-maker（MIT，6,940 stars）、zeux/meshoptimizer（MIT，9,841 stars）、TheCherno/Hazel（Apache-2.0，13,156 stars）。前五個有在影片中顯示完整倉庫路徑；後五個只顯示名稱，依名稱與畫面功能找到對應倉庫。"}, {"claim": "Voxel Tools 可在遊戲中挖掘或破壞地形", "status": "已查證", "detail": "Zylann/godot_voxel 的 README 說明它是 Godot Engine 4 的體積地形模組，可在遊戲中即時編輯，支援懸空地形、隧道與使用者的建立或破壞，並以區塊載入大型地形。"}, {"claim": "Jolt Physics 用於 Horizon Forbidden West 與 Death Stranding 2", "status": "已查證", "detail": "jrouwe/JoltPhysics 的 README 說明它是支援多核心的剛體物理與碰撞偵測函式庫，並明列這兩款遊戲。"}, {"claim": "Terrain3D 可建立數公里地形、繪製地面並放置植被", "status": "已查證", "detail": "TokisanGames/Terrain3D 的 README 寫明它適用於 Godot 4，地形最大可達 65.5×65.5 公里，支援雕刻、貼圖與顏色繪製，以及植被實例化。"}, {"claim": "Recast 讓敵人和 NPC 尋路，群眾完全不會相撞", "status": "部分相符", "detail": "recastnavigation/recastnavigation 的 README 說明 Recast 產生導航網格、Detour 負責尋路、DetourCrowd 處理角色移動、碰撞避免與群眾模擬。README 沒有保證任何情況下都完全不會相撞。"}, {"claim": "其餘工具分別處理特效、動畫、地形、材質、網格與引擎", "status": "已查證", "detail": "effekseer/Effekseer 是粒子特效編輯工具，可透過執行環境或外掛在應用程式中播放；guillaumeblanc/ozz-animation 處理角色骨架動畫；Auburn/FastNoiseLite 是雜訊產生函式庫，可用來產生程序化地形，但本身不是完整的地形系統；RodZill4/material-maker 用於製作程序化貼圖與繪製 3D 模型；zeux/meshoptimizer 讓網格更小、渲染更快；TheCherno/Hazel 的 README 自述主要是 Windows 上的早期互動應用與渲染引擎，目前實作的功能不多。"}, {"claim": "只要這 10 個倉庫，Claude Code 就能做出 3A 級遊戲", "status": "作者自述", "detail": "影片只展示各工具的獨立示範畫面，沒有展示 Claude Code 操作這些工具，也沒有說明開場遊戲畫面是怎麼做的。這 10 個倉庫的 README 都沒有提到 Claude 或 Claude skills。"}];
+const SCENES = ["約 0–6 秒：開場是兩段標示 Your Claude Code 的飛行與太空戰鬥畫面，接著列出 10 個 GitHub 倉庫。", "約 6–14 秒：Voxel Tools for Godot，方塊地形被炸掉一部分，並載入帶有隧道的地形區塊。", "約 14–23 秒：Jolt Physics，畫面列出 Horizon Forbidden West 與 Death Stranding 2，接著堆疊的方塊被球撞散。", "約 23–34 秒：Terrain3D，空的 Godot 場景變成群山與河流，再繪製地面並散布樹木。", "約 34–42 秒：Recast Navigation，角色在迷宮般的關卡中沿路徑移動，另一個畫面是兩群角色。", "約 42–47 秒：Effekseer 的閃電、火焰與爆炸粒子效果。", "約 47–54 秒：快速展示其餘五個：ozz-animation 的骨架動畫、FastNoiseLite 的地形、Material Maker 的材質、meshoptimizer 的簡化網格，以及 Hazel 的播放畫面。", "約 54–58 秒：片尾引流畫面，顯示追蹤帳號、留言「prompts」，再收到 10 個倉庫的連結。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

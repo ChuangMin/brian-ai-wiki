@@ -71,3 +71,53 @@ Andrey Superior（@andreysuperior）的約 19.5 秒直式畫面，經 Facebook �
 互動 Demo：[meta-ads-agent-pipeline](https://wiki.singularityengine.dev/demos/meta-ads-agent-pipeline/)
 
 ![QuickTime 重播 Ads Manager：從文案預覽走到發布提示；帳號數字與既有花費欄已遮](../assets/gifs/v92-meta-ads-agent-pipeline.gif)
+
+### 0210　[AlphaSignal：每日彙整 AI 新模型、熱門倉庫與研究的免費工程師電子報](https://alphasignal.ai/newsletter)
+
+AlphaSignal 官方發布的約 27 秒直式 Facebook 宣傳影片，介紹一封面向工程師的每日 AI 電子郵件：從眾多 AI 來源篩選新模型、熱門倉庫與研究，號稱五分鐘就能讀完。
+
+| 可信度 | 星數 | 出處 |
+| --- | --- | --- |
+| 官方宣傳・商用・可信度中（官方網站確實提供免費的每日 AI 電子報，但另有付費方案，免費版也刊登廣告；讀者人數、來源數量與篩選比例未經獨立查證） | 不適用（電子報宣傳影片；未指定相關程式碼倉庫） | [影片 166](https://www.facebook.com/reel/1155535497193957/)・[AlphaSignal 官方免費電子報](https://alphasignal.ai/newsletter) |
+
+AlphaSignal 上傳的約 26.8 秒直式 Facebook [影片 166](https://www.facebook.com/reel/1155535497193957/)（1080×1920、24 fps、AV1），發布時間 2026-12-12 06:34（台北時間）。Brian 在 2027-01-02 直接在對話傳來分享連結 https://www.facebook.com/share/r/1LH75PiRZ7/。
+
+貼文標題為「The top 1% of AI. Every morning.」。說明文稱 AlphaSignal 每天掃描 arXiv、HuggingFace、GitHub 與 X，從 500 多個來源挑出工程師值得了解的前 1% AI 發展，包括模型、論文與倉庫。
+
+畫面：
+
+- 約 0–5 秒：昏暗的高樓城市畫面，字幕稱每天早上有 350,000 名工程師閱讀同一封五分鐘的電子郵件。
+- 約 5–10 秒：綠色數字瀑布背景，介紹 AlphaSignal，並說它會掃描數百個 AI 來源。
+- 約 10–16 秒：手機畫面捲動電子報範例，字幕依序提到新模型、熱門倉庫與值得花時間閱讀的研究。
+- 約 16–19 秒：一人手持手機與咖啡杯，字幕為「No hype.」「No fluff.」「Made for engineers.」。
+- 約 19–24 秒：城市黃昏景象，旁白說電子報免費、只需五分鐘，並請觀眾點擊下方。
+- 約 24–26.8 秒：片尾顯示 AlphaSignal 標誌、350K+ engineers 與免費訂閱按鈕「SUBSCRIBE FREE」。
+
+**影片沒有教學技巧或提示詞清單**
+
+這是一則電子報廣告。影片與說明文描述的服務流程如下：
+
+1. **掃描來源**：每天掃描 `arXiv`、`HuggingFace`、`GitHub` 與 `X` 等 AI 來源。
+2. **篩選內容**：從大量資訊中挑出與工程師相關的內容，影片稱之為 “the top 1% of AI”。
+3. **寄送簡報**：寄送一封號稱五分鐘可讀完的電子郵件，內容包括 `new models`（新模型）、`trending repos`（熱門倉庫）與 `research`（研究）。
+
+可直接到 [AlphaSignal 官方免費電子報](https://alphasignal.ai/newsletter)訂閱；不訂閱也可以瀏覽 [官方網站](https://alphasignal.ai/)或 [電子報存檔](https://alphasignal.ai/archive)。
+
+查證（2027-01-02 台北時間）：
+
+| 主張 | 結果 | 說明 |
+| --- | --- | --- |
+| AlphaSignal 提供面向工程師的免費每日 AI 電子報 | 已查證 | [官方電子報頁面](https://alphasignal.ai/newsletter)標示為免費的每日 AI 電子報，提供五分鐘的每日電子郵件摘要，並可直接在網頁訂閱。[廣告頁面](https://alphasignal.ai/advertise)寫明電子報每週寄送六天。 |
+| 電子報完全免費，沒有炒作與廢話 | 部分相符 | 基本電子報可免費訂閱，但 [價格頁面](https://alphasignal.ai/pricing)另列付費方案：Newsletter Pro 每月 15 美元、Full Access 每月 25 美元（皆為按年計費）。Newsletter Pro 的特色包含無廣告電子報，[廣告頁面](https://alphasignal.ai/advertise)也說明廣告會放在電子報內。「沒有炒作與廢話」是宣傳說法，本次未評估每期內容。 |
+| 350,000 名工程師每天早上閱讀同一封電子郵件 | 作者自述 | 這是廣告中的數字。[官方電子報頁面](https://alphasignal.ai/newsletter)目前顯示 401,796 名 AI 工程師，[廣告頁面](https://alphasignal.ai/advertise)則寫 400K+ 技術讀者。這些都是 AlphaSignal 自己公布的數字，無法證明每天實際閱讀的人數。 |
+| 每天掃描 500 多個來源，篩選出前 1% 的 AI 發展 | 作者自述 | [官方介紹](https://alphasignal.ai/about)說明 AlphaSignal 結合編輯與自建軟體挑選 AI 論文、倉庫與模型，但未列出 500 多個來源的清單，也未說明「前 1%」的計算方式。影片中的電子報範例只作為版面展示，本次未逐則查證其中的消息。 |
+
+未標示 ⚠️：這是 AlphaSignal 的自有產品廣告，旁白請觀眾點擊下方，片尾邀請免費訂閱，但沒有要求留言換取資料。可直接前往公開的 [AlphaSignal 官方免費電子報](https://alphasignal.ai/newsletter)。
+
+SkillSpector：沒有執行。影片沒有提供或指定公開倉庫。
+
+相近條目：SEQ 0091「FounderOS／Content Lab：創作者內容情報系統（Apify 爬取）」介紹自行蒐集與整理內容的系統；SEQ 0196「Techinsixty：0toAI，把 273 份官方免費資源整理成十個階段的互動 AI 工程學習地圖」整理的是學習資源。本則是每日 AI 電子報。站內原先沒有這支影片或 AlphaSignal 條目，另立本則。
+
+互動重現：[alphasignal-daily-ai-newsletter-facts](https://wiki.singularityengine.dev/demos/alphasignal-daily-ai-newsletter-facts/)（查核卡，可依查證結果篩選各項主張；不會執行原場景或下載資料）。GIF：約 1、6.5、10.5、12、13.5、15、17.5、21.5 秒，共 8 格，呈現開場、電子報範例與閱讀情境；略過片尾訂閱推廣畫面；token 用量未提供。
+
+![AlphaSignal：每日彙整 AI 新模型、熱門倉庫與研究的免費工程師電子報](../assets/gifs/v153-alphasignal-daily-ai-newsletter.gif)

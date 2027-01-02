@@ -748,5 +748,105 @@
   "source": "影片 157",
   "sourceUrl": "https://www.facebook.com/share/p/1CemDNuotd/",
   "added": "2027-01-01"
+ },
+ {
+  "id": "ten-game-development-repos-facts",
+  "title": "10 個遊戲開發倉庫查核卡（影片 158 重製）",
+  "desc": "列出 10 個遊戲開發倉庫 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "ten-game-development-repos-facts/",
+  "source": "影片 158",
+  "sourceUrl": "https://www.facebook.com/reel/3122325278116569",
+  "added": "2027-01-02"
+ },
+ {
+  "id": "claude-twelve-3d-rendering-terms-facts",
+  "title": "12 個 3D 渲染詞彙查核卡（影片 159 重製）",
+  "desc": "列出 12 個 3D 渲染詞彙 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "claude-twelve-3d-rendering-terms-facts/",
+  "source": "影片 159",
+  "sourceUrl": "https://www.facebook.com/reel/1576614350966197",
+  "added": "2027-01-02"
+ },
+ {
+  "id": "claude-six-ocean-rendering-steps-facts",
+  "title": "6 個海洋渲染步驟查核卡（影片 160 重製）",
+  "desc": "列出 6 個海洋渲染步驟 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "claude-six-ocean-rendering-steps-facts/",
+  "source": "影片 160",
+  "sourceUrl": "https://www.facebook.com/reel/1218722637795789",
+  "added": "2027-01-02"
+ },
+ {
+  "id": "yuno-threejs-racing-game-prompts-facts",
+  "title": "Three.js 賽車遊戲 13 段提示詞查核卡（影片 161 重製）",
+  "desc": "列出 Three.js 賽車遊戲 13 段提示詞 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "yuno-threejs-racing-game-prompts-facts/",
+  "source": "影片 161",
+  "sourceUrl": "https://www.facebook.com/reel/4828990394024816",
+  "added": "2027-01-02"
+ },
+ {
+  "id": "itsflxkzy-claude-shooter-six-tips-facts",
+  "title": "Claude 射擊遊戲六項建議查核卡（影片 162 重製）",
+  "desc": "列出 Claude 射擊遊戲六項建議 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "itsflxkzy-claude-shooter-six-tips-facts/",
+  "source": "影片 162",
+  "sourceUrl": "https://www.facebook.com/reel/1207369115562750/",
+  "added": "2027-01-02"
+ },
+ {
+  "id": "jdlemakesai-underwater-twelve-graphics-terms-facts",
+  "title": "海底潛航 12 項圖形技術查核卡（影片 163 重製）",
+  "desc": "列出 海底潛航 12 項圖形技術 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "jdlemakesai-underwater-twelve-graphics-terms-facts/",
+  "source": "影片 163",
+  "sourceUrl": "https://www.facebook.com/reel/4034455376849313/",
+  "added": "2027-01-02"
+ },
+ {
+  "id": "han-tran-higgsfield-skateboard-six-steps-facts",
+  "title": "Higgsfield 滑板遊戲六個步驟查核卡（影片 164 重製）",
+  "desc": "列出 Higgsfield 滑板遊戲六個步驟 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "han-tran-higgsfield-skateboard-six-steps-facts/",
+  "source": "影片 164",
+  "sourceUrl": "https://www.facebook.com/reel/1849846896778549/",
+  "added": "2027-01-02"
+ },
+ {
+  "id": "giochi-academy-opus-video-to-3d-facts",
+  "title": "Opus 5.6 依影片重建 3D 場景查核卡（影片 165 重製）",
+  "desc": "列出 Opus 5.6 依影片重建 3D 場景 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "3D／動畫與 DCC",
+  "path": "giochi-academy-opus-video-to-3d-facts/",
+  "source": "影片 165",
+  "sourceUrl": "https://www.facebook.com/reel/3853097424855037/",
+  "added": "2027-01-02"
+ },
+ {
+  "id": "alphasignal-daily-ai-newsletter-facts",
+  "title": "AlphaSignal 每日 AI 電子報查核卡（影片 166 重製）",
+  "desc": "列出 AlphaSignal 每日 AI 電子報 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "自動化工作流",
+  "path": "alphasignal-daily-ai-newsletter-facts/",
+  "source": "影片 166",
+  "sourceUrl": "https://www.facebook.com/reel/1155535497193957/",
+  "added": "2027-01-02"
+ },
+ {
+  "id": "psut-autonomous-drone-three-steps-facts",
+  "title": "無人機自主飛行三步驟查核卡（影片 167 重製）",
+  "desc": "列出 無人機自主飛行三步驟 的各項主張與查證結果，可依結果篩選，並整理影片畫面。不會執行原場景或下載資料。",
+  "category": "實體 AI 與硬體",
+  "path": "psut-autonomous-drone-three-steps-facts/",
+  "source": "影片 167",
+  "sourceUrl": "https://www.facebook.com/reel/2184491508840668/",
+  "added": "2027-01-02"
  }
 ]

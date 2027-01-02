@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higgsfield 滑板遊戲六個步驟查核卡（影片 164 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>Higgsfield 滑板遊戲六個步驟查核卡（影片 164 重製）</h1>
+<div class="banner">查核時間為 2027-01-02（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/1849846896778549/">影片 164</a>。<a href="https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent">Higgsfield 官方連接說明</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "影片依序展示六個改善步驟", "status": "畫面相符", "detail": "原始影片 從約 5.5 秒至 16 秒依序顯示 1/6 至 6/6，與貼文說明的六個步驟一致。第 5 步標題是 `Procedural Textures`，說明寫的是用 Higgsfield 加入細節；影片沒有說明這些紋理實際如何產生。"}, {"claim": "可在 Claude 的 Plugins 搜尋並新增 Higgsfield", "status": "部分相符", "detail": "Higgsfield 官方連接說明確認 Higgsfield 可連接 Claude，但目前寫的 Claude 做法是在 Connectors 新增自訂連接器，網址為 `https://mcp.higgsfield.ai/mcp`；從 Plugins 新增 Higgsfield 外掛則列在 ChatGPT 與 Cursor 之下。官方說明也指出需要有效的 Higgsfield 訂閱，部分生成會扣除點數。影片發布於 2026-12-29，差異可能來自當時的介面或版本，本次未實際連接。"}, {"claim": "Higgsfield MCP 可產生影像、3D 模型與音效", "status": "已查證", "detail": "Higgsfield 官方連接說明列出可產生圖片、影片、3D 模型與音訊，並可用 `/sfx` 為完成的影片產生音效。這只證實工具有這些功能，不代表此片的紋理與音效確實如此產生。"}, {"claim": "Claude Opus 5.6 是已發布的模型", "status": "已查證", "detail": "Claude 官方模型文件記載 Claude Opus 5.6 於 2026-12-21 發布，適用於長時間的代理程式開發與知識工作。"}, {"claim": "水面光澤與程序化紋理是常見的 3D 技術", "status": "已查證", "detail": "three.js MeshPhysicalMaterial 提供可套用於潮濕表面的清漆反射層；Blender Noise Texture 可產生多層細節的程序化雜訊紋理。影片未說明使用哪個遊戲引擎。"}, {"claim": "這個遊戲片段全部由 Claude Opus 5.6 與 Higgsfield 以六段提示詞製成", "status": "作者自述", "detail": "貼文說明如此表示。影片只顯示一則輸入提示詞的畫面，沒有顯示其餘生成過程或程式碼；畫面中的提示詞也稱它為「game clip」，沒有展示可遊玩的遊戲。一次只改一項並等待確認，是作者建議的工作方式；本次未重現。"}];
+const SCENES = ["約 0–1.5 秒：以紅髮女孩在城市高空的水帶上滑板的完成畫面開場。", "約 1.5–5.5 秒：切到灰色方塊的城市與簡易角色，說明只說「make it realistic」沒有用，建議改用六段提示詞。", "約 5.5–7.5 秒：1/6 Scene Construction（Build the city and the track），先用簡單方塊建立城市與賽道。", "約 7.5–8.5 秒：2/6 Material Shading（Make the water glossy），讓水面變得光滑有光澤，能映出光線。", "約 8.5–10 秒：3/6 Wake Simulation（Throw spray off the board），讓滑板划過水面時向兩側濺起水花。", "約 10–11 秒：4/6 Key Lighting（Add lighting from one side），從單側打光，形成明暗對比，讓畫面更有深度。", "約 11–13.5 秒：5/6 Procedural Textures（Add details with Higgsfield），用 Higgsfield 加入細緻紋理，讓城市建築出現窗戶與表面細節。", "約 13.5–16 秒：6/6 Sound Effects（Sync wind, water & wheel sounds with Higgsfield），最後用 Higgsfield 加入與畫面同步的風聲、水聲與滑板輪聲。", "約 16–18 秒：以「Same girl, 6 prompts later.」對比完成版與簡易版。", "約 18–24.5 秒：示範在 Claude 開啟 Plugins、搜尋 Higgsfield 並新增，接著顯示授權視窗。", "約 24.5–26 秒：在 Claude 輸入框貼上附有參考圖的提示詞，模型顯示為 Opus 5.6 High。", "約 26–28.5 秒：再次呈現紋理、光線與效果的變化，建議一次改善一項。", "約 28.5–32 秒：片尾顯示「Comment GAME」，請觀眾留言以取得提示詞與設定步驟。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>
