@@ -4,7 +4,7 @@
 
 [每日新聞](news/index.md) — 每天早上的新聞簡報。
 
-[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（577 個節點、1246 條連線）。
+[關聯圖](graph/index.html) — 用互動圖看所有條目、分類、來源影片與概念之間的關係（607 個節點、1305 條連線）。
 
 [遊戲區](games/index.html) — 互動網頁小遊戲（家庭體感遊戲大廳，以及體感太空船、體感機甲、體感潛水艇、體感壁球、體感滑雪、體感衝浪、體感桌球、體感羽毛球、體感滑板、體感賽車、體感拳擊、體感划船、體感棒球打擊、體感保齡球、體感射箭、體感節奏、健身環冒險、體感方塊世界、動動學英文、體感健身課與 6 款體感健身系列，還有音樂遊戲落日琴鍵）與手把和配件測試工具。
 
@@ -16,7 +16,7 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 
 標了引流的條目，連結和說明裡的網址旁邊都會加上 ⚠️。
 
-共 201 則。
+共 211 則。
 
 從既有條目歸納的分工類型見 [Agent 分工模式](docs/agent-patterns.md)。
 
@@ -27,12 +27,12 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 - [Skills／MCP／工具](docs/skills-mcp-tools.md)（31）— 通用的 agent 能力元件：MCP、skill、開發方法論 skill、語音、抽取模型
 - [程式開發與品質](docs/dev-quality.md)（6）— 版控、過程重播、瀏覽器自我驗收、verify＋gate 流程
 - [前端與 UI 設計](docs/frontend-ui.md)（31）— 設計系統、UI linter、設計 skill、介面模板與概念介面
-- [3D／動畫與 DCC](docs/dcc-animation.md)（19）— Blender 等 DCC 外掛、運鏡、程序化動畫、遊戲生成
+- [3D／動畫與 DCC](docs/dcc-animation.md)（27）— Blender 等 DCC 外掛、運鏡、程序化動畫、遊戲生成
 - [AI 影像與影片](docs/ai-media.md)（6）— AI 生成影片與圖片、prompt、AI 渲染、程式化影片
-- [自動化工作流](docs/automation-workflows.md)（5）— n8n 等流程自動化，規則優先與人工核准閘門
+- [自動化工作流](docs/automation-workflows.md)（6）— n8n 等流程自動化，規則優先與人工核准閘門
 - [金融與交易](docs/finance-trading.md)（7）— 交易圖表、財務 Claude 技巧，以及交易機器人導流片
 - [安全與治理](docs/security-governance.md)（10）— agent 對齊事故、隱私疑慮、AI 輔助金融資安
-- [實體 AI 與硬體](docs/physical-ai.md)（6）— ESP32、機器人等實體裝置
+- [實體 AI 與硬體](docs/physical-ai.md)（7）— ESP32、機器人等實體裝置
 - [成本與取捨](docs/cost-tradeoffs.md)（6）— token 成本、指令輸出壓縮、agent 與傳統工具的成本對比
 - [團隊與組織](docs/teams-org.md)（1）— 協作成本、決策結構、組織設計
 - [演講與 Talk](docs/talks.md)（5）— 演講、訪談、Podcast 片段：AI 領袖與從業者的第一手說法
@@ -44,6 +44,16 @@ Brian 的公開 wiki，以繁體中文（zh-Hant、台灣）從 Facebook 影片�
 
 | 來源 | 標題 | 連結 | 收錄 |
 | --- | --- | --- | --- |
+| 影片 167 | IEEE Computer Society PSUT Student Chapter：無人機自主飛行的三個步驟——建立地圖、A* 路徑規劃與 AI 降落 | [reel/2184491508840668](https://www.facebook.com/reel/2184491508840668/) | 2027-01-02 |
+| 影片 166 | AlphaSignal：每日彙整 AI 新模型、熱門倉庫與研究的免費工程師電子報 | [reel/1155535497193957](https://www.facebook.com/reel/1155535497193957/) | 2027-01-02 |
+| 影片 165 | Giochi Academy：宣稱以 Opus 5.6 將 AI 生成影片重建為三個 3D 場景 | [reel/3853097424855037](https://www.facebook.com/reel/3853097424855037/) | 2027-01-02 |
+| 影片 164 | ⚠️ Han Tran：用 Claude 與 Higgsfield 分六步改善滑板遊戲畫面（⚠️ 留言「GAME」換完整提示詞） | [reel/1849846896778549](https://www.facebook.com/reel/1849846896778549/) | 2027-01-02 |
+| 影片 163 | ⚠️ Jdlemakesai：用 12 項圖形技術讓 AI 海底潛航場景變寫實（⚠️ 留言「DEEP」換 12 段提示詞） | [reel/4034455376849313](https://www.facebook.com/reel/4034455376849313/) | 2027-01-02 |
+| 影片 162 | ⚠️ ItsFlxkzy：向 Claude 指定六項技術讓玩具射擊遊戲變寫實（⚠️ 追蹤並留言「RELOAD」換完整提示詞） | [reel/1207369115562750](https://www.facebook.com/reel/1207369115562750/) | 2027-01-02 |
+| 影片 161 | ⚠️ YuNo老師：用 13 段提示詞讓 Three.js 賽車遊戲從積木車變成寫實海濱城市（⚠️ 留言「街景」換完整提示詞） | [reel/4828990394024816](https://www.facebook.com/reel/4828990394024816) | 2027-01-02 |
+| 影片 160 | ⚠️ Clovr Guy：用 6 個渲染步驟讓 Claude 把玩具般的海洋場景變寫實（⚠️ 留言「OCEAN」換提示詞） | [reel/1218722637795789](https://www.facebook.com/reel/1218722637795789) | 2027-01-02 |
+| 影片 159 | ⚠️ Omnya Lab：用 Claude 做 3D 別墅時可依序加入的 12 個渲染詞彙（⚠️ 留言「VILLA」換指南） | [reel/1576614350966197](https://www.facebook.com/reel/1576614350966197) | 2027-01-02 |
+| 影片 158 | ⚠️ Creator Daniel：10 個遊戲開發開源倉庫，涵蓋地形、物理、尋路與特效（⚠️ 留言換連結） | [reel/3122325278116569](https://www.facebook.com/reel/3122325278116569) | 2027-01-02 |
 | 影片 157 | Ben Liu：Naomi，自建的台灣建築師事務所多部門 AI 數位公司與本機共用記憶 | [Facebook 貼文](https://www.facebook.com/share/p/1CemDNuotd/) | 2027-01-01 |
 | 影片 156 | Reznikov Engineering：Apex AI 助理的多種 HUD 介面（粒子、波形、金色光環與紫色光圈） | [reel/1034781459194947](https://www.facebook.com/reel/1034781459194947) | 2027-01-01 |
 | 影片 155 | G哥AI：RAGFlow，支援多種文件與掃描檔、回答附引用出處的開源 RAG 引擎（infiniflow/ragflow） | [reel/1720492949707837](https://www.facebook.com/reel/1720492949707837) | 2027-01-01 |

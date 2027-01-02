@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海底潛航 12 項圖形技術查核卡（影片 163 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>海底潛航 12 項圖形技術查核卡（影片 163 重製）</h1>
+<div class="banner">查核時間為 2027-01-02（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/4034455376849313/">影片 163</a>。<a href="https://threejs.org/docs/pages/MeshStandardMaterial.html">three.js MeshStandardMaterial 文件</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "影片在同一次潛航中依序展示 12 項圖形技術", "status": "畫面相符", "detail": "原始影片 從約 9 秒至 36 秒依序顯示 1 of 12 至 12 of 12，接著對比原始與最終畫面，與說明文的 12 項一致。"}, {"claim": "程序化雜訊、法線貼圖及金屬度與粗糙度可改變表面外觀", "status": "已查證", "detail": "Blender Noise Texture 會計算 Perlin 雜訊，可疊加多層越來越細的細節。three.js MeshStandardMaterial 說明法線貼圖改變每個像素的受光方式，並不改變表面的實際形狀；因此旁白說它把波紋「壓進」海底，是簡化的說法。同一文件也定義 metalness 控制材質的金屬程度，roughness 控制表面看起來的粗糙程度。"}, {"claim": "水會吸收紅光，水面折射可形成焦散", "status": "已查證", "detail": "美國國家海洋暨大氣總署 NOAA 說明海水會吸收光譜中的紅色部分，留下藍色的光。焦散)是光線經曲面反射或折射後集中形成的光紋。"}, {"claim": "頂點著色器、Boids 與次表面散射是既有的圖形或模擬技術", "status": "已查證", "detail": "頂點著色器可處理並變形幾何資料；Boids是 Craig Reynolds 在 1986 年開發、用於模擬鳥群等群體運動的演算法；次表面散射是光線進入半透明物體內部、散射後再從表面射出的現象。影片中 400 條魚的數量未逐一核對。"}, {"claim": "光束、粒子系統與電影感色調映射有對應的渲染方法", "status": "已查證", "detail": "NVIDIA GPU Gems 3 介紹 god rays 等光束的渲染；粒子系統以大量微小物件模擬自然現象；Blender Volume Scatter 說明光線穿過體積時會散射；Blender 色彩管理說明顯示轉換會壓縮色彩以符合裝置範圍，Filmic 也可用來呈現類似底片的外觀。"}, {"claim": "作者用 AI 製作這個海底遊戲畫面，並在同一次潛航測試 12 項技術", "status": "作者自述", "detail": "旁白如此表示，但影片沒有顯示 AI 的操作過程、提示詞原文或程式碼，也沒有證明這是可遊玩的遊戲。只說「Make it realistic」就會得到簡陋場景，以及這 12 項技術能讓其他場景得到類似結果，都是作者的說法；本次未重現。"}];
+const SCENES = ["約 0–2.5 秒：以完成的深海水下潛水器場景開場。", "約 2.5–5 秒：從較暗的完成畫面切到色彩平淡、造型簡單的卡通海底，並把「Make it realistic」畫上刪除線。", "約 5–9 秒：畫面分成 12 個直條，每個直條累積多一項效果。", "約 9–11 秒：1 of 12 Procedural Noise，打破單調的沙地，讓沙面出現色澤與紋理變化。", "約 11–13.5 秒：2 of 12 Normal Mapping，讓海底看起來有沙紋；旁白說這種效果把波紋壓進海底。", "約 13.5–16 秒：3 of 12 Metallic Roughness，讓原本像塑膠的潛水器看起來像烤漆鋼鐵。", "約 16–18.5 秒：4 of 12 Light Absorption，表示紅光最先被水吸收；旁白說它把單純的藍色變成深水的感覺。", "約 18.5–20.5 秒：5 of 12 Water Caustics，在沙地上投射晃動的網狀光紋。", "約 20.5–22 秒：6 of 12 Vertex Animation，讓海帶隨水流擺動。", "約 22–25 秒：7 of 12 Boids，讓 400 條魚形成一個魚群一起游動。", "約 25–27.5 秒：8 of 12 Subsurface Scattering，讓水母看起來像從內部透出光。", "約 27.5–29 秒：9 of 12 God Rays，讓陽光從水面射入水中，形成一道道光束。", "約 29–31.5 秒：10 of 12 Particle Snow，在水中加入飄浮的細小顆粒，增加水體的存在感。", "約 31.5–33.5 秒：11 of 12 Volumetric Spotlights，讓潛水器燈光在黑暗中形成明顯光束；此段的燈光有些過曝。", "約 33.5–36 秒：12 of 12 Filmic Tone Mapping，保留燈光的光暈並降低過曝；旁白說它避免燈光亮到失去細節。", "約 36–37.5 秒：以移動分隔線對比原始場景與加入 12 項技術後的同一次潛航。", "約 37.5–41 秒：黑暗深海中出現大型生物輪廓，片尾顯示「Comment DEEP / for all 12 prompts」與「Follow jdle.ai」。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

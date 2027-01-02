@@ -71,3 +71,53 @@ An approximately 19.5-second vertical clip by Andrey Superior (@andreysuperior),
 Interactive demo: [meta-ads-agent-pipeline](https://wiki.singularityengine.dev/demos/meta-ads-agent-pipeline/)
 
 ![QuickTime playback of Ads Manager, from the ad copy preview to the published toast; account digits and pre-existing spend columns are redacted](../../assets/gifs/v92-meta-ads-agent-pipeline.gif)
+
+### 0210　[AlphaSignal: a free daily AI newsletter for engineers covering new models, trending repos and research](https://alphasignal.ai/newsletter)
+
+An official vertical Facebook promotional video of about 27 seconds from AlphaSignal introduces a daily AI email for engineers. It filters many AI sources down to new models, trending repositories and research, and claims to take five minutes to read.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| Official promotion · commercial · medium credibility (the official website does offer a free daily AI newsletter, but there are also paid plans and the free version carries ads; readership, number of sources and filtering ratio were not independently verified) | Not applicable (newsletter promotional video; no related code repository specified) | [Video 166](https://www.facebook.com/reel/1155535497193957/) · [official free AlphaSignal newsletter](https://alphasignal.ai/newsletter) |
+
+A vertical Facebook video of about 26.8 seconds, [Video 166](https://www.facebook.com/reel/1155535497193957/) (1080×1920, 24 fps, AV1), uploaded by AlphaSignal on 2026-12-12 at 06:34 Taipei time. Brian sent the share link https://www.facebook.com/share/r/1LH75PiRZ7/ directly in chat on 2027-01-02.
+
+The post is titled “The top 1% of AI. Every morning.” The caption says AlphaSignal scans arXiv, HuggingFace, GitHub and X every day, filtering more than 500 sources down to the top 1% of AI developments worth knowing about, including models, papers and repositories.
+
+On screen:
+
+- About 0–5 s: a dim city skyline, with text claiming that 350,000 engineers start their day with the same five-minute email.
+- About 5–10 s: against a background of falling green characters, the video introduces AlphaSignal and says it scans hundreds of AI sources.
+- About 10–16 s: a phone scrolls through a sample newsletter, with captions mentioning new models, trending repos and research worth your time.
+- About 16–19 s: a person holds a phone and a coffee cup; the captions read “No hype.” “No fluff.” and “Made for engineers.”
+- About 19–24 s: a city at dusk; the narrator says the newsletter is free and takes five minutes, and asks viewers to tap below.
+- About 24–26.8 s: the end card shows the AlphaSignal logo, 350K+ engineers and a “SUBSCRIBE FREE” button.
+
+**No tutorial tips or prompt list in the video**
+
+This is a newsletter advertisement. The video and caption describe the service as follows:
+
+1. **Scan sources**: Scan AI sources every day, including `arXiv`, `HuggingFace`, `GitHub` and `X`.
+2. **Filter content**: Select content relevant to engineers from a large volume of information, described as “the top 1% of AI”.
+3. **Send a briefing**: Send an email claimed to take five minutes to read, covering `new models`, `trending repos` and `research`.
+
+Readers can subscribe directly through the [official free AlphaSignal newsletter](https://alphasignal.ai/newsletter). Without subscribing, they can browse the [official website](https://alphasignal.ai/) or the [newsletter archive](https://alphasignal.ai/archive).
+
+Verification (2027-01-02 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| AlphaSignal offers a free daily AI newsletter for engineers | verified | The [official newsletter page](https://alphasignal.ai/newsletter) describes a free daily AI newsletter with a five-minute daily email summary and allows readers to subscribe directly on the website. The [advertising page](https://alphasignal.ai/advertise) specifies that the email is sent six days a week. |
+| The newsletter is free, with no hype or fluff | partially matches | The basic newsletter is free to subscribe to, but the [pricing page](https://alphasignal.ai/pricing) also lists paid plans: Newsletter Pro at $15 per month and Full Access at $25 per month, both billed yearly. Newsletter Pro includes an ad-free newsletter, and the [advertising page](https://alphasignal.ai/advertise) says ads run inside the newsletter. “No hype, no fluff” is a promotional claim; individual issues were not evaluated. |
+| 350,000 engineers read the same email every morning | author’s statement | This figure comes from the advertisement. The [official newsletter page](https://alphasignal.ai/newsletter) currently shows 401,796 AI engineers, and the [advertising page](https://alphasignal.ai/advertise) states 400K+ technical readers. All of these figures are published by AlphaSignal itself and do not establish how many people actually read it each day. |
+| It scans more than 500 sources daily and selects the top 1% of AI developments | author’s statement | The [official about page](https://alphasignal.ai/about) explains that AlphaSignal combines editorial work with its own software to select AI papers, repositories and models, but it does not list the 500+ sources or explain how the “top 1%” is calculated. The newsletter shown in the video is treated as a layout sample; its individual stories were not verified. |
+
+Not marked ⚠️: this is an advertisement for AlphaSignal’s own product. The narrator asks viewers to tap below and the ending invites free subscriptions, but viewers are not asked to comment in exchange for material. The public [official free AlphaSignal newsletter](https://alphasignal.ai/newsletter) is directly accessible.
+
+SkillSpector: not run. The video does not provide or specify a public repository.
+
+Related entries: SEQ 0091, FounderOS / Content Lab, describes a system for collecting and organizing content; SEQ 0196, 0toAI, organizes learning resources for AI engineering. This entry is about a daily AI newsletter. Neither this video nor an AlphaSignal entry was previously in the wiki, so this is a new entry.
+
+Interactive recreation: [alphasignal-daily-ai-newsletter-facts](https://wiki.singularityengine.dev/demos/alphasignal-daily-ai-newsletter-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 8 frames at about 1, 6.5, 10.5, 12, 13.5, 15, 17.5 and 21.5 seconds, showing the opening, a sample newsletter and a reading scene; the closing subscription promotion is omitted. Token usage not provided.
+
+![AlphaSignal: a free daily AI newsletter for engineers covering new models, trending repos and research](../../assets/gifs/v153-alphasignal-daily-ai-newsletter.gif)

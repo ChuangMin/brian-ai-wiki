@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 個 3D 渲染詞彙查核卡（影片 159 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>12 個 3D 渲染詞彙查核卡（影片 159 重製）</h1>
+<div class="banner">查核時間為 2027-01-01（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/1576614350966197">影片 159</a>。<a href="https://www.omnyalab.com/learn/free/omnya-lab-3d-ai-mastery-free-guide.pdf">Omnya Lab 公開的相關免費指南 PDF</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "影片依序展示 12 個渲染詞彙", "status": "畫面相符", "detail": "原始影片 的畫面標籤與說明文列出的 12 項順序一致，最後也出現改善前後的對比；影片沒有顯示實際輸入給 Claude 的提示詞。"}, {"claim": "這些詞彙對應既有的 3D 渲染概念", "status": "已查證", "detail": "Blender 詞彙表 定義了 HDRI、貼圖、法線貼圖、環境光遮蔽、焦散與動態模糊；其中環境光遮蔽表示表面接收環境光的比例，焦散是光線經反射或折射後集中的現象。Blender 環境貼圖 說明可用環境影像照亮場景；Cycles 光線路徑 提到路徑追蹤可處理焦散。這些是公開的通用教材，不是 Omnya Lab 承諾提供的那一份指南。"}, {"claim": "這段飛行由 Claude Opus 5.6 製作", "status": "作者自述", "detail": "開場畫面與旁白如此宣稱，但影片沒有提供提示詞、程式碼或製作紀錄，無法獨立確認。"}, {"claim": "依序逐一加入這些詞彙就能得到寫實效果", "status": "作者自述", "detail": "本次沒有重現。Omnya Lab 另一份公開指南 3D to film 介紹他們的一般流程：Claude 用 three.js 建立別墅與鏡頭路徑，再用 Higgsfield 的影像與影片模型製作寫實畫面。不能確定本片是否採用完全相同的流程；這也說明寫實成果不一定只靠單一詞彙完成。"}, {"claim": "Omnya Lab 官網有可直接下載的相關免費指南", "status": "已查證", "detail": "Omnya Lab 官網 介紹這間威尼斯工作室製作互動 3D、建築影像與影片。公開的 3D AI Mastery 免費指南 PDF 可直接開啟，內容是 Claude Code 搭配 Higgsfield 製作 3D、照片與影片；需要付費 Claude 方案與 Higgsfield 帳號，且含 Higgsfield 聯盟行銷連結。這份 PDF 沒有逐一列出本片 12 個詞彙的提示詞，因此不能視為同一份指南。"}];
+const SCENES = ["約 0–3 秒：海面上海豚躍起、背景是夕陽城市的畫面，標示 Claude Opus 5.6 made this flight。", "約 3–5 秒：切到簡單、幾乎沒有材質的別墅與平坦的藍色水面，標示 It gave you this。", "約 5–11 秒：HDRI sky、Textures、Normal maps，鏡頭進入別墅，出現雲層、石材、木質牆面與大理石地面。", "約 11–21 秒：Soft shadows、Ambient occlusion、Path tracing、Volumetric light、Environment map，依序展示室內樓梯陰影、角落明暗、大廳、空氣中的光束與玻璃上的夕陽倒影。", "約 21–26 秒：Water shader 與 Caustics，出現有波浪的泳池與池底的光線紋路。", "約 26–29 秒：Motion blur 與 Color grade，鏡頭拉高並呈現暖色的整座別墅。", "約 29–31 秒：Twelve words later，同方向的空拍畫面以左右對比呈現樸素與寫實版本。", "約 31–33 秒：片尾顯示 Comment VILLA and I’ll send you the guide。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

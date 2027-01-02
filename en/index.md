@@ -4,7 +4,7 @@
 
 [Daily news](../news/index.md) — morning briefings (Chinese).
 
-[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (577 nodes, 1246 edges).
+[Relationship graph](../graph/index.html?lang=en) — an interactive map of every entry, category, source video and concept (607 nodes, 1305 edges).
 
 [Games](../games/index.html) — interactive web mini-games (the Family Motion Game Hall, plus Motion Spaceship, Motion Mech, Motion Submarine, Motion Squash, Motion Ski, Motion Surf, Motion Ping-Pong, Motion Badminton, Motion Skateboard, Motion Racing, Motion Boxing, Motion Rowing, Motion Baseball Batting, Motion Bowling, Motion Archery, Motion Rhythm, Ring Fit Adventure, Motion Block World, Move & Learn English, Motion Fitness Class, and 6 Motion Fitness workouts, plus the music game Sunset Keys) plus a gamepad and accessories tester.
 
@@ -16,7 +16,7 @@ Credibility tags are separate from categories: ⚠️ engagement bait (traffic f
 
 Entries tagged engagement bait put ⚠️ beside the link and beside URLs in the description.
 
-201 entries.
+211 entries.
 
 Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patterns](docs/agent-patterns.md).
 
@@ -27,12 +27,12 @@ Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patte
 - [Skills / MCP / tools](docs/skills-mcp-tools.md) (31) — shared agent building blocks: MCP, skills, methodology skills, speech, extraction models
 - [Software development and quality](docs/dev-quality.md) (6) — version control, process replay, browser self-check, verify-then-gate
 - [Frontend and UI design](docs/frontend-ui.md) (31) — design systems, UI linters, design skills, interface templates, and concept interfaces
-- [3D / animation and DCC](docs/dcc-animation.md) (19) — Blender and other DCC add-ons, camera moves, procedural animation, game generation
+- [3D / animation and DCC](docs/dcc-animation.md) (27) — Blender and other DCC add-ons, camera moves, procedural animation, game generation
 - [AI image and video](docs/ai-media.md) (6) — AI-generated video and images, prompts, AI rendering, programmatic video
-- [Automation workflows](docs/automation-workflows.md) (5) — n8n and similar automation: rules first, human approval gates
+- [Automation workflows](docs/automation-workflows.md) (6) — n8n and similar automation: rules first, human approval gates
 - [Finance and trading](docs/finance-trading.md) (7) — trading charts, Claude techniques for finance, and trading-bot engagement bait
 - [Security and governance](docs/security-governance.md) (10) — agent alignment incidents, privacy concerns, AI-assisted financial security
-- [Physical AI and hardware](docs/physical-ai.md) (6) — ESP32, robots, and other physical devices
+- [Physical AI and hardware](docs/physical-ai.md) (7) — ESP32, robots, and other physical devices
 - [Cost and tradeoffs](docs/cost-tradeoffs.md) (6) — token cost, command-output compression, agents versus traditional tools
 - [Teams and organization](docs/teams-org.md) (1) — collaboration cost, decision structure, organization design
 - [Talks](docs/talks.md) (5) — talks and podcast clips: first-hand comments from AI leaders and practitioners
@@ -44,6 +44,16 @@ Division-of-labor patterns from existing entries: [Agent Division-of-Labor Patte
 
 | Source | Title | Link | Collected |
 | --- | --- | --- | --- |
+| Video 167 | IEEE Computer Society PSUT Student Chapter: three steps of autonomous drone flight — mapping, A* path planning and AI landing | [reel/2184491508840668](https://www.facebook.com/reel/2184491508840668/) | 2027-01-02 |
+| Video 166 | AlphaSignal: a free daily AI newsletter for engineers covering new models, trending repos and research | [reel/1155535497193957](https://www.facebook.com/reel/1155535497193957/) | 2027-01-02 |
+| Video 165 | Giochi Academy: three 3D scenes claimed to be reconstructed by Opus 5.6 from AI-generated videos | [reel/3853097424855037](https://www.facebook.com/reel/3853097424855037/) | 2027-01-02 |
+| Video 164 | ⚠️ Han Tran: improving skateboarding game graphics in six steps with Claude and Higgsfield (⚠️ comment “GAME” for the full prompt) | [reel/1849846896778549](https://www.facebook.com/reel/1849846896778549/) | 2027-01-02 |
+| Video 163 | ⚠️ Jdlemakesai: 12 graphics terms to make an AI underwater dive realistic (⚠️ comment “DEEP” for 12 prompts) | [reel/4034455376849313](https://www.facebook.com/reel/4034455376849313/) | 2027-01-02 |
+| Video 162 | ⚠️ ItsFlxkzy: six techniques to ask Claude for to make a toy shooter realistic (⚠️ follow and comment “RELOAD” for the full prompts) | [reel/1207369115562750](https://www.facebook.com/reel/1207369115562750/) | 2027-01-02 |
+| Video 161 | ⚠️ YuNo老師: 13 prompts to turn a blocky Three.js racing game into a realistic coastal city (⚠️ comment 「街景」 for the full prompts) | [reel/4828990394024816](https://www.facebook.com/reel/4828990394024816) | 2027-01-02 |
+| Video 160 | ⚠️ Clovr Guy: 6 rendering steps to ask Claude to make a toy-like ocean scene realistic (⚠️ comment “OCEAN” for prompts) | [reel/1218722637795789](https://www.facebook.com/reel/1218722637795789) | 2027-01-02 |
+| Video 159 | ⚠️ Omnya Lab: 12 rendering terms to add in sequence for a 3D villa with Claude (⚠️ comment “VILLA” for the guide) | [reel/1576614350966197](https://www.facebook.com/reel/1576614350966197) | 2027-01-02 |
+| Video 158 | ⚠️ Creator Daniel: 10 open-source game development repositories for terrain, physics, navigation and effects (⚠️ comment for links) | [reel/3122325278116569](https://www.facebook.com/reel/3122325278116569) | 2027-01-02 |
 | Video 157 | Ben Liu: Naomi, a custom multi-department AI digital company for a Taiwanese architecture firm, with local shared memory | [Facebook post](https://www.facebook.com/share/p/1CemDNuotd/) | 2027-01-01 |
 | Video 156 | Reznikov Engineering: several HUD interfaces for the Apex AI assistant (particles, waveforms, a golden ring and purple light rings) | [reel/1034781459194947](https://www.facebook.com/reel/1034781459194947) | 2027-01-01 |
 | Video 155 | G哥AI: RAGFlow, an open-source RAG engine for documents and scanned files with cited answers (infiniflow/ragflow) | [reel/1720492949707837](https://www.facebook.com/reel/1720492949707837) | 2027-01-01 |

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 個海洋渲染步驟查核卡（影片 160 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>6 個海洋渲染步驟查核卡（影片 160 重製）</h1>
+<div class="banner">查核時間為 2027-01-01（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/1218722637795789">影片 160</a>。<a href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models">NVIDIA 水體模擬教學</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "同一場景分六步改善", "status": "畫面相符", "detail": "原始影片 左側清單依序累積 Waves、Materials、Reflections、Foam、Light、Color，與說明文的六項一致；影片沒有顯示輸入給 Claude 的提示詞或程式碼。"}, {"claim": "Gerstner 波可模擬起伏的海浪", "status": "已查證", "detail": "NVIDIA GPU Gems 的水體模擬章節 說明 Gerstner 波最初是以物理為基礎模擬海洋水面，透過將頂點移向波峰形成較尖的浪頭，可疊加多個波來產生水面。"}, {"claim": "PBR 材質與菲涅耳反射是常見的渲染技術", "status": "已查證", "detail": "three.js MeshStandardMaterial 是使用金屬度與粗糙度流程的物理材質；three.js MeshPhysicalMaterial 另提供清漆層，適用於汽車烤漆或潮濕表面。Blender Fresnel 說明反射比例取決於觀看角度，以接近掠射的角度觀看時會反射更多光。影片說水面會變成鏡子，是簡化的說法。"}, {"claim": "體積光與調色可改變場景氛圍", "status": "已查證", "detail": "Blender Volume Scatter 用於模擬光線在體積內的散射；Blender 色彩管理 說明色彩管理包含曝光與調色等藝術性調整。這些文件描述的是一般技術，並未驗證本片的製作方式。"}, {"claim": "Claude 依六個提示詞做出這個海洋場景", "status": "作者自述", "detail": "影片與說明文如此呈現，但沒有提供實際提示詞、程式碼或製作紀錄；標籤提到 three.js，畫面中沒有顯示使用的引擎。作者未公開提供那 10 個提示詞，本次未重現。"}];
+const SCENES = ["約 0–2 秒：暴風雨夜海中的寫實快艇，遠方有燈塔與閃電。", "約 2–7 秒：切到低多邊形的簡化快艇、平面藍色海面與卡通雲，建議不要輸入「make it realistic」，改用六件事。", "約 7–10 秒：Gerstner waves，海面變成立體起伏的波浪。", "約 10–13 秒：PBR materials，天空轉暗，船身出現濕潤的深色材質與金屬質感。", "約 13–17 秒：Fresnel reflections，水面出現天空與周圍景物的反射。", "約 17–20 秒：加入泡沫與水花，船尾與浪面出現白色浪花。", "約 20–23 秒：加入體積光，燈塔光束穿過霧氣與雨。", "約 23–25 秒：調色後畫面轉為深藍色，呈現電影感。", "約 25–27 秒：左右對比原始簡化場景與最終場景，字幕為 Same sea, same boat, six prompts later。", "約 27–31 秒：片尾顯示 Comment OCEAN，旁白說會寄送 10 個提示詞。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

@@ -147,3 +147,84 @@ Related but different entries: SEQ 0167 (Nick Saraev on the same tool, comment �
 Interactive recreation: [magnitude-66gb-claims-check](https://wiki.singularityengine.dev/demos/magnitude-66gb-claims-check/) (a fact card listing the video’s claims and their verification status; it downloads no model and posts no comment). GIF: about 7 s the GitHub About panel, about 17 s “How does it run models bigger than my memory”, about 29 s The Neuron’s 66 GB / 41-token report, and about 36 s the caveat on the decode figure; the closing “comment RUN” subtitle was skipped. Token usage was not provided.
 
 ![The GitHub About panel, the README expert card, The Neuron’s 66 GB report, and the decode caveat](../../assets/gifs/v116-david-ooi-magnitude-66gb.gif)
+
+### 0211　[IEEE Computer Society PSUT Student Chapter: three steps of autonomous drone flight — mapping, A* path planning and AI landing](https://www.facebook.com/reel/2184491508840668/)
+
+A 35-second vertical Facebook animation from IEEE Computer Society PSUT Student Chapter opens with a drone crashing into an obstacle, then shows how a drone builds a map, plans and replans a path with A*, and uses AI to find and land on a moving landing pad. The video also promotes Day 3 of Drones Week at PSUT.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| Concept animation · event promotion · medium credibility (depth mapping, A* path planning and precision landing are described in public documentation; the footage is an animation showing simplified illustrative code, and no actual implementation was provided) | Not applicable (event promotional animation; the publisher provided no public code repository) | [Video 167](https://www.facebook.com/reel/2184491508840668/) |
+
+A 35-second vertical Facebook video, [Video 167](https://www.facebook.com/reel/2184491508840668/) (1080×1920, 30 fps, AV1), uploaded by IEEE Computer Society PSUT Student Chapter on 2026-12-30 at 22:34 Taipei time. Brian sent https://www.facebook.com/reel/2184491508840668 directly in chat on 2027-01-02.
+
+The post begins with “No pilot. No code. You saw how that ends.” and then describes three steps for letting code be the pilot, followed by event information. Speech transcription did not detect identifiable narration, so this entry is based on the on-screen text and the post caption.
+
+On screen:
+
+- About 0–3 s: the video opens with “No pilot. No code.” as a drone crashes into an upright board and falls to the ground.
+- About 3–9 s: the first step, mapping. Lines extend from the drone’s camera to surrounding cardboard boxes, while the upper panel shows a depth image and a gradually forming grid map.
+- About 9–14 s: the second step, path planning. The map shows a route around obstacles, and the drone follows it.
+- About 14–18 s: the route is blocked, and the drone plans another path.
+- About 18–25 s: the third step uses AI. The camera view marks a landing pad labeled H, and the drone follows the moving pad.
+- About 25–28 s: the drone descends and lands on the pad.
+- About 28–35 s: the ending is a poster for Day 3 of Drones Week, “Coding, Control & AI”.
+
+**The three steps and illustrative code in the video**
+
+The code at the top of the screen is labeled `day3.cpp` and is transcribed below in the order shown. It is simplified illustrative code and cannot be run directly. The video provides no prompts.
+
+1. **Mapping**: The camera measures distance and builds a map.
+
+```cpp
+// 1. mapping
+depth = camera.depth();
+map.add(depth);
+```
+
+2. **Path planning**: A* finds the way; if the path is blocked, it plans again.
+
+```cpp
+// 2. path planning
+path = astar(map, start, goal);
+fly.along(path);
+if (blocked) replan();
+```
+
+3. **AI**: The drone finds the landing pad, follows it and lands on it.
+
+```cpp
+// 3. AI
+pad = model.find(camera);
+fly.follow(pad);
+fly.land(pad);
+```
+
+**The four topics advertised for the event**
+
+The post and closing poster state that the event is held by IEEE Computer Society and IEEE AESS at PSUT on Tuesday, January 5, 2:00–6:00 PM, in Room 307, PSUT. The post does not specify a time zone. The topics are:
+
+1. **`Flight controllers`**
+2. **`Embedded programming`**
+3. **`PID implementation`**
+4. **`AI for drones`**
+
+Verification (2027-01-02 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| The video shows mapping, path planning and AI landing in order | matches video | The three sections of the [original video](https://www.facebook.com/reel/2184491508840668/) match the post caption. The footage is a computer animation. The distances, checked-cell counts and detection confidence values of 0.96 to 0.98 shown on screen are values displayed in the animation, not data from an actual flight test. |
+| Depth cameras can be used to build maps of the environment | verified | The [official RTAB-Map website](https://introlab.github.io/rtabmap/) describes a system for real-time localization and mapping using RGB-D or stereo cameras, or lidar. This shows that the technique is feasible; it does not mean the video uses RTAB-Map. |
+| A* can find paths on a map | verified | [Red Blob Games’ introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html) explains that A* combines the actual distance traveled from the start with an estimated distance to the goal to find a path. Replanning after a blockage in the video is an additional step; the screen shows only `if (blocked) replan();`. |
+| AI finds a moving landing pad, follows it and lands on it | partially matches | The [PX4 precision landing documentation](https://docs.px4.io/main/en/advanced_features/precland) says multicopters can perform precision landings on stationary or moving targets, listing an IR sensor and beacon or an offboard positioning system as sources for the target. This supports the feasibility of landing on a moving target, but the video does not specify the AI model or training data. |
+| PSUT will hold Day 3 of Drones Week on January 5 | author’s statement | The event time, location and topics are recorded only from the post and closing poster. No other public event page or registration URL was found. January 5, 2027 is indeed a Tuesday. |
+
+Not marked ⚠️: the closing poster says “Register: link in bio”, directing viewers to the publisher’s profile link to register. It does not ask viewers to comment in exchange for material. The original video is directly viewable; for public technical information, see [RTAB-Map](https://introlab.github.io/rtabmap/), the [introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html) and [PX4 precision landing](https://docs.px4.io/main/en/advanced_features/precland).
+
+SkillSpector: not run. The publisher provided no public repository; RTAB-Map and PX4 are cited only as technical references.
+
+Neither this video nor an entry from this publisher was previously in the wiki, so this is a new entry.
+
+Interactive recreation: [psut-autonomous-drone-three-steps-facts](https://wiki.singularityengine.dev/demos/psut-autonomous-drone-three-steps-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 9 frames at about 0.5, 2, 5, 8, 12, 15.5, 21, 24 and 26.5 seconds, showing the crash and the three autonomous flight steps; the closing event poster is omitted. Token usage not provided.
+
+![IEEE Computer Society PSUT Student Chapter: three steps of autonomous drone flight — mapping, A* path planning and AI landing](../../assets/gifs/v154-psut-autonomous-drone-three-steps.gif)

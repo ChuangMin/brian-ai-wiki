@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three.js 賽車遊戲 13 段提示詞查核卡（影片 161 重製）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#22201b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+a{color:#163f8a}.home,.foot{color:#6f6a60;font-size:13px}
+h1{font-size:22px;margin:12px 0 6px}h2{font-size:17px;margin:20px 0 10px}
+.banner{background:#efe8d8;border:1px solid #d3c7a8;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;background:#fff;color:#22201b;border:1px solid #d8d3c6;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.on{background:#2c2b25;color:#fff;border-color:#2c2b25}
+button:focus-visible{outline:2px solid #2c2b25;outline-offset:2px}
+.count{font-size:12px;color:#6f6a60}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fffcf6;border:1px solid #d8d3c6;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:6px 0}
+.meta{font-size:12px;color:#6f6a60}
+.lic{display:inline-block;background:#eef6f1;color:#1f6b4a;border-radius:999px;padding:1px 8px;font-size:12px}
+.note{border-top:1px solid #d8d3c6;padding-top:6px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+.cards{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="https://wiki.singularityengine.dev/">← AI 影片收藏 Wiki</a>
+<h1>Three.js 賽車遊戲 13 段提示詞查核卡（影片 161 重製）</h1>
+<div class="banner">查核時間為 2027-01-02（台北時間）。這是依影片與公開資料整理的查核卡，不會執行原場景或下載資料。</div>
+<div class="filters" id="filters" role="group" aria-label="依查證結果篩選"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid cards" id="cards"></div>
+<h2>影片中的 13 段提示詞（節錄）</h2>
+<div class="banner">⚠️ 作者要求留言「街景」才提供完整提示詞。以下收錄影片顯示的全部文字；13 段在影片中都標示為節錄，影片未顯示的其餘原文不明。</div>
+<ol><li><div class="card"><h3>第 0 段提示詞（節錄）— 基礎架構</h3><p>建立只用方塊與純色的海濱城市賽車遊戲骨架，並讓每個效果都能獨立開關。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>請用 Three.js 做一個海濱城市賽車遊戲的「骨架」。
+這一版故意只用方塊和純色，不要自己加任何美化。
+每個效果都能單獨開關。</code></pre></div></li><li><div class="card"><h3>第 1 段提示詞（節錄）— 精細建模</h3><p>把方塊換成具有曲面與開口、完全由程式碼產生的模型。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>把方塊換成有真實曲面和開口的模型，
+全部用程式碼產生，不要載入模型檔。</code></pre></div></li><li><div class="card"><h3>第 2 段提示詞（節錄）— 懸吊模擬</h3><p>為四個輪子加入彈簧與阻尼懸吊，讓車子能真正騰空。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>四個輪子各有一組彈簧和阻尼，一起撐住車身。
+彈簧只能往上推，不能往下拉。
+伸到底時輪子離地，車子要能真的騰空。</code></pre></div></li><li><div class="card"><h3>第 3 段提示詞（節錄）— 動態模糊</h3><p>依照各像素的移動方向與距離產生動態模糊，保持車身清楚。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>每個像素依照自己真正移動的方向和距離拉長，
+不要整個畫面一起糊。
+車身要保持清楚，背景和路面才拉成線。</code></pre></div></li><li><div class="card"><h3>第 4 段提示詞（節錄）— 程序化雜訊</h3><p>不使用圖檔，以程序化雜訊產生柏油路面的各種細節。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>表面細節全部用雜訊算出來，不要用任何圖檔。
+柏油：骨材顆粒、輪胎磨出的兩道深色、補丁、
+油漬、少量裂縫、路邊的沙土。</code></pre></div></li><li><div class="card"><h3>第 5 段提示詞（節錄）— 柔和陰影</h3><p>讓車輛、棕櫚與房屋投射陰影，並在車底加入柔和的接觸陰影。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>車子、棕櫚葉、房子都要投影，
+車身上也要看得到樹影滑過去。
+每台車底下再加一塊柔和的接觸陰影</code></pre></div></li><li><div class="card"><h3>第 6 段提示詞（節錄）— 車漆亮光層</h3><p>關閉底漆的鏡面反射，只讓最外層亮漆反光，避免紅色車漆泛白。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>底漆的 specularIntensity 設成 0。
+只有最外面的亮漆接觸空氣，
+底漆如果也反光，紅車會泛白。</code></pre></div></li><li><div class="card"><h3>第 7 段提示詞（節錄）— 粒子系統</h3><p>後輪側滑時產生不規則邊緣的輪胎煙霧。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>後輪側滑超過 0.1 弧度才冒煙，滑得越多煙越濃。
+用第 4 項的雜訊把邊緣咬成不規則的一團，
+不要圓形漸層。</code></pre></div></li><li><div class="card"><h3>第 8 段提示詞（節錄）— 即時反射</h3><p>每格以鏡射相機繪製半解析度街景，讓路面積水產生反射。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>每格用一台翻到路面下方的鏡射相機，
+把街景多畫一次到半解析度的畫布
+積水處像鏡子</code></pre></div></li><li><div class="card"><h3>第 9 段提示詞（節錄）— 自發光材質</h3><p>讓窗戶、招牌文字與車尾燈自行發光，煞車時尾燈變亮。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>窗戶約四成亮、暖色深淺不一；
+亮的是字，底板保持深色。
+尾燈平常微亮，踩煞車亮好幾倍</code></pre></div></li><li><div class="card"><h3>第 10 段提示詞（節錄）— 體積霧</h3><p>以逐步取樣計算霧的濃度與受光情形，形成體積霧。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>每個像素從鏡頭往場景走 30 小步
+每一步問兩件事：
+這裡的霧多濃、有哪些光照到。</code></pre></div></li><li><div class="card"><h3>第 11 段提示詞（節錄）— 光暈</h3><p>設定光暈參數，只讓最亮的車燈、招牌文字與燈串產生光暈。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>強度 0.66、半徑 0.62、門檻 0.8。
+只有真的很亮的東西會暈開：
+煞車燈、頭燈、招牌的字、燈串。</code></pre></div></li><li><div class="card"><h3>第 12 段提示詞（節錄）— 色調映射</h3><p>改用 ACES 電影曲線做色調映射，並依白天、黃昏與夜晚調整曝光。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0"><code>把原本「超過 1 就切掉」換成 ACES 電影曲線
+曝光跟著時間走：
+白天 0.74、黃昏 0.96、夜晚 1.32</code></pre></div></li></ol>
+<h2>影片畫面</h2>
+<ul class="card" id="scenes"></ul>
+<p class="foot">來源：<a href="https://www.facebook.com/reel/4828990394024816">影片 161</a>。<a href="https://threejs.org/docs/pages/MeshPhysicalMaterial.html">three.js MeshPhysicalMaterial 文件</a>。</p>
+</div>
+<script>
+"use strict";
+const CLAIMS = [{"claim": "影片依序展示 1 段基礎提示詞與 12 項效果", "status": "畫面相符", "detail": "原始影片 約 12.5 至 105.5 秒依序顯示第 0 至第 12 段，與說明文所說的 13 段一致；13 段全部標示為「節錄」。"}, {"claim": "three.js 支援底漆鏡面反射控制與車漆亮光層", "status": "已查證", "detail": "three.js MeshPhysicalMaterial 說明 clearcoat 可在另一層上加上透明反射層，例如汽車烤漆；specularIntensity 調整非金屬的鏡面反射量，設為 0 時模型實際上是 Lambert 漫反射材質。"}, {"claim": "平面反射、自發光與光暈有對應的 three.js 功能", "status": "已查證", "detail": "three.js Reflector 可建立像鏡子的平坦反射面；MeshStandardMaterial 的 emissive 是不受其他光照影響的自發光顏色；UnrealBloomPass 的參數包含強度、半徑與限制哪些亮部產生光暈的亮度門檻。文件不會驗證影片所用的特定數值。"}, {"claim": "three.js 提供 ACES 電影色調映射與曝光設定", "status": "已查證", "detail": "three.js WebGLRenderer 的 toneMapping 選項包含 ACESFilmicToneMapping，toneMappingExposure 設定色調映射的曝光。"}, {"claim": "這個賽車遊戲由 AI 依 13 段提示詞以程式碼逐步製成", "status": "作者自述", "detail": "影片與說明文如此呈現；影片只顯示節錄，沒有顯示 AI 的操作過程或程式碼。結尾旁白說「差別就是這 12 段提示詞」，是指 12 項效果，加上打底的第 0 段共 13 段。未找到作者公開的完整提示詞或此場景的程式碼，本次未重現。"}];
+const SCENES = ["約 0–3 秒：呈現最終的夜晚海濱街道與紅色跑車。", "約 3–12.5 秒：切回方塊車與方塊城市，說明只要求「再做得真實一點」，AI 不知道要改哪裡，並列出 12 個效果名稱。", "約 12.5–21 秒：第 0 段，基礎架構；方塊車行駛在方塊城市中。", "約 21–28 秒：第 1 段，精細建模；方塊車變成有曲面與細節的紅色跑車，大樓出現窗戶與陽台。", "約 28–35 秒：第 2 段，懸吊模擬；上下對比加入前後的車輛姿態。", "約 35–42 秒：第 3 段，動態模糊；車身清楚，背景與路面拉成線。", "約 42–49 秒：第 4 段，程序化雜訊；柏油路面出現顆粒與深色磨痕。", "約 49–56 秒：第 5 段，柔和陰影；樹影落在路面與車身上。", "約 56–63 秒：第 6 段，車漆亮光層；紅色車身映出天空。", "約 63–70 秒：第 7 段，粒子系統；車輛側滑，後輪產生煙霧。", "約 70–77 秒：第 8 段，即時反射；濕潤路面倒映車輛與建築。", "約 77–84 秒：第 9 段，自發光材質；夜景中的招牌、窗戶與車燈亮起。", "約 84–91 秒：第 10 段，體積霧；霧氣中可見路燈的光束。", "約 91–98 秒：第 11 段，光暈；煞車燈與招牌的光向外擴散。", "約 98–105.5 秒：第 12 段，色調映射；調整整體亮度與色彩。", "約 105.5–115 秒：對比第一版與 12 項全開的畫面，並建議照順序一段一段貼上提示詞；之後是請觀眾追蹤的片尾。"];
+const filtersEl=document.getElementById("filters");
+const cardsEl=document.getElementById("cards");
+const countEl=document.getElementById("count");
+const scenesEl=document.getElementById("scenes");
+let current="ALL";
+function make(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function render(){
+  const options=["ALL"];
+  for(const c of CLAIMS){
+    if(!options.includes(c.status)) options.push(c.status);
+  }
+  filtersEl.innerHTML="";
+  for(const option of options){
+    const b=make("button",option==="ALL"?"全部":option,option===current?"on":"");
+    b.type="button";
+    b.dataset.status=option;
+    b.setAttribute("aria-pressed",String(option===current));
+    filtersEl.appendChild(b);
+  }
+  cardsEl.innerHTML="";
+  const rows=CLAIMS.filter(function(c){ return current==="ALL" || c.status===current; });
+  for(const c of rows){
+    const card=make("article","","card");
+    card.appendChild(make("h3",c.claim));
+    card.appendChild(make("span",c.status,"lic"));
+    card.appendChild(make("p",c.detail,"note"));
+    cardsEl.appendChild(card);
+  }
+  countEl.textContent="顯示 "+rows.length+" 項，共 "+CLAIMS.length+" 項";
+}
+filtersEl.addEventListener("click",function(event){
+  const b=event.target.closest("button[data-status]");
+  if(!b) return;
+  current=b.dataset.status;
+  render();
+});
+for(const scene of SCENES){
+  scenesEl.appendChild(make("li",scene));
+}
+render();
+</script>
+</body>
+</html>

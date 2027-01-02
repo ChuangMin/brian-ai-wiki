@@ -510,3 +510,660 @@ Related entries: SEQ 0189 and SEQ 0190 are the same author’s Three.js game Thu
 Interactive recreation: [moonlit-swamp-performance-facts](https://wiki.singularityengine.dev/demos/moonlit-swamp-performance-facts/) (a fact card that filters the claims by verification result; it does not run the original game or download data). GIF: 8 frames at about 1, 11, 22, 26, 32, 38, 42 and 46 seconds, covering the swamp in daytime, dusk, night, sunrise, blue sky and moonlight. Token usage not provided.
 
 ![Chetan Ankola: Moonlit Swamp scene, a small boat travelling through changing times of day and weather (GPT 6.3 Astra)](../../assets/gifs/v139-moonlit-swamp-boat-day-night.gif)
+
+### 0202　⚠️ [Creator Daniel: 10 open-source game development repositories for terrain, physics, navigation and effects (⚠️ comment for links)](https://www.facebook.com/reel/3122325278116569) ⚠️
+
+A vertical Facebook Reel of about 58 seconds by Creator Daniel introducing 10 open-source GitHub repositories for game development. They cover Godot voxels and terrain, physics simulation, navigation, particle effects, character animation, procedural noise, materials, mesh optimization and a game engine. The video does not show Claude Code actually using these tools.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ comment bait · tool list · moderately high credibility (the 10 public repositories and their purposes largely match; the video does not prove that these tools let Claude Code build AAA games) | See verification details (2027-01-02) | [Video 158](https://www.facebook.com/reel/3122325278116569) |
+
+A vertical Facebook video of about 58.4 seconds, [Video 158](https://www.facebook.com/reel/3122325278116569) (1080×1920, 30 fps, AV1), uploaded by Creator Daniel on 2026-12-31 at 20:15 Taipei time. At download, 16,741 views were recorded, and the title field read 212 reactions · 48 shares. The closing animation shows the account name create_daniel2. Brian sent the share link https://www.facebook.com/share/r/1AKorm2eAo/ directly in chat on 2027-01-02.
+
+Full caption: Comment skill for a free claude skills pack. The audio was transcribed into English with faster-whisper. The first pass, with voice detection enabled, returned only a repeated fragment; a second pass in segments without voice detection captured the full narration. The narrator opens by saying Claude Code can now build AAA games and all it takes is these 10 GitHub repositories, then introduces the tools. At the end, the narrator says that commenting “prompts” will send the links by direct message.
+
+On screen:
+
+- About 0–6 s: opening flight and space-combat scenes labeled Your Claude Code, followed by a list of 10 GitHub repositories.
+- About 6–14 s: Voxel Tools for Godot; part of a blocky terrain is blasted away, and terrain chunks containing tunnels are loaded.
+- About 14–23 s: Jolt Physics; the screen lists Horizon Forbidden West and Death Stranding 2, then a ball scatters a stack of blocks.
+- About 23–34 s: Terrain3D; an empty Godot scene becomes mountains and a river, followed by painting the ground and scattering trees.
+- About 34–42 s: Recast Navigation; characters follow paths through a maze-like level, and another view shows two crowds.
+- About 42–47 s: Effekseer particle effects of lightning, fire and explosions.
+- About 47–54 s: a quick look at the other five: skeletal animation in ozz-animation, terrain from FastNoiseLite, a material in Material Maker, a simplified mesh in meshoptimizer, and a play screen for Hazel.
+- About 54–58 s: closing bait screen showing the viewer following the account, commenting “prompts”, and receiving links to the 10 repositories.
+
+Verification (2027-01-02 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| Ten public game development repositories | verified | On 2027-01-02 (Taipei time), the GitHub API confirmed that all 10 repositories below are public and not archived: [Zylann/godot_voxel](https://github.com/Zylann/godot_voxel) (MIT, 4,626 stars), [jrouwe/JoltPhysics](https://github.com/jrouwe/JoltPhysics) (MIT, 14,077 stars), [TokisanGames/Terrain3D](https://github.com/TokisanGames/Terrain3D) (MIT, 5,897 stars), [recastnavigation/recastnavigation](https://github.com/recastnavigation/recastnavigation) (Zlib, 9,135 stars), [effekseer/Effekseer](https://github.com/effekseer/Effekseer) (MIT, 3,091 stars), [guillaumeblanc/ozz-animation](https://github.com/guillaumeblanc/ozz-animation) (MIT, 3,571 stars), [Auburn/FastNoiseLite](https://github.com/Auburn/FastNoiseLite) (MIT, 3,739 stars), [RodZill4/material-maker](https://github.com/RodZill4/material-maker) (MIT, 6,940 stars), [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT, 9,841 stars), [TheCherno/Hazel](https://github.com/TheCherno/Hazel) (Apache-2.0, 13,156 stars). The video shows full repository paths for the first five; the last five appear only by name and were matched by their names and the features shown. |
+| Voxel Tools allows digging or destroying terrain during gameplay | verified | [Zylann/godot_voxel](https://github.com/Zylann/godot_voxel): the [README](https://github.com/Zylann/godot_voxel#readme) describes a volumetric terrain module for Godot Engine 4 that can be edited in real time during gameplay, supports overhangs, tunnels and creation or destruction by users, and loads large terrains in chunks. |
+| Jolt Physics is used in Horizon Forbidden West and Death Stranding 2 | verified | [jrouwe/JoltPhysics](https://github.com/jrouwe/JoltPhysics): the [README](https://github.com/jrouwe/JoltPhysics#readme) describes a multi-core rigid body physics and collision detection library and explicitly names both games. |
+| Terrain3D supports kilometer-scale terrain, ground painting and vegetation | verified | [TokisanGames/Terrain3D](https://github.com/TokisanGames/Terrain3D): the [README](https://github.com/TokisanGames/Terrain3D#readme) says it is for Godot 4, supports terrains up to 65.5×65.5 km, and provides sculpting, texture and color painting, and foliage instancing. |
+| Recast helps enemies and NPCs find paths so crowds never collide | partly verified | [recastnavigation/recastnavigation](https://github.com/recastnavigation/recastnavigation): the [README](https://github.com/recastnavigation/recastnavigation#readme) says Recast generates navigation meshes, Detour handles pathfinding, and DetourCrowd handles agent movement, collision avoidance and crowd simulation. The README does not guarantee that collisions never occur. |
+| The remaining tools cover effects, animation, terrain, materials, meshes and an engine | verified | [effekseer/Effekseer](https://github.com/effekseer/Effekseer) is a particle effect editor whose effects play in applications through runtimes or plugins; [guillaumeblanc/ozz-animation](https://github.com/guillaumeblanc/ozz-animation) handles character skeletal animation; [Auburn/FastNoiseLite](https://github.com/Auburn/FastNoiseLite) is a noise generation library that can be used to generate procedural terrain but is not itself a complete terrain system; [RodZill4/material-maker](https://github.com/RodZill4/material-maker) creates procedural textures and paints 3D models; [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) makes meshes smaller and faster to render; [TheCherno/Hazel](https://github.com/TheCherno/Hazel) describes itself in its README as primarily an early-stage interactive application and rendering engine for Windows, with not much implemented. |
+| These 10 repositories alone let Claude Code build AAA games | author’s statement | The video only shows separate demonstrations of each tool. It does not show Claude Code using them or explain how the opening game scenes were made. None of the 10 repository READMEs mentions Claude or Claude skills. |
+
+⚠️ Comment bait: the caption says “Comment skill for a free claude skills pack”, while the closing narration and screen ask viewers to comment “prompts”. The keywords differ, and the closing screen also shows following the account first. These public repositories can be opened without commenting: [Zylann/godot_voxel](https://github.com/Zylann/godot_voxel), [jrouwe/JoltPhysics](https://github.com/jrouwe/JoltPhysics), [TokisanGames/Terrain3D](https://github.com/TokisanGames/Terrain3D), [recastnavigation/recastnavigation](https://github.com/recastnavigation/recastnavigation), [effekseer/Effekseer](https://github.com/effekseer/Effekseer), [guillaumeblanc/ozz-animation](https://github.com/guillaumeblanc/ozz-animation), [Auburn/FastNoiseLite](https://github.com/Auburn/FastNoiseLite), [RodZill4/material-maker](https://github.com/RodZill4/material-maker), [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer), [TheCherno/Hazel](https://github.com/TheCherno/Hazel).
+
+SkillSpector 2.12.0 (--no-llm): all 10 full repositories were scanned concurrently, and each timed out after 60 seconds without producing a report, so those scans are incomplete. Repository commits: Zylann/godot_voxel 6e52093, jrouwe/JoltPhysics 294d99a, TokisanGames/Terrain3D d562259, recastnavigation/recastnavigation b4acaf0, effekseer/Effekseer b570008, guillaumeblanc/ozz-animation 744eb9d, Auburn/FastNoiseLite 785f37a, RodZill4/material-maker bc8ed14, zeux/meshoptimizer f098fa6, TheCherno/Hazel 1feb705. A supplementary scan of the 10 READMEs fully inspected all 10 files: score 20, LOW, SAFE, with 1 HIGH Anti-Refusal hit in the zeux/meshoptimizer README, where the text says the library should build without compiler warnings (“without warnings”). This covers only the READMEs, not the full repositories. These are only static rule and pattern hits, not confirmed vulnerabilities.
+
+Related entries: SEQ 0188, on 12 realistic 3D repositories in Opus 5.6 3D Studio, and SEQ 0145, on Altair AI’s 14 free repositories for a motion-graphics studio, are also lists of several 3D or visual tools. The wiki had no previous entry for these 10 game development repositories, so this is a new entry.
+
+Interactive recreation: [ten-game-development-repos-facts](https://wiki.singularityengine.dev/demos/ten-game-development-repos-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 11 frames at about 5.3, 10.3, 12.3, 20.3, 22.3, 28.3, 32.3, 38.3, 44.3, 49 and 52.3 seconds, omitting the opening and the closing comment-bait screen. Token usage not provided.
+
+![⚠️ Creator Daniel: 10 open-source game development repositories for terrain, physics, navigation and effects (⚠️ comment for links)](../../assets/gifs/v145-ten-game-development-repos.gif)
+
+### 0203　⚠️ [Omnya Lab: 12 rendering terms to add in sequence for a 3D villa with Claude (⚠️ comment “VILLA” for the guide)](https://www.omnyalab.com/learn/free/omnya-lab-3d-ai-mastery-free-guide.pdf) ⚠️
+
+A vertical Facebook Reel of about 33 seconds by Omnya Lab presenting 12 3D rendering terms to add one at a time when using Claude for a 3D project. They run from HDRI sky, textures, normal maps, shadows and ambient occlusion to path tracing, volumetric light, reflections, water, caustics, motion blur and color grading, progressively making a plain villa scene look more realistic.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ comment bait · prompt tutorial · medium credibility (all 12 terms are general 3D rendering or post-processing concepts, and the visuals match the caption; the claims that Claude Opus 5.6 made the video and that the suggested order produces these results could not be independently verified) | Not applicable (prompt tutorial; no public repository found) | [Video 159](https://www.facebook.com/reel/1576614350966197) · [Omnya Lab’s related public free guide PDF](https://www.omnyalab.com/learn/free/omnya-lab-3d-ai-mastery-free-guide.pdf) |
+
+A vertical Facebook video of about 33.1 seconds, [Video 159](https://www.facebook.com/reel/1576614350966197) (1080×1920, 30 fps, AV1), uploaded by Omnya Lab on 2026-12-31 at 03:56 Taipei time. At download, the metrics field recorded 15,472 views, while the title field read 35K views · 241 reactions. Brian sent the share link https://www.facebook.com/share/r/1CzKg5oWsK/ directly in chat on 2027-01-02.
+
+The caption says that if you only write “make it look real”, Claude has to guess what you mean; each of these 12 terms tells it what to fix, and the author recommends using them one at a time in this order: HDRI sky (a 360-degree photo of the sunset that also lights the scene), Textures (stone, wood and marble), Normal maps (small bumps that catch the light), Soft shadows (bright and dark sides of rooms), Ambient occlusion (darker corners), Path tracing (bouncing light), Volumetric light (visible light in the air), Environment map (sunset reflections on glass and marble), Water shader (waves and depth), Caustics (moving patterns of sunlight on the pool floor), Motion blur (drone-like flight) and Color grade (final color adjustment). The English narration, transcribed with faster-whisper, opens by saying Claude Opus 5.6 made this flight, then names the terms in order and ends by asking viewers to comment “VILLA”.
+
+On screen:
+
+- About 0–3 s: dolphins leap from the sea against a city at sunset, labeled Claude Opus 5.6 made this flight.
+- About 3–5 s: a cut to a simple villa with almost no materials and a flat blue pool, labeled It gave you this.
+- About 5–11 s: HDRI sky, Textures and Normal maps; the camera enters the villa, showing clouds, stone, wooden walls and marble floors.
+- About 11–21 s: Soft shadows, Ambient occlusion, Path tracing, Volumetric light and Environment map show stair shadows, darker corners, a large hall, beams of light in the air and sunset reflections on glass.
+- About 21–26 s: Water shader and Caustics show a pool with waves and patterns of light on its floor.
+- About 26–29 s: Motion blur and Color grade; the camera rises to show the whole villa in warm colors.
+- About 29–31 s: Twelve words later; an aerial view in the same direction compares the plain and realistic versions side by side.
+- About 31–33 s: the ending displays Comment VILLA and I’ll send you the guide.
+
+Verification (2027-01-02 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| The video presents 12 rendering terms in sequence | matches video | The on-screen labels in the [original video](https://www.facebook.com/reel/1576614350966197) follow the same order as the 12 terms in the caption, and the video ends with a before-and-after comparison. It does not show the prompts actually given to Claude. |
+| These terms correspond to established 3D rendering concepts | verified | The [Blender glossary](https://docs.blender.org/manual/en/4.5/glossary/index.html) defines HDRI, textures, normal mapping, ambient occlusion, caustics and motion blur. Ambient occlusion describes how much ambient light a surface receives, and caustics occur when light is concentrated by reflection or refraction. [Blender environment textures](https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/environment.html) describes lighting a scene with an environment image, and [Cycles light paths](https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/light_paths.html) discusses caustics with path tracing. These are general public teaching materials, not the specific guide Omnya Lab offers. |
+| Claude Opus 5.6 made this flight | author’s statement | The opening screen and narration make this claim, but the video provides no prompts, code or production records, so it cannot be independently confirmed. |
+| Adding these terms one at a time in order produces realistic results | author’s statement | This was not reproduced here. Another public Omnya Lab guide, [3D to film](https://www.omnyalab.com/3d-to-film), describes their general workflow: Claude builds the villa and camera path in three.js, and Higgsfield image and video models then create realistic visuals. It is unclear whether this particular video used exactly that workflow, but it shows that realistic results do not necessarily come from a single term alone. |
+| Omnya Lab’s website has a related free guide that can be downloaded directly | verified | The [Omnya Lab website](https://www.omnyalab.com/) describes a Venice studio that makes interactive 3D, architectural images and films. The public [3D AI Mastery free guide PDF](https://www.omnyalab.com/learn/free/omnya-lab-3d-ai-mastery-free-guide.pdf) opens directly and covers using Claude Code with Higgsfield to make 3D, photos and videos. It requires a paid Claude plan and a Higgsfield account and contains a Higgsfield affiliate link. The PDF does not list individual prompts for the 12 terms in this video, so it should not be treated as the same guide. |
+
+⚠️ Comment bait: the caption, narration and closing screen all ask viewers to comment “VILLA” to receive a free guide by direct message. No public copy was found of the twelve-term prompt guide specific to this video. A related [3D AI Mastery free guide PDF](https://www.omnyalab.com/learn/free/omnya-lab-3d-ai-mastery-free-guide.pdf) published by the author opens directly, and there are other [Omnya Lab guides](https://www.omnyalab.com/guides); some of those free guides require an email address, and the full versions are paid. For the terms themselves, see the public [Blender glossary](https://docs.blender.org/manual/en/4.5/glossary/index.html).
+
+SkillSpector: not run. The video and caption provide no public repository, and the Omnya Lab website and free guides reviewed here do not identify a public code repository for this video.
+
+Related entries: SEQ 0169, on Do Agenticly using Claude and pure Python to build a rainy neon alley in Blender in eight layers, also shows Claude improving a 3D scene step by step, but with different tools and a different scene. SEQ 0188, on 12 realistic 3D repositories in Opus 5.6 3D Studio, also concerns realistic 3D but presents tool repositories. The wiki had no previous entry for Omnya Lab or this video, so this is a new entry.
+
+Interactive recreation: [claude-twelve-3d-rendering-terms-facts](https://wiki.singularityengine.dev/demos/claude-twelve-3d-rendering-terms-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 14 frames at about 4.3, 8.3, 9.6, 10.5, 12.3, 14.3, 16.3, 18.3, 20.3, 22.3, 24.3, 26.3, 28.3 and 30.3 seconds, omitting the opening and the closing comment-bait screen. Token usage not provided.
+
+![⚠️ Omnya Lab: 12 rendering terms to add in sequence for a 3D villa with Claude (⚠️ comment “VILLA” for the guide)](../../assets/gifs/v146-claude-twelve-3d-rendering-terms.gif)
+
+### 0204　⚠️ [Clovr Guy: 6 rendering steps to ask Claude to make a toy-like ocean scene realistic (⚠️ comment “OCEAN” for prompts)](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models) ⚠️
+
+A vertical Facebook Reel of about 31 seconds by Clovr Guy suggests that, instead of only writing “make it realistic” when asking Claude for a 3D ocean, you should request Gerstner waves, PBR materials, Fresnel reflections, foam and spray, volumetric light and color grading in sequence. The video uses wipe transitions on the same boat and sea to show each step.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ comment bait · prompt tutorial · medium credibility (the six rendering concepts match public documentation, and the visuals match the caption; it could not be independently verified that Claude actually generated the scene step by step from six prompts) | Not applicable (prompt tutorial; no public repository by the author found) | [Video 160](https://www.facebook.com/reel/1218722637795789) · [NVIDIA water simulation tutorial](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models) |
+
+A vertical Facebook video of about 31.4 seconds, [Video 160](https://www.facebook.com/reel/1218722637795789) (1080×1920, 30 fps, AV1), uploaded by Clovr Guy on 2026-12-30 at 02:00 Taipei time. At download, the metrics field recorded 30,003 views, while the title field read 7.5K views · 714 reactions. Brian sent the share link https://www.facebook.com/share/r/19zQNSKeqo/ directly in chat on 2027-01-02.
+
+The caption says the viewer asked Claude for a storm and got a toy boat. Instead of typing “make it realistic”, it recommends requesting six things: Gerstner waves to make the flat sea rise and roll, PBR materials for wet paint, metal and scratches, Fresnel reflections to make water look like water, foam and spray to roughen the calm sea, volumetric light to make the beam visible through rain, and color grading for a movie-like look. Hashtags include #claudeai, #threejs and #gamedev. The first faster-whisper transcription, with voice detection enabled, missed most of the later narration; a second segmented transcription without voice detection largely matches the on-screen text.
+
+On screen:
+
+- About 0–2 s: a realistic speedboat on a stormy night sea, with a lighthouse and lightning in the distance.
+- About 2–7 s: a cut to a simplified low-poly speedboat, flat blue sea and cartoon clouds, advising against typing “make it realistic” and suggesting six things instead.
+- About 7–10 s: Gerstner waves; the sea becomes rolling three-dimensional waves.
+- About 10–13 s: PBR materials; the sky darkens and the boat gains wet, dark materials and metallic surfaces.
+- About 13–17 s: Fresnel reflections; the water reflects the sky and surroundings.
+- About 17–20 s: foam and spray are added, with white water behind the boat and on the waves.
+- About 20–23 s: volumetric light is added; the lighthouse beam passes through fog and rain.
+- About 23–25 s: color grading turns the scene deep blue for a cinematic look.
+- About 25–27 s: a side-by-side comparison of the original simplified scene and the final scene, captioned Same sea, same boat, six prompts later.
+- About 27–31 s: the ending displays Comment OCEAN, and the narrator says the author will send 10 prompts.
+
+Verification (2027-01-02 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| The same scene is improved in six steps | matches video | The checklist on the left of the [original video](https://www.facebook.com/reel/1218722637795789) progressively adds Waves, Materials, Reflections, Foam, Light and Color, matching the six items in the caption. The video does not show the prompts given to Claude or any code. |
+| Gerstner waves can simulate rolling ocean waves | verified | [NVIDIA GPU Gems on water simulation](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models) explains that Gerstner waves were originally developed as a physical model of ocean water, form sharper crests by moving vertices toward each crest, and can be summed to generate a water surface. |
+| PBR materials and Fresnel reflections are common rendering techniques | verified | [three.js MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html) is a physically based material using a metallic-roughness workflow; [three.js MeshPhysicalMaterial](https://threejs.org/docs/pages/MeshPhysicalMaterial.html) adds a clearcoat layer for surfaces such as car paint or wet surfaces. [Blender Fresnel](https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/fresnel.html) explains that reflection depends on viewing angle and that more light is reflected at grazing angles. The video’s statement that the water turns into a mirror is a simplification. |
+| Volumetric light and color grading can change a scene’s mood | verified | [Blender Volume Scatter](https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_scatter.html) simulates light scattering within a volume, and [Blender color management](https://docs.blender.org/manual/en/4.5/render/color_management.html) covers artistic adjustments such as exposure and color grading. These documents describe general techniques and do not verify how this video was made. |
+| Claude made this ocean scene from six prompts | author’s statement | The video and caption present it this way, but provide no actual prompts, code or production records. The hashtags mention three.js, while the video does not show which engine was used. The author does not publicly provide the 10 prompts, and this was not reproduced here. |
+
+⚠️ Comment bait: the caption, narration and ending ask viewers to comment “OCEAN” to receive 10 prompts, while the video itself demonstrates six steps. No public copy of the author’s 10 prompts or the code for this scene was found. Without commenting, readers can consult the public [NVIDIA water simulation tutorial](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models), [three.js water example](https://threejs.org/examples/#webgl_shaders_water) and [Blender Fresnel documentation](https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/fresnel.html). These are other public learning materials, not the author’s original prompts.
+
+SkillSpector: not run. The video and caption provide no public repository, and no code published by the author for this scene was found.
+
+Related entries: SEQ 0203, on Omnya Lab’s 12 rendering terms for a 3D villa with Claude, uses the same format of improving a scene step by step with specific rendering terms, and both mention volumetric light and color grading. However, the uploader, video and scene differ: SEQ 0203 shows a villa, while this one shows a speedboat at sea. SEQ 0189, Chetan Ankola’s Thunder Passage stormy-sea trailer, is also a three.js stormy sea, but it is a game trailer. The wiki had no previous entry for Clovr Guy, so this is a new entry.
+
+Interactive recreation: [claude-six-ocean-rendering-steps-facts](https://wiki.singularityengine.dev/demos/claude-six-ocean-rendering-steps-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 11 frames at about 2.3, 7.3, 9.3, 10.3, 12.3, 15.3, 17.3, 19.3, 21.3, 24.3 and 25.3 seconds, omitting the opening and the closing comment-bait screen. Token usage not provided.
+
+![⚠️ Clovr Guy: 6 rendering steps to ask Claude to make a toy-like ocean scene realistic (⚠️ comment “OCEAN” for prompts)](../../assets/gifs/v147-claude-six-ocean-rendering-steps.gif)
+
+### 0205　⚠️ [YuNo老師: 13 prompts to turn a blocky Three.js racing game into a realistic coastal city (⚠️ comment 「街景」 for the full prompts)](https://threejs.org/docs/pages/MeshPhysicalMaterial.html) ⚠️
+
+A vertical Facebook video of about 120 seconds by YuNo老師 shows a coastal-city racing game starting with block cars and progressively adding detailed models, suspension, motion blur, procedural noise, soft shadows, clear-coat paint, particles, reflections, emissive materials, volumetric fog, bloom and tone mapping. The video displays 13 prompts, numbered 0 through 12, but labels every one as an excerpt.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ comment bait · prompt tutorial · medium credibility (several rendering concepts match public three.js documentation, and the visuals match the caption; the prompts are excerpts, and it could not be independently verified that Codex or Claude Code actually generated the scene step by step) | Not applicable (prompt tutorial; no public repository by the author found) | [Video 161](https://www.facebook.com/reel/4828990394024816) · [three.js MeshPhysicalMaterial documentation](https://threejs.org/docs/pages/MeshPhysicalMaterial.html) |
+
+A vertical Facebook video of about 119.5 seconds, [Video 161](https://www.facebook.com/reel/4828990394024816) (1080×1920, 30 fps, AV1), uploaded by YuNo老師｜讓知識變成你的超能力 on 2027-01-01 at 12:00 Taipei time. Its caption begins 「救命，叫 AI 做賽車遊戲，第一版是一台積木車」. Brian sent the share link https://www.facebook.com/share/v/1Wc7x59MfZ/ directly in chat on 2027-01-02 and asked for every prompt to be captured.
+
+The caption says there are 13 prompts, one base prompt plus 12 effects, for Codex or Claude Code. Viewers should paste them in order, one at a time, and check the result before pasting the next; the resulting cars and streets differ each time. It also says everything is made with code, without existing models or image files, but it contains no prompt text. The bottom of the video reads 「椰風灣示範版，畫面全部由 Three.js 程式碼算出來」. The retrieved public page and video metadata did not include the comments, so it was not possible to confirm whether the author posted prompts there. The first faster-whisper transcription had gaps and recognition errors; a second segmented transcription still had some inaccurate words, so the narration was also checked against the burned-in subtitles.
+
+On screen:
+
+- About 0–3 s: the finished nighttime coastal street and red sports car.
+- About 3–12.5 s: a cut to a block car and block city, explaining that simply asking to make it more realistic leaves the AI unsure what to change, followed by a list of 12 effect names.
+- About 12.5–21 s: segment 0, base project; block cars drive through a block city.
+- About 21–28 s: segment 1, detailed modeling; the block car becomes a detailed red sports car, and buildings gain windows and balconies.
+- About 28–35 s: segment 2, suspension simulation; a split screen compares the car before and after the change.
+- About 35–42 s: segment 3, motion blur; the car stays sharp while the background and road streak.
+- About 42–49 s: segment 4, procedural noise; the asphalt gains grain and dark wear marks.
+- About 49–56 s: segment 5, soft shadows; tree shadows fall across the road and car.
+- About 56–63 s: segment 6, clear coat; the red car reflects the sky.
+- About 63–70 s: segment 7, particle system; the sliding car produces smoke from its rear wheels.
+- About 70–77 s: segment 8, real-time reflections; the wet road reflects cars and buildings.
+- About 77–84 s: segment 9, emissive materials; signs, windows and car lights illuminate the night scene.
+- About 84–91 s: segment 10, volumetric fog; streetlight beams become visible in the fog.
+- About 91–98 s: segment 11, bloom; light spreads around brake lights and signs.
+- About 98–105.5 s: segment 12, tone mapping; overall brightness and color are adjusted.
+- About 105.5–115 s: a comparison between the first version and the version with all 12 effects, advising viewers to paste the prompts one at a time in order; a follow card follows.
+
+**All 13 prompts shown in the video (original Traditional Chinese excerpts)**
+
+The video itself labels every one of its 13 panels 「第 N 段提示詞（節錄）」, meaning “prompt segment N (excerpt)”. All text displayed in all 13 panels is recorded below. The prompts are typed out progressively; each block below is the final displayed state. None of the displayed characters are blurred or cut off, but **all 13 prompts are incomplete relative to the author’s full versions**. The author does not indicate where the omitted text belongs. Displayed line breaks and punctuation are preserved; some line breaks may be automatic wrapping.
+
+1. **第 0 段提示詞（節錄） — 基礎架構** (about 12.5–21 s) — 建立只用方塊與純色的海濱城市賽車遊戲骨架，並讓每個效果都能獨立開關。
+
+    ```text
+    請用 Three.js 做一個海濱城市賽車遊戲的「骨架」。
+    這一版故意只用方塊和純色，不要自己加任何美化。
+    每個效果都能單獨開關。
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown.
+
+2. **第 1 段提示詞（節錄） — 精細建模** (about 21–28 s) — 把方塊換成具有曲面與開口、完全由程式碼產生的模型。
+
+    ```text
+    把方塊換成有真實曲面和開口的模型，
+    全部用程式碼產生，不要載入模型檔。
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown.
+
+3. **第 2 段提示詞（節錄） — 懸吊模擬** (about 28–35 s) — 為四個輪子加入彈簧與阻尼懸吊，讓車子能真正騰空。
+
+    ```text
+    四個輪子各有一組彈簧和阻尼，一起撐住車身。
+    彈簧只能往上推，不能往下拉。
+    伸到底時輪子離地，車子要能真的騰空。
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown.
+
+4. **第 3 段提示詞（節錄） — 動態模糊** (about 35–42 s) — 依照各像素的移動方向與距離產生動態模糊，保持車身清楚。
+
+    ```text
+    每個像素依照自己真正移動的方向和距離拉長，
+    不要整個畫面一起糊。
+    車身要保持清楚，背景和路面才拉成線。
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown.
+
+5. **第 4 段提示詞（節錄） — 程序化雜訊** (about 42–49 s) — 不使用圖檔，以程序化雜訊產生柏油路面的各種細節。
+
+    ```text
+    表面細節全部用雜訊算出來，不要用任何圖檔。
+    柏油：骨材顆粒、輪胎磨出的兩道深色、補丁、
+    油漬、少量裂縫、路邊的沙土。
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown.
+
+6. **第 5 段提示詞（節錄） — 柔和陰影** (about 49–56 s) — 讓車輛、棕櫚與房屋投射陰影，並在車底加入柔和的接觸陰影。
+
+    ```text
+    車子、棕櫚葉、房子都要投影，
+    車身上也要看得到樹影滑過去。
+    每台車底下再加一塊柔和的接觸陰影
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown. The last line ends at “接觸陰影” with no final punctuation.
+
+7. **第 6 段提示詞（節錄） — 車漆亮光層** (about 56–63 s) — 關閉底漆的鏡面反射，只讓最外層亮漆反光，避免紅色車漆泛白。
+
+    ```text
+    底漆的 specularIntensity 設成 0。
+    只有最外面的亮漆接觸空氣，
+    底漆如果也反光，紅車會泛白。
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown.
+
+8. **第 7 段提示詞（節錄） — 粒子系統** (about 63–70 s) — 後輪側滑時產生不規則邊緣的輪胎煙霧。
+
+    ```text
+    後輪側滑超過 0.1 弧度才冒煙，滑得越多煙越濃。
+    用第 4 項的雜訊把邊緣咬成不規則的一團，
+    不要圓形漸層。
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown.
+
+9. **第 8 段提示詞（節錄） — 即時反射** (about 70–77 s) — 每格以鏡射相機繪製半解析度街景，讓路面積水產生反射。
+
+    ```text
+    每格用一台翻到路面下方的鏡射相機，
+    把街景多畫一次到半解析度的畫布
+    積水處像鏡子
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown. The second and third lines have no final punctuation, and the excerpt does not show how the road outside the puddles is handled.
+
+10. **第 9 段提示詞（節錄） — 自發光材質** (about 77–84 s) — 讓窗戶、招牌文字與車尾燈自行發光，煞車時尾燈變亮。
+
+    ```text
+    窗戶約四成亮、暖色深淺不一；
+    亮的是字，底板保持深色。
+    尾燈平常微亮，踩煞車亮好幾倍
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown. The last line ends at “踩煞車亮好幾倍” with no final punctuation; any preceding instructions for the signs are not shown.
+
+11. **第 10 段提示詞（節錄） — 體積霧** (about 84–91 s) — 以逐步取樣計算霧的濃度與受光情形，形成體積霧。
+
+    ```text
+    每個像素從鏡頭往場景走 30 小步
+    每一步問兩件事：
+    這裡的霧多濃、有哪些光照到。
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown.
+
+12. **第 11 段提示詞（節錄） — 光暈** (about 91–98 s) — 設定光暈參數，只讓最亮的車燈、招牌文字與燈串產生光暈。
+
+    ```text
+    強度 0.66、半徑 0.62、門檻 0.8。
+    只有真的很亮的東西會暈開：
+    煞車燈、頭燈、招牌的字、燈串。
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown.
+
+13. **第 12 段提示詞（節錄） — 色調映射** (about 98–105.5 s) — 改用 ACES 電影曲線做色調映射，並依白天、黃昏與夜晚調整曝光。
+
+    ```text
+    把原本「超過 1 就切掉」換成 ACES 電影曲線
+    曝光跟著時間走：
+    白天 0.74、黃昏 0.96、夜晚 1.32
+    ```
+
+    Missing: the remainder of this prompt, which the video does not display; the amount and location are unknown. The last line ends at “夜晚 1.32” with no final punctuation.
+
+**Additional details in the narration and opening**
+
+In the opening, the narrator refers to the instruction 「再做得真實一點」, which the video presents as too vague. The base-stage narration and subtitles also say the following, which does not appear in the displayed base-prompt excerpt. It is recorded separately from the burned-in subtitles as narration and has not been added to the prompt itself:
+
+```text
+一圈賽道、方塊城市、方塊車，
+再加上自動駕駛。
+```
+
+This narration describes the basic version as having a loop track, a block city, block cars and autonomous driving. Other narration mainly names each effect and describes the visual result.
+
+Verification (2027-01-02 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| The video shows one base prompt and 12 effects in order | matches video | From about 12.5 to 105.5 seconds, the [original video](https://www.facebook.com/reel/4828990394024816) displays segments 0 through 12 in order, matching the 13 prompts mentioned in the caption. All 13 are labeled as excerpts. |
+| three.js supports base specular control and clear-coat layers | verified | [three.js MeshPhysicalMaterial](https://threejs.org/docs/pages/MeshPhysicalMaterial.html) describes clearcoat as a clear reflective layer on top of another layer, for example on car paint. specularIntensity scales specular reflection for non-metals; at 0 the model is effectively Lambertian. |
+| three.js provides corresponding features for planar reflections, emission and bloom | verified | [three.js Reflector](https://threejs.org/docs/pages/Reflector.html) creates a flat, mirror-like reflective surface. The emissive property of [MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html) is a light color unaffected by other lighting. [UnrealBloomPass](https://threejs.org/docs/pages/UnrealBloomPass.html) takes strength, radius and a luminance threshold that limits which bright areas contribute to bloom. These documents do not verify the specific values used in the video. |
+| three.js provides ACES filmic tone mapping and exposure control | verified | The toneMapping options of [three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html) include ACESFilmicToneMapping, and toneMappingExposure sets the exposure level. |
+| AI made this racing game step by step in code from 13 prompts | author’s statement | The video and caption present it this way. The video shows only excerpts and does not show the AI working or any code. The closing narration refers to 12 prompts, meaning the 12 effects; together with base segment 0, there are 13. No public copy of the author’s full prompts or the code for this scene was found, and the scene was not reproduced here. |
+
+⚠️ Comment bait: the caption asks viewers to comment 「街景」 to receive the 13 prompts. The video itself shows only excerpts of all 13, and all displayed text is recorded above. No public copy of the author’s full prompts or the code for this scene was found. Without commenting, readers can consult the public three.js documentation for [MeshPhysicalMaterial](https://threejs.org/docs/pages/MeshPhysicalMaterial.html), [Reflector](https://threejs.org/docs/pages/Reflector.html), [UnrealBloomPass](https://threejs.org/docs/pages/UnrealBloomPass.html) and [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html). These are other public documents, not the author’s original prompts.
+
+SkillSpector: not run. The video and caption provide no public repository, and no code published by the author for this scene was found.
+
+Related entries: SEQ 0203, on Omnya Lab’s 12 rendering terms for a 3D villa with Claude, and SEQ 0204, on Clovr Guy’s six rendering steps for making a toy-like ocean scene realistic, also improve 3D scenes step by step, but the uploaders, videos and scenes differ. SEQ 0105, from the same uploader, covers text-to-cad, a different tool for turning text into 3D/CAD models. This video was not previously in the wiki, so it is a new entry.
+
+Interactive recreation: [yuno-threejs-racing-game-prompts-facts](https://wiki.singularityengine.dev/demos/yuno-threejs-racing-game-prompts-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 13 frames at about 20, 27, 34, 41, 48, 55, 62, 69, 76, 83, 90, 97 and 104 seconds, showing the upper scene area; the prompt text is recorded in this entry. The opening and closing follow card are omitted. Token usage not provided.
+
+![⚠️ YuNo老師: 13 prompts to turn a blocky Three.js racing game into a realistic coastal city (⚠️ comment 「街景」 for the full prompts)](../../assets/gifs/v148-yuno-threejs-racing-game-prompts.gif)
+
+### 0206　⚠️ [ItsFlxkzy: six techniques to ask Claude for to make a toy shooter realistic (⚠️ follow and comment “RELOAD” for the full prompts)](https://www.itsflxkzy.com/free/reload-prompts/) ⚠️
+
+A vertical Facebook video of about 32 seconds by ItsFlxkzy advises against simply telling Claude “make it realistic”. Instead, viewers should ask Claude in turn for high-poly modeling, PBR materials, shadow mapping, volumetric fog, destruction physics and bullet time to make a toy-like station shooter realistic.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ comment bait · prompt tutorial · medium credibility (all six are graphics or game techniques described in public documentation, and the visuals match the caption; it could not be independently verified that Claude generated the scene step by step, and the author says the reel was rendered frame by frame) | Not applicable (prompt tutorial; no public code repository for this scene found) | [Video 162](https://www.facebook.com/reel/1207369115562750/) · [author’s public guide with six prompts](https://www.itsflxkzy.com/free/reload-prompts/) |
+
+A vertical Facebook video of about 32.2 seconds, [Video 162](https://www.facebook.com/reel/1207369115562750/) (1080×1920, 30 fps, AV1), uploaded by ItsFlxkzy on 2026-12-29 at 08:46 Taipei time. Its caption begins “Follow and Comment "RELOAD" and I'll send you all six prompts”. Brian sent the share link https://www.facebook.com/share/r/1Fw17zPBqq/ directly in chat on 2027-01-02 and asked for every suggestion in the video.
+
+The narration, on-screen text and caption list the same six techniques in the same order. The caption adds that PBR materials produce rust, bare steel and scratched paint, and asks viewers to follow and comment “RELOAD” to receive all six prompts, also linked in the bio. Both transcriptions agree on the content; one rendered the third technique’s sentence as “the sun set in”, while the on-screen text reads “lets the sunset in through the broken roof”.
+
+On screen:
+
+- About 0–2.5 s: the video opens with the finished realistic station shooter.
+- About 2.5–6 s: a cut to a blocky toy robot, advising against typing “make it realistic” and asking for six things instead.
+- About 6–10 s: 1/6 High-poly modeling; the station, rifle and robot become detailed, untextured models.
+- About 10–13.3 s: 2/6 PBR materials; rust, scratches and dirty surfaces appear.
+- About 13.3–15.8 s: 3/6 Shadow mapping; sunset light comes through the broken roof.
+- About 15.8–18.6 s: 4/6 Volumetric fog; beams of light appear in the air.
+- About 18.6–20.4 s: shots hit the wall, but nothing breaks.
+- About 20.4–23.3 s: 5/6 Destruction physics; gunfire sends bricks and debris flying.
+- About 23.3–26.3 s: 6/6 Bullet time; the camera follows a bullet toward the robot, followed by an explosion.
+- About 26.3–28.7 s: a before-and-after comparison of the same rifle and robot across six prompts.
+- About 28.7–32 s: the end card asks viewers to comment “RELOAD” and says the link is also in the bio.
+
+**All suggestions in the video, in order**
+
+The opening gives one general piece of advice, followed by six techniques. All seven are clearly shown in the video and none is cut off. However, the Facebook video and caption name only the techniques; their full prompts are offered in exchange for a comment.
+
+1. **Don't just tell Claude `make it realistic`; name specific graphics techniques instead**: The caption says that asking to make it realistic only gives a shinier toy; viewers should ask for the following six techniques by name.
+
+2. **`High-poly modeling`**: Turns the station, rifle and robot from simple blocks into detailed models; shown from about 6 seconds.
+
+3. **`PBR materials`**: Adds rust to the steel and scratches to the paint; the caption also mentions exposed bare steel.
+
+4. **`Shadow mapping`**: Lets the sunset shine through the broken roof, creating light and shadow in the scene.
+
+5. **`Volumetric fog`**: Makes light visible as beams passing through dust in the air.
+
+6. **`Destruction physics`**: The video points out that shooting the wall still breaks nothing after the first four steps; this technique makes every bullet tear the scene apart.
+
+7. **`Bullet time`**: Follows the last bullet all the way to its target.
+
+**Full prompts from the author’s public guide (not shown in the Facebook video)**
+
+The author’s free public guide, [Six prompts that turn a toy shooter real](https://www.itsflxkzy.com/free/reload-prompts/), is linked from his [YouTube version of the same video](https://www.youtube.com/watch?v=eDKgKErRB4I). It contains the six prompts and two helper prompts for Claude Code. It requires an existing three.js game or scene. Send one prompt, let Claude finish, check the result, and only then send the next; “rifle”, “robot” and “station” can be replaced with whatever the game contains. If a step looks wrong, don’t move on: send Claude a screenshot and say what is off, for example “the fog hides the enemy”, because each prompt builds on the previous one. The performance prompt is for a game that gets slow, which the author says a normal laptop will need.
+
+**Helper: initial setup**
+
+```text
+Keep the gameplay, controls and camera exactly as they are. Only change what I name. After every change, take a screenshot, look at it, and fix what looks wrong before you tell me it's done.
+```
+
+**1/6 High-poly modeling**
+
+```text
+Rebuild every object with real geometry. Give the rifle a rail, vents, screws, a sight, a magazine and a trigger, and give the hands fingers. Build the robot from separate parts with joints, hoses, bolts and panels. Build the station with brick piers, iron arches, a glass roof, benches and a clock. Bevel every edge so it catches the light. Keep the same layout and the same camera.
+```
+
+**2/6 PBR materials**
+
+```text
+Give everything physically based materials. Use noise to chip the paint, mostly on the edges, and show bare steel and rust underneath. Rust is rough, worn steel is shiny. Add thin scratches, dirty tiles, broken plaster over brick, and puddles that reflect the scene. Capture a cube map of the station for the reflections.
+```
+
+**3/6 Shadow mapping**
+
+```text
+Replace the flat light with one low sunset sun. Add a 2048 shadow map for the station and a second, smaller one just for the rifle so its shadows stay sharp. Soften the edges. Make the dirty roof glass block most of the sun and let it through where panes are missing, so patches of light land on the floor. Keep the shadows cool and the sunlight warm.
+```
+
+**4/6 Volumetric fog**
+
+```text
+Add dust in the air. For each pixel, step along the view ray about 18 times, check the shadow map at each step, and add light only where the sun reaches. Vary the density with 3D noise. Render it at half resolution and blend it over the scene. Add a few hundred tiny dust specks that light up inside the beams.
+```
+
+**5/6 Destruction physics**
+
+```text
+Make the world break when I shoot it. Swap each brick pier for a broken version when it is hit, and throw instanced bricks, concrete, tiles and glass out from the impact point. Give each piece its own speed, spin, gravity and one bounce, then leave it on the floor. Add dust, sparks and a short camera shake. Let the hanging clock fall.
+```
+
+**6/6 Bullet time**
+
+```text
+On the last round, slow the world down to about 5% speed and attach the camera to the bullet. Start behind it, swing to the side, then go back behind it for the hit. Spin the bullet, add a faint shock cone, blur the background with depth of field, and use motion blur. End with an explosion and a short flash.
+```
+
+**Helper: performance**
+
+```text
+Measure the frame time of each effect and show me the list. Then bring the slowest ones down (half resolution, fewer steps, fewer lights) until the game runs at 60 fps, without a visible change.
+```
+
+Verification (2027-01-02 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| The video shows six techniques in order | matches video | From about 6 to 26 seconds, the [original video](https://www.facebook.com/reel/1207369115562750/) shows steps 1/6 through 6/6, matching the order in the narration, caption and [author’s public guide](https://www.itsflxkzy.com/free/reload-prompts/). |
+| Adding mesh detail and using PBR materials are established 3D techniques | verified | The [Blender subdivision surface documentation](https://docs.blender.org/manual/en/4.5/modeling/modifiers/generate/subdivision_surface.html) explains that subdivision splits mesh faces into smaller faces for a smooth appearance. This is one way to obtain a more detailed model; it does not establish that the video used Blender. [three.js MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html) is a standard physically based material using the metallic-roughness workflow. |
+| Shadow mapping and volumetric scattering can produce shadows and light in fog | verified | [three.js LightShadow](https://threejs.org/docs/pages/LightShadow.html) describes the light’s view of the world and the use of shadow-map depth to decide whether a surface is in shadow. [Blender Volume Scatter](https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_scatter.html) scatters light as it passes through a volume and is typically used to add fog. |
+| Games can use physics-based destruction, and slowing time produces slow motion | verified | [Unreal Engine Chaos Destruction](https://dev.epicgames.com/documentation/en-us/unreal-engine/chaos-destruction-in-unreal-engine) is a real-time physics and destruction system. [Unity Time.timeScale](https://docs.unity3d.com/en-us/engine/6000.0/script-reference/unityengine/time/timescale) explains that changing the speed at which time passes can create slow motion. This confirms the principle of slow motion; a bullet-following camera requires additional implementation, and the video is not known to use either engine. |
+| Claude made this scene step by step from six prompts | author’s statement | The video presents it this way but does not show Claude working or any code. The claims that “make it realistic” only gives a shinier toy and that these six techniques produce similar results are the author’s; the scene was not reproduced here. |
+| A live game looks different from the video but can get close at 60 fps | author’s statement | The [author’s public guide](https://www.itsflxkzy.com/free/reload-prompts/) says the reel was rendered frame by frame with 8 to 18 samples per frame, that a live game won’t look exactly the same, and that the final performance prompt helps get close at 60 fps. The 60 fps claim was not tested. The bottom of that guide promotes the author’s paid Reel Kit, which the Facebook video itself does not mention. |
+
+⚠️ Comment bait: the caption asks viewers to follow and comment “RELOAD” to receive all six prompts. The video clearly lists the six techniques but does not show the full prompts. All six prompts and two helper prompts are available without commenting in the [author’s public guide](https://www.itsflxkzy.com/free/reload-prompts/) and are recorded above.
+
+SkillSpector: not run. The video, caption and author’s public guide provide prompts, but no public code repository for this scene.
+
+Related entries: SEQ 0203, on Omnya Lab’s 12 rendering terms for a 3D villa with Claude; SEQ 0204, on Clovr Guy’s six rendering steps for making a toy-like ocean scene realistic; and SEQ 0205, on YuNo老師’s 13 prompts for a Three.js racing game, also improve 3D scenes step by step, but the uploaders, videos and scenes differ. This video was not previously in the wiki, so it is a new entry.
+
+Interactive recreation: [itsflxkzy-claude-shooter-six-tips-facts](https://wiki.singularityengine.dev/demos/itsflxkzy-claude-shooter-six-tips-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 8 frames at about 5.5, 9.5, 13, 15.5, 18.5, 23, 26 and 28.5 seconds, showing the toy version, the six techniques and the final result. The closing comment card is omitted. Token usage not provided.
+
+![⚠️ ItsFlxkzy: six techniques to ask Claude for to make a toy shooter realistic (⚠️ follow and comment “RELOAD” for the full prompts)](../../assets/gifs/v149-itsflxkzy-claude-shooter-six-tips.gif)
+
+### 0207　⚠️ [Jdlemakesai: 12 graphics terms to make an AI underwater dive realistic (⚠️ comment “DEEP” for 12 prompts)](https://threejs.org/docs/pages/MeshStandardMaterial.html) ⚠️
+
+A vertical Facebook video of about 41 seconds by Jdlemakesai says that when using AI to make an underwater game like Subnautica, viewers should not just say “Make it realistic”. Instead, it adds 12 graphics techniques in sequence to the same dive, covering sand, materials, underwater lighting, kelp, fish schools and tone mapping.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ comment bait · prompt tutorial · medium credibility (the graphics techniques generally match public sources, and the visuals match the explanations; the narration slightly oversimplifies normal mapping, and it could not be independently verified that AI generated the scene step by step) | Not applicable (prompt tutorial; no public code repository for this scene found) | [Video 163](https://www.facebook.com/reel/4034455376849313/) · [three.js MeshStandardMaterial documentation](https://threejs.org/docs/pages/MeshStandardMaterial.html) |
+
+A vertical Facebook video of about 41.1 seconds, [Video 163](https://www.facebook.com/reel/4034455376849313/) (1080×1920, 30 fps, AV1), uploaded by Jdlemakesai on 2026-12-28 at 20:11 Taipei time. Brian sent the share link https://www.facebook.com/share/r/1GZjG3ahpy/ directly in chat on 2027-01-02.
+
+The caption reads “Same dive, twelve graphics terms later. Which one made the biggest difference?” and asks viewers to comment “DEEP” for all 12 prompts. Its hashtags are #aitips, #gamedesign and #graphicdesign. Neither the video nor the caption names the AI tool or game engine used. The first faster-whisper transcription recognized almost nothing; a second segmented transcription was checked against Facebook’s automatic subtitles and the on-screen text.
+
+On screen:
+
+- About 0–2.5 s: the video opens with the finished deep-sea submarine scene.
+- About 2.5–5 s: a transition from the darker finished scene to a flat-colored cartoon seabed, with “Make it realistic” crossed out.
+- About 5–9 s: the screen splits into 12 vertical strips, each adding one more effect.
+- About 9–11 s: 1 of 12, Procedural Noise. Breaks up the otherwise uniform sand with variations in color and texture.
+- About 11–13.5 s: 2 of 12, Normal Mapping. Makes the sea floor look rippled; the narration describes this as pressing ripples into the sea floor.
+- About 13.5–16 s: 3 of 12, Metallic Roughness. Makes the plastic-looking submarine look like painted steel.
+- About 16–18.5 s: 4 of 12, Light Absorption. Indicates that red light is absorbed first by water; the narration says this turns plain blue into deep water.
+- About 18.5–20.5 s: 5 of 12, Water Caustics. Casts moving patterns of light across the sand.
+- About 20.5–22 s: 6 of 12, Vertex Animation. Makes the kelp sway.
+- About 22–25 s: 7 of 12, Boids. Makes 400 fish swim together as one school.
+- About 25–27.5 s: 8 of 12, Subsurface Scattering. Makes the jellyfish appear to glow from within.
+- About 27.5–29 s: 9 of 12, God Rays. Shows sunlight reaching down through the surface as beams.
+- About 29–31.5 s: 10 of 12, Particle Snow. Fills the water with drifting specks, making the water itself more perceptible.
+- About 31.5–33.5 s: 11 of 12, Volumetric Spotlights. Makes the submarine lights cut through the dark as visible beams; the lights look somewhat overexposed in this segment.
+- About 33.5–36 s: 12 of 12, Filmic Tone Mapping. Preserves the glow while reducing overexposure; the narration says it stops the lamps from burning out.
+- About 36–37.5 s: a moving divider compares the original scene with the same dive after 12 techniques.
+- About 37.5–41 s: large creature silhouettes appear in the dark deep sea, with the end text “Comment DEEP / for all 12 prompts” and “Follow jdle.ai”.
+
+**All 12 graphics techniques in the video, in order**
+
+The video opens with “We tried to make Subnautica, with AI”, then shows a crossed-out “Make it realistic” and “got us this”, meaning that simply asking for realism produced a crude scene. The author instead presents 12 graphics terms, under the text “12 graphics terms / one more in every strip”; each vertical strip adds one more technique than the previous one. All 12 names and on-screen descriptions are recorded below, supplemented by the narration. These are on-screen labels, not the author’s full prompts, which are offered in exchange for a comment.
+
+1. **Procedural Noise** — `Breaks up the flat sand`: Breaks up the otherwise uniform sand with variations in color and texture.
+2. **Normal Mapping** — `Ripples on the sea floor`: Makes the sea floor look rippled; the narration describes this as pressing ripples into the sea floor.
+3. **Metallic Roughness** — `Painted steel, not plastic`: Makes the plastic-looking submarine look like painted steel.
+4. **Light Absorption** — `Red dies first`: Indicates that red light is absorbed first by water; the narration says this turns plain blue into deep water.
+5. **Water Caustics** — `Dancing light on the sand`: Casts moving patterns of light across the sand.
+6. **Vertex Animation** — `The kelp sways`: Makes the kelp sway.
+7. **Boids** — `400 fish, one school`: Makes 400 fish swim together as one school.
+8. **Subsurface Scattering** — `Jellyfish glow from inside`: Makes the jellyfish appear to glow from within.
+9. **God Rays** — `Sun through the surface`: Shows sunlight reaching down through the surface as beams.
+10. **Particle Snow** — `Water you can feel`: Fills the water with drifting specks, making the water itself more perceptible.
+11. **Volumetric Spotlights** — `Beams cut the dark`: Makes the submarine lights cut through the dark as visible beams; the lights look somewhat overexposed in this segment.
+12. **Filmic Tone Mapping** — `Saves the glow`: Preserves the glow while reducing overexposure; the narration says it stops the lamps from burning out.
+
+Verification (2027-01-02 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| The video shows 12 graphics techniques in sequence on the same dive | matches video | From about 9 to 36 seconds, the [original video](https://www.facebook.com/reel/4034455376849313/) shows 1 of 12 through 12 of 12, followed by a before-and-after comparison, matching the 12 terms in the caption. |
+| Procedural noise, normal mapping, metalness and roughness change surface appearance | verified | [Blender Noise Texture](https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/noise.html) evaluates Perlin noise and can combine layers of increasingly fine detail. [three.js MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html) explains that normal maps change how each pixel is lit without changing the actual shape of the surface, so the narration’s description of pressing ripples into the sea floor is a simplification. The same documentation defines metalness as how metallic a material is and roughness as how rough it appears. |
+| Water absorbs red light, and refraction can create caustics | verified | [NOAA](https://oceanservice.noaa.gov/facts/oceanblue.html) explains that the ocean absorbs colors in the red part of the light spectrum, leaving blue light. [Caustics](https://en.wikipedia.org/wiki/Caustic_(optics)) are concentrations of light reflected or refracted by curved surfaces. |
+| Vertex shaders, Boids and subsurface scattering are established graphics or simulation techniques | verified | [Vertex shaders](https://en.wikipedia.org/wiki/Vertex_shader) process and can morph geometry. [Boids](https://en.wikipedia.org/wiki/Boids) is an algorithm developed by Craig Reynolds in 1986 to simulate flocks of birds and related group motion. In [subsurface scattering](https://en.wikipedia.org/wiki/Subsurface_scattering), light enters a translucent object, scatters inside it and exits through the surface. The video’s stated count of 400 fish was not checked. |
+| Light rays, particle systems and filmic tone mapping have corresponding rendering methods | verified | [NVIDIA GPU Gems 3](https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process) covers rendering light rays, also known as god rays. [Particle systems](https://en.wikipedia.org/wiki/Particle_system) use many minute objects to simulate natural phenomena. [Blender Volume Scatter](https://docs.blender.org/manual/en/4.5/render/shader_nodes/shader/volume_scatter.html) describes light scattering through a volume. [Blender color management](https://docs.blender.org/manual/en/4.5/render/color_management.html) explains that display transforms fit colors into the device’s range and that Filmic can give a film-like appearance. |
+| The author made this underwater game scene with AI and tested 12 techniques on the same dive | author’s statement | The narration says this, but the video shows no AI workflow, original prompts or code, and does not demonstrate a playable game. The claims that simply saying “Make it realistic” produces a crude scene and that these 12 techniques yield similar results elsewhere are the author’s; the scene was not reproduced here. |
+
+⚠️ Comment bait: the video, narration and caption ask viewers to comment “DEEP” to receive all 12 prompts, and the ending also asks viewers to follow jdle.ai. All 12 technique names and short descriptions are clearly shown and recorded above. jdle.ai could not be retrieved, and no public copy of the author’s 12 prompts or the code for this scene was found. Without commenting, readers can consult the public [three.js MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html), [NVIDIA light-scattering chapter](https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process) and [Blender color management](https://docs.blender.org/manual/en/4.5/render/color_management.html) documents. These are other public documents, not the author’s original prompts.
+
+SkillSpector: not run. The video and caption provide no public repository, and no code published by the author for this scene was found.
+
+Related entries: SEQ 0204, on Clovr Guy’s six rendering steps for making a toy-like ocean scene realistic, also depicts water, but shows a speedboat on the sea surface. SEQ 0203, 0205 and 0206 likewise improve 3D scenes step by step with specific techniques. All of these entries have different uploaders, videos and scenes. This video was not previously in the wiki, so it is a new entry.
+
+Interactive recreation: [jdlemakesai-underwater-twelve-graphics-terms-facts](https://wiki.singularityengine.dev/demos/jdlemakesai-underwater-twelve-graphics-terms-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 14 frames at about 5.2, 10, 12.5, 15, 17.5, 20, 21, 23.5, 26, 28.5, 30.5, 33, 35 and 37 seconds, showing the striped preview, the 12 techniques and the before-and-after comparison. The closing comment card is omitted. Token usage not provided.
+
+![⚠️ Jdlemakesai: 12 graphics terms to make an AI underwater dive realistic (⚠️ comment “DEEP” for 12 prompts)](../../assets/gifs/v150-jdlemakesai-underwater-twelve-graphics-terms.gif)
+
+### 0208　⚠️ [Han Tran: improving skateboarding game graphics in six steps with Claude and Higgsfield (⚠️ comment “GAME” for the full prompt)](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent) ⚠️
+
+A vertical Facebook video of about 32 seconds by Han Tran, made as Higgsfield partner content, shows a skateboarding scene on water high above a city going from gray blocks through six steps: building the scene, glossy water, spray, one-sided lighting, detailed textures and sound effects. The second half demonstrates connecting Higgsfield MCP to Claude.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| ⚠️ comment bait · paid partnership · prompt tutorial · medium credibility (the caption includes #HiggsfieldPartner; Higgsfield can connect to Claude, but current official documentation describes a different Claude connection method, and it could not be independently verified that AI generated the scene step by step) | Not applicable (partner tutorial; no public code repository for this scene found) | [Video 164](https://www.facebook.com/reel/1849846896778549/) · [official Higgsfield connection guide](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent) |
+
+A vertical Facebook video of about 31.9 seconds, [Video 164](https://www.facebook.com/reel/1849846896778549/) (1080×1920, 30 fps, AV1), uploaded by Han Tran on 2026-12-29 at 12:56 Taipei time. Brian sent the share link https://www.facebook.com/share/r/1Cccngde7e/ directly in chat on 2027-01-02.
+
+The caption lists the same six steps and says everything was made with Claude Opus 5.6 + Higgsfield. It includes #HiggsfieldPartner and #HiggsfieldCreator, so this entry treats it as paid partnership content. The faster-whisper transcription, Facebook’s automatic subtitles and the on-screen text were checked against one another.
+
+On screen:
+
+- About 0–1.5 s: the video opens with the finished scene of a red-haired girl skateboarding on a ribbon of water high above a city.
+- About 1.5–5.5 s: a switch to the gray-block city and simple character, explaining that “make it realistic” won’t fix it and suggesting six prompts.
+- About 5.5–7.5 s: 1/6, Scene Construction (Build the city and the track). Start by building just the city and the track out of simple blocks.
+- About 7.5–8.5 s: 2/6, Material Shading (Make the water glossy). Make the water glossy so that it catches the light.
+- About 8.5–10 s: 3/6, Wake Simulation (Throw spray off the board). Add spray that flies off the board as it moves across the water.
+- About 10–11 s: 4/6, Key Lighting (Add lighting from one side). Add light from one side to create contrast and a sense of depth.
+- About 11–13.5 s: 5/6, Procedural Textures (Add details with Higgsfield). Use Higgsfield to add detailed textures, giving the city buildings windows and surface details.
+- About 13.5–16 s: 6/6, Sound Effects (Sync wind, water & wheel sounds with Higgsfield). Finish by using Higgsfield to add wind, water and wheel sounds synchronized to the scene.
+- About 16–18 s: “Same girl, 6 prompts later.” compares the finished and simple versions.
+- About 18–24.5 s: a demonstration of opening Plugins in Claude, searching for Higgsfield and adding it, followed by an authorization window.
+- About 24.5–26 s: a prompt with a reference image is entered in Claude, with the model shown as Opus 5.6 High.
+- About 26–28.5 s: changes in texture, lighting and effects are shown again, with advice to improve one thing at a time.
+- About 28.5–32 s: the ending displays “Comment GAME”, asking viewers to comment for the prompts and setup steps.
+
+**The six steps in the video, in order**
+
+The video opens with the finished skateboarding scene and then switches to the gray-block version. The narration says that asking to “make it realistic” won’t fix it and suggests trying six prompts instead. The headings below are the on-screen titles; the explanations combine the narration and the post caption.
+
+1. **Scene Construction** — `Build the city and the track`: Start by building just the city and the track out of simple blocks.
+2. **Material Shading** — `Make the water glossy`: Make the water glossy so that it catches the light.
+3. **Wake Simulation** — `Throw spray off the board`: Add spray that flies off the board as it moves across the water.
+4. **Key Lighting** — `Add lighting from one side`: Add light from one side to create contrast and a sense of depth.
+5. **Procedural Textures** — `Add details with Higgsfield`: Use Higgsfield to add detailed textures, giving the city buildings windows and surface details.
+6. **Sound Effects** — `Sync wind, water & wheel sounds with Higgsfield`: Finish by using Higgsfield to add wind, water and wheel sounds synchronized to the scene.
+
+**Prompts published by the author, original text**
+
+The full prompts for each of the six steps are not shown; the author asks viewers to comment “GAME” to learn where to get the full prompt and setup steps. The following two are the public texts available here.
+
+The starting instruction given in the caption, emphasizing one change at a time:
+
+```text
+Start with simple blocks, then improve one thing at a time. After each step, show me the clip and wait for my OK.
+```
+
+The prompt shown in Claude’s input box at about 25–26 seconds, with a character reference image attached:
+
+```text
+Make a game clip: a girl skateboards down a thin ribbon of water, high above a city. Use Higgsfield for the character.
+```
+
+**Connection and usage steps in the second half of the video**
+
+1. **Connect Higgsfield MCP**: To make games at this level, first connect Higgsfield MCP to Claude.
+2. **Open `Plugins`**: Go to Claude and open `Plugins` from the sidebar.
+3. **Search for and add Higgsfield**: Search for `Higgsfield`, select `Higgsfield AI` and click `Add`; the video then shows an authorization window.
+4. **Paste the prompt**: Paste the prompt, then improve one thing at a time, such as texture, lighting and effects (`Texture, lighting, effects`).
+
+Verification (2027-01-02 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| The video shows six improvement steps in order | matches video | From about 5.5 to 16 seconds, the [original video](https://www.facebook.com/reel/1849846896778549/) shows 1/6 through 6/6, matching the six steps in the caption. Step 5 is titled `Procedural Textures`, and its description says to add details with Higgsfield; the video does not explain how those textures were actually generated. |
+| Higgsfield can be added by searching Plugins in Claude | partially matches | The [official Higgsfield connection guide](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent) confirms that Higgsfield connects to Claude, but currently instructs Claude users to add a custom connector under Connectors with the URL `https://mcp.higgsfield.ai/mcp`. Adding the Higgsfield plugin from Plugins is listed for ChatGPT and Cursor. The guide also says an active Higgsfield subscription is required and some generations deduct credits. The video was published on 2026-12-29; the difference may come from the interface or version at that time. The connection was not tested here. |
+| Higgsfield MCP can generate images, 3D models and sound effects | verified | The [official Higgsfield connection guide](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent) lists generation of images, videos, 3D models and audio, and sound effects for a finished video with `/sfx`. This confirms the available features, not that this clip’s textures and sounds were produced that way. |
+| Claude Opus 5.6 is a released model | verified | The [official Claude model documentation](https://platform.claude.com/docs/en/models/opus-5-6/overview) states that Claude Opus 5.6 was released on 2026-12-21 for long-running agentic coding and knowledge work. |
+| Glossy water and procedural textures are established 3D techniques | verified | [three.js MeshPhysicalMaterial](https://threejs.org/docs/pages/MeshPhysicalMaterial.html) provides a reflective clear-coat layer that can be used for wet surfaces. [Blender Noise Texture](https://docs.blender.org/manual/en/4.5/render/shader_nodes/textures/noise.html) generates procedural noise textures with multiple layers of detail. The video does not say which game engine was used. |
+| The entire game clip was made with Claude Opus 5.6 and Higgsfield using six prompts | author’s statement | The caption says this. The video shows only one screen where a prompt is entered and does not show the rest of the generation process or any code. The on-screen prompt itself calls the result a “game clip”, and no playable game is shown. Changing one thing at a time and waiting for approval is the author’s recommended workflow; it was not reproduced here. |
+
+⚠️ Comment bait: the caption asks viewers to comment “GAME”, after which the author will reply with where to get the full prompt and setup steps; the ending repeats this request. All six steps and both public prompts are recorded above. No public copy of the author’s remaining full prompts or the code for this scene was found. The [official Higgsfield connection guide](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent) is available without commenting; it does not contain the author’s full prompts. The video is also tagged #HiggsfieldPartner.
+
+SkillSpector: not run. The video and caption provide no public repository, and no code published by the author for this scene was found.
+
+Related entries: SEQ 0104, on Higgsfield and Fable 5.2 for shooter game models, and SEQ 0111, a Higgsfield and Fable edited advertisement marked as a paid partnership, also feature Higgsfield but cover different content. SEQ 0203 through 0207 likewise improve 3D scenes step by step, with different uploaders, videos and scenes. This video was not previously in the wiki, so it is a new entry.
+
+Interactive recreation: [han-tran-higgsfield-skateboard-six-steps-facts](https://wiki.singularityengine.dev/demos/han-tran-higgsfield-skateboard-six-steps-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 8 frames at about 3.5, 6.5, 8, 9, 10.5, 12.5, 15.5 and 17 seconds, showing only the upper scene area: the simple version, the six steps and the before-and-after comparison. The presenter, the later connection promotion and the closing comment card are omitted. Token usage not provided.
+
+![⚠️ Han Tran: improving skateboarding game graphics in six steps with Claude and Higgsfield (⚠️ comment “GAME” for the full prompt)](../../assets/gifs/v151-han-tran-higgsfield-skateboard-six-steps.gif)
+
+### 0209　[Giochi Academy: three 3D scenes claimed to be reconstructed by Opus 5.6 from AI-generated videos](https://platform.claude.com/docs/en/models/opus-5-6/overview)
+
+A horizontal Facebook video of about 69 seconds uploaded by Giochi Academy compares AI-generated videos used in the creator’s game with 3D scenes that the creator says Opus 5.6 built from that footage. It covers an old building, an internet café and another interior, and provides neither tutorial prompts nor a request to comment.
+
+| Credibility | Stars | Source |
+| --- | --- | --- |
+| 3D showcase · medium credibility (the footage does show videos beside similar 3D scenes, and Anthropic says Opus 5.6 improved in 3D and vision; whether Opus 5.6 actually made these scenes, and how much human work was involved, could not be independently verified) | Not applicable (showcase; no public code repository for these scenes found) | [Video 165](https://www.facebook.com/reel/3853097424855037/) · [official Claude Opus 5.6 documentation](https://platform.claude.com/docs/en/models/opus-5-6/overview) |
+
+A horizontal Facebook video of about 68.7 seconds, [Video 165](https://www.facebook.com/reel/3853097424855037/) (1920×1080, 30 fps, AV1), uploaded by Giochi Academy on 2027-01-01 at 16:40 Taipei time. Brian sent https://www.facebook.com/reel/3853097424855037 directly in chat on 2027-01-02.
+
+The retrieved Facebook metadata contains no post caption. The narration is in Chinese; the creator says at the beginning that their palms kept sweating while making the video. The ending suggests that as AI moves from generating pixels to reconstructing models, the world may face a major change. Much of the middle consists of scene demonstrations with music. The speech transcription contains many errors, so the on-screen subtitles are treated as authoritative. No earlier original publication was found, so Giochi Academy is recorded as the uploader.
+
+On screen:
+
+- About 0–7.5 s: the left side, labeled as AI-generated video, shows an internet café and a woman wearing headphones eating instant noodles; the right side shows wireframe and gray models, followed by comparisons from other scenes.
+- About 7.5–13.5 s: a comparison showing a chair with headphones; the narration explains that the left side is AI video footage used in the creator’s game, and the right side is a recording of modeling that Opus 5.6 did from that footage.
+- About 13.5–25 s: an old building at night, its wireframe, an overhead view with the roof removed, and a camera moving inside.
+- About 25–34 s: the internet café AI video and its corresponding 3D scene.
+- About 34–44 s: another indoor room, interspersed with wireframes, gray models and an overhead view of a bookstore-like space with the roof removed; a reconstructed human model appears relatively crude.
+- About 44–50.5 s: an AI video of a woman lying down, followed by a collection of objects from the three scenes; the subtitles say that Opus 5.6 can recreate images that AI can make.
+- About 50.5–57.5 s: a split comparison of a wireframe and finished street scene, listing applications in games, VR, cultural tourism, exhibitions, architecture and interior design.
+- About 57.5–68.7 s: comparisons of the old building at night, wireframes and finished modeled scenes, ending as the camera approaches an old doorway; the closing narration discusses AI moving from generating pixels to reconstructing models.
+
+**No tutorial steps or prompt list in the video**
+
+This video is a showcase. All labels shown with “Opus 5.6 建模” (Opus 5.6 modeling) are listed below in order of first appearance. They label the displayed footage; they are not a complete procedure provided by the creator.
+
+1. **`线框`**: Shows the mesh structure of the scene.
+2. **`一件一件摆进去`**: Shows buildings and interior objects as gray, untextured models.
+3. **`上材质`**: Adds colors and textures to walls, furniture and other objects.
+4. **`开灯`**: Shows nighttime or interior lighting.
+5. **`掀开屋顶`**: Removes the roof or ceiling in an overhead view to reveal the interior layout.
+6. **`走进去`**: Moves the camera inside the buildings to show rooms and corridors.
+7. **`三处场景里的东西`**: Displays objects from the three scenes together, including cups, chairs and tools.
+
+**Application areas listed in the video**
+
+An on-screen subtitle lists 「游戏、VR、文旅、会展、建筑、家装……」, meaning games, VR, cultural tourism, exhibitions, architecture and interior design.
+
+Verification (2027-01-02 Taipei time):
+
+| Claim | Result | Details |
+| --- | --- | --- |
+| The video places footage labeled as AI-generated beside similar 3D scenes | matches video | The [original video](https://www.facebook.com/reel/3853097424855037/) distinguishes the footage with two labels, opening with comparisons of an internet café and a chair with headphones, and later showing objects from three scenes. This shows only that the images are similar, not who created the models. |
+| Claude Opus 5.6 has been released, and Anthropic reports improved 3D and vision capabilities | verified | The [official Claude model documentation](https://platform.claude.com/docs/en/models/opus-5-6/overview) states that Opus 5.6 was released on 2026-12-21. [Anthropic’s announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) describes improved vision and spatial awareness, particularly for building simulations and visualizations. |
+| Claude Opus 5.6 accepts text and images as model input | verified | The [official Claude model documentation](https://platform.claude.com/docs/en/models/opus-5-6/overview) lists the model’s input and output as text and images to text; it does not list direct video input. The narrator says the modeling was based on video footage but does not explain how that footage was given to the model. Individual frames may have been extracted, but this could not be confirmed. |
+| Opus 5.6 built the three 3D scenes from the creator’s AI video footage | author’s statement | The video says this but shows no prompts, model workflow, 3D software, time required or degree of manual editing. The identification of the left-hand footage as AI-generated video also relies on the video’s own labels. |
+| Opus 5.6 can reconstruct any image that AI can make | author’s statement | This is a generalization by the creator; the video shows only three scenes, and the human model is noticeably cruder than the environments. No dimensional or geometric accuracy test was performed, and the result was not reproduced here. |
+
+Not marked ⚠️: the video does not ask viewers to comment in exchange for material. See the public [official Claude Opus 5.6 documentation](https://platform.claude.com/docs/en/models/opus-5-6/overview) and [Anthropic announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6).
+
+SkillSpector: not run. The video provides no public repository or code.
+
+Related entries: SEQ 0208, on Han Tran improving skateboarding game graphics in six steps with Claude and Higgsfield, also uses Claude Opus 5.6, but works in the opposite direction, building and enhancing a scene from simple blocks. SEQ 0188 covers 3D repositories for an Opus 5.6 3D Studio. This video was not previously in the wiki, so it is a new entry.
+
+Interactive recreation: [giochi-academy-opus-video-to-3d-facts](https://wiki.singularityengine.dev/demos/giochi-academy-opus-video-to-3d-facts/) (a fact card that filters the claims by verification result; it does not run the original system or download data). GIF: 10 frames at about 0.5, 1.5, 4.5, 12, 16, 20, 28, 38, 50 and 64 seconds, showing comparisons between AI videos and 3D models and various views of the models. Token usage not provided.
+
+![Giochi Academy: three 3D scenes claimed to be reconstructed by Opus 5.6 from AI-generated videos](../../assets/gifs/v152-giochi-academy-opus-video-to-3d.gif)
